@@ -2212,7 +2212,7 @@
       el.innerHTML = `
         <div class="pw-workspace pw-home">
           <header class="pw-desk-mast">
-            <div class="pw-desk-title"><p>Political World</p><h1>Your study desk</h1><p class="pw-home-campus">${esc(u.name)}</p></div>
+            <div class="pw-desk-title"><p>Political World${Date.now() >= Date.parse('2026-12-20T00:00:00+05:30') && Date.now() < Date.parse('2026-12-27T00:00:00+05:30') ? '<svg class="pw-study-gift" viewBox="0 0 42 38" width="38" height="34" aria-hidden="true" focusable="false"><path d="M6 14v-6m-3 3h6m25 12v-8m-4 4h8" stroke="#f8d98c" stroke-width="1.5" stroke-linecap="round"/><path d="M17 13c-10-2-9-8-5-9 4-1 7 4 9 9m0 0c1-7 4-10 7-8 5 3 1 7-7 8" fill="none" stroke="#ffe2a0" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><rect x="10" y="17" width="22" height="17" rx="2.8" fill="#bf3751" stroke="#ff9a96" stroke-width="1.2"/><rect x="7.9" y="12.6" width="26.2" height="7" rx="2.5" fill="#f16a6e" stroke="#ffc0a6" stroke-width="1.2"/><path d="M18.4 13h5.2v21h-5.2z" fill="#ffd681"/><path d="M12 24v6.8" stroke="#ffd0bd" stroke-opacity=".58" stroke-linecap="round"/></svg>' : ''}</p><h1>Your study desk</h1><p class="pw-home-campus">${esc(u.name)}</p></div>
             <button type="button" id="switchUnivInlineBtn" class="pw-button">Change university</button>
             <svg class="pw-desk-etching" viewBox="0 0 240 120" fill="none" aria-hidden="true">
               <path d="M11 108h218M45 108V59h150v49M33 59l87-35 87 35H33zM62 66v35m28-35v35m30-35v35m30-35v35m28-35v35M30 116h180" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -6238,31 +6238,36 @@
       });
     }
   </script>
-  <!-- PW Christmas 2026: scoped optional overlay -->
-  <style>
-#pwChristmasFlyover{position:fixed;z-index:24;pointer-events:none!important;height:auto;aspect-ratio:8 / 3;overflow:hidden;isolation:isolate;contain:layout paint style}
+  <!-- PW Christmas 2026: full-screen, non-interactive overlay -->
+<style>
+#pwChristmasFlyover{position:fixed;z-index:35;pointer-events:none!important;inset:0;--pw-scene-height:min(37.5vw,48dvh);overflow:hidden;isolation:isolate;contain:layout paint style}
 #pwChristmasFlyover *{pointer-events:none!important}
-#pwChristmasFlyover video,#pwChristmasFlyover img{display:block;width:100%;height:100%;object-fit:contain;position:absolute;inset:0}
-#pwChristmasFlyover span{position:absolute;z-index:1;top:7px;left:50%;max-width:90%;transform:translateX(-50%);padding:5px 11px;white-space:nowrap;color:#fff5df;background:#244b3f;border:1px solid #dbaa50;border-radius:100px;box-shadow:0 2px 12px #201c1628;font:600 clamp(10px,2.8vw,12px)/1.2 system-ui,sans-serif;letter-spacing:.02em;animation:pwChristmasGreeting 9s both}
+#pwChristmasFlyover video,#pwChristmasFlyover img{display:block;width:100%;height:var(--pw-scene-height);object-fit:fill;position:absolute;top:0;left:0;animation:pwChristmasFullFlight 9s linear both}
+#pwChristmasFlyover span{position:absolute;z-index:1;top:calc(env(safe-area-inset-top,0px) + 72px);left:50%;max-width:90%;transform:translateX(-50%);padding:5px 11px;white-space:nowrap;color:#fff5df;background:#244b3f;border:1px solid #dbaa50;border-radius:100px;box-shadow:0 2px 12px #201c1628;font:600 clamp(10px,2.8vw,12px)/1.2 system-ui,sans-serif;letter-spacing:.02em;animation:pwChristmasGreeting 9s both}
 @keyframes pwChristmasGreeting{0%{opacity:0;translate:0 -3px}8%,48%{opacity:1;translate:0 0}76%,100%{opacity:0}}
 @media print,(prefers-reduced-motion:reduce){#pwChristmasFlyover{display:none!important}}
-  </style>
-  <script>
+
+@keyframes pwChristmasFullFlight{
+0%{transform:translateY(calc(90dvh - var(--pw-scene-height)))}
+28%{transform:translateY(calc(72dvh - .75 * var(--pw-scene-height)))}
+59%{transform:translateY(calc(45dvh - .53 * var(--pw-scene-height)))}
+82%{transform:translateY(calc(18dvh - .16 * var(--pw-scene-height)))}
+100%{transform:translateY(-3dvh)}
+}
+</style>
+<script>
 (() => {
   'use strict';
   const START = Date.parse('2026-12-20T00:00:00+05:30');
   const END = Date.parse('2026-12-27T00:00:00+05:30');
   const LIMIT = 9500;
-  const KEY = 'pw-christmas-flyover-2026';
+  const KEY = 'pw-christmas-flyover-2026-fullscreen';
   const media = window.matchMedia('(prefers-reduced-motion: reduce)');
   const clockAllows = () => Date.now() >= START && Date.now() < END;
   function start() {
     if (!clockAllows() || media.matches || document.hidden ||
         document.querySelector('dialog[open]') || document.getElementById('pwChristmasFlyover')) return;
     try { if (sessionStorage.getItem(KEY)) return; } catch (_) {}
-    const main = document.getElementById('mainScroll');
-    const header = document.querySelector('#mainWorkspace > .pw-app-header');
-    if (!main || !header) return;
     const layer = document.createElement('div');
     layer.id = 'pwChristmasFlyover';
     layer.className = 'no-print';
@@ -6278,13 +6283,6 @@
     video.preload = 'none';
     layer.append(note, video);
     let stopped = false, backup = false, base = performance.now(), wait;
-    function align() {
-      const rect = main.getBoundingClientRect();
-      const width = Math.min(rect.width, 960);
-      layer.style.left = Math.round(rect.left + (rect.width-width)/2) + 'px';
-      layer.style.width = Math.round(width) + 'px';
-      layer.style.top = Math.round(header.getBoundingClientRect().bottom) + 'px';
-    }
     function stop() {
       if (stopped) return;
       stopped = true;
@@ -6292,8 +6290,6 @@
       video.pause();
       video.removeAttribute('src');
       layer.remove();
-      size?.disconnect();
-      window.removeEventListener('resize',align);
       window.removeEventListener('pagehide',stop);
       document.removeEventListener('visibilitychange', hidden);
       media.removeEventListener?.('change', preference);
@@ -6312,11 +6308,7 @@
       img.src = new URL('pw-santa-2026.webp', document.baseURI).href;
       layer.append(img);
     }
-    const size = typeof ResizeObserver === 'function' ? new ResizeObserver(align) : null;
-    document.body.append(layer); align();
-    size?.observe(main);
-    size?.observe(header);
-    window.addEventListener('resize',align,{passive:true});
+    document.body.append(layer);
     window.addEventListener('pagehide',stop,{once:true});
     document.addEventListener('visibilitychange',hidden);
     media.addEventListener?.('change',preference);
@@ -6348,6 +6340,19 @@
   if (document.readyState === 'complete') setTimeout(ready,100);
   else window.addEventListener('load',()=>setTimeout(ready,100),{once:true});
 })();
-  </script>
+</script>
+<style>
+.pw-desk-mast .pw-study-gift{display:inline-block;vertical-align:middle;width:clamp(1.58rem,4vw,2.25rem);height:auto;margin-inline-start:.39rem;margin-block:-.22rem;pointer-events:none;filter:drop-shadow(0 2px 2px #1e112c80)}
+@media print{.pw-desk-mast .pw-study-gift{display:none}}
+</style>
+<script>
+(() => {
+  const end = Date.parse('2026-12-27T00:00:00+05:30');
+  const remaining = end - Date.now();
+  if (remaining > 0 && remaining < 2147483647) setTimeout(() => {
+    document.querySelectorAll('.pw-study-gift').forEach(box=>box.remove());
+  }, remaining);
+})();
+</script>
 </body>
 </html>
