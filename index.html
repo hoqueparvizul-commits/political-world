@@ -4961,24 +4961,6 @@
           container.querySelectorAll('[data-topic-back]').forEach(button=>button.onclick=()=>showIndex(i));
           container.querySelectorAll('[data-topic-next]').forEach(button=>button.onclick=()=>showTopic(Number(button.dataset.topicNext)));
           container.querySelectorAll('[data-topic-resource]').forEach(button=>button.onclick=()=>{const choice=Number(button.dataset.topicResource);if(choice!==resourceIndex)showTopic(i,choice);});
-          if (ready && hasNumberedEdition) {
-            const options=container.querySelector('.pw-topic-tools');
-            const used=new Set(entries.flatMap(item=>(item.resources||[item]).map(it=>it.doc?.id)));
-            const archived=docs.filter(doc=>!used.has(doc.id));
-            if(options && archived.length){
-              const sourceMenu=document.createElement('details');
-              sourceMenu.className='pw-topic-source-archive';
-              sourceMenu.innerHTML='<summary>Earlier full notes and reference material</summary>' +
-                archived.map((doc,j)=>'<button type="button" class="pw-button" data-gu-original="'+j+'">'+esc(doc.topicCode==='PrimaryArchive'?'Original full unit edition':(doc.short||doc.title||'Earlier unit source'))+'</button>').join('');
-              sourceMenu.querySelectorAll('[data-gu-original]').forEach(button=>button.onclick=()=>{
-                const doc=archived[Number(button.dataset.guOriginal)];
-                if(!doc)return;
-                openEditorialReader({docKey:'archived:'+doc.id,title:doc.title||doc.topicTitle,sections:doc.sections,
-                  loadPages:()=>loadSem7DocPages(doc.id),initialSecIdx:0,formatBlocks:unitNoteBlocks,onClose:()=>button.focus({preventScroll:true})});
-              });
-              options.append(sourceMenu);
-            }
-          }
           const setSize = () => {
             const page=host?.querySelector('.pw-paper-article');
             if (page) for (const key of ['sm','md','lg']) page.classList.toggle('reader-fs-'+key,key===state.fontSize);
@@ -6723,6 +6705,74 @@
 .pw-mo-voice-controls p{flex:1 0 100%}
 .pw-mo-voice-controls select{color:var(--mo-text);background:var(--mo-paper);border:1px solid var(--mo-line);border-radius:.45rem;padding:.35rem}
 
+/* MO's workspace always uses a dark palette, independent of Political World's theme. */
+#pwMoDialog{
+  color-scheme:dark;
+  --mo-paper:#171717;
+  --mo-panel:#171717;
+  --mo-rail:#101010;
+  --mo-text:#f2f2f2;
+  --mo-soft:#292929;
+  --mo-line:#424242;
+  --mo-muted:#b8b8b8;
+  --mo-accent:#ded0ff;
+  --mo-user:#292929;
+  --mo-shadow:#000a;
+  background:var(--mo-paper);
+  color:var(--mo-text);
+}
+#pwMoDialog .pw-mo-header{
+  background:var(--mo-panel);
+  border-bottom-color:#333;
+}
+#pwMoDialog .pw-mo-composer{background:var(--mo-paper)}
+#pwMoDialog .pw-mo-history{border-inline-end-color:#303030}
+#pwMoDialog .pw-mo-entry{
+  display:grid;
+  grid-template-columns:44px minmax(0,1fr) 44px;
+  align-items:end;
+  gap:.18rem;
+  padding:.35rem;
+  background:#262626;
+  border-color:#454545;
+  box-shadow:0 10px 24px #0004;
+}
+#pwMoDialog .pw-mo-entry:has(#pwMoMic:not([hidden])){
+  grid-template-columns:44px minmax(0,1fr) 44px 44px;
+}
+#pwMoDialog .pw-mo-entry > *{grid-row:1;min-inline-size:0}
+#pwMoDialog .pw-mo-entry > #pwMoQuery{
+  min-height:44px;
+  max-height:min(30vh,11rem);
+  width:100%;
+  field-sizing:content;
+  resize:none;
+  padding:.59rem .33rem;
+  background:transparent;
+  font-size:1rem;
+  color:var(--mo-text);
+}
+#pwMoQuery::placeholder{color:#b6b6b6;opacity:1}
+#pwMoDialog .pw-mo-tool-menu summary,#pwMoDialog .pw-mo-mic{
+  width:44px;height:44px;background:transparent;color:var(--mo-text);border:1px solid transparent;
+}
+#pwMoDialog .pw-mo-tool-menu[open] summary,#pwMoDialog .pw-mo-mic[aria-expanded=true],#pwMoDialog .pw-mo-tool-menu summary:hover,#pwMoDialog .pw-mo-mic:hover{
+  background:#363636;border-color:#545454;
+}
+#pwMoDialog #pwMoGo{width:44px;height:44px;min-height:44px;background:#e9e9e9;color:#171717;border-color:#e9e9e9}
+#pwMoDialog #pwMoGo:not(:disabled):hover{background:#fff}
+#pwMoDialog #pwMoGo:disabled{opacity:.58}
+#pwMoDialog :is(.pw-mo-close,.pw-mo-history-new,.pw-mo-quiet,.pw-mo-starters button){
+  border-color:#484848;
+}
+#pwMoDialog .pw-mo-intro .pw-mo-kicker{color:#cdbbf0}
+#pwMoDialog .pw-mo-turn-icon{background:#342b40;color:#f0e7ff}
+#pwMoDialog .pw-mo-history-shade{background:#0009}
+#pwMoDialog .pw-mo-voice-controls{background:#202020}
+@media(max-width:370px){
+  #pwMoDialog .pw-mo-entry{padding:.24rem;gap:.14rem}
+}
+
 </style>
 <!-- Standalone launcher. Insert once after removing the previous header button. -->
 <button type="button" id="pwMoOpen" class="pw-mo-fab no-print" aria-label="Open MO study chat" title="Ask MO" aria-haspopup="dialog" aria-controls="pwMoDialog">
@@ -7284,8 +7334,8 @@ async function pwStudyWeb(query) {
     if(!followup&&m!=='web'&&m!=='pyq')latestTopic=query;
     input.value='';userTurn(userText,m);
     if(m==='chat'&&!session){
-      assistantTurn('AI model not connected','MO cannot give a conversational AI reply on this device until a model is enabled. The + menu still has separate tools for course notes, original question papers and web sources.','chat',false);
-      announce('Conversational AI is not yet connected.');return;
+      assistantTurn('Free study mode','MO does not have a conversational model connected on this device. Tap + to make notes, plan an answer, find original PYQs, or look up sources.','chat',false);
+      announce('');return;
     }
     const thread=activeThread;
     const ticket=++request;
