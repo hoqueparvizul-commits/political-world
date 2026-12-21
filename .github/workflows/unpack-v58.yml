@@ -1,0 +1,20 @@
+name: Unpack v58
+on:
+  push:
+    branches: [publish-v58-sem5-mcq1500-speed]
+    paths: [v58-data.zip]
+permissions:
+  contents: write
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          unzip -o v58-data.zip
+          rm v58-data.zip
+          git config user.name "Muse"
+          git config user.email "muse@political-world.local"
+          git add -A
+          git commit -m "Publish v58: Semester 5, MCQ 1500, speed chunks" || echo "nothing"
+          git push
