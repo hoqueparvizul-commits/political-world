@@ -147,4 +147,22 @@
     });
     return css + art;
   };
+
+  /* v67 self-heal: if home rendered before this script executed (stale SW
+     shell / cache mix), figure is empty dark panel. Inject art + watch. */
+  function pwHealBanner(){
+    document.querySelectorAll('.pw-desk-illustration').forEach(function(fig){
+      if(!fig.querySelector('.pw-single-assembly')){
+        fig.insertAdjacentHTML('afterbegin', window.PWStudyDeskIllustration());
+      }
+    });
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',pwHealBanner);
+  else pwHealBanner();
+  var pwObs=new MutationObserver(function(){
+    pwHealBanner();
+    if(document.querySelector('.pw-single-assembly')) pwObs.disconnect();
+  });
+  pwObs.observe(document.documentElement,{childList:true,subtree:true});
+  setTimeout(function(){pwObs.disconnect();},30000);
 })();
