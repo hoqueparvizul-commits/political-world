@@ -1,5 +1,5 @@
 {
- "version": 1,
+ "version": 2,
  "eras": [
   {
    "period": "c. 800 BCE – 500 CE",
@@ -71,7 +71,10 @@
      "about": "Plantagenet kingship, empire, Parliament, rebellion and dynastic power, 1154-1485.",
      "why": "It brings this era's key political ideas and events to life with real people and places, making textbook concepts easier to remember and use as examples in answers.",
      "syllabus": "Western Political Thought · Medieval political thought",
-     "link": "https://en.wikipedia.org/wiki/The_Plantagenets"
+     "link": "https://en.wikipedia.org/wiki/The_Plantagenets",
+     "youtubeId": "6I3hbSIQE04",
+     "youtubeType": "trailer",
+     "youtubeChannel": "BBC Select"
     }
    ]
   },
@@ -98,7 +101,10 @@
      "about": "Revisionist account of Renaissance origins, religion, Venice and northern Europe.",
      "why": "It brings this era's key political ideas and events to life with real people and places, making textbook concepts easier to remember and use as examples in answers.",
      "syllabus": "PSIR: Machiavelli · Western Political Thought",
-     "link": "https://www.rottentomatoes.com/tv/the_renaissance_unchained/s01"
+     "link": "https://www.rottentomatoes.com/tv/the_renaissance_unchained/s01",
+     "youtubeId": "OLfoOK62sZc",
+     "youtubeType": "full",
+     "youtubeChannel": "Perspective"
     },
     {
      "title": "Machiavelli – Devil or Democrat",
@@ -125,7 +131,10 @@
      "about": "Short animated explainer: state of nature, Leviathan, obedience and security.",
      "why": "It brings this era's key political ideas and events to life with real people and places, making textbook concepts easier to remember and use as examples in answers.",
      "syllabus": "PSIR: Hobbes, Locke, Rousseau · Political Theory",
-     "link": "https://www.youtube.com/watch?v=9i4jb5XBX5s"
+     "link": "https://www.youtube.com/watch?v=9i4jb5XBX5s",
+     "youtubeId": "9i4jb5XBX5s",
+     "youtubeType": "full",
+     "youtubeChannel": "The School of Life"
     },
     {
      "title": "POLITICAL THEORY - John Locke",
@@ -135,7 +144,10 @@
      "about": "Short animated explainer: natural rights, toleration, consent and resistance.",
      "why": "It brings this era's key political ideas and events to life with real people and places, making textbook concepts easier to remember and use as examples in answers.",
      "syllabus": "PSIR: Hobbes, Locke, Rousseau · Political Theory",
-     "link": "https://www.youtube.com/watch?v=bZiWZJgJT7I"
+     "link": "https://www.youtube.com/watch?v=bZiWZJgJT7I",
+     "youtubeId": "bZiWZJgJT7I",
+     "youtubeType": "full",
+     "youtubeChannel": "The School of Life"
     },
     {
      "title": "POLITICAL THEORY – Jean-Jacques Rousseau",
@@ -145,7 +157,10 @@
      "about": "Short animated explainer: natural goodness, inequality, civilisation and the social contract.",
      "why": "It brings this era's key political ideas and events to life with real people and places, making textbook concepts easier to remember and use as examples in answers.",
      "syllabus": "PSIR: Hobbes, Locke, Rousseau · Political Theory",
-     "link": "https://www.youtube.com/watch?v=81KfDXTTtXE"
+     "link": "https://www.youtube.com/watch?v=81KfDXTTtXE",
+     "youtubeId": "81KfDXTTtXE",
+     "youtubeType": "full",
+     "youtubeChannel": "The School of Life"
     }
    ]
   },
@@ -209,7 +224,10 @@
      "about": "Relevance of Marx's ideas to the 2008-09 financial crisis.",
      "why": "It brings this era's key political ideas and events to life with real people and places, making textbook concepts easier to remember and use as examples in answers.",
      "syllabus": "PSIR: Marx, Gramsci · Ideologies",
-     "link": "https://en.wikipedia.org/wiki/Marx_Reloaded"
+     "link": "https://en.wikipedia.org/wiki/Marx_Reloaded",
+     "youtubeId": "kij19MQtdsQ",
+     "youtubeType": "full",
+     "youtubeChannel": "FD Finance"
     },
     {
      "title": "Masters of Money: Marx",
@@ -286,7 +304,10 @@
      "about": "European colonization, imperialism, slavery and genocide.",
      "why": "It brings this era's key political ideas and events to life with real people and places, making textbook concepts easier to remember and use as examples in answers.",
      "syllabus": "Indian Political Thought · India's freedom movement",
-     "link": "https://en.wikipedia.org/wiki/Exterminate_All_the_Brutes_(miniseries)"
+     "link": "https://en.wikipedia.org/wiki/Exterminate_All_the_Brutes_(miniseries)",
+     "youtubeId": "g37YqLD0BSg",
+     "youtubeType": "trailer",
+     "youtubeChannel": "HBO"
     }
    ]
   },
@@ -323,7 +344,10 @@
      "about": "Holocaust through survivor, witness and perpetrator interviews.",
      "why": "It brings this era's key political ideas and events to life with real people and places, making textbook concepts easier to remember and use as examples in answers.",
      "syllabus": "International Relations · Origins of the UN",
-     "link": "https://en.wikipedia.org/wiki/Shoah_(film)"
+     "link": "https://en.wikipedia.org/wiki/Shoah_(film)",
+     "youtubeId": "S7z8lOvfskk",
+     "youtubeType": "trailer",
+     "youtubeChannel": "IFC Films"
     },
     {
      "title": "The War",
@@ -333,7 +357,10 @@
      "about": "Second World War through American towns and personal accounts.",
      "why": "It brings this era's key political ideas and events to life with real people and places, making textbook concepts easier to remember and use as examples in answers.",
      "syllabus": "International Relations · Origins of the UN",
-     "link": "https://en.wikipedia.org/wiki/The_War_(documentary)"
+     "link": "https://en.wikipedia.org/wiki/The_War_(documentary)",
+     "youtubeId": "I2dqguOMkko",
+     "youtubeType": "episode",
+     "youtubeChannel": "Ken Burns / PBS"
     },
     {
      "title": "They Shall Not Grow Old",
@@ -343,7 +370,10 @@
      "about": "First World War Western Front using restored archive film and veterans' voices.",
      "why": "It brings this era's key political ideas and events to life with real people and places, making textbook concepts easier to remember and use as examples in answers.",
      "syllabus": "International Relations · Origins of the UN",
-     "link": "https://en.wikipedia.org/wiki/They_Shall_Not_Grow_Old"
+     "link": "https://en.wikipedia.org/wiki/They_Shall_Not_Grow_Old",
+     "youtubeId": "7l5rkkuuNyo",
+     "youtubeType": "trailer",
+     "youtubeChannel": "Warner Bros. Entertainment"
     }
    ]
   },
@@ -360,7 +390,10 @@
      "about": "Early Cold War nuclear propaganda, civil defence and atomic anxiety in the United States.",
      "why": "It brings this era's key political ideas and events to life with real people and places, making textbook concepts easier to remember and use as examples in answers.",
      "syllabus": "IR Theories · India's Foreign Policy: NAM",
-     "link": "https://en.wikipedia.org/wiki/The_Atomic_Cafe"
+     "link": "https://en.wikipedia.org/wiki/The_Atomic_Cafe",
+     "youtubeId": "AymBFIo2-sM",
+     "youtubeType": "trailer",
+     "youtubeChannel": "Kino Lorber"
     },
     {
      "title": "Cold War",
@@ -390,7 +423,10 @@
      "about": "Vietnam War as Cold War proxy conflict and anti-war movement.",
      "why": "It brings this era's key political ideas and events to life with real people and places, making textbook concepts easier to remember and use as examples in answers.",
      "syllabus": "IR Theories · India's Foreign Policy: NAM",
-     "link": "https://en.wikipedia.org/wiki/The_Vietnam_War_(TV_series)"
+     "link": "https://en.wikipedia.org/wiki/The_Vietnam_War_(TV_series)",
+     "youtubeId": "L1D7At5QkGs",
+     "youtubeType": "episode",
+     "youtubeChannel": "Ken Burns / PBS"
     },
     {
      "title": "Turning Point: The Bomb and the Cold War",
@@ -400,7 +436,10 @@
      "about": "Atomic bomb, nuclear arms race, Cold War and its aftermath.",
      "why": "It brings this era's key political ideas and events to life with real people and places, making textbook concepts easier to remember and use as examples in answers.",
      "syllabus": "IR Theories · India's Foreign Policy: NAM",
-     "link": "https://en.wikipedia.org/wiki/Turning_Point:_The_Bomb_and_the_Cold_War"
+     "link": "https://en.wikipedia.org/wiki/Turning_Point:_The_Bomb_and_the_Cold_War",
+     "youtubeId": "qHuuLo-CSRo",
+     "youtubeType": "trailer",
+     "youtubeChannel": "Netflix"
     }
    ]
   },
@@ -417,7 +456,10 @@
      "about": "French colonial rule in West Africa; early anti-colonial documentary.",
      "why": "It brings this era's key political ideas and events to life with real people and places, making textbook concepts easier to remember and use as examples in answers.",
      "syllabus": "Comparative Politics · Postcolonial theory",
-     "link": "https://en.wikipedia.org/wiki/Afrique_50"
+     "link": "https://en.wikipedia.org/wiki/Afrique_50",
+     "youtubeId": "xQNTaJ78Gxw",
+     "youtubeType": "full",
+     "youtubeChannel": "CinéMutins"
     },
     {
      "title": "Lumumba, la mort du prophète",
@@ -437,7 +479,9 @@
      "about": "African independence movements, end of colonialism and postcolonial republics.",
      "why": "It brings this era's key political ideas and events to life with real people and places, making textbook concepts easier to remember and use as examples in answers.",
      "syllabus": "Comparative Politics · Postcolonial theory",
-     "link": "https://en.wikipedia.org/wiki/African_Independence"
+     "link": "https://en.wikipedia.org/wiki/African_Independence",
+     "youtubeId": "rwiWXJXnufs",
+     "youtubeType": "trailer"
     },
     {
      "title": "Concerning Violence",
@@ -447,7 +491,10 @@
      "about": "African liberation struggles in 1960s-1970s through Frantz Fanon's anti-colonial thought.",
      "why": "It brings this era's key political ideas and events to life with real people and places, making textbook concepts easier to remember and use as examples in answers.",
      "syllabus": "Comparative Politics · Postcolonial theory",
-     "link": "https://en.wikipedia.org/wiki/Concerning_Violence"
+     "link": "https://en.wikipedia.org/wiki/Concerning_Violence",
+     "youtubeId": "ohoiW9HrXkc",
+     "youtubeType": "trailer",
+     "youtubeChannel": "Kino Lorber"
     },
     {
      "title": "Soundtrack to a Coup d'Etat",
@@ -457,7 +504,10 @@
      "about": "Congo decolonization, Lumumba's murder, Cold War intervention and jazz diplomacy.",
      "why": "It brings this era's key political ideas and events to life with real people and places, making textbook concepts easier to remember and use as examples in answers.",
      "syllabus": "Comparative Politics · Postcolonial theory",
-     "link": "https://en.wikipedia.org/wiki/Soundtrack_to_a_Coup_d%27Etat"
+     "link": "https://en.wikipedia.org/wiki/Soundtrack_to_a_Coup_d%27Etat",
+     "youtubeId": "_RwLdIiZk_8",
+     "youtubeType": "trailer",
+     "youtubeChannel": "Kino Lorber"
     }
    ]
   },
@@ -474,7 +524,10 @@
      "about": "Rise of free markets, state vs marketplace, and globalization.",
      "why": "It brings this era's key political ideas and events to life with real people and places, making textbook concepts easier to remember and use as examples in answers.",
      "syllabus": "Globalization · Political Economy · IR",
-     "link": "https://en.wikipedia.org/wiki/Commanding_Heights:_The_Battle_for_the_World_Economy"
+     "link": "https://en.wikipedia.org/wiki/Commanding_Heights:_The_Battle_for_the_World_Economy",
+     "youtubeId": "gfRTpoYpHfw",
+     "youtubeType": "episode",
+     "youtubeChannel": "Daniel Yergin"
     },
     {
      "title": "The Corporation",
@@ -484,7 +537,10 @@
      "about": "Power, legal personhood and social/environmental impact of multinational corporations.",
      "why": "It brings this era's key political ideas and events to life with real people and places, making textbook concepts easier to remember and use as examples in answers.",
      "syllabus": "Globalization · Political Economy · IR",
-     "link": "https://en.wikipedia.org/wiki/The_Corporation_(2003_film)"
+     "link": "https://en.wikipedia.org/wiki/The_Corporation_(2003_film)",
+     "youtubeId": "6v8e7dUwq_Q",
+     "youtubeType": "full",
+     "youtubeChannel": "Cool World"
     },
     {
      "title": "Inside Job",
@@ -494,7 +550,10 @@
      "about": "2008 global financial crisis, deregulation and regulatory capture.",
      "why": "It brings this era's key political ideas and events to life with real people and places, making textbook concepts easier to remember and use as examples in answers.",
      "syllabus": "Globalization · Political Economy · IR",
-     "link": "https://en.wikipedia.org/wiki/Inside_Job_(2010_film)"
+     "link": "https://en.wikipedia.org/wiki/Inside_Job_(2010_film)",
+     "youtubeId": "FzrBurlJUNk",
+     "youtubeType": "trailer",
+     "youtubeChannel": "Sony Pictures Classics"
     },
     {
      "title": "American Factory",
@@ -504,7 +563,10 @@
      "about": "Chinese-owned Fuyao factory in Ohio; labour, culture and US-China economic interdependence.",
      "why": "It brings this era's key political ideas and events to life with real people and places, making textbook concepts easier to remember and use as examples in answers.",
      "syllabus": "Globalization · Political Economy · IR",
-     "link": "https://en.wikipedia.org/wiki/American_Factory"
+     "link": "https://en.wikipedia.org/wiki/American_Factory",
+     "youtubeId": "m36QeKOJ2Fc",
+     "youtubeType": "trailer",
+     "youtubeChannel": "Netflix"
     }
    ]
   },
@@ -521,7 +583,10 @@
      "about": "Edward Snowden, NSA mass surveillance, privacy and democratic accountability.",
      "why": "It brings this era's key political ideas and events to life with real people and places, making textbook concepts easier to remember and use as examples in answers.",
      "syllabus": "Democracy · Governance · Ethics in Governance",
-     "link": "https://en.wikipedia.org/wiki/Citizenfour"
+     "link": "https://en.wikipedia.org/wiki/Citizenfour",
+     "youtubeId": "eoL9PAhaTDg",
+     "youtubeType": "trailer",
+     "youtubeChannel": "DocPlay"
     },
     {
      "title": "The Great Hack",
@@ -531,7 +596,10 @@
      "about": "Facebook-Cambridge Analytica scandal, data exploitation and election manipulation.",
      "why": "It brings this era's key political ideas and events to life with real people and places, making textbook concepts easier to remember and use as examples in answers.",
      "syllabus": "Democracy · Governance · Ethics in Governance",
-     "link": "https://en.wikipedia.org/wiki/The_Great_Hack"
+     "link": "https://en.wikipedia.org/wiki/The_Great_Hack",
+     "youtubeId": "iX8GxLP1FHo",
+     "youtubeType": "trailer",
+     "youtubeChannel": "Netflix"
     },
     {
      "title": "Knock Down the House",
@@ -541,7 +609,10 @@
      "about": "Insurgent congressional campaigns, representation and grassroots democratic mobilization in the US.",
      "why": "It brings this era's key political ideas and events to life with real people and places, making textbook concepts easier to remember and use as examples in answers.",
      "syllabus": "Democracy · Governance · Ethics in Governance",
-     "link": "https://en.wikipedia.org/wiki/Knock_Down_the_House"
+     "link": "https://en.wikipedia.org/wiki/Knock_Down_the_House",
+     "youtubeId": "_wGZc8ZjFY4",
+     "youtubeType": "trailer",
+     "youtubeChannel": "Netflix"
     }
    ]
   },
@@ -558,7 +629,10 @@
      "about": "Al Gore's campaign on global warming science and climate policy action.",
      "why": "It brings this era's key political ideas and events to life with real people and places, making textbook concepts easier to remember and use as examples in answers.",
      "syllabus": "Environment and Politics · Global governance",
-     "link": "https://en.wikipedia.org/wiki/An_Inconvenient_Truth"
+     "link": "https://en.wikipedia.org/wiki/An_Inconvenient_Truth",
+     "youtubeId": "CH-qO9RRchc",
+     "youtubeType": "trailer",
+     "youtubeChannel": "Participant"
     },
     {
      "title": "Chasing Ice",
@@ -568,7 +642,10 @@
      "about": "James Balog's Extreme Ice Survey documenting glacier retreat and climate change.",
      "why": "It brings this era's key political ideas and events to life with real people and places, making textbook concepts easier to remember and use as examples in answers.",
      "syllabus": "Environment and Politics · Global governance",
-     "link": "https://en.wikipedia.org/wiki/Chasing_Ice"
+     "link": "https://en.wikipedia.org/wiki/Chasing_Ice",
+     "youtubeId": "eIZTMVNBjc4",
+     "youtubeType": "trailer",
+     "youtubeChannel": "Exposure Labs"
     },
     {
      "title": "Merchants of Doubt",
@@ -578,7 +655,10 @@
      "about": "Organized manufacture of doubt on climate science, modelled on tobacco-industry tactics.",
      "why": "It brings this era's key political ideas and events to life with real people and places, making textbook concepts easier to remember and use as examples in answers.",
      "syllabus": "Environment and Politics · Global governance",
-     "link": "https://en.wikipedia.org/wiki/Merchants_of_Doubt_(film)"
+     "link": "https://en.wikipedia.org/wiki/Merchants_of_Doubt_(film)",
+     "youtubeId": "j8ii9zGFDtc",
+     "youtubeType": "trailer",
+     "youtubeChannel": "Movieclips Trailers"
     },
     {
      "title": "Before the Flood",
@@ -588,7 +668,10 @@
      "about": "Leonardo DiCaprio on climate impacts, fossil fuels and global policy responses.",
      "why": "It brings this era's key political ideas and events to life with real people and places, making textbook concepts easier to remember and use as examples in answers.",
      "syllabus": "Environment and Politics · Global governance",
-     "link": "https://en.wikipedia.org/wiki/Before_the_Flood_(film)"
+     "link": "https://en.wikipedia.org/wiki/Before_the_Flood_(film)",
+     "youtubeId": "pICsNIVNGHs",
+     "youtubeType": "full",
+     "youtubeChannel": "National Geographic"
     }
    ]
   },
@@ -605,7 +688,10 @@
      "about": "Google DeepMind's AlphaGo vs Lee Sedol and the breakthrough of machine learning.",
      "why": "It brings this era's key political ideas and events to life with real people and places, making textbook concepts easier to remember and use as examples in answers.",
      "syllabus": "Contemporary Political Theory · Governance & technology",
-     "link": "https://en.wikipedia.org/wiki/AlphaGo_(film)"
+     "link": "https://en.wikipedia.org/wiki/AlphaGo_(film)",
+     "youtubeId": "WXuK6gekU1Y",
+     "youtubeType": "full",
+     "youtubeChannel": "Google DeepMind"
     },
     {
      "title": "Coded Bias",
@@ -615,7 +701,10 @@
      "about": "Joy Buolamwini, racial/gender bias in facial recognition and algorithmic accountability.",
      "why": "It brings this era's key political ideas and events to life with real people and places, making textbook concepts easier to remember and use as examples in answers.",
      "syllabus": "Contemporary Political Theory · Governance & technology",
-     "link": "https://en.wikipedia.org/wiki/Coded_Bias"
+     "link": "https://en.wikipedia.org/wiki/Coded_Bias",
+     "youtubeId": "jZl55PsfZJQ",
+     "youtubeType": "trailer",
+     "youtubeChannel": "Melbourne International Film Festival"
     },
     {
      "title": "The Social Dilemma",
@@ -625,7 +714,10 @@
      "about": "Social-media algorithms, attention economy, polarization and platform power.",
      "why": "It brings this era's key political ideas and events to life with real people and places, making textbook concepts easier to remember and use as examples in answers.",
      "syllabus": "Contemporary Political Theory · Governance & technology",
-     "link": "https://en.wikipedia.org/wiki/The_Social_Dilemma"
+     "link": "https://en.wikipedia.org/wiki/The_Social_Dilemma",
+     "youtubeId": "uaaC57tcci0",
+     "youtubeType": "trailer",
+     "youtubeChannel": "Netflix"
     },
     {
      "title": "The Thinking Game",
@@ -635,7 +727,10 @@
      "about": "Demis Hassabis, DeepMind, AlphaFold and the pursuit of artificial general intelligence.",
      "why": "It brings this era's key political ideas and events to life with real people and places, making textbook concepts easier to remember and use as examples in answers.",
      "syllabus": "Contemporary Political Theory · Governance & technology",
-     "link": "https://en.wikipedia.org/wiki/The_Thinking_Game"
+     "link": "https://en.wikipedia.org/wiki/The_Thinking_Game",
+     "youtubeId": "d95J8yzvjbQ",
+     "youtubeType": "full",
+     "youtubeChannel": "Google DeepMind"
     }
    ]
   },
@@ -652,7 +747,10 @@
      "about": "Media portrayal of women and under-representation in positions of power.",
      "why": "It brings this era's key political ideas and events to life with real people and places, making textbook concepts easier to remember and use as examples in answers.",
      "syllabus": "Feminism · Human Rights · Political Theory",
-     "link": "https://en.wikipedia.org/wiki/Miss_Representation"
+     "link": "https://en.wikipedia.org/wiki/Miss_Representation",
+     "youtubeId": "W2UZZV3xU6Q",
+     "youtubeType": "trailer",
+     "youtubeChannel": "The Representation Project"
     },
     {
      "title": "She's Beautiful When She's Angry",
@@ -662,7 +760,9 @@
      "about": "Second-wave feminism and the US Women's Liberation Movement, 1966-1971.",
      "why": "It brings this era's key political ideas and events to life with real people and places, making textbook concepts easier to remember and use as examples in answers.",
      "syllabus": "Feminism · Human Rights · Political Theory",
-     "link": "https://en.wikipedia.org/wiki/She's_Beautiful_When_She's_Angry"
+     "link": "https://en.wikipedia.org/wiki/She's_Beautiful_When_She's_Angry",
+     "youtubeId": "VoT6wdM5kSM",
+     "youtubeType": "trailer"
     },
     {
      "title": "He Named Me Malala",
@@ -672,7 +772,10 @@
      "about": "Malala Yousafzai, Taliban attack and girls' right to education.",
      "why": "It brings this era's key political ideas and events to life with real people and places, making textbook concepts easier to remember and use as examples in answers.",
      "syllabus": "Feminism · Human Rights · Political Theory",
-     "link": "https://en.wikipedia.org/wiki/He_Named_Me_Malala"
+     "link": "https://en.wikipedia.org/wiki/He_Named_Me_Malala",
+     "youtubeId": "S0j6JhJBtiQ",
+     "youtubeType": "trailer",
+     "youtubeChannel": "Fox Searchlight UK"
     },
     {
      "title": "13th",
@@ -682,7 +785,10 @@
      "about": "Race, mass incarceration and the 13th Amendment in the US criminal-justice system.",
      "why": "It brings this era's key political ideas and events to life with real people and places, making textbook concepts easier to remember and use as examples in answers.",
      "syllabus": "Feminism · Human Rights · Political Theory",
-     "link": "https://en.wikipedia.org/wiki/13th_(film)"
+     "link": "https://en.wikipedia.org/wiki/13th_(film)",
+     "youtubeId": "V66F3WU2CKk",
+     "youtubeType": "trailer",
+     "youtubeChannel": "Netflix"
     }
    ]
   }
