@@ -1,4 +1,4 @@
-/* Political World Study Desk: native, same-origin MP4, no third-party player. */
+/* Political World Study Desk: native MP4 plus an opt-in Crash Course playlist. */
 (() => {
   'use strict';
   const reel = './study-desk-reel-v72.mp4';
@@ -6,6 +6,7 @@
   const previewReel = './study-desk-preview-v74.mp4';
   const previewPoster = './study-desk-frame-v74.webp';
   const titles = ['United Nations','BRICS','Plato & Aristotle','B. R. Ambedkar','Hannah Arendt','Nazism & fascism','Nationalism'];
+  const episodes=[{"source":"https://thecrashcourse.com/courses/where-did-democracy-come-from-and-does-it-still-work/","id":"qz2-X1LrOPg","duration":724,"title":"Democracy"},{"source":"https://thecrashcourse.com/courses/what-does-liberalism-mean/","id":"crBi4dPUFQc","duration":744,"title":"Liberalism"},{"source":"https://thecrashcourse.com/courses/identity-politics-the-good-the-bad-and-the-hotly-contested/","id":"PeoEfYtz1Ws","duration":699,"title":"Identity politics"},{"source":"https://thecrashcourse.com/courses/what-does-machiavellian-mean-crash-course-political-theory-5/","id":"cX7mAZJRrpE","duration":781,"title":"Machiavelli"},{"source":"https://thecrashcourse.com/courses/who-was-karl-marx-and-why-is-everyone-still-talking-about-him-crash-course-political-theory-6/","id":"3imIf8NAcWQ","duration":798,"title":"Karl Marx"},{"source":"https://thecrashcourse.com/courses/what-does-feminism-stand-for-crash-course-political-theory-8/","id":"1mVuM6OeT7w","duration":721,"title":"Feminism"}];
   const tones=['#082432','#102c27','#30241e','#27243c','#172937','#312525','#242d42'];
   const css = document.createElement('style');
   css.textContent = `
@@ -20,9 +21,17 @@
   .pw-reel-dialog h2{font-size:clamp(1.1rem,4vw,1.55rem);margin:0;font-weight:750}
   .pw-reel-dialog video{width:100%;display:block;margin:.7rem 0;border-radius:10px;aspect-ratio:25/9;background:#050910}
   .pw-reel-dialog button,.pw-reel-dialog a{border-radius:9px;color:#eaf6ff;border:1px solid #4d6075;padding:.5rem .7rem;min-height:44px}
-  .pw-reel-dialog button[aria-current]{border-color:#84ddf8;background:#23475c}
+  .pw-reel-dialog button[aria-current],.pw-reel-dialog button[aria-pressed=true]{border-color:#84ddf8;background:#23475c}
   .pw-reel-top,.pw-reel-chapters{display:flex;gap:.48rem;align-items:center;flex-wrap:wrap}
   .pw-reel-top{justify-content:space-between}
+  .pw-reel-dialog [hidden]{display:none!important}
+  .pw-reel-modes{display:flex;flex-wrap:wrap;gap:.48rem;margin:.72rem 0}
+  .pw-episode-screen iframe{display:block;width:100%;height:auto;aspect-ratio:16/9;min-height:200px;border:0;border-radius:10px;background:#050910}
+  .pw-episode-screen:empty{display:none}
+  .pw-episode-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:.48rem;margin:.72rem 0}
+  .pw-episode-list button{text-align:left;background:#162333;cursor:pointer}
+  .pw-episode-list span{display:block;color:#b8c6d6;font-size:.8rem}
+  .pw-episode-links{display:flex;flex-wrap:wrap;gap:.48rem}
   .pw-reel-dialog small{display:block;margin:.75rem 0;color:#b8c6d6}
   .pw-reel-dialog a{display:inline-flex;align-items:center}
   @media(max-width:620px){.pw-desk-reel-preview{right:0;width:62%;object-position:center 72%}.pw-reel-topic{top:51%}}
@@ -39,11 +48,62 @@
     dialog.className='pw-reel-dialog';
     dialog.setAttribute('aria-labelledby','pw-reel-title');
     dialog.innerHTML='<div class="pw-reel-top"><h2 id="pw-reel-title">Political World in Motion</h2><button type="button" data-close aria-label="Close video">Close</button></div>'+
-      '<video controls playsinline preload="metadata" poster="'+poster+'" aria-label="Political science animated film"></video>'+
+      '<div class="pw-reel-modes" role="group" aria-label="Video collection"><button type="button" data-reel-mode aria-pressed="true">Study Desk film</button><button type="button" data-lesson-mode aria-pressed="false">Animated lessons · 74 min</button></div>'+
+      '<section data-reel-panel aria-label="Study Desk film"><video controls playsinline preload="metadata" poster="'+poster+'" aria-label="Political science animated film"></video>'+
       '<div class="pw-reel-chapters" role="group" aria-label="Chapters"></div><small>Original educational illustrations, not archival footage. The film is silent.</small>'+
-      '<a href="'+reel+'">Open MP4 directly</a><p data-error hidden role="status">The video couldn’t load. Try opening the MP4 directly.</p>';
+      '<a href="'+reel+'">Open MP4 directly</a><p data-error hidden role="status">The video couldn’t load. Try opening the MP4 directly.</p></section>'+
+      '<section data-lesson-panel aria-label="Animated political theory lessons" hidden><small>Six illustrated lessons from Crash Course Political Theory. Choose an episode. YouTube loads only after you select one.</small><div class="pw-episode-screen"></div><div class="pw-episode-list"></div><div class="pw-episode-links" hidden></div></section>';
     const vid=dialog.querySelector('video');
     const chips=dialog.querySelector('.pw-reel-chapters');
+    const modes=dialog.querySelector('.pw-reel-modes');
+    const lessonMode=modes.querySelector('[data-lesson-mode]');
+    const reelMode=modes.querySelector('[data-reel-mode]');
+    const lessonPanel=dialog.querySelector('[data-lesson-panel]');
+    const reelPanel=dialog.querySelector('[data-reel-panel]');
+    const screen=dialog.querySelector('.pw-episode-screen');
+    const list=dialog.querySelector('.pw-episode-list');
+    const links=dialog.querySelector('.pw-episode-links');
+    const previous=()=>{
+      screen.replaceChildren();links.replaceChildren();links.hidden=true;
+      for (const button of list.children)button.removeAttribute('aria-current');
+    };
+    function showLessons(show){
+      reelPanel.hidden=show;lessonPanel.hidden=!show;
+      lessonMode.setAttribute('aria-pressed',String(show));
+      reelMode.setAttribute('aria-pressed',String(!show));
+      if(show)vid.pause();else{previous();vid.play().catch(()=>{});}
+    }
+    function playLesson(i){
+      const ep=episodes[i];
+      previous();
+      const f=document.createElement('iframe');
+      f.title='Crash Course Political Theory: '+ep.title;
+      f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';
+      f.allowFullscreen=true;
+      f.referrerPolicy='strict-origin-when-cross-origin';
+      const url=new URL('https://www.youtube-nocookie.com/embed/'+ep.id);
+      url.searchParams.set('autoplay','1');
+      url.searchParams.set('playsinline','1');
+      url.searchParams.set('rel','0');
+      const next=episodes.slice(i+1).map(e=>e.id);
+      if(next.length)url.searchParams.set('playlist',next.join(','));
+      f.src=url.href;screen.append(f);
+      list.children[i].setAttribute('aria-current','true');
+      const open=(label,href)=>{
+        const a=document.createElement('a');a.textContent=label;
+        a.href=href;a.target='_blank';a.rel='noopener noreferrer';return a;
+      };
+      links.append(open('Official episode page',ep.source),open('Open on YouTube','https://www.youtube.com/watch?v='+ep.id));
+      links.hidden=false;
+    }
+    episodes.forEach((ep,i)=>{
+      const b=document.createElement('button'), span=document.createElement('span');
+      b.type='button';b.textContent=String(i+1).padStart(2,'0')+' · '+ep.title;
+      span.textContent=Math.floor(ep.duration/60)+':'+String(ep.duration%60).padStart(2,'0');
+      b.append(span);b.onclick=()=>playLesson(i);list.append(b);
+    });
+    reelMode.onclick=()=>showLessons(false);
+    lessonMode.onclick=()=>showLessons(true);
     const jump=(at)=>{
       if(vid.readyState>=1) vid.currentTime=at;
       else vid.addEventListener('loadedmetadata',()=>{vid.currentTime=at;},{once:true});
@@ -60,7 +120,7 @@
     vid.addEventListener('error',()=>{dialog.querySelector('[data-error]').hidden=false;});
     dialog.querySelector('[data-close]').onclick=()=>dialog.close();
     dialog.addEventListener('close',()=>{
-      vid.pause();vid.removeAttribute('src');vid.load();dialog.remove();player=null;
+      previous();vid.pause();vid.removeAttribute('src');vid.load();dialog.remove();player=null;
       if(trigger.isConnected) trigger.focus({preventScroll:true});
       document.querySelectorAll('.pw-desk-reel-preview').forEach(v=>sync(v));
     },{once:true});
