@@ -6,7 +6,9 @@
   const previewReel = './study-desk-preview-v74.mp4';
   const previewPoster = './study-desk-frame-v74.webp';
   const titles = ['United Nations','BRICS','Plato & Aristotle','B. R. Ambedkar','Hannah Arendt','Nazism & fascism','Nationalism'];
-  const episodes=[{"source":"https://thecrashcourse.com/courses/where-did-democracy-come-from-and-does-it-still-work/","id":"qz2-X1LrOPg","duration":724,"title":"Democracy","group":"Political Theory","publisher":"Crash Course"},{"source":"https://thecrashcourse.com/courses/what-does-liberalism-mean/","id":"crBi4dPUFQc","duration":744,"title":"Liberalism","group":"Political Theory","publisher":"Crash Course"},{"source":"https://thecrashcourse.com/courses/identity-politics-the-good-the-bad-and-the-hotly-contested/","id":"PeoEfYtz1Ws","duration":699,"title":"Identity politics","group":"Political Theory","publisher":"Crash Course"},{"source":"https://thecrashcourse.com/courses/what-does-machiavellian-mean-crash-course-political-theory-5/","id":"cX7mAZJRrpE","duration":781,"title":"Machiavelli","group":"Political Theory","publisher":"Crash Course"},{"source":"https://thecrashcourse.com/courses/who-was-karl-marx-and-why-is-everyone-still-talking-about-him-crash-course-political-theory-6/","id":"3imIf8NAcWQ","duration":798,"title":"Karl Marx","group":"Political Theory","publisher":"Crash Course"},{"source":"https://thecrashcourse.com/courses/what-does-feminism-stand-for-crash-course-political-theory-8/","id":"1mVuM6OeT7w","duration":721,"title":"Feminism","group":"Political Theory","publisher":"Crash Course"},{"group":"Political Theory","title":"Political recognition","source":"https://thecrashcourse.com/courses/the-power-of-political-recognition-crash-course-political-theory-13/","id":"A0z7Vs1tnZs","duration":849,"publisher":"Crash Course"},{"group":"Political Theory","title":"Political cosmopolitanism","source":"https://thecrashcourse.com/courses/political-cosmopolitanism-crash-course-political-theory-9/","id":"z_qBal5qwAY","duration":782,"publisher":"Crash Course"},{"group":"Political Theory","title":"Anarchism","source":"https://thecrashcourse.com/courses/a-world-without-governments-anarchism-explained-crash-course-political-theory-7/","id":"P-Ibq-9wulQ","duration":701,"publisher":"Crash Course"},{"group":"Indian Political Thought","title":"Asian responses to imperialism: Tagore and others","source":"https://thecrashcourse.com/courses/asian-responses-to-imperialism-crash-course-world-history-213/","id":"nxmWfbXS4Pw","duration":775,"publisher":"Crash Course"},{"group":"Indian Political Thought","title":"Gandhi and nonviolent movements","source":"https://thecrashcourse.com/courses/nonviolence-and-peace-movements-crash-course-world-history-228/","id":"eP-mv5IjFzY","duration":768,"publisher":"Crash Course"},{"group":"Comparative Politics","title":"Federalism: the U.S. case","source":"https://thecrashcourse.com/courses/federalism-crash-course-government-and-politics-4/","id":"J0gosGXSgsI","duration":554,"publisher":"Crash Course"},{"group":"Comparative Politics","title":"Separation of powers: the U.S. case","source":"https://thecrashcourse.com/courses/separation-of-powers-and-checks-and-balances-crash-course-government-and-politics-3/","id":"0bf3CwYCxXw","duration":511,"publisher":"Crash Course"},{"group":"Comparative Politics","title":"Judicial review: the U.S. case","source":"https://thecrashcourse.com/courses/judicial-review-crash-course-government-and-politics-21/","id":"mWYFwl93uCM","duration":480,"publisher":"Crash Course"},{"group":"Comparative Politics","title":"Political parties: the U.S. case","source":"https://thecrashcourse.com/courses/political-parties-crash-course-government-and-politics-40/","id":"VEmOUHxessE","duration":563,"publisher":"Crash Course"},{"group":"Public Administration","title":"Bureaucracy and government agencies","source":"https://thecrashcourse.com/courses/bureaucracy-basics-crash-course-government-and-politics-15/","id":"I8EQAnKntLs","duration":418,"publisher":"Crash Course"},{"group":"Public Administration","title":"Accountability and oversight","source":"https://thecrashcourse.com/courses/controlling-bureaucracies-crash-course-government-and-politics-17/","id":"12MCVhfo4j4","duration":445,"publisher":"Crash Course"},{"group":"Public Administration","title":"Social policy: the U.S. case","source":"https://thecrashcourse.com/courses/social-policy-crash-course-government-and-politics-49/","id":"mlxLX8Fto_A","duration":533,"publisher":"Crash Course"},{"group":"International Relations","title":"What is the United Nations?","source":"https://www.youtube.com/watch?v=o8etWR7X-RQ","id":"o8etWR7X-RQ","duration":78,"publisher":"United Nations"},{"group":"International Relations","title":"The UN General Assembly explained","source":"https://www.youtube.com/watch?v=d-3LOphey1g","id":"d-3LOphey1g","duration":60,"publisher":"United Nations"},{"group":"International Relations","title":"The Cold War","source":"https://thecrashcourse.com/courses/usa-vs-ussr-fight-the-cold-war-crash-course-world-history-39/","id":"y9HjvHZfCUI","duration":736,"publisher":"Crash Course"},{"group":"Political History & Economy","title":"Decolonization and nationalism","source":"https://thecrashcourse.com/courses/decolonization-and-nationalism-triumphant-crash-course-world-history-40/","id":"T_sGTspaF4Y","duration":768,"publisher":"Crash Course"},{"group":"Political History & Economy","title":"Colonialism","source":"https://thecrashcourse.com/courses/colonialism-crash-course-geography-39/","id":"RzHbL0ByeLY","duration":739,"publisher":"Crash Course"},{"group":"Political History & Economy","title":"Capitalism, communism and political economies","source":"https://thecrashcourse.com/courses/capitalism-communism-political-economies-crash-course-geography-38/","id":"X2ZIDALAkXo","duration":729,"publisher":"Crash Course"},{"group":"Research Methods","title":"Research design and data collection","source":"https://thecrashcourse.com/courses/sociology-research-methods-crash-course-sociology-4/","id":"QwhK-iEyXYA","duration":611,"publisher":"Crash Course"},{"group":"Research Methods","title":"Surveys, sampling and bias","source":"https://thecrashcourse.com/courses/sampling-methods-and-bias-with-surveys-crash-course-statistics-10/","id":"Rf-fIpB4D50","duration":705,"publisher":"Crash Course"},{"group":"Research Methods","title":"Correlation and causation","source":"https://thecrashcourse.com/courses/correlation-doesnt-equal-causation-crash-course-statistics-8/","id":"GtV-VYdNt_g","duration":737,"publisher":"Crash Course"},{"group":"Research Methods","title":"Controlled experiments","source":"https://thecrashcourse.com/courses/controlled-experiments-crash-course-statistics-9/","id":"kkBDa-ICvyY","duration":746,"publisher":"Crash Course"},{"group":"Indian Politics","title":"Core features of the Indian Constitution","id":"2K9GsKHczZs","source":"https://www.youtube.com/watch?v=2K9GsKHczZs","publisher":"Sansad TV","duration":null},{"group":"Indian Politics","title":"Fundamental rights in India","id":"7oJr6esvNh4","source":"https://www.youtube.com/watch?v=7oJr6esvNh4","publisher":"Sansad TV","duration":null},{"group":"Indian Politics","title":"Election Commission: role and responsibilities","id":"MXPJdjyyl6k","source":"https://www.youtube.com/watch?v=MXPJdjyyl6k","publisher":"Sansad TV","duration":null},{"group":"Indian Politics","title":"Panchayati Raj and elected leadership (dramatization)","id":"aNcYFjB40qQ","source":"https://www.youtube.com/watch?v=aNcYFjB40qQ","publisher":"Ministry of Panchayati Raj","duration":null},{"group":"Indian Political Thought","title":"B. R. Ambedkar and nation-building","id":"ullrdRP0JMI","source":"https://www.youtube.com/watch?v=ullrdRP0JMI","publisher":"Sansad TV","duration":null},{"group":"International Relations","title":"India\u2019s statement at the 2025 BRICS summit","id":"DUpNzdOtPsM","source":"https://www.youtube.com/watch?v=DUpNzdOtPsM","publisher":"Ministry of External Affairs","duration":null}];
+  const baseEpisodes=[{"source":"https://thecrashcourse.com/courses/where-did-democracy-come-from-and-does-it-still-work/","id":"qz2-X1LrOPg","duration":724,"title":"Democracy","group":"Political Theory","publisher":"Crash Course","semesters":[1,4,7]},{"source":"https://thecrashcourse.com/courses/what-does-liberalism-mean/","id":"crBi4dPUFQc","duration":744,"title":"Liberalism","group":"Political Theory","publisher":"Crash Course","semesters":[1,4,8]},{"source":"https://thecrashcourse.com/courses/identity-politics-the-good-the-bad-and-the-hotly-contested/","id":"PeoEfYtz1Ws","duration":699,"title":"Identity politics","group":"Political Theory","publisher":"Crash Course","semesters":[4,7]},{"source":"https://thecrashcourse.com/courses/what-does-machiavellian-mean-crash-course-political-theory-5/","id":"cX7mAZJRrpE","duration":781,"title":"Machiavelli","group":"Political Theory","publisher":"Crash Course","semesters":[1,4,8]},{"source":"https://thecrashcourse.com/courses/who-was-karl-marx-and-why-is-everyone-still-talking-about-him-crash-course-political-theory-6/","id":"3imIf8NAcWQ","duration":798,"title":"Karl Marx","group":"Political Theory","publisher":"Crash Course","semesters":[1,4,8]},{"source":"https://thecrashcourse.com/courses/what-does-feminism-stand-for-crash-course-political-theory-8/","id":"1mVuM6OeT7w","duration":721,"title":"Feminism","group":"Political Theory","publisher":"Crash Course","semesters":[4,6,7,8]},{"group":"Political Theory","title":"Political recognition","source":"https://thecrashcourse.com/courses/the-power-of-political-recognition-crash-course-political-theory-13/","id":"A0z7Vs1tnZs","duration":849,"publisher":"Crash Course","semesters":[4,7]},{"group":"Political Theory","title":"Political cosmopolitanism","source":"https://thecrashcourse.com/courses/political-cosmopolitanism-crash-course-political-theory-9/","id":"z_qBal5qwAY","duration":782,"publisher":"Crash Course","semesters":[4,7]},{"group":"Political Theory","title":"Anarchism","source":"https://thecrashcourse.com/courses/a-world-without-governments-anarchism-explained-crash-course-political-theory-7/","id":"P-Ibq-9wulQ","duration":701,"publisher":"Crash Course","semesters":[1,4,7]},{"group":"Indian Political Thought","title":"Asian responses to imperialism: Tagore and others","source":"https://thecrashcourse.com/courses/asian-responses-to-imperialism-crash-course-world-history-213/","id":"nxmWfbXS4Pw","duration":775,"publisher":"Crash Course","semesters":[5,7,8]},{"group":"Indian Political Thought","title":"Gandhi and nonviolent movements","source":"https://thecrashcourse.com/courses/nonviolence-and-peace-movements-crash-course-world-history-228/","id":"eP-mv5IjFzY","duration":768,"publisher":"Crash Course","semesters":[5,7,8]},{"group":"Comparative Politics","title":"Federalism: the U.S. case","source":"https://thecrashcourse.com/courses/federalism-crash-course-government-and-politics-4/","id":"J0gosGXSgsI","duration":554,"publisher":"Crash Course","semesters":[5,6,8]},{"group":"Comparative Politics","title":"Separation of powers: the U.S. case","source":"https://thecrashcourse.com/courses/separation-of-powers-and-checks-and-balances-crash-course-government-and-politics-3/","id":"0bf3CwYCxXw","duration":511,"publisher":"Crash Course","semesters":[5,6]},{"group":"Comparative Politics","title":"Judicial review: the U.S. case","source":"https://thecrashcourse.com/courses/judicial-review-crash-course-government-and-politics-21/","id":"mWYFwl93uCM","duration":480,"publisher":"Crash Course","semesters":[5,6]},{"group":"Comparative Politics","title":"Political parties: the U.S. case","source":"https://thecrashcourse.com/courses/political-parties-crash-course-government-and-politics-40/","id":"VEmOUHxessE","duration":563,"publisher":"Crash Course","semesters":[5,6]},{"group":"Public Administration","title":"Bureaucracy and government agencies","source":"https://thecrashcourse.com/courses/bureaucracy-basics-crash-course-government-and-politics-15/","id":"I8EQAnKntLs","duration":418,"publisher":"Crash Course","semesters":[3,4,7]},{"group":"Public Administration","title":"Accountability and oversight","source":"https://thecrashcourse.com/courses/controlling-bureaucracies-crash-course-government-and-politics-17/","id":"12MCVhfo4j4","duration":445,"publisher":"Crash Course","semesters":[3,4,7]},{"group":"Public Administration","title":"Social policy: the U.S. case","source":"https://thecrashcourse.com/courses/social-policy-crash-course-government-and-politics-49/","id":"mlxLX8Fto_A","duration":533,"publisher":"Crash Course","semesters":[3,4,7]},{"group":"International Relations","title":"What is the United Nations?","source":"https://www.youtube.com/watch?v=o8etWR7X-RQ","id":"o8etWR7X-RQ","duration":78,"publisher":"United Nations","semesters":[3,5,6,7,8]},{"group":"International Relations","title":"The UN General Assembly explained","source":"https://www.youtube.com/watch?v=d-3LOphey1g","id":"d-3LOphey1g","duration":60,"publisher":"United Nations","semesters":[3,5,6,7,8]},{"group":"International Relations","title":"The Cold War","source":"https://thecrashcourse.com/courses/usa-vs-ussr-fight-the-cold-war-crash-course-world-history-39/","id":"y9HjvHZfCUI","duration":736,"publisher":"Crash Course","semesters":[3,5,6,7,8]},{"group":"Political History & Economy","title":"Decolonization and nationalism","source":"https://thecrashcourse.com/courses/decolonization-and-nationalism-triumphant-crash-course-world-history-40/","id":"T_sGTspaF4Y","duration":768,"publisher":"Crash Course","semesters":[5,7]},{"group":"Political History & Economy","title":"Colonialism","source":"https://thecrashcourse.com/courses/colonialism-crash-course-geography-39/","id":"RzHbL0ByeLY","duration":739,"publisher":"Crash Course","semesters":[5,7]},{"group":"Political History & Economy","title":"Capitalism, communism and political economies","source":"https://thecrashcourse.com/courses/capitalism-communism-political-economies-crash-course-geography-38/","id":"X2ZIDALAkXo","duration":729,"publisher":"Crash Course","semesters":[5,7]},{"group":"Research Methods","title":"Research design and data collection","source":"https://thecrashcourse.com/courses/sociology-research-methods-crash-course-sociology-4/","id":"QwhK-iEyXYA","duration":611,"publisher":"Crash Course","semesters":[7,8]},{"group":"Research Methods","title":"Surveys, sampling and bias","source":"https://thecrashcourse.com/courses/sampling-methods-and-bias-with-surveys-crash-course-statistics-10/","id":"Rf-fIpB4D50","duration":705,"publisher":"Crash Course","semesters":[7,8]},{"group":"Research Methods","title":"Correlation and causation","source":"https://thecrashcourse.com/courses/correlation-doesnt-equal-causation-crash-course-statistics-8/","id":"GtV-VYdNt_g","duration":737,"publisher":"Crash Course","semesters":[7,8]},{"group":"Research Methods","title":"Controlled experiments","source":"https://thecrashcourse.com/courses/controlled-experiments-crash-course-statistics-9/","id":"kkBDa-ICvyY","duration":746,"publisher":"Crash Course","semesters":[7,8]},{"group":"Indian Politics","title":"Core features of the Indian Constitution","id":"2K9GsKHczZs","source":"https://www.youtube.com/watch?v=2K9GsKHczZs","publisher":"Sansad TV","duration":null,"semesters":[2,3,7]},{"group":"Indian Politics","title":"Fundamental rights in India","id":"7oJr6esvNh4","source":"https://www.youtube.com/watch?v=7oJr6esvNh4","publisher":"Sansad TV","duration":null,"semesters":[2,3,7]},{"group":"Indian Politics","title":"Election Commission: role and responsibilities","id":"MXPJdjyyl6k","source":"https://www.youtube.com/watch?v=MXPJdjyyl6k","publisher":"Sansad TV","duration":null,"semesters":[2,4]},{"group":"Indian Politics","title":"Panchayati Raj and elected leadership (dramatization)","id":"aNcYFjB40qQ","source":"https://www.youtube.com/watch?v=aNcYFjB40qQ","publisher":"Ministry of Panchayati Raj","duration":null,"semesters":[1,5]},{"group":"Indian Political Thought","title":"B. R. Ambedkar and nation-building","id":"ullrdRP0JMI","source":"https://www.youtube.com/watch?v=ullrdRP0JMI","publisher":"Sansad TV","duration":null,"semesters":[5,7,8]},{"group":"International Relations","title":"India’s statement at the 2025 BRICS summit","id":"DUpNzdOtPsM","source":"https://www.youtube.com/watch?v=DUpNzdOtPsM","publisher":"Ministry of External Affairs","duration":null,"semesters":[6,7]}];
+  let catalogPromise;
+  const loadCatalog=()=>catalogPromise||(catalogPromise=fetch('./video-catalog-v78.json').then(r=>{if(!r.ok)throw Error('catalog unavailable');return r.json();}).catch(err=>{catalogPromise=null;throw err;}));
   const tones=['#082432','#102c27','#30241e','#27243c','#172937','#312525','#242d42'];
   const css = document.createElement('style');
   css.textContent = `
@@ -28,8 +30,14 @@
   .pw-reel-modes{display:flex;flex-wrap:wrap;gap:.48rem;margin:.72rem 0}
   .pw-episode-screen iframe{display:block;width:100%;height:auto;aspect-ratio:16/9;min-height:200px;border:0;border-radius:10px;background:#050910}
   .pw-episode-screen:empty{display:none}
-  .pw-episode-filters{display:flex;flex-wrap:wrap;gap:.45rem;margin:.7rem 0}
-  .pw-episode-filters button{background:#162333;cursor:pointer}
+  .pw-browse-modes,.pw-catalog-pagination{display:flex;flex-wrap:wrap;gap:.45rem;margin:.7rem 0;align-items:center}
+  .pw-catalog-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:.55rem}
+  .pw-catalog-controls label{display:grid;gap:.28rem;min-width:0;color:#d6e0eb;font-size:.87rem}
+  .pw-catalog-controls input,.pw-catalog-controls select{width:100%;min-width:0;border:1px solid #4d6075;border-radius:9px;background:#162333;color:#fff;padding:.5rem .66rem;min-height:44px;font-size:16px}
+  .pw-catalog-pagination button:disabled{opacity:.45}
+  .pw-home-video-row{display:flex;justify-content:flex-start;align-items:center;margin-top:.5rem}
+  .pw-home-video-row button{min-height:44px}
+  @media(max-width:550px){.pw-catalog-controls{grid-template-columns:1fr}}
   .pw-episode-count{margin:.55rem 0;color:#c8d7e4;font-size:.9rem}
   .pw-episode-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:.48rem;margin:.72rem 0}
   .pw-episode-list button{text-align:left;background:#162333;cursor:pointer}
@@ -51,11 +59,12 @@
     dialog.className='pw-reel-dialog';
     dialog.setAttribute('aria-labelledby','pw-reel-title');
     dialog.innerHTML='<div class="pw-reel-top"><h2 id="pw-reel-title">Political World in Motion</h2><button type="button" data-close aria-label="Close video">Close</button></div>'+
-      '<div class="pw-reel-modes" role="group" aria-label="Video collection"><button type="button" data-reel-mode aria-pressed="true">Study Desk film</button><button type="button" data-lesson-mode aria-pressed="false">Video library · 34</button></div>'+
+      '<div class="pw-reel-modes" role="group" aria-label="Video collection"><button type="button" data-reel-mode aria-pressed="true">Study Desk film</button><button type="button" data-lesson-mode aria-pressed="false">Video Library</button></div>'+
       '<section data-reel-panel aria-label="Study Desk film"><video controls playsinline preload="metadata" poster="'+poster+'" aria-label="Political science animated film"></video>'+
       '<div class="pw-reel-chapters" role="group" aria-label="Chapters"></div><small>Original educational illustrations, not archival footage. The film is silent.</small>'+
       '<a href="'+reel+'">Open MP4 directly</a><p data-error hidden role="status">The video couldn’t load. Try opening the MP4 directly.</p></section>'+
-      '<section data-lesson-panel aria-label="Animated political theory lessons" hidden><small>Choose a subject and a lesson. The library includes animated explainers and documentaries. YouTube loads only when you choose a video.</small><div class="pw-episode-filters" role="group" aria-label="Filter by subject"></div><p class="pw-episode-count" role="status"></p><div class="pw-episode-screen"></div><div class="pw-episode-list"></div><div class="pw-episode-links" hidden></div></section>';
+      '<section data-lesson-panel aria-label="Political Science Video Library" hidden><small>Animated explainers, documentaries and lectures. Choose a video to stream it.</small><div class="pw-browse-modes" role="group" aria-label="Browse videos"><button type="button" data-topic-browse aria-pressed="true">By topic</button><button type="button" data-sem-browse aria-pressed="false">By GU semester</button></div><div class="pw-catalog-controls"><label><span data-filter-label>Topic</span><select aria-label="Topic"></select></label><label>Search videos<input type="search" placeholder="e.g., federalism or sampling"></label></div><small data-sem-note hidden>Supplementary videos matched to themes in the GU syllabus. Not an official playlist or full paper-by-paper coverage.</small><p class="pw-episode-count" role="status"></p><div class="pw-episode-screen"></div><div class="pw-episode-links" hidden></div><div class="pw-episode-list"></div><div class="pw-catalog-pagination"><button type="button" data-prev>Previous</button><span data-page></span><button type="button" data-next>Next</button></div></section>';
+    let episodes=baseEpisodes, expanded=false, requested=false;
     const vid=dialog.querySelector('video');
     const chips=dialog.querySelector('.pw-reel-chapters');
     const modes=dialog.querySelector('.pw-reel-modes');
@@ -74,7 +83,14 @@
       reelPanel.hidden=show;lessonPanel.hidden=!show;
       lessonMode.setAttribute('aria-pressed',String(show));
       reelMode.setAttribute('aria-pressed',String(!show));
-      if(show)vid.pause();else{previous();if(!vid.hasAttribute('src'))vid.src=reel;vid.play().catch(()=>{});}
+      if(show){
+        vid.pause();
+        if(!expanded&&!requested){
+          requested=true;
+          count.textContent='Loading the expanded catalogue…';
+          loadCatalog().then(extra=>{episodes=baseEpisodes.concat(extra);expanded=true;requested=false;if(dialog.isConnected){rebuildOptions();display(false);}}).catch(()=>{requested=false;if(dialog.isConnected)count.textContent='Showing the core collection. Reopen the library to retry the expanded catalogue.';});
+        }
+      }else{previous();if(!vid.hasAttribute('src'))vid.src=reel;vid.play().catch(()=>{});}
     }
     function playLesson(i){
       const ep=episodes[i];
@@ -96,28 +112,66 @@
       };
       links.append(open('Official episode page',ep.source),open('Open on YouTube','https://www.youtube.com/watch?v='+ep.id));
       links.hidden=false;
+      screen.scrollIntoView({block:'nearest',behavior:'instant'});
     }
-    const filters=dialog.querySelector('.pw-episode-filters');
     const count=dialog.querySelector('.pw-episode-count');
-    function display(group,button){
-      previous();
-      for(const node of filters.children)node.setAttribute('aria-pressed',String(node===button));
+    const filter=dialog.querySelector('.pw-catalog-controls select');
+    const search=dialog.querySelector('.pw-catalog-controls input');
+    const topicMode=dialog.querySelector('[data-topic-browse]');
+    const semMode=dialog.querySelector('[data-sem-browse]');
+    const previousPage=dialog.querySelector('[data-prev]');
+    const nextPage=dialog.querySelector('[data-next]');
+    const pagination=dialog.querySelector('.pw-catalog-pagination');
+    let browse='topic',page=0;
+    const perPage=12;
+    function rebuildOptions(){
+      const prior=filter.value;
+      filter.replaceChildren();
+      const add=(key,label)=>{const o=document.createElement('option');o.value=key;o.textContent=label;filter.append(o);};
+      if(browse==='sem'){
+        const labels=['Theory & Panchayati Raj','Indian government, rights & elections','Public administration, Constitution & IR','Political theory, Indian politics & public policy','Indian thought, comparative politics, UN & environment','Feminism, rights, comparative politics & foreign policy','Contemporary theory, institutions & research','Political thought, IR, federalism & methods'];
+        labels.forEach((label,i)=>add(String(i+1),'Semester '+(i+1)+' · '+label));
+      }else{
+        add('','All topics');
+        [...new Set(episodes.map(e=>e.group))].sort().forEach(g=>add(g,g));
+      }
+      if([...filter.options].some(o=>o.value===prior))filter.value=prior;
+      filter.setAttribute('aria-label',browse==='sem'?'GU semester':'Topic');
+    }
+    function display(clear=true){
+      if(clear)previous();
       list.replaceChildren();
-      episodes.forEach((ep,i)=>{
-        if(group!=='All subjects'&&ep.group!==group)return;
+      const words=search.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+      const matches=episodes.map((ep,i)=>({ep,i})).filter(({ep})=>{
+        const ok=browse==='sem'?ep.semesters.includes(Number(filter.value)):(!filter.value||ep.group===filter.value);
+        return ok&&words.every(w=>(ep.title+' '+ep.group+' '+ep.publisher).toLowerCase().includes(w));
+      });
+      const pages=Math.max(1,Math.ceil(matches.length/perPage));page=Math.max(0,Math.min(page,pages-1));
+      matches.slice(page*perPage,(page+1)*perPage).forEach(({ep,i})=>{
         const b=document.createElement('button'), meta=document.createElement('span');
         b.type='button';b.dataset.videoIndex=String(i);b.textContent=ep.title;
         const time=ep.duration ? ' · '+Math.floor(ep.duration/60)+':'+String(ep.duration%60).padStart(2,'0') : '';
-        meta.textContent=ep.publisher+time;
+        meta.textContent=ep.group+' · '+ep.publisher+time;
         b.append(meta);b.onclick=()=>playLesson(i);list.append(b);
       });
-      count.textContent=list.childElementCount+' '+(list.childElementCount===1?'video':'videos');
+      pagination.hidden=pages===1;
+      previousPage.disabled=page===0;nextPage.disabled=page>=pages-1;
+      dialog.querySelector('[data-page]').textContent='Page '+(page+1)+' of '+pages;
+      count.textContent=matches.length ? matches.length+' '+(matches.length===1?'video':'videos') : 'No matching videos. Try another search or filter.';
     }
-    ['All subjects',...new Set(episodes.map(ep=>ep.group))].forEach(group=>{
-      const b=document.createElement('button');
-      b.type='button';b.textContent=group;b.onclick=()=>display(group,b);filters.append(b);
-    });
-    display('All subjects',filters.firstElementChild);
+    function setBrowse(which){
+      browse=which;page=0;search.value='';
+      topicMode.setAttribute('aria-pressed',String(which==='topic'));
+      semMode.setAttribute('aria-pressed',String(which==='sem'));
+      dialog.querySelector('[data-filter-label]').textContent=which==='sem'?'GU semester':'Topic';
+      dialog.querySelector('[data-sem-note]').hidden=which!=='sem';
+      rebuildOptions();display();
+    }
+    topicMode.onclick=()=>setBrowse('topic');semMode.onclick=()=>setBrowse('sem');
+    filter.onchange=()=>{page=0;display();};
+    search.oninput=()=>{page=0;display();};
+    previousPage.onclick=()=>{page--;display();};nextPage.onclick=()=>{page++;display();};
+    rebuildOptions();display();
     reelMode.onclick=()=>showLessons(false);
     lessonMode.onclick=()=>showLessons(true);
     const jump=(at)=>{
@@ -156,6 +210,12 @@
   }
   const observer=new IntersectionObserver(items=>items.forEach(({target})=>sync(target)));
   function mount(){
+    const home=document.querySelector('.pw-home .pw-study-banner-block');
+    if(home&&!home.querySelector('.pw-home-video-row')){
+      const row=document.createElement('div'),b=document.createElement('button');
+      row.className='pw-home-video-row';b.type='button';b.className='pw-button';b.textContent='▶ Video Library';
+      b.onclick=()=>openPlayer(b,true);row.append(b);home.append(row);
+    }
     document.querySelectorAll('.pw-desk-illustration').forEach(f=>{
       if(!f.querySelector('.pw-desk-reel-preview')&&!f.querySelector('svg'))f.insertAdjacentHTML('afterbegin',window.PWStudyDeskIllustration());
       const v=f.querySelector('.pw-desk-reel-preview'), b=f.querySelector('.pw-desk-watch');
