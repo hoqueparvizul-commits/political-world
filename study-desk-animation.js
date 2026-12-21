@@ -1,63 +1,41 @@
-/* Original editorial illustrations; scenes are symbolic, not historical reenactments. */
-(function(){
-  const person=(x,y,skin,suit,hair,opts={})=>`<g transform="translate(${x} ${y})"><g class="${opts.motion||''}">
-    <ellipse cx="0" cy="45" rx="23" ry="5" fill="#11101a" opacity=".25"/>
-    <path d="M-21 41V14q2-16 21-16t21 16v27z" fill="${suit}"/>
-    <path d="M-8 0 0 13 8 0" fill="#eadbd0"/>${opts.tie?'<path d="m0 7 3 12-3 5-3-5z" fill="#d2955d"/>':''}
-    <path d="M-4 1v-11h8V1q-4 5-8 0" fill="${skin}"/>
-    <path d="M-12-23q0-14 12-14t12 14v7q-4 14-12 14t-12-14z" fill="${skin}"/>
-    <path d="M-13-22q-4-19 13-19 14 0 13 17-6-3-8-8-10 6-18 10" fill="${hair}"/>
-    ${opts.beard?'<path d="M-11-14q11 11 22 0-2 18-11 18t-11-18" fill="'+hair+'"/>':''}
-    <path d="M-7-20h2m10 0h2m-8 8h2" stroke="#30252d" stroke-width="1.3" stroke-linecap="round"/>
-    ${opts.glasses?'<path d="M-10-23h8v6h-8zm12 0h8v6H2zm-4 2h4" stroke="#202034" stroke-width="1.3" fill="none"/>':''}
-    ${opts.gesture?`<path class="pw-desk-gesture" d="M${opts.gesture*15} 16 ${opts.gesture*30} 20 ${opts.gesture*42} 8" stroke="${suit}" stroke-width="9" stroke-linecap="round" fill="none"/><circle cx="${opts.gesture*42}" cy="8" r="4" fill="${skin}"/>`:''}
-  </g></g>`;
-  const arch=(x,w,fill,edge)=>`<path d="M${x} 126V61a${w/2} ${w/2} 0 0 1 ${w} 0v65z" fill="${fill}" stroke="${edge}" stroke-width="3"/>`;
-  const label=(x,y,t)=>`<text x="${x}" y="${y}" fill="#fff3e5" opacity=".87" text-anchor="middle" font-size="9" font-weight="650" letter-spacing=".45">${t}</text>`;
-  const wrap=(name,body)=>`<svg class="pw-desk-scene pw-desk-scene--${name}" viewBox="0 0 380 156" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">${body}</svg>`;
-  const courtyard=wrap('debate',`
-    <defs><linearGradient id="pwSceneD" x2="1" y2="1"><stop stop-color="#19142f"/><stop offset="1" stop-color="#69445c"/></linearGradient></defs>
-    <path d="M0 0h380v156H0z" fill="url(#pwSceneD)"/>
-    <circle cx="291" cy="48" r="36" fill="#f5b77e" opacity=".26"/><circle cx="291" cy="48" r="25" fill="#f8c895" opacity=".17"/>
-    ${arch(29,84,'#3b2942','#b68689')}${arch(148,84,'#412a49','#b68689')}${arch(267,84,'#573453','#b68689')}
-    <path d="M0 109h380v47H0z" fill="#282139"/><path d="M0 122h380m-380 15h380" stroke="#a27a86" opacity=".24"/>
-    <path d="M20 47h12v69H20zm94 0h14v69h-14zm121 0h14v69h-14zM351 47h13v69h-13z" fill="#ac7380"/>
-    <path d="M18 43h17m77 0h18m103 0h18m98 0h18" stroke="#e6b09c" stroke-width="4"/>
-    ${person(125,92,'#e3aa83','#8f5673','#ddd2c5',{beard:true,gesture:1,motion:'pw-desk-breathe'})}
-    ${person(254,92,'#d9956e','#4c777d','#372438',{beard:true,gesture:-1,motion:'pw-desk-listen'})}
-    <path d="M142 114h96l-8 10h-80z" fill="#c9916f"/><path d="M158 123h7v17h-7zm56 0h7v17h-7z" fill="#815566"/>
-    <g class="pw-desk-document"><path d="m173 106 24-5 13 10-26 4z" fill="#ecd4a6"/><path d="m181 107 12-3m-8 5 12-3" stroke="#956c5d" stroke-width="1"/></g>
-    ${label(125,147,'PLATO')}${label(254,147,'ARISTOTLE')}
-  `);
-  const chamber=wrap('assembly',`
-    <defs><linearGradient id="pwSceneA" x2="1" y2="1"><stop stop-color="#18353d"/><stop offset="1" stop-color="#4a515e"/></linearGradient></defs>
-    <path d="M0 0h380v156H0z" fill="url(#pwSceneA)"/>
-    <path d="M28 106V34l162-19 162 19v72" fill="#24434d" stroke="#6e9292" stroke-width="2"/>
-    <path d="M57 102V48h266v54M78 48v54m49-54v54m126-54v54m49-54v54" fill="none" stroke="#86a8a1" stroke-width="2" opacity=".54"/>
-    <path d="M36 105h309v20H36zM12 127h356v29H12z" fill="#243442" stroke="#6c8584" stroke-width="2"/>
-    ${person(190,88,'#a36a48','#4d6e96','#262330',{tie:true,glasses:true,gesture:1,motion:'pw-desk-breathe'})}
-    ${person(108,106,'#b67c60','#866670','#3b3044',{motion:'pw-desk-listen'})}
-    ${person(272,106,'#cf9765','#916b4f','#4c3140',{motion:'pw-desk-listen'})}
-    <path d="M54 125h272v13H54zm110-18h51v25h-51z" fill="#825d5b" stroke="#e2ad81" stroke-width="2"/>
-    <path class="pw-desk-document" d="m180 103 20-3 6 5-21 3z" fill="#ffe1a7"/>
-    <g class="pw-desk-walker" fill="none" stroke-linecap="round"><circle cx="40" cy="109" r="5" fill="#d9aa85"/><path d="m40 118 0 13m0-11-7 7m8-7 7 5" stroke="#ba7c73" stroke-width="4"/><path class="pw-desk-step" d="m40 130-6 9m7-9 6 8" stroke="#c9b2b1" stroke-width="3"/></g>
-    ${label(190,150,'B. R. AMBEDKAR')}
-  `);
-  const archive=wrap('archive',`
-    <defs><linearGradient id="pwSceneR" x2="1" y2="1"><stop stop-color="#342645"/><stop offset="1" stop-color="#754b64"/></linearGradient></defs>
-    <path d="M0 0h380v156H0z" fill="url(#pwSceneR)"/>
-    <path d="M52 43h105v71H52z M225 34h103v80H225z" fill="#2f263e" stroke="#967489" stroke-width="2"/>
-    <path d="M52 65h105m-105 24h105m68-28h103m-103 27h103" stroke="#ae7b8a" stroke-width="3"/>
-    <path d="M60 50v13m10-17v17m9-12v12m11-17v17m10-9v9m17 7v16m8-11v11m10-16v16m11-13v13m93-43v15m10-18v18m12-14v14m10-19v19m13-12v12m10 5v19m12-16v16m9-11v11" stroke="#d7a390" stroke-width="4" opacity=".65"/>
-    <path d="M0 119h380v37H0z" fill="#392a42"/><path d="M0 137h380" stroke="#795966" stroke-width="1" opacity=".55"/>
-    ${person(116,93,'#e6b092','#786b88','#eee0ce',{gesture:1,motion:'pw-desk-listen'})}
-    <path d="m104 81 7 3 7-3" fill="none" stroke="#eadacc" stroke-width="2" stroke-linecap="round"/>
-    <path d="M151 118h126v13H151zm10 13h7v12h-7zm94 0h7v12h-7z" fill="#a47373"/>
-    <g class="pw-desk-document"><path d="M202 68h49v49h-49z" fill="#e7d2b8"/><path d="M212 75h29v21h-29z" fill="#a28c89"/>
-      <path d="M220 95v-4q0-5 6-5t6 5v4m-10-15q0-4 4-4t4 4v3q-2 6-4 6t-4-6z" fill="#514854"/><path d="M223 81q0-7 7-3l-4 3zm1 4h4" stroke="#514854" stroke-width="1"/>
-      <text x="227" y="105" fill="#4e3946" text-anchor="middle" font-size="7" font-weight="700">DICTATORSHIP</text><path d="M211 110h31" stroke="#9d7e7e"/>
-    </g>
-    ${label(116,147,'ALBERT EINSTEIN')}${label(227,147,'HITLER · ARCHIVE')}
-  `);
-  window.PWStudyDeskIllustration=()=>courtyard+chamber+archive;
+/* Political World: one continuous illustrated assembly scene. */
+(function () {
+  'use strict';
+  const css = '<style>' +
+    '.pw-desk-illustration:has(.pw-single-assembly){display:block}' +
+    '.pw-single-assembly{display:block;width:100%;height:100%;overflow:hidden}' +
+    '#pw-desk-caption.pw-study-desk-caption{font-size:clamp(1.02rem,1.75vw,1.375rem);font-weight:745;line-height:1.2;padding-top:.62rem;padding-bottom:1.2rem}' +
+    '.pw-desk-illustration[data-motion=on] .pw-assembly-arm{transform-box:fill-box;transform-origin:16% 75%;animation:pwAssemblyHand 6s ease-in-out infinite}' +
+    '.pw-desk-illustration[data-motion=on] .pw-assembly-note{animation:pwAssemblyNote 9s ease-in-out infinite}' +
+    '.pw-desk-illustration[data-motion=on] .pw-assembly-aide{animation:pwAssemblyWalk 12s linear infinite}' +
+    '.pw-desk-illustration[data-motion=on] .pw-assembly-lamp{animation:pwAssemblyGlow 8s ease-in-out infinite}' +
+    '@keyframes pwAssemblyHand{0%,65%,100%{transform:rotate(0)}28%{transform:rotate(-11deg)}}' +
+    '@keyframes pwAssemblyNote{0%,18%,100%{transform:translate(0,0);opacity:.95}38%,70%{transform:translate(28px,-2px);opacity:.95}82%{transform:translate(28px,-2px);opacity:0}86%{transform:translate(0,0);opacity:0}}' +
+    '@keyframes pwAssemblyWalk{0%{transform:translateX(-120px);opacity:0}20%,70%{opacity:.8}100%{transform:translateX(215px);opacity:0}}' +
+    '@keyframes pwAssemblyGlow{0%,100%{opacity:.45}50%{opacity:.7}}' +
+    '@media(prefers-reduced-motion:reduce){.pw-single-assembly *{animation:none!important}}' +
+    '</style>';
+  const delegate = (x,y,jacket,skin,hair,flip) =>
+    '<g transform="translate('+x+' '+y+') scale('+flip+' 1)"><path d="M-23 30V15q2-16 23-16t22 16v15" fill="'+jacket+'" stroke="#241b30" stroke-width="1.5"/><path d="m-5-2 5 10 7-10" fill="#dacebc"/><path d="m0 7 2 3-1 10-2-10z" fill="#b69468"/><ellipse cx="2" cy="-17" rx="10" ry="13" fill="'+skin+'"/><path d="M-8-16q-3-13 7-15 13-2 13 12-6-2-8-6-6 5-12 9" fill="'+hair+'"/><path d="M5-17h2m-2 7h3" stroke="#472f36" stroke-width="1.25" stroke-linecap="round"/><path d="M15 13q10 7 20 4" fill="none" stroke="'+jacket+'" stroke-linecap="round" stroke-width="8"/><circle cx="35" cy="17" r="3.6" fill="'+skin+'"/></g>';
+  const pillars = [70,175,280,385,615,720,825,930].map(x => '<g transform="translate('+x+' 0)"><path d="M-4 43h8v109h-8z" fill="#a48aa5" opacity=".27"/><path d="M-10 42h20m-15 104h10" stroke="#d9b9b1" stroke-opacity=".4" stroke-width="2"/></g>').join('');
+  const lights = [145,250,355,645,750,855].map(x => '<g><path d="M'+x+' 43v21" stroke="#aaa0be" opacity=".45"/><circle cx="'+x+'" cy="66" r="2.4" fill="#f7c88b" opacity=".7"/></g>').join('');
+  const art = '<svg class="pw-single-assembly" viewBox="0 0 1000 224" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">' +
+    '<defs><linearGradient id="pwa-wall" x2="0" y2="1"><stop stop-color="#141326"/><stop offset=".64" stop-color="#40314c"/><stop offset="1" stop-color="#211b30"/></linearGradient><radialGradient id="pwa-win"><stop stop-color="#f9d4a0"/><stop offset=".6" stop-color="#a47c8c" stop-opacity=".69"/><stop offset="1" stop-color="#453450" stop-opacity=".2"/></radialGradient><linearGradient id="pwa-table" x2="0" y2="1"><stop stop-color="#b78a6d"/><stop offset="1" stop-color="#553748"/></linearGradient><linearGradient id="pwa-skirt" x2="0" y2="1"><stop stop-color="#4c3448"/><stop offset="1" stop-color="#211725"/></linearGradient><radialGradient id="pwa-vignette"><stop offset=".44" stop-color="#11132a" stop-opacity="0"/><stop offset="1" stop-color="#0e1021" stop-opacity=".8"/></radialGradient></defs>' +
+    '<rect width="1000" height="224" fill="url(#pwa-wall)"/><ellipse class="pw-assembly-lamp" cx="500" cy="96" rx="314" ry="116" fill="url(#pwa-win)" opacity=".55"/>' +
+    '<path d="M0 64Q500 7 1000 64M0 76Q500 20 1000 76M0 155Q500 119 1000 155" fill="none" stroke="#9e84a0" opacity=".36" stroke-width="2"/>' +
+    '<path d="M438 151v-53a62 62 0 0 1 124 0v53z" fill="#90758a" fill-opacity=".28" stroke="#d9ad9a" stroke-opacity=".46" stroke-width="2"/><path d="M500 37v103m-59-37h118m-89-53v92m60-92v92" fill="none" stroke="#cba99c" opacity=".31"/>' + pillars+lights+
+    '<path d="M0 166 401 143h198l401 23v58H0z" fill="#251c33"/><path d="M80 224 413 145m-86 79 115-79m231 79-115-79m372 79-343-79" stroke="#7d617f" stroke-opacity=".28"/>' +
+    '<g transform="translate(183 146)" opacity=".77"><g class="pw-assembly-aide"><ellipse cx="0" cy="-29" rx="7" ry="9" fill="#bc8d78"/><path d="M-10 6v-16q0-11 10-11 11 0 11 11V6z" fill="#544465"/><path d="M0-8l12 5 11-7M-4 5l-3 12m13-12 7 11" stroke="#716581" stroke-width="4.5" fill="none" stroke-linecap="round"/><path d="m15-14 11 1 1 8-12-1z" fill="#d8bca1"/></g></g>' +
+    delegate(353,116,'#555477','#cd9b80','#483143',1)+delegate(442,109,'#505f72','#9a674d','#252333',1)+delegate(552,109,'#7f5364','#d7a383','#3c273a',-1)+delegate(647,116,'#4d6473','#ae7962','#352739',-1)+
+    '<path d="M279 152h442l-15 26q-108 17-206 17t-206-17z" fill="url(#pwa-skirt)" stroke="#664b60" stroke-width="2"/><ellipse cx="500" cy="150" rx="223" ry="24" fill="url(#pwa-table)" stroke="#c5987d" stroke-width="1.7"/>' +
+    '<path class="pw-assembly-arm" d="m460 127 10 12 24-4" fill="none" stroke="#505f72" stroke-linecap="round" stroke-width="8"/><circle cx="494" cy="135" r="3.6" fill="#9a674d"/>' +
+    '<g class="pw-assembly-note"><path d="m477 145 23-3 11 6-25 4z" fill="#f1d3a6"/><path d="m486 147 13-3" stroke="#9d735f" stroke-width="1"/></g><path d="m569 144 18-5 13 4-20 5zm-177-1 20-3 7 5-20 4z" fill="#dcc2a5" opacity=".87"/><path d="M500 156V145m0 0 7-4" stroke="#43313f" fill="none" stroke-width="2.5" stroke-linecap="round"/>' +
+    '<path d="M0 200q37-38 84-18 30-16 68 5l45 37H0zm1000 0q-37-38-84-18-30-16-68 5l-45 37h197z" fill="#18152a"/><rect width="1000" height="224" fill="url(#pwa-vignette)" pointer-events="none"/></svg>';
+  window.PWStudyDeskIllustration = function () {
+    queueMicrotask(function () {
+      const caption = document.querySelector('.pw-desk-illustration figcaption');
+      if (caption) caption.textContent = 'A single animated illustration of a political assembly: delegates confer around a table, a document moves across the table, and an aide passes behind them.';
+    });
+    return css + art;
+  };
 })();
