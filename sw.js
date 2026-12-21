@@ -1,7 +1,7 @@
-/* Political World service worker v58 — shell precache only.
+/* Political World service worker v60 — shell precache only.
    Notes/PSIR/MCQ chunks under data/ are runtime-cached cache-first on first
    fetch (offline reuse for visited papers); navigations network-first. */
-const CACHE_NAME = 'political-world-original-papers-v58';
+const CACHE_NAME = 'political-world-original-papers-v60';
 const ASSETS = ['./', './index.html', './data/mcq/manifest.json', './manifest.json',
   './political-world-header-logo.webp', './favicon.ico',
   './pencil-round-16.png', './pencil-round-32.png', './pencil-round-48.png',
