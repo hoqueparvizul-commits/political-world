@@ -38,12 +38,9 @@
   .pw-catalog-controls label{display:grid;gap:.28rem;min-width:0;color:#d6e0eb;font-size:.87rem}
   .pw-catalog-controls input,.pw-catalog-controls select{width:100%;min-width:0;border:1px solid #4d6075;border-radius:9px;background:#162333;color:#fff;padding:.5rem .66rem;min-height:44px;font-size:16px}
   .pw-catalog-pagination button:disabled{opacity:.45}
-  .pw-sem-video-row{display:inline-flex;align-items:center;gap:.42rem;position:absolute;inset-inline-end:0;top:0;min-height:44px;font-size:.84rem;white-space:nowrap}
-  .pw-sem-index-video{position:relative;margin-top:.67rem;border-top:1px solid var(--pw-stroke)}
-  .pw-sem-index-video .pw-desk-full-index{margin-top:0;border-top:0}
-  .pw-sem-index-video .pw-desk-full-index summary{padding-inline-end:10.5rem;display:list-item;min-height:44px}
+  .pw-sem-video-slot{display:flex;align-items:center;margin:.2rem 0 .65rem}
+  .pw-sem-video-row{display:inline-flex;align-items:center;gap:.42rem;min-height:44px;font-size:.84rem;max-width:100%}
   .pw-reel-dialog[data-scope=semester] .pw-catalog-controls{grid-template-columns:1fr}
-  @media(max-width:345px){.pw-sem-video-row{position:static;float:right}.pw-sem-index-video .pw-desk-full-index{clear:both}.pw-sem-index-video .pw-desk-full-index summary{padding-inline-end:0}}
   @media(max-width:550px){.pw-catalog-controls{grid-template-columns:1fr}}
   .pw-episode-count{margin:.55rem 0;color:#c8d7e4;font-size:.9rem}
   .pw-episode-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:.48rem;margin:.72rem 0}
@@ -250,11 +247,11 @@
     const semester=Number(selected?.dataset.selectSem);
     const isGU=/Gauhati University/i.test(document.getElementById('railUnivName')?.textContent||'');
     if(index&&isGU&&semester>=1&&semester<=8){
-      let wrap=index.closest('.pw-sem-index-video');
+      let wrap=index.querySelector('.pw-sem-video-slot');
       if(!wrap){
-        wrap=document.createElement('div');wrap.className='pw-sem-index-video';
+        wrap=document.createElement('div');wrap.className='pw-sem-video-slot';
         const btn=document.createElement('button');btn.type='button';btn.className='pw-button pw-sem-video-row';
-        index.before(wrap);wrap.append(btn,index);
+        wrap.append(btn);index.querySelector('summary').after(wrap);
       }
       const btn=wrap.querySelector('.pw-sem-video-row');
       const title='Semester '+semester+' videos';
