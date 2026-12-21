@@ -954,7 +954,8 @@
 .pw-primary-rail .rail-btn{display:flex;align-items:center;gap:.65rem;width:100%;min-height:44px;padding:.62rem .7rem;line-height:1.2}
 .pw-primary-rail .rail-btn svg,.pw-primary-rail .rail-btn i{flex:0 0 auto;width:18px;height:18px}
 .pw-primary-rail .rail-btn span{min-width:0}
-.pw-primary-rail .rail-btn[aria-current="page"]::before{content:"";position:absolute;left:0;top:9px;bottom:9px;width:3px;border-radius:3px;background:var(--pw-accent)}
+.pw-primary-rail .rail-btn[aria-current="page"]{box-shadow:inset 4px 0 0 var(--pw-accent)}
+.pw-primary-rail .rail-btn[aria-current="page"]::before{content:"";position:absolute;left:0;top:6px;bottom:6px;width:4px;border-radius:4px;background:var(--pw-accent);z-index:1}
 #leftRail #openUnivModalBtn{min-height:52px}
 #sidebarMobileNav button{line-height:1.15}
 #sidebarMobileNav button span{white-space:nowrap}
@@ -970,10 +971,12 @@
 }
 
 /* 3) Tabs — one consistent size/spacing everywhere, same style/colours */
-.ts-tab,.lib-tab,.utab-btn,.gu-syl-tab{min-height:38px;padding:.5rem .9rem;line-height:1.2;white-space:nowrap;flex:0 0 auto}
-div:has(>.ts-tab),div:has(>.lib-tab){display:inline-flex;gap:.25rem;flex-wrap:wrap;max-width:100%}
+.ts-tab,.lib-tab{min-height:38px;padding:.5rem .9rem;line-height:1.2;white-space:nowrap;flex:1 1 0;text-align:center}
+.utab-btn,.gu-syl-tab{min-height:38px;padding:.5rem .9rem;line-height:1.2;white-space:nowrap;flex:0 0 auto}
+div:has(>.ts-tab),div:has(>.lib-tab){display:flex;gap:.25rem;flex-wrap:nowrap;width:100%;max-width:560px}
 @media(max-width:639px){
-  div:has(>.ts-tab),div:has(>.lib-tab){flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+  div:has(>.ts-tab),div:has(>.lib-tab){max-width:100%;overflow-x:auto;scrollbar-width:none}
+  .ts-tab,.lib-tab{flex:1 1 auto;min-width:max-content}
   div:has(>.ts-tab)::-webkit-scrollbar,div:has(>.lib-tab)::-webkit-scrollbar{display:none}
 }
 </style>
@@ -6710,7 +6713,7 @@ div:has(>.ts-tab),div:has(>.lib-tab){display:inline-flex;gap:.25rem;flex-wrap:wr
    Routing approach adapted from fix-batch1-2 (routing part only). */
 (function(){
 'use strict';
-var applying=false,lastRoute='',pendingTopic=null,observerTimer=null;
+var applying=false,applyingUntil=0,lastRoute='',pendingTopic=null,observerTimer=null;
 function topicIndexFromDom(){
   if(pendingTopic&&state.openPaperCode===pendingTopic.code&&state.activeUnitIdx===pendingTopic.unit)return pendingTopic.index;
   if(!document.querySelector('.pw-topic-reader'))return null;
@@ -6742,9 +6745,13 @@ function currentRoute(){
   return '#/home';
 }
 function syncRoute(replace){
-  if(applying)return;
+  /* Never push while a Back/Forward restore is settling: on a slow device
+     the old screen can still be in the DOM, and pushing its route would
+     trap the user (Back appears to do nothing). */
+  if(applying||Date.now()<applyingUntil)return;
   var r=currentRoute();
-  if(r===lastRoute&&location.hash===r)return;
+  if(location.hash===r){lastRoute=r;return;}
+  if(r===lastRoute&&!replace)return;
   lastRoute=r;
   try{history[replace?'replaceState':'pushState']({pwRoute:r},'',r);}catch(e){try{location.hash=r;}catch(_){}}
 }
@@ -6758,7 +6765,7 @@ function waitFor(sel,cb,tries){
 function applyRoute(route){
   route=route||location.hash||'#/home';
   var parts=route.replace(/^#\//,'').split('/').map(function(x){try{return decodeURIComponent(x)}catch(e){return x}});
-  applying=true;lastRoute=route;
+  applying=true;applyingUntil=Date.now()+1600;lastRoute=route;
   try{
     if(parts[0]==='topic'&&parts[1]){pendingTopic={code:parts[1],unit:Number(parts[2]||0),index:Number(parts[3]||0)};openPaper(parts[1],pendingTopic.unit);waitFor('[data-open-topic="'+pendingTopic.index+'"]',function(b){b.click();});}
     else if(parts[0]==='paper'&&parts[1]){pendingTopic=null;openPaper(parts[1],Number(parts[3]||0));}
@@ -6772,7 +6779,8 @@ function applyRoute(route){
     else if(parts[0]==='tools')navigateWorkspace('tools');
     else navigateWorkspace('study');
   }catch(e){try{showToast('That link could not be opened. Showing Home.');navigateWorkspace('study');}catch(_){}}
-  setTimeout(function(){applying=false;lastRoute=currentRoute();enhanceTabs();},450);
+  /* Keep lastRoute = the restored route, not whatever the DOM still shows. */
+  setTimeout(function(){applying=false;lastRoute=route;enhanceTabs();},500);
 }
 /* Tabs: proper tablist/tab roles + aria-selected, labels/order untouched. */
 function enhanceTabs(){
@@ -6792,7 +6800,9 @@ document.addEventListener('click',function(e){
   var next=e.target.closest('[data-topic-next]');
   if(next)pendingTopic={code:state.openPaperCode,unit:state.activeUnitIdx,index:Number(next.dataset.topicNext)};
   if(e.target.closest('[data-topic-back]'))pendingTopic=null;
-  setTimeout(scheduleSync,60);
+  /* Sync at several points after the app's own click handler renders, so
+     every real click path pushes a history entry promptly. */
+  [0,80,350].forEach(function(ms){setTimeout(function(){syncRoute(false);enhanceTabs();},ms);});
 },true);
 window.addEventListener('popstate',function(){applyRoute(location.hash);});
 window.addEventListener('hashchange',function(){if(location.hash!==lastRoute)applyRoute(location.hash);});
@@ -6805,7 +6815,21 @@ document.addEventListener('DOMContentLoaded',function(){
     enhanceTabs();
     var root=document.getElementById('pageContainer');
     if(root&&window.MutationObserver)new MutationObserver(scheduleSync).observe(root,{childList:true,subtree:false});
-    setInterval(function(){if(!applying&&currentRoute()!==lastRoute)syncRoute(false);enhanceTabs();},900);
+    setInterval(function(){if(!applying&&Date.now()>=applyingUntil&&currentRoute()!==location.hash)syncRoute(false);enhanceTabs();},900);
+    /* Pick up a newly published version promptly instead of running a
+       stale cached copy: ask the SW to check, reload once when a new
+       SW takes control. */
+    try{
+      if('serviceWorker' in navigator){
+        var hadController=!!navigator.serviceWorker.controller;
+        navigator.serviceWorker.getRegistration().then(function(reg){if(reg)reg.update().catch(function(){});}).catch(function(){});
+        navigator.serviceWorker.addEventListener('controllerchange',function(){
+          if(!hadController)return;
+          try{if(sessionStorage.getItem('pwSwReloaded'))return;sessionStorage.setItem('pwSwReloaded','1');}catch(e){}
+          location.reload();
+        });
+      }
+    }catch(e){}
   },350);
 });
 })();
