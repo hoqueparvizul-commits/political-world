@@ -94,8 +94,11 @@
       '<header class="pw-head"><div><p class="pw-kicker">Reference tools</p>' +
       '<h1 tabindex="-1" id="pwDocHeading">Political Science Documentaries</h1>' +
       '<p class="pw-muted">' + total + ' documentaries arranged as a timeline — from ancient Greece to AI and climate politics. ' +
-      playable + ' can be watched directly inside the app; tap “Watch in app” and the video plays here, including on iPad. Watch in order to see how political ideas grew, or jump to the era you are studying.</p></div></header>' +
-      '<button type="button" id="pwDocBack" class="pw-button" style="align-self:flex-start">← Back to Reference tools</button>';
+      playable + ' can be watched directly inside the app; tap “Watch in app” to open the embedded player. Watch in order to see how political ideas grew, or jump to the era you are studying.</p></div></header>' +
+      '<button type="button" id="pwDocBack" class="pw-button" style="align-self:flex-start">← Back to Reference tools</button>' +
+      '<section class="pw-panel pw-stack" aria-labelledby="pwDocLibraryTitle"><h2 id="pwDocLibraryTitle">Browse by political science subject</h2>' +
+      '<p class="pw-muted">Find animated explainers and documentaries on political thought, Indian politics, international relations, public administration, and more.</p>' +
+      '<button type="button" id="pwDocOpenLibrary" class="pw-button" style="align-self:flex-start">Open video library</button></section>';
     data.eras.forEach(function (era) {
       html += '<section aria-label="' + esc(era.title) + '" style="border-left:3px solid #c4b5fd;padding-left:18px;margin-left:6px">' +
         '<h2 style="color:#4c1d95;margin:18px 0 2px">' + esc(era.period) + ' — ' + esc(era.title) + '</h2>' +
@@ -106,6 +109,12 @@
     el.innerHTML = html;
     var back = document.getElementById('pwDocBack');
     if (back) back.onclick = function () { closePlayer(); history.back(); };
+    var library = el.querySelector('#pwDocOpenLibrary');
+    if (library && typeof window.PWOpenStudyVideoLibrary === 'function') {
+      library.onclick = function () { window.PWOpenStudyVideoLibrary(library); };
+    } else if (library) {
+      library.closest('section').remove();
+    }
     el.querySelectorAll('[data-pw-play]').forEach(function (b) {
       b.onclick = function () { openPlayer(b.getAttribute('data-pw-play'), b.getAttribute('data-pw-title'), b.getAttribute('data-pw-channel'), b.getAttribute('data-pw-type')); };
     });
@@ -128,7 +137,7 @@
     var b = document.createElement('button');
     b.type = 'button';
     b.setAttribute('data-pw-documentaries', '1');
-    b.innerHTML = '<i data-lucide="clapperboard" aria-hidden="true"></i><span><strong>Political Science Documentaries</strong><small>Timeline-wise films, ancient Greece to AI · watch in app</small></span><i data-lucide="chevron-right" aria-hidden="true"></i>';
+    b.innerHTML = '<i data-lucide="clapperboard" aria-hidden="true"></i><span><strong>Political Science Documentaries</strong><small>Browse by era or subject · watch in app</small></span><i data-lucide="chevron-right" aria-hidden="true"></i>';
     b.onclick = function () {
       try { history.pushState({ pwDocumentaries: 1 }, '', location.href); } catch (e) {}
       open();

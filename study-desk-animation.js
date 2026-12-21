@@ -43,7 +43,7 @@
   let player;
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const mounted = new WeakSet();
-  function openPlayer(trigger) {
+  function openPlayer(trigger,startInLibrary=false) {
     if (player?.open) return;
     document.querySelectorAll('.pw-desk-reel-preview').forEach(v=>v.pause());
     const dialog = document.createElement('dialog');
@@ -74,7 +74,7 @@
       reelPanel.hidden=show;lessonPanel.hidden=!show;
       lessonMode.setAttribute('aria-pressed',String(show));
       reelMode.setAttribute('aria-pressed',String(!show));
-      if(show)vid.pause();else{previous();vid.play().catch(()=>{});}
+      if(show)vid.pause();else{previous();if(!vid.hasAttribute('src'))vid.src=reel;vid.play().catch(()=>{});}
     }
     function playLesson(i){
       const ep=episodes[i];
@@ -141,8 +141,10 @@
       document.querySelectorAll('.pw-desk-reel-preview').forEach(v=>sync(v));
     },{once:true});
     document.body.append(dialog);dialog.showModal();
-    vid.src=reel;vid.play().catch(()=>{});
+    if(startInLibrary)showLessons(true);
+    else{vid.src=reel;vid.play().catch(()=>{});}
   }
+  window.PWOpenStudyVideoLibrary=trigger=>openPlayer(trigger,true);
   window.PWStudyDeskIllustration=()=>'<video class="pw-desk-reel-preview" poster="'+previewPoster+'" preload="none" muted loop playsinline aria-hidden="true"></video><span class="pw-reel-topic" aria-hidden="true">United Nations</span><button class="pw-desk-watch" type="button" aria-label="Play Study Desk film"></button>';
   function sync(v){
     if(!v.isConnected)return;
