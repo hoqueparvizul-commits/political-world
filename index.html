@@ -990,166 +990,30 @@ div:has(>.ts-tab),div:has(>.lib-tab){display:flex;gap:.25rem;flex-wrap:nowrap;wi
   div:has(>.ts-tab)::-webkit-scrollbar,div:has(>.lib-tab)::-webkit-scrollbar{display:none}
 }
 </style>
-<script src="./study-desk-animation.js" defer></script>
-<style id="pw-history-reel-style">
-/* Keep the original banner dimensions while positioning the real heading over the film. */
-.pw-desk-mast>.pw-desk-title{opacity:0;pointer-events:none;user-select:none}
-.pw-history-reel{position:absolute;inset:0;z-index:1;margin:0;overflow:hidden;border-radius:inherit}
-.pw-history-reel video{display:block;width:100%;height:100%;object-fit:cover;object-position:center var(--pw-film-y,46%);background:#29213e;pointer-events:none}
-.pw-history-sr{position:absolute;clip:rect(0,0,0,0);clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
-@media print{.pw-history-reel{display:none}}
-.pw-desk-illustration{position:absolute;inset:0;z-index:1;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;overflow:hidden;border-radius:inherit;background:#4d3b55;isolation:isolate}
-.pw-desk-scene{display:block;width:100%;height:100%;min-width:0;overflow:hidden}
-.pw-desk-illustration[data-motion=on] .pw-desk-breathe{animation:pwDeskBreath 3.4s ease-in-out infinite}
-.pw-desk-illustration[data-motion=on] .pw-desk-listen{animation:pwDeskBreath 4.4s .55s ease-in-out infinite reverse}
-.pw-desk-illustration[data-motion=on] .pw-desk-gesture{transform-box:fill-box;transform-origin:40% 70%;animation:pwDeskGesture 3.8s ease-in-out infinite}
-.pw-desk-illustration[data-motion=on] .pw-desk-document{transform-box:fill-box;transform-origin:center;animation:pwDeskPaper 5.1s ease-in-out infinite}
-.pw-desk-illustration[data-motion=on] .pw-desk-walker{animation:pwDeskWalk 10s linear infinite}
-.pw-desk-illustration[data-motion=on] .pw-desk-step{transform-box:fill-box;transform-origin:top center;animation:pwDeskStride .66s ease-in-out infinite}
-@keyframes pwDeskBreath{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
-@keyframes pwDeskGesture{0%,70%,100%{transform:rotate(0)}35%{transform:rotate(-13deg) translateY(-2px)}}
-@keyframes pwDeskPaper{0%,80%,100%{transform:none}35%,50%{transform:translateY(-3px) rotate(-4deg)}}
-@keyframes pwDeskWalk{0%{transform:translateX(-68px);opacity:0}8%,86%{opacity:1}100%{transform:translateX(363px);opacity:0}}
-@keyframes pwDeskStride{0%,100%{transform:scaleX(.7)}50%{transform:scaleX(1.24)}}
-@media(max-width:710px){
-  .pw-desk-illustration{display:block}
-  .pw-desk-scene{position:absolute;inset:0}
-  .pw-desk-scene:not(:first-child){opacity:0}
-  .pw-desk-illustration[data-motion=on] .pw-desk-scene{animation:pwDeskScene 24s linear infinite backwards}
-  .pw-desk-illustration[data-motion=on] .pw-desk-scene--assembly{animation-delay:8s}
-  .pw-desk-illustration[data-motion=on] .pw-desk-scene--archive{animation-delay:16s}
-  @keyframes pwDeskScene{0%,29%{opacity:1}33.333%{opacity:0}95.8%{opacity:0}100%{opacity:1}}
+
+
+<style id="pw-polish-v63">
+/* Safe polish only: original colours/theme unchanged */
+html{scroll-behavior:smooth}body{overflow-x:hidden;-webkit-tap-highlight-color:transparent}
+::selection{background:#ddd6fe;color:#1e1b4b}
+:focus-visible{outline:3px solid #7c6cf0!important;outline-offset:2px;border-radius:8px}
+.text-slate-400,.text-gray-400{color:#64748b!important}
+.text-slate-300,.text-gray-300{color:#94a3b8!important}
+input::placeholder,textarea::placeholder{color:#7c8798!important;opacity:1}
+button:disabled,[aria-disabled="true"]{opacity:.55!important;cursor:not-allowed}
+img{max-width:100%}img.pw-img-broken{visibility:hidden}
+.pw-topic-reader p,.pw-topic-reader li{line-height:1.75}
+.pw-topic-reader table{display:block;overflow-x:auto;max-width:100%}
+.pw-topic-reader pre{overflow-x:auto;max-width:100%}
+#pageContainer{padding-bottom:28px}
+@media(max-width:767px){
+ #pageContainer{padding-bottom:104px!important}
+ button,a[role="button"]{min-height:40px}
+ input,select,textarea{font-size:16px!important}
+ h1{overflow-wrap:anywhere}
 }
-@media(prefers-reduced-motion:reduce){
-  .pw-desk-illustration[data-motion] *, .pw-desk-illustration[data-motion] .pw-desk-scene{animation:none!important}
-}
-</style>
-<style id="pw-study-notes-clean">
-.pw-home .pw-desk-mast .pw-study-desk-caption{position:absolute;inset:0 0 auto;z-index:2;max-width:none;margin:0;padding:.62rem clamp(.75rem,2.3vw,1.3rem) 1.2rem;background:linear-gradient(rgba(12,10,20,.87),transparent);color:#fff;font-size:clamp(.96rem,1.55vw,1.2rem);font-weight:680;line-height:1.25;letter-spacing:-.012em;text-shadow:0 1px 3px #090810;text-wrap:wrap;pointer-events:none}
-.pw-study-banner-block{min-width:0}
-.pw-notes-library{display:grid;gap:clamp(.8rem,1.8vw,1.24rem);color:var(--pw-ink)}
-.pw-notes-heading{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:.62rem 1rem}
-.pw-notes-heading h1{font-size:clamp(1.65rem,4.1vw,2.58rem);letter-spacing:-.043em;line-height:1.1;font-weight:780;margin-top:.18rem}
-.pw-notes-heading .pw-button,.pw-notes-links .pw-button{font-size:.85rem}
-.pw-notes-toolbar{display:grid;gap:.65rem;padding:.72rem}
-.pw-notes-links,.pw-notes-sem-chips{display:flex;align-items:center;flex-wrap:wrap;gap:.45rem}
-.pw-notes-sem-chips .pw-button[aria-pressed=true]{background:var(--pw-accent-soft);border-color:var(--pw-accent);color:var(--pw-accent)}
-.pw-notes-sem-label{display:none;align-items:center;gap:.6rem;font-size:.875rem;font-weight:630}
-.pw-notes-sem-label select{color:var(--pw-ink);background:var(--pw-canvas);border:1px solid var(--pw-stroke);min-height:44px;padding:.48rem .65rem;border-radius:.58rem;min-width:0;flex:1}
-.pw-notes-sem-label select:focus-visible{outline:2px solid var(--pw-accent);outline-offset:2px}
-.pw-notes-results{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,21rem),1fr));gap:.72rem;align-items:start}
-.pw-notes-card{min-width:0;padding:clamp(.86rem,2vw,1.25rem)}
-.pw-notes-meta{display:flex;flex-wrap:wrap;align-items:baseline;gap:.15rem .65rem;color:var(--pw-secondary);font-size:.78rem;font-weight:660}
-.pw-notes-meta>span:first-child{color:var(--pw-accent)}
-.pw-notes-card h2{font-size:clamp(1.08rem,2.3vw,1.35rem);font-weight:750;line-height:1.28;letter-spacing:-.019em;overflow-wrap:anywhere;margin-top:.31rem}
-.pw-notes-track,.pw-notes-progress{font-size:.85rem;line-height:1.35;margin-top:.26rem;color:var(--pw-secondary)}
-.pw-notes-unit-list{margin:.63rem 0 .61rem;border-top:1px solid var(--pw-stroke);padding-top:.1rem}
-.pw-notes-unit-list summary{cursor:pointer;min-height:44px;align-content:center;font-size:.88rem;font-weight:650;color:var(--pw-accent)}
-.pw-notes-unit-list ol{display:grid;gap:.23rem;margin:0 0 .52rem}
-.pw-notes-unit-list li{display:grid;grid-template-columns:1.75rem minmax(0,1fr);gap:.35rem;padding:.33rem .35rem;align-items:start;color:var(--pw-ink);font-size:.88rem;line-height:1.45;overflow-wrap:anywhere}
-.pw-notes-unit-list li span{font-variant-numeric:tabular-nums;color:var(--pw-accent);font-weight:680}
-.pw-notes-card .open-paper-btn{min-width:min(8.5rem,100%)}
-.pw-notes-empty{grid-column:1/-1;padding:1rem;color:var(--pw-secondary)}
-@media(max-width:690px){.pw-notes-sem-chips{display:none}.pw-notes-sem-label{display:flex}.pw-notes-links .pw-button{flex:1 1 auto;padding-inline:.56rem}.pw-notes-card .open-paper-btn{width:100%}}
-</style>
-<style id="pw-navigation-tab-polish">
-/* Independent history buttons: no navigation row or added header padding. */
-#mainWorkspace{position:relative;--pw-reader-head-height:65px}
-.pw-history-nav{display:contents;color:var(--pw-ink)}
-.pw-history-nav[hidden],.pw-history-nav button[hidden]{display:none}
-.pw-history-nav button{position:absolute;top:calc(var(--pw-reader-head-height) + 5px);z-index:23;isolation:isolate;display:inline-grid;place-items:center;width:44px;height:44px;padding:0;border-radius:50%;color:var(--pw-ink);transition:opacity .17s ease,transform .17s ease}
-.pw-history-nav button::before{content:"";position:absolute;inset:3px;border:1px solid var(--pw-stroke);border-radius:50%;background:var(--pw-panel);box-shadow:0 2px 9px #100d2929;z-index:-1}
-#pwScreenBack{left:clamp(3px,1vw,12px)}
-#pwScreenForward{right:clamp(3px,1vw,12px)}
-.pw-history-nav svg{width:1.06rem;height:1.06rem}
-.pw-history-nav button:hover{color:var(--pw-accent)}
-.pw-history-nav button:hover::before{background:var(--pw-accent-soft)}
-.pw-history-nav button:focus-visible,.pw-more-link-list button:focus-visible{outline:2px solid var(--pw-accent);outline-offset:2px}
-.pw-focus-chrome-away .pw-history-nav button{opacity:0;transform:translateY(-8px);pointer-events:none}
-@media(prefers-reduced-motion:reduce){.pw-history-nav button{transition:none}}
-.pw-more-polish{gap:clamp(.78rem,1.7vw,1.2rem)}
-.pw-more-polish .pw-more-reference{padding:.9rem clamp(.85rem,2.5vw,1.3rem)}
-.pw-more-link-list{display:grid;margin-top:.48rem}
-.pw-more-link-list button{display:grid;grid-template-columns:1.4rem minmax(0,1fr) 1rem;align-items:center;gap:.62rem;width:100%;padding:.63rem .35rem;text-align:left;min-height:49px;color:var(--pw-ink)}
-.pw-more-link-list button+button{border-top:1px solid var(--pw-stroke)}
-.pw-more-link-list button:hover{background:var(--pw-accent-soft)}
-.pw-more-link-list svg{width:1.05rem;height:1.05rem;color:var(--pw-accent)}
-.pw-more-link-list strong,.pw-more-link-list small{display:block}
-.pw-more-link-list strong{font-size:.93rem;font-weight:690}
-.pw-more-link-list small{font-size:.81rem;color:var(--pw-secondary);margin-top:.15rem;line-height:1.3}
-.pw-more-polish .pw-focus-face{display:grid;justify-items:center;gap:.48rem;margin:.68rem 0 .48rem}
-.pw-more-polish .pw-focus-clock{font-size:clamp(2.35rem,7vw,4rem);font-variant-numeric:tabular-nums;line-height:1.1}
-.pw-more-polish .pw-focus-progress{appearance:none;border:0;background:var(--pw-accent-soft);color:var(--pw-accent);height:.42rem;max-width:28rem;width:100%;overflow:hidden;border-radius:99px}
-.pw-more-polish .pw-focus-progress::-webkit-progress-bar{background:var(--pw-accent-soft)}
-.pw-more-polish .pw-focus-progress::-webkit-progress-value{background:var(--pw-accent);border-radius:99px}
-.pw-more-polish .pw-focus-progress::-moz-progress-bar{background:var(--pw-accent)}
-.pw-psir-polish{color:var(--pw-ink);max-width:76rem;margin-inline:auto}
-.pw-psir-head{display:flex;justify-content:space-between;align-items:end;gap:.65rem;flex-wrap:wrap}
-.pw-psir-head h1{font-size:clamp(1.65rem,4vw,2.48rem);letter-spacing:-.043em;line-height:1.12;font-weight:780;margin:.15rem 0}
-.pw-psir-modes{display:flex;gap:.24rem;background:var(--pw-panel);border:1px solid var(--pw-stroke);border-radius:.7rem;padding:.23rem}
-.pw-psir-modes .utab-btn{min-height:42px;border-color:transparent}
-.pw-psir-search{display:flex;align-items:center;gap:.35rem;padding:.36rem}
-.pw-psir-search input{width:100%;min-width:0;min-height:44px;flex:1;background:var(--pw-canvas);color:var(--pw-ink);border-color:var(--pw-stroke)}
-.pw-psir-search button{min-height:44px;padding-inline:.7rem}
-.pw-psir-papers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.5rem}
-.pw-psir-papers button{min-width:0;min-height:55px;padding:.53rem .64rem}
-.pw-psir-papers button[aria-pressed=false] div:first-child{color:var(--pw-accent)}
-.pw-psir-book-name{overflow-wrap:anywhere;font-weight:690;font-size:.82rem;line-height:1.22;margin-top:.21rem}
-.pw-psir-quick-papers{display:flex;flex-wrap:wrap;gap:.42rem}
-.pw-psir-quick-papers button{min-height:44px}
-.pw-psir-picker label{display:block;font-size:.86rem;font-weight:680;margin-bottom:.3rem}
-.pw-psir-picker select{min-height:44px;background:var(--pw-panel);color:var(--pw-ink);border-color:var(--pw-stroke)}
-.pw-psir-reading{min-width:0;border-color:var(--pw-stroke);background:var(--pw-panel)}
-.pw-psir-reading button{min-height:44px}
-.pw-psir-reading #upscReaderBody{padding-inline:clamp(.85rem,3vw,2rem)}
-@media(max-width:730px){.pw-psir-papers{grid-template-columns:repeat(2,minmax(0,1fr))}.pw-psir-modes{align-self:start}}
-@media(min-width:940px){.pw-more-link-list{grid-template-columns:repeat(3,minmax(0,1fr));gap:.58rem}.pw-more-link-list button{border:1px solid var(--pw-stroke)!important;border-radius:.55rem;padding:.63rem}}
-@media print{.pw-history-nav{display:none}}
-</style>
-<style id="pw-paper-reader-professional">
-.pw-reader-refined{color:var(--pw-ink)}
-.pw-reader-toolbar{display:flex;align-items:center;justify-content:space-between;gap:.45rem}
-.pw-reader-toolbar #backToSymBtn,.pw-reader-utilities summary{min-height:44px;font-size:.87rem;background:var(--pw-panel);color:var(--pw-ink);border-color:var(--pw-stroke)}
-.pw-reader-utilities{position:relative;z-index:12;flex-shrink:0}
-.pw-reader-utilities summary{display:inline-flex;align-items:center;gap:.42rem;cursor:pointer;list-style:none}
-.pw-reader-utilities summary::-webkit-details-marker{display:none}
-.pw-reader-utilities summary svg{width:1rem;height:1rem;color:var(--pw-accent)}
-.pw-reader-utility-panel{display:flex;flex-wrap:wrap;align-items:center;gap:.43rem;position:absolute;right:0;top:calc(100% + .33rem);padding:.46rem;min-width:min(17rem,86vw);width:max-content;max-width:86vw;box-shadow:0 6px 24px #160c4440}
-.pw-reader-utility-panel button{min-height:44px;min-width:38px}
-.pw-reader-paper-head,.pw-reader-refined .pw-paper-article{border-color:var(--pw-stroke);background:var(--pw-panel)}
-.pw-reader-paper-head h1{font-size:clamp(1.22rem,3.4vw,1.9rem);line-height:1.19;letter-spacing:-.028em;overflow-wrap:anywhere}
-.pw-reader-paper-head a{color:var(--pw-accent);overflow-wrap:anywhere}
-.pw-reader-meta{font-size:.8rem}
-.pw-reader-units{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,4rem),1fr));gap:.36rem;padding-top:.6rem;border-top:1px solid var(--pw-stroke);max-width:34rem}
-.pw-reader-units .unit-btn{min-height:44px;justify-content:center;min-width:0;padding:.33rem .18rem;white-space:nowrap;font-size:.83rem}
-.pw-reader-units .unit-btn[aria-pressed=true]{background:var(--pw-accent-soft);border-color:var(--pw-accent);color:var(--pw-accent);box-shadow:none}
-.pw-reader-unit-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.68rem 1rem;padding-bottom:.72rem;border-bottom:1px solid var(--pw-stroke)}
-.pw-reader-unit-head>div{min-width:0}
-.pw-reader-unit-head>div>div:first-child{color:var(--pw-accent);font-size:.78rem}
-.pw-reader-unit-head h2{font-size:clamp(1.18rem,2.5vw,1.62rem);line-height:1.24;font-weight:740;letter-spacing:-.024em;margin-top:.18rem;overflow-wrap:anywhere}
-.pw-reader-unit-head #markDoneBtn{min-height:44px;font-size:.84rem}
-.pw-reader-refined .unit-index-head h3{font-size:1.04rem;line-height:1.25}
-.pw-reader-refined .pw-topic-menu button{min-height:49px;padding:.55rem .58rem}
-.pw-reader-refined .pw-topic-number{font-variant-numeric:tabular-nums}
-.pw-reader-refined :is(button,summary,a):focus-visible{outline:2px solid var(--pw-accent);outline-offset:2px}
-#bottomPaperBackBtn{display:none!important}
-@media(max-width:390px){.pw-reader-toolbar #backToSymBtn,.pw-reader-utilities summary{padding-inline:.59rem}.pw-reader-units{grid-template-columns:repeat(auto-fit,minmax(min(100%,3.35rem),1fr))}}
-</style>
-<style id="pw-scroll-reading-style">
-/* Reserve the header clearance inside the document, not the viewport, so scroll position never jumps. */
-#mainWorkspace.pw-focus-reader>.pw-app-header{position:absolute;inset:0 0 auto;transform:translateY(0);transition:transform .2s ease}
-#mainWorkspace.pw-focus-reader>#pwReadingProgressTrack{position:absolute;inset:var(--pw-reader-head-height) 0 auto;z-index:24;transition:transform .2s ease,opacity .16s linear;pointer-events:none}
-#mainWorkspace.pw-focus-reader #pageContainer{padding-top:calc(1.5rem + var(--pw-reader-head-height) + 3px)}
-#mainWorkspace.pw-focus-reader #mainScroll{scroll-padding-top:calc(1rem + var(--pw-reader-head-height))}
-#mainWorkspace.pw-focus-reader #sidebarMobileNav{transition:transform .2s ease}
-#mainWorkspace.pw-focus-reader.pw-focus-chrome-away>.pw-app-header{transform:translateY(calc(-100% - 4px));pointer-events:none}
-#mainWorkspace.pw-focus-reader.pw-focus-chrome-away>#pwReadingProgressTrack{transform:translateY(calc(-1 * var(--pw-reader-head-height) - 4px));opacity:0}
-#mainWorkspace.pw-focus-reader.pw-focus-chrome-away #sidebarMobileNav{transform:translateY(calc(100% + 4px));pointer-events:none}
-#mainWorkspace.pw-focus-reader.pw-focus-chrome-away #mainScroll{scroll-padding-top:1rem}
-@media(prefers-reduced-motion:reduce){#mainWorkspace.pw-focus-reader>.pw-app-header,#mainWorkspace.pw-focus-reader>#pwReadingProgressTrack,#mainWorkspace.pw-focus-reader #sidebarMobileNav{transition:none}}
-@media print{#mainWorkspace.pw-focus-reader #pageContainer{padding-top:0}}
-</style>
-</head>
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+</style></head>
 <body class="bg-[#F6F7FB] text-[#1B2124] dark:bg-[#0F1014] dark:text-[#F1F2F6] transition-colors duration-200 overflow-hidden">
 
   <div id="appRoot" class="h-screen w-full flex overflow-hidden">
@@ -1182,13 +1046,13 @@ div:has(>.ts-tab),div:has(>.lib-tab){display:flex;gap:.25rem;flex-wrap:nowrap;wi
 <nav aria-label="Study workspace navigation" class="flex-1 overflow-y-auto pw-primary-rail space-y-1">
 <div class="pw-side-section" id="pwStudyNav">Study</div><div role="group" aria-labelledby="pwStudyNav"><button data-nav="study" class="rail-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-[13.5px] font-semibold transition-all">
           <i data-lucide="home" class="w-[18px] h-[18px]"></i>
-          <span>Study Hub</span>
+          <span>Home</span>
         </button><button data-nav="syllabus" class="rail-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-[13.5px] font-semibold transition-all">
           <i data-lucide="book-open" class="w-[18px] h-[18px]"></i>
-          <span>Notes &amp; syllabus</span>
+          <span>Notes</span>
         </button><button data-nav="tests" class="rail-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-[13.5px] font-semibold transition-all">
           <i data-lucide="clipboard-check" class="w-[18px] h-[18px]"></i>
-          <span>Practice &amp; PYQs</span>
+          <span>PYQs</span>
         </button><button type="button" data-nav="tools" class="rail-btn w-full flex items-center gap-3"><i data-lucide="layout-grid" class="w-[18px] h-[18px]" aria-hidden="true"></i><span>More</span></button></div><div class="pw-side-section" id="pwReferenceNav">Reference</div><div role="group" aria-labelledby="pwReferenceNav"><button data-nav="library" class="rail-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-[13.5px] font-semibold transition-all">
           <i data-lucide="library" class="w-[18px] h-[18px]"></i>
           <span>Thinkers & Theories</span>
@@ -1212,7 +1076,7 @@ div:has(>.ts-tab),div:has(>.lib-tab){display:flex;gap:.25rem;flex-wrap:nowrap;wi
           </div>
           <div class="flex items-center justify-between text-[11px] text-[#757B8A]">
             <span id="railUnitsText">0 / 116 units</span>
-            <button id="exportJsonBtn" class="font-semibold text-brand-500 hover:underline">Backup</button>
+            <button id="exportJsonBtn" class="font-semibold text-brand-500 hover:underline">Download backup</button>
           </div>
         </div>
       </div>
@@ -1245,7 +1109,7 @@ div:has(>.ts-tab),div:has(>.lib-tab){display:flex;gap:.25rem;flex-wrap:nowrap;wi
 
         <!-- Global Search Bar -->
         <div id="pwHeaderSearch" class="pw-header-search hidden sm:flex flex-1 relative" data-expanded="false">
-          <input id="globalSearch" type="text" aria-label="Search topics and papers" placeholder="Search topics and papers"
+          <input id="globalSearch" type="text" aria-label="Search topics and papers" placeholder="Search topics, paper codes, my notes"
             class="w-full pl-3.5 pr-20 py-2 text-[13.5px] rounded-xl bg-[#F6F7FB] dark:bg-[#1E212A] border border-[#E8EAF0] dark:border-[#2D313F] text-[#1B2124] dark:text-white placeholder:text-[#8E94A5] focus:outline-none focus:border-brand-500 transition-colors" />
           <button type="button" id="pwSearchFocus" aria-label="Focus search" class="inline-flex w-10 h-10 items-center justify-center rounded-lg text-[#757B8A] hover:text-[#1B2124] dark:hover:text-white absolute right-1 top-1/2 -translate-y-1/2"><i data-lucide="search" class="w-5 h-5" aria-hidden="true"></i></button>
           <div id="cmdDropdown" class="hidden absolute left-0 right-0 top-[calc(100%+6px)] z-50 rounded-2xl bg-white dark:bg-[#16181E] border border-[#E8EAF0] dark:border-[#2D313F] shadow-2xl max-h-[65vh] overflow-y-auto p-2 space-y-1"></div>
@@ -1265,13 +1129,8 @@ div:has(>.ts-tab),div:has(>.lib-tab){display:flex;gap:.25rem;flex-wrap:nowrap;wi
         </div>
       </header>
 
-      <nav id="pwScreenHistory" class="pw-history-nav no-print" hidden aria-label="Screen history">
-        <button type="button" id="pwScreenBack" aria-label="Back" title="Back" disabled hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m7-7-7 7 7 7"/></svg></button>
-        <button type="button" id="pwScreenForward" aria-label="Forward" title="Forward" disabled hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></button>
-      </nav>
-
       <!-- READING PROGRESS BAR -->
-      <div id="pwReadingProgressTrack" class="no-print h-[3px] w-full bg-transparent shrink-0 overflow-hidden">
+      <div class="no-print h-[3px] w-full bg-transparent shrink-0 overflow-hidden">
         <div id="readProgressBar" class="h-full bg-brand-500" style="width:0%"></div>
       </div>
 
@@ -2405,14 +2264,6 @@ div:has(>.ts-tab),div:has(>.lib-tab){display:flex;gap:.25rem;flex-wrap:nowrap;wi
     /* =========================================================================
        VIEW 1: PW-STYLE STUDY HUB (RESUME + UNIVERSITY + QUICK BATCHES + TOOLS)
        ========================================================================= */
-    let homeMotionChoice;
-    const pwDeskDocumentaries = [{"id":"india-democracy","title":"Indian Democracy Spreads its Wings","duration":340.601,"credit":"Indian Diplomacy","source":"https://commons.wikimedia.org/wiki/File:Indian_Democracy_Spreads_its_Wings.webm","formats":[{"type":"video/webm","url":"https://upload.wikimedia.org/wikipedia/commons/transcoded/8/81/Indian_Democracy_Spreads_its_Wings.webm/Indian_Democracy_Spreads_its_Wings.webm.480p.vp9.webm","height":480},{"type":"video/webm","url":"https://upload.wikimedia.org/wikipedia/commons/transcoded/8/81/Indian_Democracy_Spreads_its_Wings.webm/Indian_Democracy_Spreads_its_Wings.webm.360p.vp9.webm","height":360},{"type":"video/webm","url":"https://upload.wikimedia.org/wikipedia/commons/transcoded/8/81/Indian_Democracy_Spreads_its_Wings.webm/Indian_Democracy_Spreads_its_Wings.webm.240p.vp9.webm","height":240}],"license":"https://creativecommons.org/licenses/by/3.0/","y":42},{"id":"nation","title":"The Making of a Nation: Birth of Nationalism","duration":288.313,"credit":"Indian Diplomacy","source":"https://commons.wikimedia.org/wiki/File:The_Making_of_a_Nation_-_Part_II-_Birth_of_Nationalism.webm","formats":[{"type":"video/webm","url":"https://upload.wikimedia.org/wikipedia/commons/transcoded/5/5d/The_Making_of_a_Nation_-_Part_II-_Birth_of_Nationalism.webm/The_Making_of_a_Nation_-_Part_II-_Birth_of_Nationalism.webm.480p.vp9.webm","height":480},{"type":"video/webm","url":"https://upload.wikimedia.org/wikipedia/commons/transcoded/5/5d/The_Making_of_a_Nation_-_Part_II-_Birth_of_Nationalism.webm/The_Making_of_a_Nation_-_Part_II-_Birth_of_Nationalism.webm.360p.vp9.webm","height":360},{"type":"video/webm","url":"https://upload.wikimedia.org/wikipedia/commons/transcoded/5/5d/The_Making_of_a_Nation_-_Part_II-_Birth_of_Nationalism.webm/The_Making_of_a_Nation_-_Part_II-_Birth_of_Nationalism.webm.240p.vp9.webm","height":240}],"license":"https://creativecommons.org/licenses/by/3.0/","y":45},{"id":"legislature","title":"The United States Legislative Process: Overview","duration":309.995,"credit":"Library of Congress","source":"https://commons.wikimedia.org/wiki/File:The_United_States_Legislative_Process_Overview_%281%29_-_Library_of_Congress.webm","formats":[{"type":"video/webm","url":"https://upload.wikimedia.org/wikipedia/commons/transcoded/a/a3/The_United_States_Legislative_Process_Overview_%281%29_-_Library_of_Congress.webm/The_United_States_Legislative_Process_Overview_%281%29_-_Library_of_Congress.webm.480p.vp9.webm","height":480},{"type":"video/webm","url":"https://upload.wikimedia.org/wikipedia/commons/transcoded/a/a3/The_United_States_Legislative_Process_Overview_%281%29_-_Library_of_Congress.webm/The_United_States_Legislative_Process_Overview_%281%29_-_Library_of_Congress.webm.360p.vp9.webm","height":360},{"type":"video/webm","url":"https://upload.wikimedia.org/wikipedia/commons/transcoded/a/a3/The_United_States_Legislative_Process_Overview_%281%29_-_Library_of_Congress.webm/The_United_States_Legislative_Process_Overview_%281%29_-_Library_of_Congress.webm.240p.vp9.webm","height":240}],"y":45},{"id":"india-freedom","title":"India Wins Freedom","duration":173.374,"credit":"Indian Diplomacy","source":"https://commons.wikimedia.org/wiki/File:India_Wins_Freedom.webm","formats":[{"type":"video/webm","url":"https://upload.wikimedia.org/wikipedia/commons/transcoded/9/9e/India_Wins_Freedom.webm/India_Wins_Freedom.webm.480p.vp9.webm","height":480},{"type":"video/webm","url":"https://upload.wikimedia.org/wikipedia/commons/transcoded/9/9e/India_Wins_Freedom.webm/India_Wins_Freedom.webm.360p.vp9.webm","height":360},{"type":"video/webm","url":"https://upload.wikimedia.org/wikipedia/commons/transcoded/9/9e/India_Wins_Freedom.webm/India_Wins_Freedom.webm.240p.vp9.webm","height":240}],"license":"https://creativecommons.org/licenses/by/3.0/","y":46},{"id":"vote","title":"Voting Rights Act remarks (1965)","duration":1239.057,"credit":"Presidential library footage via the Miller Center","source":"https://commons.wikimedia.org/wiki/File:Remarks_on_the_Signing_of_the_Voting_Rights_Act_%28August_6%2C_1965%29_Lyndon_Baines_Johnson.ogv","formats":[{"type":"video/webm","url":"https://upload.wikimedia.org/wikipedia/commons/transcoded/9/9a/Remarks_on_the_Signing_of_the_Voting_Rights_Act_%28August_6%2C_1965%29_Lyndon_Baines_Johnson.ogv/Remarks_on_the_Signing_of_the_Voting_Rights_Act_%28August_6%2C_1965%29_Lyndon_Baines_Johnson.ogv.480p.vp9.webm","height":480},{"type":"video/webm","url":"https://upload.wikimedia.org/wikipedia/commons/transcoded/9/9a/Remarks_on_the_Signing_of_the_Voting_Rights_Act_%28August_6%2C_1965%29_Lyndon_Baines_Johnson.ogv/Remarks_on_the_Signing_of_the_Voting_Rights_Act_%28August_6%2C_1965%29_Lyndon_Baines_Johnson.ogv.360p.vp9.webm","height":360},{"type":"video/webm","url":"https://upload.wikimedia.org/wikipedia/commons/transcoded/9/9a/Remarks_on_the_Signing_of_the_Voting_Rights_Act_%28August_6%2C_1965%29_Lyndon_Baines_Johnson.ogv/Remarks_on_the_Signing_of_the_Voting_Rights_Act_%28August_6%2C_1965%29_Lyndon_Baines_Johnson.ogv.240p.vp9.webm","height":240}],"y":39},{"id":"commons","title":"What is the House of Commons?","duration":212.156,"credit":"UK Parliament","source":"https://commons.wikimedia.org/wiki/File:What_is_the_House_of_Commons-.webm","formats":[{"type":"video/webm","url":"https://upload.wikimedia.org/wikipedia/commons/transcoded/6/66/What_is_the_House_of_Commons-.webm/What_is_the_House_of_Commons-.webm.480p.vp9.webm","height":480},{"type":"video/webm","url":"https://upload.wikimedia.org/wikipedia/commons/transcoded/6/66/What_is_the_House_of_Commons-.webm/What_is_the_House_of_Commons-.webm.360p.vp9.webm","height":360}],"license":"https://creativecommons.org/licenses/by/3.0/","y":49},{"id":"marshall","title":"The Marshall Plan at Work in Greece (1950)","duration":819.166,"credit":"U.S. Department of State / U.S. National Archives","source":"https://commons.wikimedia.org/wiki/File:THE_MARSHALL_PLAN_AT_WORK_IN_GREECE%2C_1950.webm","formats":[{"type":"video/webm","url":"https://upload.wikimedia.org/wikipedia/commons/transcoded/d/d6/THE_MARSHALL_PLAN_AT_WORK_IN_GREECE%2C_1950.webm/THE_MARSHALL_PLAN_AT_WORK_IN_GREECE%2C_1950.webm.360p.vp9.webm","height":360},{"type":"video/webm","url":"https://upload.wikimedia.org/wikipedia/commons/transcoded/d/d6/THE_MARSHALL_PLAN_AT_WORK_IN_GREECE%2C_1950.webm/THE_MARSHALL_PLAN_AT_WORK_IN_GREECE%2C_1950.webm.240p.vp9.webm","height":240}],"y":45},{"id":"quit","title":"Quit India","duration":198.103,"credit":"Indian Diplomacy","source":"https://commons.wikimedia.org/wiki/File:Quit_India.webm","formats":[{"type":"video/webm","url":"https://upload.wikimedia.org/wikipedia/commons/transcoded/a/af/Quit_India.webm/Quit_India.webm.480p.vp9.webm","height":480},{"type":"video/webm","url":"https://upload.wikimedia.org/wikipedia/commons/transcoded/a/af/Quit_India.webm/Quit_India.webm.360p.vp9.webm","height":360},{"type":"video/webm","url":"https://upload.wikimedia.org/wikipedia/commons/transcoded/a/af/Quit_India.webm/Quit_India.webm.240p.vp9.webm","height":240}],"license":"https://creativecommons.org/licenses/by/3.0/","y":42},{"id":"reagan","title":"UN General Assembly address (1983)","duration":1416.708,"credit":"Ronald Reagan Presidential Library","source":"https://commons.wikimedia.org/wiki/File:President_Reagan%27s_Address_to_the_United_Nations%2C_September_26%2C_1983.webm","formats":[{"type":"video/webm","url":"https://upload.wikimedia.org/wikipedia/commons/transcoded/b/b0/President_Reagan%27s_Address_to_the_United_Nations%2C_September_26%2C_1983.webm/President_Reagan%27s_Address_to_the_United_Nations%2C_September_26%2C_1983.webm.480p.vp9.webm","height":480},{"type":"video/webm","url":"https://upload.wikimedia.org/wikipedia/commons/transcoded/b/b0/President_Reagan%27s_Address_to_the_United_Nations%2C_September_26%2C_1983.webm/President_Reagan%27s_Address_to_the_United_Nations%2C_September_26%2C_1983.webm.360p.vp9.webm","height":360},{"type":"video/webm","url":"https://upload.wikimedia.org/wikipedia/commons/transcoded/b/b0/President_Reagan%27s_Address_to_the_United_Nations%2C_September_26%2C_1983.webm/President_Reagan%27s_Address_to_the_United_Nations%2C_September_26%2C_1983.webm.240p.vp9.webm","height":240}],"license":"https://creativecommons.org/licenses/by/3.0/","y":40},{"id":"un","title":"UN special session on environment and development (1997)","duration":739.62,"credit":"Courtesy: William J. Clinton Presidential Library","source":"https://commons.wikimedia.org/wiki/File:President_Clinton_at_UN_Special_Session_Re-_Environment_%26_Development_%281997%29.webm","formats":[{"type":"video/webm","url":"https://upload.wikimedia.org/wikipedia/commons/transcoded/0/01/President_Clinton_at_UN_Special_Session_Re-_Environment_%26_Development_%281997%29.webm/President_Clinton_at_UN_Special_Session_Re-_Environment_%26_Development_%281997%29.webm.240p.vp9.webm","height":240}],"y":39},{"id":"obama","title":"UN General Assembly address (2014)","duration":2330.064,"credit":"White House","source":"https://commons.wikimedia.org/wiki/File:President_Obama_Addresses_the_United_Nations_General_Assembly.webm","formats":[{"type":"video/webm","url":"https://upload.wikimedia.org/wikipedia/commons/transcoded/2/24/President_Obama_Addresses_the_United_Nations_General_Assembly.webm/President_Obama_Addresses_the_United_Nations_General_Assembly.webm.480p.vp9.webm","height":480},{"type":"video/webm","url":"https://upload.wikimedia.org/wikipedia/commons/transcoded/2/24/President_Obama_Addresses_the_United_Nations_General_Assembly.webm/President_Obama_Addresses_the_United_Nations_General_Assembly.webm.360p.vp9.webm","height":360},{"type":"video/webm","url":"https://upload.wikimedia.org/wikipedia/commons/transcoded/2/24/President_Obama_Addresses_the_United_Nations_General_Assembly.webm/President_Obama_Addresses_the_United_Nations_General_Assembly.webm.240p.vp9.webm","height":240}],"y":39}];
-    function homeMotionEnabled(){
-      if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return false;
-      try{return (homeMotionChoice??localStorage.getItem('pw_home_motion'))!=='off';}
-      catch(_){return homeMotionChoice!=='off';}
-    }
-
     function renderStudyHub(el) {
       const u = UNIVERSITIES.find(x => x.id === state.selectedUnivId) || UNIVERSITIES[0];
       const activePs = getActivePapers();
@@ -2443,16 +2294,15 @@ div:has(>.ts-tab),div:has(>.lib-tab){display:flex;gap:.25rem;flex-wrap:nowrap;wi
       };
       el.innerHTML = `
         <div class="pw-workspace pw-home">
-          <div class="pw-study-banner-block">
-          <header class="pw-desk-mast" aria-labelledby="pw-desk-caption">
-            <h1 id="pw-desk-caption" class="pw-study-desk-caption">Study Desk: Political Science</h1>
-            <div class="pw-desk-title" aria-hidden="true"><p>Political World${Date.now() >= Date.parse('2026-12-20T00:00:00+05:30') && Date.now() < Date.parse('2026-12-27T00:00:00+05:30') ? '<svg class="pw-study-gift" viewBox="0 0 42 38" width="38" height="34" aria-hidden="true" focusable="false"><path d="M6 14v-6m-3 3h6m25 12v-8m-4 4h8" stroke="#f8d98c" stroke-width="1.5" stroke-linecap="round"/><path d="M17 13c-10-2-9-8-5-9 4-1 7 4 9 9m0 0c1-7 4-10 7-8 5 3 1 7-7 8" fill="none" stroke="#ffe2a0" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><rect x="10" y="17" width="22" height="17" rx="2.8" fill="#bf3751" stroke="#ff9a96" stroke-width="1.2"/><rect x="7.9" y="12.6" width="26.2" height="7" rx="2.5" fill="#f16a6e" stroke="#ffc0a6" stroke-width="1.2"/><path d="M18.4 13h5.2v21h-5.2z" fill="#ffd681"/><path d="M12 24v6.8" stroke="#ffd0bd" stroke-opacity=".58" stroke-linecap="round"/></svg>' : ''}</p><h1>Your study desk</h1><p class="pw-home-campus">${esc(u.name)}</p></div>
-            <figure class="pw-desk-illustration" data-motion="${homeMotionEnabled()?'on':'off'}" aria-label="Animated political science illustrations">
-              ${window.PWStudyDeskIllustration?.()||''}
-              <figcaption class="pw-history-sr">Illustrative scenes: Plato and Aristotle in debate, B. R. Ambedkar at a legislative meeting, and Albert Einstein in a study with an archival document about dictatorship. These are symbolic scenes, not depictions of real meetings.</figcaption>
-            </figure>
+          <header class="pw-desk-mast">
+            <div class="pw-desk-title"><p>Political World${Date.now() >= Date.parse('2026-12-20T00:00:00+05:30') && Date.now() < Date.parse('2026-12-27T00:00:00+05:30') ? '<svg class="pw-study-gift" viewBox="0 0 42 38" width="38" height="34" aria-hidden="true" focusable="false"><path d="M6 14v-6m-3 3h6m25 12v-8m-4 4h8" stroke="#f8d98c" stroke-width="1.5" stroke-linecap="round"/><path d="M17 13c-10-2-9-8-5-9 4-1 7 4 9 9m0 0c1-7 4-10 7-8 5 3 1 7-7 8" fill="none" stroke="#ffe2a0" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><rect x="10" y="17" width="22" height="17" rx="2.8" fill="#bf3751" stroke="#ff9a96" stroke-width="1.2"/><rect x="7.9" y="12.6" width="26.2" height="7" rx="2.5" fill="#f16a6e" stroke="#ffc0a6" stroke-width="1.2"/><path d="M18.4 13h5.2v21h-5.2z" fill="#ffd681"/><path d="M12 24v6.8" stroke="#ffd0bd" stroke-opacity=".58" stroke-linecap="round"/></svg>' : ''}</p><h1>Your study desk</h1><p class="pw-home-campus">${esc(u.name)}</p></div>
+            <button type="button" id="switchUnivInlineBtn" class="pw-button">Change university</button>
+            <svg class="pw-desk-etching" viewBox="0 0 240 120" fill="none" aria-hidden="true">
+              <path d="M11 108h218M45 108V59h150v49M33 59l87-35 87 35H33zM62 66v35m28-35v35m30-35v35m30-35v35m28-35v35M30 116h180" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M14 48c25-24 56-40 88-43m49 0c28 3 56 16 75 34M9 83c6-10 14-20 25-29m182-1c6 7 11 14 15 21" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-dasharray="3 5"/>
+              <circle cx="120" cy="44" r="6" stroke="currentColor" stroke-width="1.4"/>
+            </svg>
           </header>
-          </div>
           <div class="pw-desk-layout">
             <div class="pw-desk-primary">
             <section class="pw-panel pw-desk-semester" aria-labelledby="pw-sem-title">
@@ -2576,6 +2426,7 @@ div:has(>.ts-tab),div:has(>.lib-tab){display:flex;gap:.25rem;flex-wrap:nowrap;wi
       };
       el.querySelector('#openDashboardCatalog').onclick = () => openUniversityCatalog(state.selectedUnivId);
       el.querySelector('#resumeNowBtn')?.addEventListener('click', () => openPaper(lastP.code, resumeIndex));
+      el.querySelector('#switchUnivInlineBtn').onclick = openUnivModal;
       el.querySelectorAll('.gu-dashboard-syl').forEach(b => b.onclick = () => routeSemesterSyllabus(Number(b.dataset.syllabusSem)));
       el.querySelectorAll('[data-pyq-sem]').forEach(b => b.onclick = () => routeSemesterPyqs(Number(b.dataset.pyqSem)));
       el.querySelectorAll('.jump-sem-btn').forEach(b => b.onclick = () => {state.selectedSem=b.dataset.jumpsem;navigateWorkspace('syllabus');});
@@ -2632,7 +2483,7 @@ div:has(>.ts-tab),div:has(>.lib-tab){display:flex;gap:.25rem;flex-wrap:nowrap;wi
       const choice = (label, id, active, value) => '<button type="button" class="uni-choice" aria-pressed="' + active + '" data-' + id + '="' + esc(value) + '">' + esc(label) + '</button>';
       const directory = campuses.map(x => choice(x.short,x.id==='gu'?'gu-entry':'uni',x.id===catalogUniversity,x.id)).join('');
       el.innerHTML = '<main class="uni-catalog space-y-4">' +
-        '<section class="uni-panel"><div class="uni-banner"><div><p class="uni-kicker">Political World · Source library</p><h1 id="uniCatalogTitle" tabindex="-1">University syllabuses</h1><p>Browse official Political Science programmes by university and semester.</p></div><button type="button" id="leaveUniCatalog" class="uni-choice">Back to study notes</button></div>' +
+        '<section class="uni-panel"><div class="uni-banner"><div><p class="uni-kicker">Political World · Source library</p><h1 id="uniCatalogTitle" tabindex="-1">All universities</h1><p>Browse official Political Science programmes by university and semester.</p></div><button type="button" id="leaveUniCatalog" class="uni-choice">Back to study notes</button></div>' +
         '<nav class="uni-choices" aria-label="Select a university">' + choice('GU','gu-entry',false,'gu') + directory + '</nav></section>' +
         '<section class="uni-panel"><p class="uni-kicker">' + esc(course.edition) + '</p><h2>' + esc(course.name) + '</h2><p><strong>' + esc(course.program) + '</strong></p><p class="uni-caveat">' + esc(course.note) + '</p>' +
         (programs.length > 1 ? '<nav class="uni-choices" aria-label="Select a programme">' + programs.map((p,i) => choice(p.program,'program',i===catalogProgram,String(i))).join('') + '</nav>' : '') +
@@ -2791,6 +2642,7 @@ div:has(>.ts-tab),div:has(>.lib-tab){display:flex;gap:.25rem;flex-wrap:nowrap;wi
       const uniqSems = state.selectedUnivId === 'dibrugarh' ? [1,2,3,4,5,6,7,8] : Array.from(new Set(activeAllPapers.map(p => p.sem))).sort((a, b) => a - b);
       const sems = ['all', ...uniqSems];
       if (state.selectedSem !== 'all' && !uniqSems.includes(Number(state.selectedSem))) state.selectedSem = 'all';
+      const totalUnitsCount = activeAllPapers.reduce((acc, p) => acc + (p.units || []).length, 0);
       const papers = activeAllPapers.filter(p => {
         if (state.selectedSem !== 'all' && String(p.sem) !== String(state.selectedSem)) return false;
         if (q && !((p.displayCode || p.code) + ' ' + p.title + ' ' + p.units.map(u => u.title).join(' ')).toLowerCase().includes(q)) return false;
@@ -2798,48 +2650,71 @@ div:has(>.ts-tab),div:has(>.lib-tab){display:flex;gap:.25rem;flex-wrap:nowrap;wi
       });
 
       el.innerHTML = `
-        <div class="pw-list-page pw-notes-library">
-          <header class="pw-notes-heading">
-            <div><p class="pw-kicker">${esc(activeUniv.name)}</p><h1>Study notes</h1></div>
-            <button type="button" id="pwNotesUniversity" class="pw-button" aria-label="Switch university">Switch university</button>
-          </header>
-          <div class="pw-notes-toolbar pw-panel" aria-label="Find notes and syllabuses">
-            <div class="pw-notes-links">
-              ${isGuSelected() ? '<button id="guOfficialSyllabusBtn" type="button" class="pw-button">GU syllabus</button>' : ''}
-              <button id="openUniversityCatalog" type="button" class="pw-button">University syllabuses</button>
+        <div class="pw-list-page space-y-5">
+          <div class="flex flex-wrap items-start justify-between gap-3">
+            <div>
+              <h1 class="text-xl sm:text-2xl font-bold text-[#1B2124] dark:text-white">Notes</h1>
+              <p class="text-xs sm:text-sm text-[#757B8A] mt-0.5">${esc(activeUniv.name)} · ${activeAllPapers.length} papers (Sem ${uniqSems[0]}–${uniqSems[uniqSems.length - 1]}) · ${totalUnitsCount} study units</p>
             </div>
-            <label class="pw-notes-sem-label"><span>Semester</span>
-              <select id="pwNotesSemester" aria-label="Semester">
-                ${sems.map(sem=>'<option value="'+sem+'"'+(String(state.selectedSem)===String(sem)?' selected':'')+'>'+(sem==='all'?'All semesters':'Semester '+sem)+'</option>').join('')}
-              </select>
-            </label>
-            <div class="pw-notes-sem-chips" role="group" aria-label="Filter by semester">
-              ${sems.map(sem=>'<button type="button" data-sem="'+sem+'" class="sem-chip pw-button" aria-pressed="'+(String(state.selectedSem)===String(sem))+'">'+(sem==='all'?'All semesters':'Sem '+sem)+'</button>').join('')}
-            </div>
+            <button onclick="openUnivModal()" class="px-3 py-1.5 rounded-xl text-xs font-bold border border-brand-500/40 bg-brand-50/70 dark:bg-brand-500/15 text-brand-600 dark:text-brand-300 hover:bg-brand-500 hover:text-white transition">Switch University</button>
           </div>
-          ${state.selectedUnivId === 'dibrugarh' || state.selectedUnivId === 'dibrugarh_archive' ? '<div class="uni-links"><button id="dibCurrentSyllabus" class="uni-choice">Dibrugarh syllabus</button><button id="dibArchiveNotes" class="uni-choice">' + (state.selectedUnivId === 'dibrugarh' ? 'Older study outlines' : 'Back to revised 2026–27 notes') + '</button></div>' : ''}
-          <div class="pw-notes-results" aria-label="Study papers">
-            ${papers.map(p => {
-              const done=p.units.filter((_,i)=>getUnitProgress(p.code,i)!=='unread').length;
-              const unique='pw-notes-paper-'+esc(p.code.replace(/[^A-Za-z0-9_-]/g,'-'));
-              return `
-                <article class="pw-panel pw-notes-card" aria-labelledby="${unique}">
-                  <div class="pw-notes-meta"><span>Semester ${p.sem}</span><span>${esc(p.displayCode || p.code)}</span></div>
-                  <h2 id="${unique}">${esc(p.title)}</h2>
-                  <p class="pw-muted pw-notes-track">${esc(p.track)} · ${p.units.length} ${p.units.length===1?'unit':'units'}</p>
-                  ${done?'<p class="pw-notes-progress">'+done+' of '+p.units.length+' units started</p>':''}
-                  <details class="pw-notes-unit-list"><summary>Unit index</summary><ol>
-                    ${p.units.map((u,i)=>'<li><span>'+String(i+1).padStart(2,'0')+'</span><div>'+esc(u.title)+'</div></li>').join('')}
-                  </ol></details>
-                  <button type="button" data-op="${esc(p.code)}" class="open-paper-btn pw-button pw-button-primary" aria-label="Open notes: ${esc(p.title)}, ${esc(p.displayCode || p.code)}">Open notes</button>
-                </article>`;
-            }).join('') || '<p class="pw-panel pw-notes-empty" role="status">No matching papers found. Try another semester or search.</p>'}
-          </div>
-        </div>`;
 
-      el.querySelector('#pwNotesUniversity').onclick=openUnivModal;
-      const semesterSelect=el.querySelector('#pwNotesSemester');
-      semesterSelect.onchange=()=>{state.selectedSem=semesterSelect.value;renderSyllabus(el);el.querySelector('#pwNotesSemester')?.focus({preventScroll:true});};
+          ${isGuSelected() ? `
+            <div class="flex items-center gap-2">
+              <span class="py-2 px-3 text-sm font-semibold rounded-xl bg-brand-50 text-brand-600 dark:bg-brand-500/15 dark:text-[#BDB5FF]">Notes</span>
+              <button id="guOfficialSyllabusBtn" type="button" class="min-h-[44px] px-3 rounded-xl border border-brand-500/40 text-sm font-semibold text-brand-600 dark:text-[#BDB5FF] hover:bg-brand-50 dark:hover:bg-brand-500/15">Syllabus</button>
+            </div>` : ''}
+
+          <div class="flex justify-start"><button id="openUniversityCatalog" type="button" class="min-h-[44px] px-4 rounded-xl border border-[#E8EAF0] dark:border-[#303444] bg-white dark:bg-[#16181E] text-sm font-semibold text-brand-600 dark:text-[#BDB5FF]">All universities</button></div>
+          ${state.selectedUnivId === 'dibrugarh' || state.selectedUnivId === 'dibrugarh_archive' ? '<div class="uni-links"><button id="dibCurrentSyllabus" class="uni-choice">Dibrugarh syllabus</button><button id="dibArchiveNotes" class="uni-choice">' + (state.selectedUnivId === 'dibrugarh' ? 'Older study outlines' : 'Back to revised 2026–27 notes') + '</button></div>' : ''}
+          <!-- Semester Filter Chips -->
+          <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+            ${sems.map(s => {
+              const active = String(state.selectedSem) === String(s);
+              return `<button data-sem="${s}" class="sem-chip shrink-0 px-3.5 py-1.5 rounded-xl text-xs font-bold border transition-all ${
+                active
+                  ? 'bg-brand-500 text-white border-brand-500 shadow-sm'
+                  : 'bg-white dark:bg-[#16181E] text-[#545A68] dark:text-[#9CA3B5] border-[#E8EAF0] dark:border-[#242731] hover:border-brand-500'
+              }">${s === 'all' ? 'All Semesters' : 'Sem ' + s}</button>`;
+            }).join('')}
+          </div>
+
+          <!-- PW-Style Subject Batch Cards -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            ${papers.map(p => {
+              const done = p.units.filter((_, i) => getUnitProgress(p.code, i) !== 'unread').length;
+              const pct = Math.round((done / p.units.length) * 100);
+              return `
+                <div class="pw-card rounded-2xl bg-white dark:bg-[#16181E] border border-[#E8EAF0] dark:border-[#242731] p-5 flex flex-col justify-between gap-4">
+                  <div>
+                    <div class="flex items-center justify-between gap-2 mb-2">
+                      <span class="px-2.5 py-0.5 rounded-lg text-[11px] font-bold bg-brand-50 dark:bg-brand-500/15 text-brand-600 dark:text-[#A59BFF]">SEM ${p.sem} · ${esc(p.displayCode || p.code)}</span>
+                      <span class="text-[11px] font-semibold text-[#757B8A]">${esc(p.track)}</span>
+                    </div>
+                    <h3 class="font-bold text-base text-[#1B2124] dark:text-white leading-snug">${esc(p.title)}</h3>
+                    <div class="mt-2.5 space-y-1 text-xs text-[#545A68] dark:text-[#9CA3B5]">
+                      ${p.units.map((u, i) => `<div class="truncate">• <span class="font-semibold">U${i+1}:</span> ${esc(u.title)}</div>`).join('')}
+                    </div>
+                  </div>
+                  <div class="space-y-2.5 pt-3 border-t border-[#E8EAF0] dark:border-[#242731]">
+                    <div class="flex items-center justify-between text-[11.5px]">
+                      <span class="text-[#757B8A]">${done} / ${p.units.length} Units Completed</span>
+                      <span class="font-bold text-brand-500">${pct}%</span>
+                    </div>
+                    <div class="h-1.5 rounded-full bg-[#E8EAF0] dark:bg-[#242731] overflow-hidden">
+                      <div class="h-full bg-brand-500 rounded-full" style="width:${pct}%"></div>
+                    </div>
+                    <button data-op="${p.code}" class="open-paper-btn w-full py-2.5 rounded-xl text-xs font-bold bg-brand-500 hover:bg-brand-600 text-white transition-colors">
+                      Open notes →
+                    </button>
+                  </div>
+                </div>
+              `;
+            }).join('') || '<div class="col-span-full py-12 text-center text-sm text-[#757B8A]">No matching papers found.</div>'}
+          </div>
+        </div>
+      `;
+
       el.querySelector('#openUniversityCatalog').onclick = () => openUniversityCatalog(state.selectedUnivId);
       const db = el.querySelector('#dibCurrentSyllabus');
       if (db) db.onclick = () => openUniversityCatalog('dibrugarh', Number(state.selectedSem) || 1);
@@ -2852,7 +2727,7 @@ div:has(>.ts-tab),div:has(>.lib-tab){display:flex;gap:.25rem;flex-wrap:nowrap;wi
         saveState(); renderAll();
       };
       el.querySelector('#guOfficialSyllabusBtn')?.addEventListener('click', () => openGuSemesterSyllabus(Number(state.selectedSem) || 1));
-      el.querySelectorAll('.sem-chip').forEach(b => b.addEventListener('click', () => { state.selectedSem = b.dataset.sem; renderSyllabus(el); el.querySelector('.sem-chip[aria-pressed=true]')?.focus({preventScroll:true}); }));
+      el.querySelectorAll('.sem-chip').forEach(b => b.addEventListener('click', () => { state.selectedSem = b.dataset.sem; renderSyllabus(el); }));
       el.querySelectorAll('.open-paper-btn').forEach(b => b.addEventListener('click', () => openPaper(b.dataset.op, 0)));
     }
 
@@ -2865,9 +2740,6 @@ div:has(>.ts-tab),div:has(>.lib-tab){display:flex;gap:.25rem;flex-wrap:nowrap;wi
       const uKey = getUnitKey(paper.code, idx);
       const paperPyqHref=guPaperPyqHref(paper);
       const st = getUnitProgress(paper.code, idx);
-      const codeLabel=paper.displayCode||paper.code;
-      const paperMeta=String(paper.subtitle||paper.track||'').split(' · ').filter(x=>x!==paper.code&&x!==codeLabel&&!(paper.providedPage&&/^Provided syllabus/i.test(x))).join(' · ');
-      const unitTitle=String(u.title||'').replace(/^Unit\s+(?:\d+|[IVXLCDM]+)\s*[:.–—-]\s*/i,'');
       const isBmk = !!state.bookmarks[uKey];
       const guReading = true;
       const isElab = guReading || state.readerMode === 'elaborate';
@@ -2897,38 +2769,35 @@ div:has(>.ts-tab),div:has(>.lib-tab){display:flex;gap:.25rem;flex-wrap:nowrap;wi
       `).join('');
 
       el.innerHTML = `
-        <div class="pw-paper-page pw-reader-refined space-y-4">
-          <!-- Reader navigation and utilities -->
-          <div class="no-print pw-paper-index-only pw-reader-toolbar">
+        <div class="pw-paper-page space-y-5">
+          <!-- Reader Sticky Toolbar -->
+          <div class="no-print pw-paper-index-only flex flex-wrap items-center justify-between gap-2.5">
             <button id="backToSymBtn" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-white dark:bg-[#16181E] border border-[#E8EAF0] dark:border-[#242731] hover:border-brand-500">
-              <i data-lucide="arrow-left" class="w-4 h-4"></i> All papers
+              <i data-lucide="arrow-left" class="w-4 h-4"></i> All Papers
             </button>
-            <details class="pw-reader-utilities">
-              <summary class="pw-button"><i data-lucide="sliders-horizontal" aria-hidden="true"></i> Reading tools</summary>
-              <div class="pw-reader-utility-panel pw-panel">
+            <div class="flex flex-wrap items-center gap-2">
               ${!guReading ? `<div class="inline-flex p-0.5 rounded-xl bg-white dark:bg-[#16181E] border border-[#E8EAF0] dark:border-[#242731]">
                 <button id="rModeElab" class="px-3 py-1.5 rounded-lg text-xs font-bold ${isElab ? 'bg-brand-500 text-white' : 'text-[#757B8A]'}">Advanced Full Notes</button>
                 <button id="rModeQuick" class="px-3 py-1.5 rounded-lg text-xs font-bold ${!isElab ? 'bg-brand-500 text-white' : 'text-[#757B8A]'}">Quick Revision</button>
               </div>` : ''}
-              <div class="inline-flex p-0.5 rounded-xl bg-white dark:bg-[#16181E] border border-[#E8EAF0] dark:border-[#242731]" role="group" aria-label="Reading text size">
+              <div class="inline-flex p-0.5 rounded-xl bg-white dark:bg-[#16181E] border border-[#E8EAF0] dark:border-[#242731]" title="Reading Font Size">
                 ${[['sm','A-'],['md','A'],['lg','A+']].map(([k, lbl]) => `
-                  <button type="button" aria-label="${k==='sm'?'Smaller text':k==='lg'?'Larger text':'Default text size'}" aria-pressed="${state.fontSize===k}" data-fs="${k}" class="fs-btn px-2 py-1 rounded-lg text-[11px] font-bold ${state.fontSize===k ? 'bg-brand-50 dark:bg-brand-500/20 text-brand-600 dark:text-[#A59BFF]' : 'text-[#757B8A]'}">${lbl}</button>
+                  <button data-fs="${k}" class="fs-btn px-2 py-1 rounded-lg text-[11px] font-bold ${state.fontSize===k ? 'bg-brand-50 dark:bg-brand-500/20 text-brand-600 dark:text-[#A59BFF]' : 'text-[#757B8A]'}">${lbl}</button>
                 `).join('')}
               </div>
-              <button id="bmkUnitBtn" class="p-2 rounded-xl border transition-colors ${isBmk ? 'bg-amber-50 dark:bg-amber-500/15 border-amber-400 text-amber-600' : 'bg-white dark:bg-[#16181E] border-[#E8EAF0] dark:border-[#242731] text-[#757B8A] hover:border-amber-500'}" title="Bookmark Unit for Revision" aria-label="${isBmk?'Remove unit bookmark':'Bookmark unit'}"><i data-lucide="bookmark" class="w-4 h-4"></i></button>
-              <button id="copyNoteBtn" class="p-2 rounded-xl bg-white dark:bg-[#16181E] border border-[#E8EAF0] dark:border-[#242731] hover:border-brand-500" title="Copy unit overview and revision summary" aria-label="Copy unit summary"><i data-lucide="copy" class="w-4 h-4"></i></button>
-              <button id="printNoteBtn" class="p-2 rounded-xl bg-white dark:bg-[#16181E] border border-[#E8EAF0] dark:border-[#242731] hover:border-brand-500" title="Print / Save PDF" aria-label="Print or save unit"><i data-lucide="printer" class="w-4 h-4"></i></button>
-              </div>
-            </details>
+              <button id="bmkUnitBtn" class="p-2 rounded-xl border transition-colors ${isBmk ? 'bg-amber-50 dark:bg-amber-500/15 border-amber-400 text-amber-600' : 'bg-white dark:bg-[#16181E] border-[#E8EAF0] dark:border-[#242731] text-[#757B8A] hover:border-amber-500'}" title="Bookmark Unit for Revision"><i data-lucide="bookmark" class="w-4 h-4"></i></button>
+              <button id="copyNoteBtn" class="p-2 rounded-xl bg-white dark:bg-[#16181E] border border-[#E8EAF0] dark:border-[#242731] hover:border-brand-500" title="Copy unit overview and revision summary"><i data-lucide="copy" class="w-4 h-4"></i></button>
+              <button id="printNoteBtn" class="p-2 rounded-xl bg-white dark:bg-[#16181E] border border-[#E8EAF0] dark:border-[#242731] hover:border-brand-500" title="Print / Save PDF"><i data-lucide="printer" class="w-4 h-4"></i></button>
+            </div>
           </div>
 
           <!-- Paper Banner + Unit Tabs -->
-          <div class="pw-paper-index-only pw-reader-paper-head rounded-2xl bg-white dark:bg-[#16181E] border border-[#E8EAF0] dark:border-[#242731] p-4 sm:p-5 space-y-3">
+          <div class="pw-paper-index-only rounded-2xl bg-white dark:bg-[#16181E] border border-[#E8EAF0] dark:border-[#242731] p-4 sm:p-5 space-y-3">
             <div class="flex flex-wrap items-start justify-between gap-3">
               <div>
                 <div class="flex flex-wrap items-center gap-2">
-                  <span class="px-2.5 py-0.5 rounded-lg text-[11px] font-bold bg-brand-50 dark:bg-brand-500/15 text-brand-600 dark:text-[#A59BFF]">Semester ${paper.sem} · ${esc(codeLabel)}</span>
-                  ${paperMeta?'<span class="pw-muted pw-reader-meta">'+esc(paperMeta)+'</span>':''}
+                  <span class="px-2.5 py-0.5 rounded-lg text-[11px] font-bold bg-brand-50 dark:bg-brand-500/15 text-brand-600 dark:text-[#A59BFF]">SEM ${paper.sem} · ${esc(paper.displayCode || paper.code)}</span>
+                  <span class="text-xs font-medium text-[#757B8A]">${esc(paper.subtitle || paper.track)}</span>
                 </div>
                 <h1 class="text-xl sm:text-2xl font-bold text-[#1B2124] dark:text-white mt-2">${esc(paper.title)}</h1>
                 ${paper.providedPage ? `<a href="?view=syllabus&university=gu&semester=${paper.sem}" class="inline-flex mt-2 text-sm font-semibold underline underline-offset-2 text-brand-600">GU syllabus · p. ${paper.providedPage}</a>` : paper.officialSyllabus ? `<a href="${esc(paper.officialSyllabus)}" target="_blank" rel="noopener noreferrer" class="inline-flex mt-2 text-sm font-semibold underline underline-offset-2 text-brand-600 dark:text-[#A59BFF]">Official GU syllabus</a>` : ''}
@@ -2936,9 +2805,9 @@ div:has(>.ts-tab),div:has(>.lib-tab){display:flex;gap:.25rem;flex-wrap:nowrap;wi
               </div>
             </div>
             <!-- Unit Tabs -->
-            <div class="no-print pw-reader-units" role="group" aria-label="Select a unit">
+            <div class="no-print flex items-center gap-2 overflow-x-auto no-scrollbar">
               ${paper.units.map((un, i) => `
-                <button type="button" data-ui="${i}" aria-pressed="${i===idx}" class="unit-btn px-3.5 py-2 rounded-xl text-xs font-bold border transition-all flex items-center gap-1.5 ${
+                <button data-ui="${i}" class="unit-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold border transition-all flex items-center gap-1.5 ${
                   i === idx
                     ? 'bg-brand-500 text-white border-brand-500 shadow-sm'
                     : 'bg-[#F6F7FB] dark:bg-[#1E212A] text-[#545A68] dark:text-[#9CA3B5] border-transparent hover:border-brand-500'
@@ -2969,19 +2838,19 @@ div:has(>.ts-tab),div:has(>.lib-tab){display:flex;gap:.25rem;flex-wrap:nowrap;wi
 
           <!-- Active Unit Comprehensive Elaborate Notes -->
           <article class="pw-paper-article rounded-2xl bg-white dark:bg-[#16181E] border border-[#E8EAF0] dark:border-[#242731] p-4 sm:p-6 space-y-5 ${fsCls}">
-            <div class="pw-paper-index-only pw-reader-unit-head">
+            <div class="pw-paper-index-only flex flex-wrap items-start justify-between gap-3 pb-3 border-b border-[#E8EAF0] dark:border-[#242731]">
               <div>
                 <div class="text-xs font-bold uppercase tracking-wider text-brand-500">${paper.isPractical ? 'Practical guide' : 'Unit ' + (idx + 1)}</div>
-                <h2>${esc(unitTitle)}</h2>
+                <h2 class="text-lg sm:text-xl font-bold text-[#1B2124] dark:text-white mt-0.5">${esc(u.title)}</h2>
                 <div class="flex flex-wrap gap-1.5 mt-2">
                   ${(guReading ? [] : u.topics || []).map(tp => `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#F6F7FB] dark:bg-[#1E212A] text-[#545A68] dark:text-[#AEB4C4] border border-[#E8EAF0] dark:border-[#2D313F]">${esc(tp)}</span>`).join('')}
                 </div>
               </div>
-              <button type="button" id="markDoneBtn" aria-pressed="${st !== 'unread'}" class="no-print px-4 py-2 rounded-xl text-xs font-bold transition-colors ${
+              <button id="markDoneBtn" class="no-print px-4 py-2 rounded-xl text-xs font-bold transition-colors ${
                 st !== 'unread'
                   ? 'bg-emerald-500 text-white'
                   : 'bg-[#F6F7FB] dark:bg-[#1E212A] text-[#1B2124] dark:text-white border border-[#E8EAF0] dark:border-[#2D313F] hover:border-emerald-500'
-              }">${st !== 'unread' ? '✓ Complete' : 'Mark complete'}</button>
+              }">${st !== 'unread' ? '✓ Completed' : 'Mark Completed'}</button>
             </div>
 
             ${guReading ? `<section id="gu-unit-index" class="gu-unit-index" aria-label="Topics and reading view"><p role="status">Loading unit index…</p></section>` : ''}
@@ -3208,7 +3077,7 @@ div:has(>.ts-tab),div:has(>.lib-tab){display:flex;gap:.25rem;flex-wrap:nowrap;wi
               <summary class="cursor-pointer font-semibold">Paper practice questions</summary>
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <div class="text-xs font-bold uppercase tracking-wider text-brand-500">Practice questions and answer guides (${paper.pyqs.length})</div>
-                <button id="openPaperMockBtn" class="text-xs font-bold text-brand-500 hover:underline">Generate 60M Mock for ${esc(paper.displayCode || paper.code)} →</button>
+                <button id="openPaperMockBtn" class="text-xs font-bold text-brand-500 hover:underline">Generate 60-mark mock for ${esc(paper.displayCode || paper.code)} →</button>
               </div>
               <div class="space-y-2.5">
                 ${paper.pyqs.map(q => `
@@ -3574,20 +3443,8 @@ div:has(>.ts-tab),div:has(>.lib-tab){display:flex;gap:.25rem;flex-wrap:nowrap;wi
       if (upscBookPromises[bookId]) return upscBookPromises[bookId];
       const book = UPSC_PDF_BOOKS.find(b => b.id === bookId);
       if (!book) return [];
-      const localPSIR={"psir_1a":"./fallback-psir-psir_1a-7b9c8af492d2.json","psir_1b":"./fallback-psir-psir_1b-3e9edb17309b.json","psir_2a":"./fallback-psir-psir_2a-28198a1e8903.json","psir_2b":"./fallback-psir-psir_2b-9e51eb860e89.json","thinkers_1a":"./fallback-psir-thinkers_1a-fd0341eead2c.json","thinkers_1b":"./fallback-psir-thinkers_1b-72d769e69444.json","wpt_sheets":"./fallback-psir-wpt_sheets-e31b0dc56b3f.json","anantam_ias":"./fallback-psir-anantam_ias-886c9da9e40d.json"};
-      const remote=pwLoadChunk('data/psir/' + book.chunk)
-        .then(chunk => decompressGzipJson(chunk[bookId]));
-      const readLocal=()=>fetch(localPSIR[bookId]).then(response=>{
-        if(!response.ok)throw new Error('Reading data unavailable');
-        return response.json();
-      }).then(pages=>{
-        if(!Array.isArray(pages)||pages.length!==book.pageCount)throw new Error('Reading data is incomplete');
-        return pages;
-      });
-      let timer;
-      const serverLimit=new Promise((_,reject)=>{timer=setTimeout(()=>reject(new Error('Reading took too long')),8500);});
-      upscBookPromises[bookId] = Promise.race([remote,serverLimit]).finally(()=>clearTimeout(timer))
-        .catch(readLocal)
+      upscBookPromises[bookId] = pwLoadChunk('data/psir/' + book.chunk)
+        .then(chunk => decompressGzipJson(chunk[bookId]))
         .then(pages => { upscBookCache[bookId] = pages; return pages; })
         .catch(error=>{delete upscBookPromises[bookId];throw error;});
       return upscBookPromises[bookId];
@@ -4516,16 +4373,16 @@ div:has(>.ts-tab),div:has(>.lib-tab){display:flex;gap:.25rem;flex-wrap:nowrap;wi
         const topics = arr.filter(t => !q || (t.title + ' ' + t.scholars + ' ' + t.notes + ' ' + t.pyq).toLowerCase().includes(q));
 
         el.innerHTML = `
-          <div class="pw-psir-polish pw-psir-quick space-y-4">
-            <div class="pw-psir-head">
+          <div class="space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-3">
               <div><h1 class="text-xl sm:text-2xl font-bold text-[#1B2124] dark:text-white">UPSC PSIR Optional</h1><a class="pw-bridge-link" href="${PSIR_SYLLABUS_2026}" target="_blank" rel="noopener noreferrer">UPSC 2026 official syllabus</a></div>
-              <div class="pw-psir-modes" role="group" aria-label="PSIR view">
+              <div class="flex gap-1.5">
                 <button data-utab="library" class="utab-btn px-3.5 py-2 rounded-xl text-xs font-bold border bg-white dark:bg-[#16181E] text-[#545A68] dark:text-[#9CA3B5] border-[#E8EAF0] dark:border-[#242731]">Notes Library</button>
                 <button data-utab="syllabus" class="utab-btn px-3.5 py-2 rounded-xl text-xs font-bold border bg-brand-500 text-white border-brand-500">Quick Cards</button>
               </div>
             </div>
 
-            <div class="pw-psir-quick-papers" role="group" aria-label="PSIR papers">
+            <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-1">
               ${[['1A','Paper I-A'],['1B','Paper I-B'],['2A','Paper II-A'],['2B','Paper II-B']].map(([k,lbl]) => `
                 <button data-us="${k}" class="us-btn shrink-0 px-3.5 py-1.5 rounded-xl text-xs font-bold border ${state.upscSection === k ? 'bg-brand-500 text-white border-brand-500' : 'bg-white dark:bg-[#16181E] text-[#545A68] dark:text-[#9CA3B5] border-[#E8EAF0] dark:border-[#242731]'}">${lbl}</button>
               `).join('')}
@@ -4567,40 +4424,40 @@ div:has(>.ts-tab),div:has(>.lib-tab){display:flex;gap:.25rem;flex-wrap:nowrap;wi
         .filter(c => !tocFilter || c.title.toLowerCase().includes(tocFilter));
 
       el.innerHTML = `
-        <div class="pw-psir-polish space-y-4">
-          <div class="pw-psir-head">
-            <div><p class="pw-kicker">UPSC optional</p><h1>PSIR notes</h1></div>
-            <div class="pw-psir-modes" role="group" aria-label="PSIR view">
+        <div class="space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <h1 class="text-xl sm:text-2xl font-bold text-[#1B2124] dark:text-white">UPSC PSIR Notes</h1>
+            <div class="flex gap-1.5">
               <button data-utab="library" class="utab-btn px-3.5 py-2 rounded-xl text-xs font-bold border bg-brand-500 text-white border-brand-500">Notes Library</button>
               <button data-utab="syllabus" class="utab-btn px-3.5 py-2 rounded-xl text-xs font-bold border bg-white dark:bg-[#16181E] text-[#545A68] dark:text-[#9CA3B5] border-[#E8EAF0] dark:border-[#242731]">Quick Cards</button>
             </div>
           </div>
 
           <!-- Clean Search Bar -->
-          <div class="pw-psir-search pw-panel" role="search" aria-label="Search PSIR notes">
-            <input id="upscGlobalSearchInput" aria-label="Search PSIR notes" type="text" value="${esc(state.upscLibQuery || '')}" placeholder="Thinker, topic or PYQ" class="flex-1 px-4 py-2.5 rounded-xl text-sm bg-white dark:bg-[#16181E] border border-[#E8EAF0] dark:border-[#242731] text-[#1B2124] dark:text-white focus:outline-none focus:border-brand-500" />
+          <div class="flex gap-2">
+            <input id="upscGlobalSearchInput" type="text" value="${esc(state.upscLibQuery || '')}" placeholder="Search thinkers, topics, or PYQs across all PSIR notes..." class="flex-1 px-4 py-2.5 rounded-xl text-sm bg-white dark:bg-[#16181E] border border-[#E8EAF0] dark:border-[#242731] text-[#1B2124] dark:text-white focus:outline-none focus:border-brand-500" />
             <button id="upscGlobalSearchBtn" class="px-4 py-2.5 rounded-xl text-xs font-bold bg-brand-500 text-white hover:bg-brand-600 shrink-0">Search</button>
             ${state.upscLibQuery ? `<button id="upscClearSearchBtn" class="px-3 py-2.5 rounded-xl text-xs font-bold bg-white dark:bg-[#16181E] border border-[#E8EAF0] dark:border-[#242731] shrink-0">✕</button>` : ''}
           </div>
           <div id="upscSearchResultsBox" class="${state.upscLibQuery ? '' : 'hidden'}"></div>
 
           <!-- Clean Book Selector (Horizontal scroll on mobile, 4-col grid on desktop) -->
-          <div class="pw-psir-papers" role="group" aria-label="PSIR papers">
+          <div class="flex sm:grid sm:grid-cols-4 gap-2 overflow-x-auto no-scrollbar pb-1">
             ${UPSC_PDF_BOOKS.map(b => {
               const active = b.id === book.id;
               return `
-                <button data-ubid="${b.id}" aria-pressed="${active}" class="ubook-btn text-left p-3 rounded-xl border transition-all ${active
+                <button data-ubid="${b.id}" class="ubook-btn shrink-0 w-44 sm:w-auto text-left p-3 rounded-xl border transition-all ${active
                   ? 'bg-brand-500 text-white border-brand-500 shadow-sm'
                   : 'bg-white dark:bg-[#16181E] border-[#E8EAF0] dark:border-[#242731] hover:border-brand-500 text-[#1B2124] dark:text-white'}">
                   <div class="text-[10px] font-bold uppercase tracking-wider ${active ? 'text-white/85' : 'text-brand-500'}">${esc(b.badge)}</div>
-                  <div class="pw-psir-book-name">${esc(b.short.replace(/^Paper [12][AB] · /,''))}</div>
+                  <div class="text-xs font-bold mt-1 leading-snug line-clamp-1">${esc(b.short)}</div>
                 </button>
               `;
             }).join('')}
           </div>
 
           <!-- Mobile Chapter Picker -->
-          <div class="lg:hidden pw-psir-picker"><label for="upscMobileChapSelect">Chapter</label>
+          <div class="lg:hidden">
             <select id="upscMobileChapSelect" class="w-full px-3.5 py-2.5 rounded-xl text-xs font-bold bg-white dark:bg-[#16181E] border border-[#E8EAF0] dark:border-[#242731] text-[#1B2124] dark:text-white focus:outline-none focus:border-brand-500">
               ${book.chapters.map((c, ci) => `<option value="${ci}" ${ci === state.upscChapIdx ? 'selected' : ''}>${state.upscReadChaps[`${book.id}:${ci}`] ? '✓ ' : ''}${esc(c.title)}</option>`).join('')}
             </select>
@@ -4626,14 +4483,14 @@ div:has(>.ts-tab),div:has(>.lib-tab){display:flex;gap:.25rem;flex-wrap:nowrap;wi
             </aside>
 
             <!-- Clean Continuous Reading Card -->
-            <section class="pw-psir-reading lg:col-span-8 xl:col-span-9 rounded-2xl bg-white dark:bg-[#16181E] border border-[#E8EAF0] dark:border-[#242731] overflow-hidden">
+            <section class="lg:col-span-8 xl:col-span-9 rounded-2xl bg-white dark:bg-[#16181E] border border-[#E8EAF0] dark:border-[#242731] overflow-hidden">
               <div class="px-5 sm:px-8 py-4 border-b border-[#ECEEF4] dark:border-[#242731] flex flex-wrap items-center justify-between gap-3">
                 <div class="min-w-0">
                   <div class="text-[11px] font-bold uppercase tracking-wider text-brand-500">${esc(book.short)}</div>
                   <h2 class="text-base sm:text-lg font-bold text-[#141820] dark:text-white mt-0.5 leading-snug">${esc(chap.title)}</h2>
                 </div>
                 <div class="flex items-center gap-2 shrink-0">
-                  <button id="upscOpenEditorialBtn" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-brand-500 text-white hover:bg-brand-600 shadow-sm transition-colors">Full screen</button>
+                  <button id="upscOpenEditorialBtn" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-brand-500 text-white hover:bg-brand-600 shadow-sm transition-colors">Read Full Screen</button>
                   <button id="upscToggleRead" class="px-3 py-2 rounded-xl text-xs font-bold border transition-colors ${isRead ? 'bg-emerald-500 text-white border-emerald-500' : 'bg-[#F6F7FB] dark:bg-[#1E212A] text-[#545A68] dark:text-[#CFD3DF] border-[#E8EAF0] dark:border-[#2D313F]'}">${isRead ? '✓ Read' : 'Mark Read'}</button>
                 </div>
               </div>
@@ -4646,12 +4503,12 @@ div:has(>.ts-tab),div:has(>.lib-tab){display:flex;gap:.25rem;flex-wrap:nowrap;wi
                 }).join('')}</ul></details>`:''}
               </div>`:''}
               <div id="upscReaderBody" class="px-5 sm:px-10 py-6 sm:py-8">
-                <div class="py-12 text-center text-xs text-[#757B8A]" role="status">Opening chapter…</div>
+                <div class="py-12 text-center text-xs text-[#757B8A]">Loading chapter...</div>
               </div>
 
               <div class="px-5 sm:px-8 py-4 border-t border-[#ECEEF4] dark:border-[#242731] flex items-center justify-between">
-                <button id="upscPrevChapBot" ${state.upscChapIdx===0?'disabled':''} class="px-3.5 py-2 rounded-xl text-xs font-bold bg-[#F6F7FB] dark:bg-[#1E212A] border border-[#E8EAF0] dark:border-[#2D313F] ${state.upscChapIdx === 0 ? 'opacity-40 pointer-events-none' : 'hover:border-brand-500'}">← Previous</button>
-                <button id="upscNextChapBot" ${state.upscChapIdx>=book.chapters.length-1?'disabled':''} class="px-3.5 py-2 rounded-xl text-xs font-bold bg-brand-500 text-white ${state.upscChapIdx >= book.chapters.length - 1 ? 'opacity-40 pointer-events-none' : 'hover:bg-brand-600'}">Next Chapter →</button>
+                <button id="upscPrevChapBot" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-[#F6F7FB] dark:bg-[#1E212A] border border-[#E8EAF0] dark:border-[#2D313F] ${state.upscChapIdx === 0 ? 'opacity-40 pointer-events-none' : 'hover:border-brand-500'}">← Previous</button>
+                <button id="upscNextChapBot" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-brand-500 text-white ${state.upscChapIdx >= book.chapters.length - 1 ? 'opacity-40 pointer-events-none' : 'hover:bg-brand-600'}">Next Chapter →</button>
               </div>
             </section>
           </div>
@@ -4788,10 +4645,7 @@ div:has(>.ts-tab),div:has(>.lib-tab){display:flex;gap:.25rem;flex-wrap:nowrap;wi
       }).catch(err => {
         if(el.dataset.upscRenderToken!==renderToken)return;
         const rb = el.querySelector('#upscReaderBody');
-        if (rb) {
-          rb.innerHTML='<p class="pw-muted" role="status">This chapter couldn’t load. Check your connection and try again.</p><button type="button" class="pw-button mt-3" data-psir-retry>Retry chapter</button>';
-          rb.querySelector('[data-psir-retry]').onclick=()=>renderUpsc(el);
-        }
+        if (rb) rb.innerHTML = `<div class="text-xs text-rose-500">Unable to load notes: ${esc(err.message)}</div>`;
       });
     }
 
@@ -5544,11 +5398,11 @@ div:has(>.ts-tab),div:has(>.lib-tab){display:flex;gap:.25rem;flex-wrap:nowrap;wi
       const select=(id,label,options)=>'<label>'+esc(label)+'<select id="'+id+'">'+options.join('')+'</select></label>';
       const sourceLink=(url,label,primary=false)=>'<a class="pw-button'+(primary?' pw-pyq-original-link':'')+'" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(label)+'</a>';
       const cardStatus=(p,count)=>collection==='verified'?(p.sources.length?'Original PDF':'Original unavailable'):(count+(count===1?' question':' questions'));
-      const choicesHtml=[['verified','Original papers'],...(uploaded.length?[['uploaded','Uploaded sets']]:[]),...(practice.length?[['practice','Practice']]:[])].filter(([key])=>scope!=='dibrugarh'||key==='uploaded').map(([key,label])=>
+      const choicesHtml=[['verified','Original PDFs'],...(uploaded.length?[['uploaded','Uploaded sets']]:[]),...(practice.length?[['practice','Written questions']]:[])].filter(([key])=>scope!=='dibrugarh'||key==='uploaded').map(([key,label])=>
         '<button type="button" class="pw-button" data-pyq-collection="'+key+'" aria-pressed="'+(key===collection)+'">'+label+'</button>').join('');
       const scopeChoices=[['gu','Gauhati University'],['dibrugarh','Dibrugarh University'],['rtu','Rabindranath Thakur Vishwavidyalaya (RTU)'],...(!['gu','dibrugarh','rtu'].includes(scope)?[[scope,university]]:[])];
       const narrow=scheme!=='all'||paper!=='all'||year!=='all'||marks!=='all';
-      const guide=collection==='uploaded'?'From your uploads, not independently verified.':collection==='practice'?'Practice only, not past papers.':'';
+      const guide=collection==='uploaded'?'Community uploads — not independently verified.':collection==='practice'?'Written practice questions only — not past papers.':'';
       const listName=collection==='uploaded'?'Uploaded sets':collection==='practice'?'Practice by paper':'Original question papers';
       const body=model.map((p,pi)=>{
         const meta=[p.scheme,'Sem '+p.sem,p.code].filter(Boolean).join(' · ');
@@ -5701,11 +5555,11 @@ div:has(>.ts-tab),div:has(>.lib-tab){display:flex;gap:.25rem;flex-wrap:nowrap;wi
         <div class="pw-ref-page space-y-5">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
-              <h1 class="text-xl sm:text-2xl font-bold text-[#1B2124] dark:text-white">${state.testSub==='pyqs'?'Previous Year Questions':'Test Series'}</h1>
+              <h1 class="text-xl sm:text-2xl font-bold text-[#1B2124] dark:text-white">PYQs</h1>
               <p class="text-sm text-[#545A68] dark:text-[#b1b5c9]">${state.testSub==='pyqs'?'':'Practise exam questions or build a mock paper.'}</p>
             </div>
             <div class="inline-flex p-1 rounded-xl bg-white dark:bg-[#16181E] border border-[#E8EAF0] dark:border-[#242731] self-start">
-              ${[['quiz','MCQ Practice'],['pyqs','PYQ Bank'],['mock','60M Mock Paper']].map(([k,lbl]) => `
+              ${[['quiz','MCQ Practice'],['pyqs','PYQ Bank'],['mock','60-mark Mock Paper']].map(([k,lbl]) => `
                 <button data-ts="${k}" class="ts-tab px-3.5 py-1.5 rounded-lg text-xs font-bold ${state.testSub === k ? 'bg-brand-500 text-white' : 'text-[#545A68] dark:text-[#9CA3B5]'}">${lbl}</button>
               `).join('')}
             </div>
@@ -6136,14 +5990,14 @@ div:has(>.ts-tab),div:has(>.lib-tab){display:flex;gap:.25rem;flex-wrap:nowrap;wi
     }
     function renderTools(el) {
       el.innerHTML = `
-        <div class="pw-workspace pw-stack pw-more-polish">
-          <header class="pw-head"><div><p class="pw-kicker">Study workspace</p><h1 id="toolsHeading" tabindex="-1">More</h1><p class="pw-muted">References, focus, and app settings.</p></div></header>
+        <div class="pw-workspace pw-stack">
+          <header class="pw-head"><div><p class="pw-kicker">Study workspace</p><h1 id="toolsHeading" tabindex="-1">More</h1><p class="pw-muted">Find references, set a focus timer, or change your theme.</p></div></header>
               <section class="pw-panel pw-tools-card pw-more-reference" aria-labelledby="toolLinksTitle">
                 <h2 id="toolLinksTitle">Reference tools</h2>
-                <div class="pw-more-link-list">
-                  <button type="button" data-tool-link="library"><i data-lucide="library" aria-hidden="true"></i><span><strong>Thinkers &amp; theories</strong><small>Profiles, ideas and schools of thought</small></span><i data-lucide="chevron-right" aria-hidden="true"></i></button>
-                  <button type="button" data-tool-link="timeline"><i data-lucide="history" aria-hidden="true"></i><span><strong>Timeline notes</strong><small>Study political history by era</small></span><i data-lucide="chevron-right" aria-hidden="true"></i></button>
-                  <button type="button" data-tool-link="catalog"><i data-lucide="book-open" aria-hidden="true"></i><span><strong>Syllabus directory</strong><small>Find official university syllabuses</small></span><i data-lucide="chevron-right" aria-hidden="true"></i></button>
+                <div class="pw-row mt-2">
+                  <button type="button" data-tool-link="library" class="pw-button">Thinkers &amp; Theories</button>
+                  <button type="button" data-tool-link="timeline" class="pw-button">Timeline Notes</button>
+                  <button type="button" data-tool-link="catalog" class="pw-button">Syllabus directory</button>
                 </div>
               </section>
           <div class="pw-tools-layout">
@@ -6187,25 +6041,6 @@ div:has(>.ts-tab),div:has(>.lib-tab){display:flex;gap:.25rem;flex-wrap:nowrap;wi
                   <button type="button" data-theme-mode="light" class="pw-button"><i data-lucide="sun" aria-hidden="true"></i>Light</button>
                   <button type="button" data-theme-mode="dark" class="pw-button"><i data-lucide="moon" aria-hidden="true"></i>Dark</button>
                 </div>
-                <label class="pw-row mt-3"><input type="checkbox" id="pwHomeMotionPreference" ${homeMotionEnabled()?'checked':''} ${window.matchMedia('(prefers-reduced-motion: reduce)').matches?'disabled aria-describedby="pwMotionHint"':''}> <span>Play home banner animation</span></label>
-                <p class="pw-muted mt-1" id="pwMotionHint">The banner stays still if your device uses Reduce Motion.</p>
-                <details class="mt-3 text-sm">
-                  <summary class="cursor-pointer font-semibold">Political science documentary collection</summary>
-                  <div class="mt-3 flex flex-wrap items-center gap-2">
-                    <label for="pwDeskArchiveSelect" class="font-semibold">Choose a film</label>
-                    <select id="pwDeskArchiveSelect" class="pw-button min-w-0 max-w-full" aria-label="Choose a documentary">
-                      ${pwDeskDocumentaries.map((f,i)=>`<option value="${i}">${esc(f.title)}</option>`).join('')}
-                    </select>
-                    <button id="pwDeskArchivePlay" type="button" class="pw-button pw-button-primary">Play collection</button>
-                  </div>
-                  <video id="pwDeskArchiveVideo" class="mt-3 w-full rounded-xl bg-black" style="aspect-ratio:16/9;object-fit:contain" controls playsinline preload="none" hidden aria-label="Political science documentaries"></video>
-                  <p id="pwDeskArchiveStatus" class="pw-muted mt-2" role="status"></p>
-                  <p class="pw-muted mt-2">The documentary collection is separate from the animated banner. It streams one film at a time and repeats after the last film. The links below open the original sources.</p>
-                  <ul class="pw-muted mt-2 space-y-1">
-                    <li>Intro photograph: <a class="underline" href="https://commons.wikimedia.org/wiki/File:UnitedNationsconference.jpg" target="_blank" rel="noopener noreferrer">Truman Library, San Francisco conference, 1945</a>. Excerpt credits are listed below.</li>
-                    ${pwDeskDocumentaries.map(f=>`<li><a class="underline" href="${esc(f.source)}" target="_blank" rel="noopener noreferrer">${esc(f.title)}</a> · ${Math.round(f.duration/60)} min · ${esc(f.credit)}${f.license?` · <a class="underline" href="${esc(f.license)}" target="_blank" rel="noopener noreferrer">CC BY 3.0</a>`:''}</li>`).join('')}
-                  </ul>
-                </details>
               </section>
               <section class="pw-panel pw-tools-card" aria-labelledby="gettingStartedTitle">
                 <h2 id="gettingStartedTitle">Getting started</h2>
@@ -6220,27 +6055,6 @@ div:has(>.ts-tab),div:has(>.lib-tab){display:flex;gap:.25rem;flex-wrap:nowrap;wi
         </div>`;
       el.querySelector('#openInstallGuide').onclick = () => openWelcome('install');
       el.querySelector('#openAppTour').onclick = () => openWelcome('tour');
-      const archivePlay=el.querySelector('#pwDeskArchivePlay'), archiveSelect=el.querySelector('#pwDeskArchiveSelect');
-      const archiveFilm=el.querySelector('#pwDeskArchiveVideo'), archiveStatus=el.querySelector('#pwDeskArchiveStatus');
-      let archiveIndex=0;
-      const playArchive=(index)=>{
-        archiveIndex=index;
-        const film=pwDeskDocumentaries[archiveIndex];
-        const formats=film.formats.slice().sort((a,b)=>Math.abs(a.height-360)-Math.abs(b.height-360));
-        archiveSelect.value=String(index);
-        archiveFilm.hidden=false;archiveFilm.muted=true;archiveFilm.src=formats[0].url;
-        archiveStatus.textContent=film.title;
-        archiveFilm.play().catch(()=>{});
-      };
-      archivePlay.onclick=()=>playArchive(Number(archiveSelect.value));
-      archiveSelect.onchange=()=>{if(!archiveFilm.hidden)playArchive(Number(archiveSelect.value));};
-      archiveFilm.onended=()=>playArchive((archiveIndex+1)%pwDeskDocumentaries.length);
-      archiveFilm.onerror=()=>{archiveStatus.textContent='This film could not play here. Open its source below or choose another film.';};
-      archiveFilm.closest('details').addEventListener('toggle',()=>{if(!archiveFilm.closest('details').open)archiveFilm.pause();});
-      el.querySelector('#pwHomeMotionPreference').onchange = event => {
-        homeMotionChoice=event.target.checked?'on':'off';
-        try{localStorage.setItem('pw_home_motion',homeMotionChoice);}catch(_){}
-      };
       el.querySelector('#focusMainButton').onclick = focusAction;
       el.querySelector('#focusReset').onclick = () => { resetFocusPhase(focusSession.phase); saveFocusSession(); syncFocusSchedule(); };
       el.querySelectorAll('[data-focus-phase]').forEach(b => b.onclick = () => {
@@ -6328,7 +6142,7 @@ div:has(>.ts-tab),div:has(>.lib-tab){display:flex;gap:.25rem;flex-wrap:nowrap;wi
       setupSidebarDisplay();
 
 
-      document.querySelectorAll('.rail-btn, .mob-nav-btn').forEach(b => b.addEventListener('click', () => navigateWorkspace(b.dataset.nav,b.dataset.defaultPyqs === 'true')));
+      document.querySelectorAll('.rail-btn, .mob-nav-btn').forEach(b => b.addEventListener('click', () => navigateWorkspace(b.dataset.nav,b.dataset.nav === 'tests')));
       restoreFocusSession();
       window.addEventListener('storage', event => { if (event.key === FOCUS_SESSION_KEY) restoreFocusSession(); });
       document.addEventListener('visibilitychange', () => { if (!document.hidden) updateFocusSession(); });
@@ -6565,7 +6379,7 @@ div:has(>.ts-tab),div:has(>.lib-tab){display:flex;gap:.25rem;flex-wrap:nowrap;wi
     window.addEventListener('DOMContentLoaded', init);
   </script>
   <script>
-    if ('serviceWorker' in navigator && !location.hostname.endsWith('chatgpt.site') && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+    if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
       window.addEventListener('load', () => {
         navigator.serviceWorker.register('./sw.js').catch(() => {});
       });
@@ -7002,24 +6816,6 @@ div:has(>.ts-tab),div:has(>.lib-tab){display:flex;gap:.25rem;flex-wrap:nowrap;wi
 (function(){
 'use strict';
 var applying=false,applyingUntil=0,lastRoute='',pendingTopic=null,observerTimer=null;
-var navSession=String(Date.now())+':'+Math.random(),navMax=0;
-function navIndex(){var h=history.state;return h&&h.pwNavSession===navSession&&Number.isInteger(h.pwNavIndex)?h.pwNavIndex:-1;}
-function updateNavButtons(){
-  var i=navIndex(),nav=document.getElementById('pwScreenHistory');
-  var back=document.getElementById('pwScreenBack'),forward=document.getElementById('pwScreenForward');
-  var away=location.hash && location.hash!=='#/home' && location.hash!=='#/';
-  var canBack=!!away && i>0,canForward=!!away && i>=0 && i<navMax;
-  if(back){back.hidden=!canBack;back.disabled=!canBack;}
-  if(forward){forward.hidden=!canForward;forward.disabled=!canForward;}
-  if(nav)nav.hidden=!(canBack||canForward);
-}
-function writeRoute(route,replace){
-  var i=navIndex();
-  if(i<0){i=0;navMax=0;replace=true;}
-  if(!replace){i++;navMax=i;}
-  history[replace?'replaceState':'pushState']({pwRoute:route,pwNavSession:navSession,pwNavIndex:i},'',route);
-  updateNavButtons();
-}
 function topicIndexFromDom(){
   if(pendingTopic&&state.openPaperCode===pendingTopic.code&&state.activeUnitIdx===pendingTopic.unit)return pendingTopic.index;
   if(!document.querySelector('.pw-topic-reader'))return null;
@@ -7040,14 +6836,12 @@ function currentRoute(){
         if(t!==null&&t!==undefined&&!isNaN(t))return '#/topic/'+encodeURIComponent(state.openPaperCode)+'/'+state.activeUnitIdx+'/'+t;
         return '#/paper/'+encodeURIComponent(state.openPaperCode)+'/unit/'+state.activeUnitIdx;
       }
-      if(catalogOpen)return '#/catalog/'+encodeURIComponent(catalogUniversity)+'/'+catalogSemester;
-      if(isGuSelected()&&guSyllabusMode)return '#/gu-syllabus/'+(Number(state.selectedSem)||1);
       return '#/notes'+(state.selectedSem&&state.selectedSem!=='all'?'/sem/'+state.selectedSem:'');
     }
     if(state.activeNav==='tests')return state.testSub==='quiz'?'#/mcq':state.testSub==='mock'?'#/mock':'#/pyq';
     if(state.activeNav==='library')return '#/thinkers';
     if(state.activeNav==='timeline')return '#/timeline';
-    if(state.activeNav==='upsc')return '#/psir/'+(state.upscTab==='syllabus'?'cards/'+(state.upscSection||'1A'):'book/'+encodeURIComponent(state.upscBookId||'psir_1a')+'/'+(state.upscChapIdx||0));
+    if(state.activeNav==='upsc')return '#/psir';
     if(state.activeNav==='tools')return '#/tools';
   }catch(e){}
   return '#/home';
@@ -7058,10 +6852,10 @@ function syncRoute(replace){
      trap the user (Back appears to do nothing). */
   if(applying||Date.now()<applyingUntil)return;
   var r=currentRoute();
-  if(location.hash===r){lastRoute=r;updateNavButtons();return;}
+  if(location.hash===r){lastRoute=r;return;}
   if(r===lastRoute&&!replace)return;
   lastRoute=r;
-  try{writeRoute(r,replace);}catch(e){try{location.hash=r;}catch(_){}}
+  try{history[replace?'replaceState':'pushState']({pwRoute:r},'',r);}catch(e){try{location.hash=r;}catch(_){}}
 }
 function scheduleSync(){clearTimeout(observerTimer);observerTimer=setTimeout(function(){syncRoute(false);enhanceTabs();},220);}
 function waitFor(sel,cb,tries){
@@ -7083,13 +6877,7 @@ function applyRoute(route){
     else if(parts[0]==='mock'){state.testSub='mock';navigateWorkspace('tests',false);state.testSub='mock';renderAll();}
     else if(parts[0]==='thinkers')navigateWorkspace('library');
     else if(parts[0]==='timeline')navigateWorkspace('timeline');
-    else if(parts[0]==='catalog')openUniversityCatalog(parts[1]||state.selectedUnivId,Number(parts[2])||1);
-    else if(parts[0]==='gu-syllabus')openGuSemesterSyllabus(Number(parts[1])||1);
-    else if(parts[0]==='psir'){
-      if(parts[1]==='cards'){state.upscTab='syllabus';state.upscSection=parts[2]||'1A';}
-      else {state.upscTab='library';if(parts[2])state.upscBookId=parts[2];state.upscChapIdx=Number(parts[3])||0;}
-      navigateWorkspace('upsc');
-    }
+    else if(parts[0]==='psir')navigateWorkspace('upsc');
     else if(parts[0]==='tools')navigateWorkspace('tools');
     else navigateWorkspace('study');
   }catch(e){try{showToast('That link could not be opened. Showing Home.');navigateWorkspace('study');}catch(_){}}
@@ -7118,18 +6906,14 @@ document.addEventListener('click',function(e){
      every real click path pushes a history entry promptly. */
   [0,80,350].forEach(function(ms){setTimeout(function(){syncRoute(false);enhanceTabs();},ms);});
 },true);
-window.addEventListener('popstate',function(){updateNavButtons();applyRoute(location.hash);});
+window.addEventListener('popstate',function(){applyRoute(location.hash);});
 window.addEventListener('hashchange',function(){if(location.hash!==lastRoute)applyRoute(location.hash);});
 window.PWSmallImprove={currentRoute:currentRoute,applyRoute:applyRoute};
 document.addEventListener('DOMContentLoaded',function(){
   setTimeout(function(){
     var startHash=location.hash;
-    lastRoute=startHash&&startHash!=='#/'?startHash:currentRoute();
-    try{writeRoute(lastRoute,true);}catch(e){}
     if(startHash&&startHash!=='#/'&&startHash!=='#/home')applyRoute(startHash);
-    var back=document.getElementById('pwScreenBack'),forward=document.getElementById('pwScreenForward');
-    if(back)back.onclick=function(){if(navIndex()>0)history.back();};
-    if(forward)forward.onclick=function(){var i=navIndex();if(i>=0&&i<navMax)history.forward();};
+    else{lastRoute=currentRoute();try{history.replaceState({pwRoute:lastRoute},'',lastRoute);}catch(e){}}
     enhanceTabs();
     var root=document.getElementById('pageContainer');
     if(root&&window.MutationObserver)new MutationObserver(scheduleSync).observe(root,{childList:true,subtree:false});
@@ -7138,7 +6922,7 @@ document.addEventListener('DOMContentLoaded',function(){
        stale cached copy: ask the SW to check, reload once when a new
        SW takes control. */
     try{
-      if('serviceWorker' in navigator && !location.hostname.endsWith('chatgpt.site')){
+      if('serviceWorker' in navigator){
         var hadController=!!navigator.serviceWorker.controller;
         navigator.serviceWorker.getRegistration().then(function(reg){if(reg)reg.update().catch(function(){});}).catch(function(){});
         navigator.serviceWorker.addEventListener('controllerchange',function(){
@@ -7151,66 +6935,6 @@ document.addEventListener('DOMContentLoaded',function(){
   },350);
 });
 })();
-</script>
-<script id="pw-scroll-reading-script">
-document.addEventListener('DOMContentLoaded',()=>{
-  const workspace=document.getElementById('mainWorkspace'),scroll=document.getElementById('mainScroll');
-  const page=document.getElementById('pageContainer'),tabs=document.getElementById('sidebarMobileNav');
-  const header=workspace?.querySelector('.pw-app-header'),sidebarBackdrop=document.getElementById('sidebarBackdrop'),historyNav=document.getElementById('pwScreenHistory');
-  if(!workspace||!scroll||!page||!header||!tabs)return;
-  const readerSelector='.pw-topic-reader, #upscReaderBody>.ed-article, details.unit-note-item[open] .unit-note-reading';
-  let reader=null,hidden=false,last=0,direction=0,distance=0,frame=0;
-  const setChrome=away=>{
-    if(hidden===away)return;
-    hidden=away;
-    workspace.classList.toggle('pw-focus-chrome-away',away);
-    header.inert=away;
-    tabs.inert=away;
-    if(historyNav)historyNav.inert=away;
-  };
-  const measure=()=>workspace.style.setProperty('--pw-reader-head-height',header.offsetHeight+'px');
-  const reset=()=>{last=Math.max(0,scroll.scrollTop);direction=0;distance=0;};
-  const updateReader=()=>{
-    const next=page.querySelector(readerSelector);
-    if(next===reader)return;
-    reader=next;
-    workspace.classList.toggle('pw-focus-reader',!!reader);
-    if(reader)measure();
-    setChrome(false);
-    reset();
-  };
-  const locked=()=>{
-    const focus=document.activeElement;
-    return header.contains(focus)||tabs.contains(focus)||historyNav?.contains(focus)||focus?.matches('input, textarea, select, [contenteditable=true]')||
-      (sidebarBackdrop&&!sidebarBackdrop.hidden)||
-      Boolean(document.querySelector('#univModal:not(.hidden), #detailModal:not(.hidden), #addEntryModal:not(.hidden)'))||
-      window.getSelection()?.isCollapsed===false;
-  };
-  const scrollFrame=()=>{
-    frame=0;
-    if(!reader||!reader.isConnected){updateReader();return;}
-    const max=Math.max(0,scroll.scrollHeight-scroll.clientHeight);
-    const y=Math.max(0,Math.min(scroll.scrollTop,max)),delta=y-last;
-    last=y;
-    if(y<=18||max<100||locked()){setChrome(false);direction=0;distance=0;return;}
-    if(Math.abs(delta)<1)return;
-    const sign=Math.sign(delta);
-    if(sign!==direction){direction=sign;distance=0;}
-    distance+=Math.abs(delta);
-    if(!hidden&&sign>0&&distance>=38&&y>=64){setChrome(true);distance=0;}
-    else if(hidden&&sign<0&&distance>=24){setChrome(false);distance=0;}
-  };
-  scroll.addEventListener('scroll',()=>{if(reader&&!frame)frame=requestAnimationFrame(scrollFrame);},{passive:true});
-  page.addEventListener('toggle',event=>{if(event.target.matches?.('details.unit-note-item'))updateReader();},true);
-  new MutationObserver(updateReader).observe(page,{subtree:true,childList:true});
-  measure();
-  if(typeof ResizeObserver==='function')new ResizeObserver(measure).observe(header);
-  else window.addEventListener('resize',measure,{passive:true});
-  document.addEventListener('keydown',event=>{
-    if(hidden&&event.key==='Escape'){setChrome(false);reset();}
-  });
-  updateReader();
-});
 </script>
 <style id="pw-fix-v61">
 /* v61 fixes — original interface preserved */
@@ -7338,5 +7062,10 @@ document.addEventListener('DOMContentLoaded',function(){
 })();
 
 </script>
-</body>
+<script id="pw-polish-v63-js">(function(){
+ document.addEventListener('error',function(e){var t=e.target;if(t&&t.tagName==='IMG')t.classList.add('pw-img-broken')},true);
+ function label(){document.querySelectorAll('input[placeholder*="paper codes"]').forEach(function(i){i.setAttribute('aria-label','Search topics, paper codes and my notes')});
+  document.querySelectorAll('button').forEach(function(b){var t=(b.textContent||'').trim();if(t==='+'&&!b.getAttribute('aria-label'))b.setAttribute('aria-label','Add note')})}
+ new MutationObserver(label).observe(document.documentElement,{childList:true,subtree:true});label();
+})();</script></body>
 </html>
