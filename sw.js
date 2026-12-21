@@ -1,4 +1,4 @@
-const CACHE_NAME = 'political-world-original-papers-v48';
+const CACHE_NAME = 'political-world-original-papers-v51';
 const ASSETS = ['./', './political-world-header-logo.webp', './political-world-logo-motion.mp4', './political-world-logo-motion.webp', './index.html', './manifest.json', './pencil-round-16.png', './pencil-round-32.png', './pencil-round-48.png', './favicon.ico', './pencil-figure-192.png', './pencil-figure-512.png', './pencil-figure-apple.png', './pencil-figure-maskable.png'];
 
 self.addEventListener('install', (event) => {
