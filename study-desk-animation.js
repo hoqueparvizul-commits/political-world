@@ -28,6 +28,9 @@
   .pw-reel-top{justify-content:space-between}
   .pw-reel-dialog [hidden]{display:none!important}
   .pw-reel-modes{display:flex;flex-wrap:wrap;gap:.48rem;margin:.72rem 0}
+  .pw-reel-dialog[data-watching]>.pw-reel-top,.pw-reel-dialog[data-watching]>.pw-reel-modes{display:none}
+  .pw-reel-dialog[data-watching] [data-lesson-panel]>:not([data-episode-back]):not(.pw-episode-screen):not(.pw-episode-links){display:none}
+  .pw-reel-dialog [data-episode-back]{margin-bottom:.65rem;cursor:pointer}
   .pw-episode-screen iframe{display:block;width:100%;height:auto;aspect-ratio:16/9;min-height:200px;border:0;border-radius:10px;background:#050910}
   .pw-episode-screen:empty{display:none}
   .pw-browse-modes,.pw-catalog-pagination{display:flex;flex-wrap:wrap;gap:.45rem;margin:.7rem 0;align-items:center}
@@ -35,8 +38,12 @@
   .pw-catalog-controls label{display:grid;gap:.28rem;min-width:0;color:#d6e0eb;font-size:.87rem}
   .pw-catalog-controls input,.pw-catalog-controls select{width:100%;min-width:0;border:1px solid #4d6075;border-radius:9px;background:#162333;color:#fff;padding:.5rem .66rem;min-height:44px;font-size:16px}
   .pw-catalog-pagination button:disabled{opacity:.45}
-  .pw-home-video-row{display:flex;justify-content:flex-start;align-items:center;margin-top:.5rem}
-  .pw-home-video-row button{min-height:44px}
+  .pw-sem-video-row{display:inline-flex;align-items:center;gap:.42rem;position:absolute;inset-inline-end:0;top:0;min-height:44px;font-size:.84rem;white-space:nowrap}
+  .pw-sem-index-video{position:relative;margin-top:.67rem;border-top:1px solid var(--pw-stroke)}
+  .pw-sem-index-video .pw-desk-full-index{margin-top:0;border-top:0}
+  .pw-sem-index-video .pw-desk-full-index summary{padding-inline-end:10.5rem;display:list-item;min-height:44px}
+  .pw-reel-dialog[data-scope=semester] .pw-catalog-controls{grid-template-columns:1fr}
+  @media(max-width:345px){.pw-sem-video-row{position:static;float:right}.pw-sem-index-video .pw-desk-full-index{clear:both}.pw-sem-index-video .pw-desk-full-index summary{padding-inline-end:0}}
   @media(max-width:550px){.pw-catalog-controls{grid-template-columns:1fr}}
   .pw-episode-count{margin:.55rem 0;color:#c8d7e4;font-size:.9rem}
   .pw-episode-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:.48rem;margin:.72rem 0}
@@ -51,7 +58,7 @@
   let player;
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const mounted = new WeakSet();
-  function openPlayer(trigger,startInLibrary=false) {
+  function openPlayer(trigger,startInLibrary=false,lockedSemester=0) {
     if (player?.open) return;
     document.querySelectorAll('.pw-desk-reel-preview').forEach(v=>v.pause());
     const dialog = document.createElement('dialog');
@@ -63,7 +70,16 @@
       '<section data-reel-panel aria-label="Study Desk film"><video controls playsinline preload="metadata" poster="'+poster+'" aria-label="Political science animated film"></video>'+
       '<div class="pw-reel-chapters" role="group" aria-label="Chapters"></div><small>Original educational illustrations, not archival footage. The film is silent.</small>'+
       '<a href="'+reel+'">Open MP4 directly</a><p data-error hidden role="status">The video couldn’t load. Try opening the MP4 directly.</p></section>'+
-      '<section data-lesson-panel aria-label="Political Science Video Library" hidden><small>Animated explainers, documentaries and lectures. Choose a video to stream it.</small><div class="pw-browse-modes" role="group" aria-label="Browse videos"><button type="button" data-topic-browse aria-pressed="true">By topic</button><button type="button" data-sem-browse aria-pressed="false">By GU semester</button></div><div class="pw-catalog-controls"><label><span data-filter-label>Topic</span><select aria-label="Topic"></select></label><label>Search videos<input type="search" placeholder="e.g., federalism or sampling"></label></div><small data-sem-note hidden>Supplementary videos matched to themes in the GU syllabus. Not an official playlist or full paper-by-paper coverage.</small><p class="pw-episode-count" role="status"></p><div class="pw-episode-screen"></div><div class="pw-episode-links" hidden></div><div class="pw-episode-list"></div><div class="pw-catalog-pagination"><button type="button" data-prev>Previous</button><span data-page></span><button type="button" data-next>Next</button></div></section>';
+      '<section data-lesson-panel aria-label="Political Science Video Library" hidden><small>Animated explainers, documentaries and lectures. Choose a video to stream it.</small><div class="pw-browse-modes" role="group" aria-label="Browse videos"><button type="button" data-topic-browse aria-pressed="true">By topic</button><button type="button" data-sem-browse aria-pressed="false">By GU semester</button></div><div class="pw-catalog-controls"><label><span data-filter-label>Topic</span><select aria-label="Topic"></select></label><label>Search videos<input type="search" placeholder="e.g., federalism or sampling"></label></div><small data-sem-note hidden>Supplementary videos matched to themes in the GU syllabus. Not an official playlist or full paper-by-paper coverage.</small><p class="pw-episode-count" role="status"></p><button type="button" data-episode-back hidden>← Back to videos</button><div class="pw-episode-screen"></div><div class="pw-episode-links" hidden></div><div class="pw-episode-list"></div><div class="pw-catalog-pagination"><button type="button" data-prev>Previous</button><span data-page></span><button type="button" data-next>Next</button></div></section>';
+    if(lockedSemester){
+      dialog.dataset.scope='semester';
+      dialog.querySelector('#pw-reel-title').textContent='Semester '+lockedSemester+' videos';
+      dialog.querySelector('.pw-reel-modes').hidden=true;
+      dialog.querySelector('.pw-browse-modes').hidden=true;
+      dialog.querySelector('.pw-catalog-controls label').hidden=true;
+      dialog.querySelector('[data-sem-note]').hidden=false;
+      dialog.querySelector('input[type=search]').placeholder='Search this semester’s videos';
+    }
     let episodes=baseEpisodes, expanded=false, requested=false;
     const vid=dialog.querySelector('video');
     const chips=dialog.querySelector('.pw-reel-chapters');
@@ -75,10 +91,24 @@
     const screen=dialog.querySelector('.pw-episode-screen');
     const list=dialog.querySelector('.pw-episode-list');
     const links=dialog.querySelector('.pw-episode-links');
+    const episodeBack=dialog.querySelector('[data-episode-back]');
+    let returnScroll=0, returnButton=null;
     const previous=()=>{
+      dialog.removeAttribute('data-watching');
+      episodeBack.hidden=true;
       screen.replaceChildren();links.replaceChildren();links.hidden=true;
       for (const button of list.children)button.removeAttribute('aria-current');
     };
+    function returnToVideos(){
+      const focusTarget=returnButton;
+      previous();
+      dialog.scrollTop=returnScroll;
+      if(focusTarget?.isConnected)focusTarget.focus({preventScroll:true});
+    }
+    episodeBack.onclick=returnToVideos;
+    dialog.addEventListener('cancel',e=>{
+      if(dialog.hasAttribute('data-watching')){e.preventDefault();returnToVideos();}
+    });
     function showLessons(show){
       reelPanel.hidden=show;lessonPanel.hidden=!show;
       lessonMode.setAttribute('aria-pressed',String(show));
@@ -95,6 +125,10 @@
     function playLesson(i){
       const ep=episodes[i];
       previous();
+      returnScroll=dialog.scrollTop;
+      returnButton=list.querySelector('[data-video-index="'+i+'"]');
+      dialog.setAttribute('data-watching','');
+      episodeBack.hidden=false;
       const f=document.createElement('iframe');
       f.title=ep.publisher+': '+ep.title;
       f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';
@@ -112,7 +146,8 @@
       };
       links.append(open('Official episode page',ep.source),open('Open on YouTube','https://www.youtube.com/watch?v='+ep.id));
       links.hidden=false;
-      screen.scrollIntoView({block:'nearest',behavior:'instant'});
+      dialog.scrollTop=0;
+      episodeBack.focus({preventScroll:true});
     }
     const count=dialog.querySelector('.pw-episode-count');
     const filter=dialog.querySelector('.pw-catalog-controls select');
@@ -122,7 +157,7 @@
     const previousPage=dialog.querySelector('[data-prev]');
     const nextPage=dialog.querySelector('[data-next]');
     const pagination=dialog.querySelector('.pw-catalog-pagination');
-    let browse='topic',page=0;
+    let browse=lockedSemester?'sem':'topic',page=0;
     const perPage=12;
     function rebuildOptions(){
       const prior=filter.value;
@@ -143,7 +178,7 @@
       list.replaceChildren();
       const words=search.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
       const matches=episodes.map((ep,i)=>({ep,i})).filter(({ep})=>{
-        const ok=browse==='sem'?ep.semesters.includes(Number(filter.value)):(!filter.value||ep.group===filter.value);
+        const ok=browse==='sem'?ep.semesters.includes(lockedSemester||Number(filter.value)):(!filter.value||ep.group===filter.value);
         return ok&&words.every(w=>(ep.title+' '+ep.group+' '+ep.publisher).toLowerCase().includes(w));
       });
       const pages=Math.max(1,Math.ceil(matches.length/perPage));page=Math.max(0,Math.min(page,pages-1));
@@ -210,11 +245,23 @@
   }
   const observer=new IntersectionObserver(items=>items.forEach(({target})=>sync(target)));
   function mount(){
-    const home=document.querySelector('.pw-home .pw-study-banner-block');
-    if(home&&!home.querySelector('.pw-home-video-row')){
-      const row=document.createElement('div'),b=document.createElement('button');
-      row.className='pw-home-video-row';b.type='button';b.className='pw-button';b.textContent='▶ Video Library';
-      b.onclick=()=>openPlayer(b,true);row.append(b);home.append(row);
+    const index=document.querySelector('.pw-home .pw-desk-full-index');
+    const selected=document.querySelector('.pw-home [data-select-sem][aria-pressed=true]');
+    const semester=Number(selected?.dataset.selectSem);
+    const isGU=/Gauhati University/i.test(document.getElementById('railUnivName')?.textContent||'');
+    if(index&&isGU&&semester>=1&&semester<=8){
+      let wrap=index.closest('.pw-sem-index-video');
+      if(!wrap){
+        wrap=document.createElement('div');wrap.className='pw-sem-index-video';
+        const btn=document.createElement('button');btn.type='button';btn.className='pw-button pw-sem-video-row';
+        index.before(wrap);wrap.append(btn,index);
+      }
+      const btn=wrap.querySelector('.pw-sem-video-row');
+      const title='Semester '+semester+' videos';
+      if(btn.getAttribute('aria-label')!==title){
+        btn.textContent='▶ '+title;btn.setAttribute('aria-label',title);
+      }
+      btn.onclick=()=>openPlayer(btn,true,semester);
     }
     document.querySelectorAll('.pw-desk-illustration').forEach(f=>{
       if(!f.querySelector('.pw-desk-reel-preview')&&!f.querySelector('svg'))f.insertAdjacentHTML('afterbegin',window.PWStudyDeskIllustration());
@@ -242,11 +289,11 @@
       if(n.matches('.pw-desk-reel-preview'))observer.unobserve(n);
       n.querySelectorAll('.pw-desk-reel-preview').forEach(v=>observer.unobserve(v));
     }
-    if(changes.some(c=>Array.from(c.addedNodes).some(n=>n.nodeType===1)))mount();
+    if(changes.some(c=>(c.type==='attributes'&&c.target.matches('[data-select-sem]'))||Array.from(c.addedNodes).some(n=>n.nodeType===1)))mount();
   });
   function resync(){document.querySelectorAll('.pw-desk-reel-preview').forEach(sync);}
   document.addEventListener('visibilitychange',resync);
   motion.addEventListener('change',resync);
-  dom.observe(document.documentElement,{subtree:true,childList:true});
+  dom.observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:['aria-pressed']});
   mount();
 })();
