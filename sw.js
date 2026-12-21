@@ -1,48 +1,64 @@
-/* Political World service worker v64 — shell precache only.
-   Notes/PSIR/MCQ chunks under data/ are runtime-cached cache-first on first
-   fetch (offline reuse for visited papers); navigations network-first. */
-const CACHE_NAME = 'political-world-original-papers-v64';
-const ASSETS = ['./', './index.html', './study-desk-animation.js', './data/mcq/manifest.json', './manifest.json',
-  './political-world-header-logo.webp', './favicon.ico',
-  './pencil-round-16.png', './pencil-round-32.png', './pencil-round-48.png',
-  './pencil-figure-192.png', './pencil-figure-512.png',
-  './pencil-figure-apple.png', './pencil-figure-maskable.png'];
-self.addEventListener('install', (event) => {
-  event.waitUntil(caches.open(CACHE_NAME)
-    .then((cache) => Promise.allSettled(ASSETS.map((a) => cache.add(a))))
+/* Versioned app shell, responsive repeat opens, and offline notes. */
+const SHELL = 'political-world-shell-v65';
+const DATA = 'political-world-readings-v1';
+const OLD = 'political-world-original-papers-v64';
+const SHELL_FILES = ['./', './app-shell-v65.css', './app-core-v65.js',
+  './study-desk-animation.js?v=65', './lucide-0.460.0.min.js', './manifest.json',
+  './political-world-header-logo.webp'];
+const versioned = /\/(app-shell-v65\.css|app-core-v65\.js|lucide-0\.460\.0\.min\.js)$/;
+const reading = /\/data\/(notes|psir|mcq)\/|\/fallback-psir-/;
+const offline = () => new Response('This resource is not available offline.', {
+  status: 503, headers: {'Content-Type':'text/plain; charset=utf-8'}
+});
+self.addEventListener('install', event => {
+  event.waitUntil(caches.open(SHELL)
+    .then(cache => Promise.allSettled(SHELL_FILES.map(path => cache.add(new Request(path,{cache:'reload'})))))
     .then(() => self.skipWaiting()));
 });
-self.addEventListener('activate', (event) => {
-  event.waitUntil(caches.keys().then((keys) =>
-    Promise.all(keys.filter((k) => k.startsWith('political-world-') && k !== CACHE_NAME)
-      .map((k) => caches.delete(k)))).then(() => self.clients.claim()));
+self.addEventListener('activate', event => {
+  event.waitUntil(caches.keys().then(keys => Promise.all(keys
+    .filter(name => name.startsWith('political-world-shell-') && name!==SHELL)
+    .map(name => caches.delete(name)))).then(() => self.clients.claim()));
 });
-self.addEventListener('fetch', (event) => {
-  const request = event.request;
-  if (request.method !== 'GET' || new URL(request.url).origin !== self.location.origin) return;
-  const isChunk = /\/data\/(notes|psir|mcq)\//.test(new URL(request.url).pathname);
-  event.respondWith((async () => {
-    const cache = await caches.open(CACHE_NAME).catch(() => null);
-    if (isChunk && cache) {
-      const hit = await cache.match(request).catch(() => null);
-      if (hit) return hit;
-    }
-    try {
-      const response = await fetch(request.mode === 'navigate'
-        ? new Request(request, { cache: 'no-cache' }) : request);
-      if (cache && response.ok && response.type === 'basic') {
-        event.waitUntil(cache.put(request, response.clone()).catch(() => {}));
+self.addEventListener('fetch', event => {
+  const request=event.request, url=new URL(request.url);
+  if(request.method!=='GET'||url.origin!==self.location.origin)return;
+  if(request.mode==='navigate'){
+    const shell=caches.open(SHELL).catch(()=>null);
+    const canonical=new URL('./',self.registration.scope).href;
+    const eligible=url.pathname===new URL(canonical).pathname||url.pathname===new URL('index.html',canonical).pathname;
+    const refresh=fetch(new Request(request,{cache:'no-cache'})).then(async result=>{
+      const cache=await shell;
+      if(cache&&eligible&&result.ok) await cache.put(canonical,result.clone()).catch(()=>{});
+      return result;
+    }).catch(()=>null);
+    event.waitUntil(refresh.then(()=>{}));
+    event.respondWith((async()=>{
+      const cache=await shell;
+      const saved=eligible ? await cache?.match(canonical).catch(()=>null) : null;
+      if(!saved) return await refresh||offline();
+      const fast=await Promise.race([refresh,new Promise(resolve=>setTimeout(resolve,650,null))]);
+      return fast?.ok?fast:saved;
+    })());
+    return;
+  }
+  const isReading=reading.test(url.pathname);
+  const isVersioned=versioned.test(url.pathname)||(url.pathname.endsWith('/study-desk-animation.js')&&url.searchParams.get('v')==='65');
+  event.respondWith((async()=>{
+    const cache=await caches.open(isReading?DATA:SHELL).catch(()=>null);
+    const hit=await cache?.match(request).catch(()=>null);
+    if(hit&&(isReading||isVersioned))return hit;
+    try{
+      const result=await fetch(request);
+      if(cache&&result.ok&&result.type==='basic')event.waitUntil(cache.put(request,result.clone()).catch(()=>{}));
+      return result;
+    }catch(_){
+      if(hit)return hit;
+      if(isReading){
+        const old=await caches.match(request,{cacheName:OLD}).catch(()=>null);
+        if(old)return old;
       }
-      return response;
-    } catch (_) {
-      const cached = await cache?.match(request).catch(() => null);
-      if (cached) return cached;
-      if (request.mode === 'navigate') {
-        const shell = await cache?.match('./index.html').catch(() => null);
-        if (shell) return shell;
-      }
-      return new Response('This resource is not available offline.',
-        { status: 503, headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
+      return offline();
     }
   })());
 });

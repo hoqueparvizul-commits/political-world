@@ -13,6 +13,17 @@
     '@keyframes pwAssemblyNote{0%,18%,100%{transform:translate(0,0);opacity:.95}38%,70%{transform:translate(28px,-2px);opacity:.95}82%{transform:translate(28px,-2px);opacity:0}86%{transform:translate(0,0);opacity:0}}' +
     '@keyframes pwAssemblyWalk{0%{transform:translateX(-120px);opacity:0}20%,70%{opacity:.8}100%{transform:translateX(215px);opacity:0}}' +
     '@keyframes pwAssemblyGlow{0%,100%{opacity:.45}50%{opacity:.7}}' +
+    '.pw-single-assembly .pw-vote{opacity:.18}' +
+    '.pw-desk-illustration[data-motion=on] .pw-vote-a{animation:pwVote 12s 2s ease-in-out infinite}' +
+    '.pw-desk-illustration[data-motion=on] .pw-vote-b{animation:pwVote 12s 2.45s ease-in-out infinite}' +
+    '.pw-desk-illustration[data-motion=on] .pw-vote-c{animation:pwVote 12s 2.9s ease-in-out infinite}' +
+    '.pw-desk-illustration[data-motion=on] .pw-vote-d{animation:pwVote 12s 3.35s ease-in-out infinite}' +
+    '.pw-desk-illustration[data-motion=on] .pw-debate-ring{transform-box:fill-box;transform-origin:center;animation:pwDebatePulse 6s ease-out infinite}' +
+    '.pw-desk-illustration[data-motion=on] .pw-debate-delegate{transform-box:fill-box;transform-origin:center 85%;animation:pwDebateLean 12s ease-in-out infinite}' +
+    '.pw-desk-illustration[data-motion=on] .pw-debate-delegate:nth-of-type(2n){animation-delay:1.8s}' +
+    '@keyframes pwVote{0%,23%,93%,100%{opacity:.18}32%,79%{opacity:1}}' +
+    '@keyframes pwDebatePulse{0%,76%,100%{opacity:0;transform:scale(.86)}15%{opacity:.5}51%{opacity:0;transform:scale(1.5)}}' +
+    '@keyframes pwDebateLean{0%,36%,92%,100%{transform:none}48%,58%{transform:translateY(-3px) rotate(-2deg)}72%,80%{transform:translateY(-1px) rotate(2deg)}}' +
     '@media(prefers-reduced-motion:reduce){.pw-single-assembly *{animation:none!important}}' +
     '</style>';
   const delegate = (x,y,jacket,skin,hair,flip) =>
@@ -26,15 +37,16 @@
     '<path d="M438 151v-53a62 62 0 0 1 124 0v53z" fill="#90758a" fill-opacity=".28" stroke="#d9ad9a" stroke-opacity=".46" stroke-width="2"/><path d="M500 37v103m-59-37h118m-89-53v92m60-92v92" fill="none" stroke="#cba99c" opacity=".31"/>' + pillars+lights+
     '<path d="M0 166 401 143h198l401 23v58H0z" fill="#251c33"/><path d="M80 224 413 145m-86 79 115-79m231 79-115-79m372 79-343-79" stroke="#7d617f" stroke-opacity=".28"/>' +
     '<g transform="translate(183 146)" opacity=".77"><g class="pw-assembly-aide"><ellipse cx="0" cy="-29" rx="7" ry="9" fill="#bc8d78"/><path d="M-10 6v-16q0-11 10-11 11 0 11 11V6z" fill="#544465"/><path d="M0-8l12 5 11-7M-4 5l-3 12m13-12 7 11" stroke="#716581" stroke-width="4.5" fill="none" stroke-linecap="round"/><path d="m15-14 11 1 1 8-12-1z" fill="#d8bca1"/></g></g>' +
-    delegate(353,116,'#555477','#cd9b80','#483143',1)+delegate(442,109,'#505f72','#9a674d','#252333',1)+delegate(552,109,'#7f5364','#d7a383','#3c273a',-1)+delegate(647,116,'#4d6473','#ae7962','#352739',-1)+
+    '<g class="pw-debate-delegate">'+ delegate(353,116,'#555477','#cd9b80','#483143',1) +'</g>'+'<g class="pw-debate-delegate">'+ delegate(442,109,'#505f72','#9a674d','#252333',1) +'</g>'+'<g class="pw-debate-delegate">'+ delegate(552,109,'#7f5364','#d7a383','#3c273a',-1) +'</g>'+'<g class="pw-debate-delegate">'+ delegate(647,116,'#4d6473','#ae7962','#352739',-1) +'</g>'+
     '<path d="M279 152h442l-15 26q-108 17-206 17t-206-17z" fill="url(#pwa-skirt)" stroke="#664b60" stroke-width="2"/><ellipse cx="500" cy="150" rx="223" ry="24" fill="url(#pwa-table)" stroke="#c5987d" stroke-width="1.7"/>' +
     '<path class="pw-assembly-arm" d="m460 127 10 12 24-4" fill="none" stroke="#505f72" stroke-linecap="round" stroke-width="8"/><circle cx="494" cy="135" r="3.6" fill="#9a674d"/>' +
+    '<circle class="pw-debate-ring" cx="505" cy="142" r="12" fill="none" stroke="#efc78c" stroke-width="1" opacity="0"/><g fill="#a8efd3" stroke="#253a40" stroke-width="1"><circle class="pw-vote pw-vote-a" cx="345" cy="153" r="3.4"/><circle class="pw-vote pw-vote-b" cx="417" cy="157" r="3.4"/><circle class="pw-vote pw-vote-c" cx="581" cy="157" r="3.4"/><circle class="pw-vote pw-vote-d" cx="655" cy="153" r="3.4"/></g>' +
     '<g class="pw-assembly-note"><path d="m477 145 23-3 11 6-25 4z" fill="#f1d3a6"/><path d="m486 147 13-3" stroke="#9d735f" stroke-width="1"/></g><path d="m569 144 18-5 13 4-20 5zm-177-1 20-3 7 5-20 4z" fill="#dcc2a5" opacity=".87"/><path d="M500 156V145m0 0 7-4" stroke="#43313f" fill="none" stroke-width="2.5" stroke-linecap="round"/>' +
     '<path d="M0 200q37-38 84-18 30-16 68 5l45 37H0zm1000 0q-37-38-84-18-30-16-68 5l-45 37h197z" fill="#18152a"/><rect width="1000" height="224" fill="url(#pwa-vignette)" pointer-events="none"/></svg>';
   window.PWStudyDeskIllustration = function () {
     queueMicrotask(function () {
       const caption = document.querySelector('.pw-desk-illustration figcaption');
-      if (caption) caption.textContent = 'A single animated illustration of a political assembly: delegates confer around a table, a document moves across the table, and an aide passes behind them.';
+      if (caption) caption.textContent = 'A single animated illustration of a political assembly: delegates confer around a table, a document moves across the table, and an aide passes behind them, and voting lights turn on in sequence.';
     });
     return css + art;
   };
