@@ -1,9 +1,9 @@
 /* Versioned app shell, responsive repeat opens, and offline notes. */
-const SHELL = 'political-world-shell-v67';
+const SHELL = 'political-world-shell-v68';
 const DATA = 'political-world-readings-v1';
 const OLD = 'political-world-shell-v66';
 const SHELL_FILES = ['./', './app-shell-v65.css', './app-core-v65.js',
-  './study-desk-animation.js?v=67', './lucide-0.460.0.min.js', './manifest.json',
+  './study-desk-animation.js?v=68', './lucide-0.460.0.min.js', './manifest.json',
   './political-world-header-logo.webp'];
 const versioned = /\/(app-shell-v65\.css|app-core-v65\.js|lucide-0\.460\.0\.min\.js)$/;
 const reading = /\/data\/(notes|psir|mcq)\/|\/fallback-psir-/;

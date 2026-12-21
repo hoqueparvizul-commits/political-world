@@ -1,4 +1,4 @@
-/* Political World v66: realistic illustrated assembly scene.
+/* Political World v68: highly detailed realistic illustrated assembly scene.
    Motion is transform/opacity only (60fps), layered parallax, soft shadows,
    breathing/blinking delegates, natural vote arm-raises, walking aide. */
 (function () {
@@ -78,21 +78,48 @@
     /* table sheen sweep */
     '.pw-desk-illustration[data-motion=on] .pw-sheen{animation:pwSheen 12s ease-in-out infinite}' +
     '@keyframes pwSheen{0%,55%,100%{transform:translateX(-260px);opacity:0}68%{opacity:.16}82%{transform:translateX(260px);opacity:0}}' +
-    '@media(max-width:640px){.pw-dust.dust-opt{display:none}}' +
+    '.pw-mouth{transform-box:fill-box;transform-origin:center}.pw-desk-illustration[data-motion=on] .pw-mouth{animation:pwTalk 3.8s ease-in-out infinite}.pw-desk-illustration[data-motion=on] .pw-mouth.m2{animation-delay:-1.3s}.pw-desk-illustration[data-motion=on] .pw-mouth.m3{animation-delay:-2.2s}.pw-desk-illustration[data-motion=on] .pw-mouth.m4{animation-delay:-.7s}@keyframes pwTalk{0%,58%,100%{transform:scaleY(1)}66%{transform:scaleY(1.7)}74%{transform:scaleY(.7)}82%{transform:scaleY(1.4)}}.pw-brow{transform-box:fill-box;transform-origin:center}.pw-desk-illustration[data-motion=on] .pw-brow{animation:pwBrow 7s ease-in-out infinite}@keyframes pwBrow{0%,100%{transform:translateY(0)}30%{transform:translateY(-.7px)}55%{transform:translateY(.3px)}}.pw-hand{transform-box:fill-box;transform-origin:center 12%}.pw-desk-illustration[data-motion=on] .pw-vote-arm .pw-hand{animation:pwHandWave 12s ease-in-out infinite}@keyframes pwHandWave{0%,30%,84%,100%{transform:rotate(0)}42%{transform:rotate(-7deg)}54%{transform:rotate(5deg)}66%{transform:rotate(-5deg)}}.pw-mic-dot{opacity:.25}.pw-desk-illustration[data-motion=on] .pw-mic-dot{animation:pwMicBlink 4.4s ease-in-out infinite}.pw-desk-illustration[data-motion=on] .pw-mic-dot.md2{animation-delay:-2.2s}@keyframes pwMicBlink{0%,100%{opacity:.25}50%{opacity:1}}.pw-paper-edge{transform-box:fill-box;transform-origin:left center}.pw-desk-illustration[data-motion=on] .pw-paper-edge{animation:pwFlutter 5.6s ease-in-out infinite}@keyframes pwFlutter{0%,100%{transform:rotate(0)}50%{transform:rotate(-2.4deg) translateY(-.6px)}}.pw-glass-shine{opacity:.5}.pw-desk-illustration[data-motion=on] .pw-glass-shine{animation:pwGlass 9s ease-in-out infinite}@keyframes pwGlass{0%,100%{opacity:.28}50%{opacity:.75}}.pw-curtain{opacity:.5}.pw-desk-illustration[data-motion=on] .pw-curtain{animation:pwCurtain 14s ease-in-out infinite alternate}@keyframes pwCurtain{from{transform:translateX(0)}to{transform:translateX(2.5px)}}@media(max-width:640px){.pw-dust.dust-opt{display:none}}' +
     '@media(prefers-reduced-motion:reduce){.pw-single-assembly *{animation:none!important}}' +
     '</style>';
-  const delegate = (x,y,jacket,skin,hair,flip,cls,hcls,ecls,acls) =>
-    '<g class="pw-debate-delegate '+cls+'"><g transform="translate('+x+' '+y+') scale('+flip+' 1)">' +
-    '<ellipse cx="2" cy="33" rx="27" ry="5.5" fill="#120d1e" opacity=".42"/>' +
-    '<path d="M-23 30V15q2-16 23-16t22 16v15" fill="'+jacket+'" stroke="#241b30" stroke-width="1.5"/>' +
-    '<path d="M-23 30V15q2-16 23-16v31z" fill="#ffffff" opacity=".07"/>' +
-    '<path d="m-5-2 5 10 7-10" fill="#dacebc"/><path d="m0 7 2 3-1 10-2-10z" fill="#b69468"/>' +
-    '<g class="pw-vote-arm '+acls+'"><path d="M-17 6q-9 8-7 19" fill="none" stroke="'+jacket+'" stroke-linecap="round" stroke-width="8"/><circle cx="-24" cy="26" r="3.6" fill="'+skin+'"/></g>' +
-    '<g class="pw-head '+hcls+'"><ellipse cx="2" cy="-17" rx="10" ry="13" fill="'+skin+'"/><ellipse cx="-3" cy="-14" rx="4.5" ry="8" fill="#ffffff" opacity=".14"/>' +
-    '<path d="M-8-16q-3-13 7-15 13-2 13 12-6-2-8-6-6 5-12 9" fill="'+hair+'"/>' +
-    '<path class="pw-eye '+ecls+'" d="M5-17h2.4" stroke="#3a2530" stroke-width="1.6" stroke-linecap="round"/>' +
-    '<path d="M4.6-9.4q2.4 1.6 4.6.2" fill="none" stroke="#7a4a44" stroke-width="1.25" stroke-linecap="round"/></g>' +
-    '<path d="M15 13q10 7 20 4" fill="none" stroke="'+jacket+'" stroke-linecap="round" stroke-width="8"/><circle cx="35" cy="17" r="3.6" fill="'+skin+'"/></g></g>';
+  const delegate = (x,y,jacket,skin,hair,flip,cls,hcls,ecls,acls) => {
+    const mcls='m'+cls.slice(1), glasses=(cls==='d2'||cls==='d4');
+    return '<g class="pw-debate-delegate '+cls+'"><g transform="translate('+x+' '+y+') scale('+flip+' 1)">' +
+    '<ellipse cx="2" cy="34" rx="29" ry="5.5" fill="#120d1e" opacity=".45"/>' +
+    /* torso: shaded jacket, lapels, shirt, tie, buttons, pocket square, folds */
+    '<path d="M-24 31V15q2-17 24-17t23 17v16" fill="'+jacket+'" stroke="#241b30" stroke-width="1.5"/>' +
+    '<path d="M-24 31V15q2-17 24-17v33z" fill="#ffffff" opacity=".08"/>' +
+    '<path d="M8-2q13 2 15 17v16H8z" fill="#000000" opacity=".16"/>' +
+    '<path d="m-6-2 6 12 8-12-3 16H-2z" fill="#e8dcc8"/><path d="m0 9 2.2 3.4L1 22l-2.4-9.6z" fill="#8c5a6b"/><path d="m.2 8.6 2 0-1 3z" fill="#6e4354"/>' +
+    '<path d="M-6-2 0 10-9 18-13 2zM8-2 0 10 10 18l4-16z" fill="#000000" opacity=".22"/>' +
+    '<path d="M-6-2 0 10M8-2 0 10" stroke="#ffffff" stroke-opacity=".14" fill="none"/>' +
+    '<circle cx="-11" cy="24" r="1.5" fill="#d9c49a"/><circle cx="14" cy="13" r="1.3" fill="#d9c49a" opacity=".8"/>' +
+    '<path d="m13 7 6-2-1 5z" fill="#f3e7d3"/><path d="M-18 12q4 8 3 17M18 14q-3 7-2 15" stroke="#000" stroke-opacity=".18" fill="none"/>' +
+    /* vote arm: sleeve shading, cuff, hand with fingers */
+    '<g class="pw-vote-arm '+acls+'"><path d="M-17 6q-9 8-7 19" fill="none" stroke="'+jacket+'" stroke-linecap="round" stroke-width="8.5"/>' +
+    '<path d="M-19 9q-6 7-5 15" fill="none" stroke="#fff" stroke-opacity=".14" stroke-linecap="round" stroke-width="2.6"/>' +
+    '<path d="M-27 22l6 2-1 4-6-2z" fill="#e8dcc8"/>' +
+    '<g class="pw-hand"><ellipse cx="-24" cy="28" rx="3.4" ry="4.4" fill="'+skin+'"/>' +
+    '<path d="M-27 30v3.4M-24.6 31v3.8M-22.2 30.6v3.2" stroke="'+skin+'" stroke-width="1.7" stroke-linecap="round"/>' +
+    '<path d="M-20.8 27q2.6.6 2.2 3" fill="none" stroke="'+skin+'" stroke-width="1.6" stroke-linecap="round"/></g></g>' +
+    /* head: neck shadow, ears, face shading, nose, brows, eyes, mouth, hair strands */
+    '<path d="M-3-6h9v6q-4.5 3-9 0z" fill="'+skin+'"/><path d="M-3-6h9v3q-4.5 2-9 0z" fill="#000" opacity=".18"/>' +
+    '<g class="pw-head '+hcls+'"><ellipse cx="-7.6" cy="-16" rx="2.4" ry="3.6" fill="'+skin+'"/><ellipse cx="11.6" cy="-16" rx="2.4" ry="3.6" fill="'+skin+'"/>' +
+    '<ellipse cx="2" cy="-17" rx="10.2" ry="13.2" fill="'+skin+'"/><ellipse cx="-3" cy="-14" rx="4.6" ry="8.4" fill="#ffffff" opacity=".15"/>' +
+    '<path d="M8-27q4.4 5 3.6 13-.6 7-4.6 10 3-8 1-23" fill="#000" opacity=".10"/>' +
+    '<path d="M-8-16q-3-14 7-16 14-2 14 13-6-2-9-7-6 5-12 10" fill="'+hair+'"/>' +
+    '<path d="M-6-26q6-5 13-2M-7-22q5-6 12-5" stroke="#fff" stroke-opacity=".13" fill="none" stroke-width="1.3"/>' +
+    '<path class="pw-brow" d="M3.6-20.6q3-1.4 5.6-.2" fill="none" stroke="#3a2530" stroke-width="1.5" stroke-linecap="round"/>' +
+    '<path class="pw-eye '+ecls+'" d="M5-17.2h2.6" stroke="#2c1c26" stroke-width="1.8" stroke-linecap="round"/>' +
+    '<circle cx="6.3" cy="-17.2" r=".75" fill="#fff" opacity=".85"/>' +
+    (glasses?'<g fill="none" stroke="#2b2438" stroke-width="1.15"><circle cx="6.3" cy="-17.2" r="4.1"/><path d="M2.2-17.6-6-19"/></g>':'') +
+    '<path d="M8.6-15.4q1.8 2.6.2 4.4" fill="none" stroke="#00000033" stroke-width="1.2" stroke-linecap="round"/>' +
+    '<path class="pw-mouth '+mcls+'" d="M4.4-8.8q2.6 1.8 5 .2" fill="none" stroke="#7a4a44" stroke-width="1.35" stroke-linecap="round"/>' +
+    '<ellipse cx="9.4" cy="-11.6" rx="2.2" ry="1.5" fill="#c97b6a" opacity=".28"/></g>' +
+    /* resting arm + hand fingers on table */
+    '<path d="M15 13q10 7 20 4" fill="none" stroke="'+jacket+'" stroke-linecap="round" stroke-width="8.5"/>' +
+    '<path d="M17 11q9 6 17 4" fill="none" stroke="#fff" stroke-opacity=".13" stroke-linecap="round" stroke-width="2.4"/>' +
+    '<ellipse cx="36" cy="17.4" rx="3.8" ry="3" fill="'+skin+'"/><path d="M38.6 15.8l3 .8M38.8 18l3 .2" stroke="'+skin+'" stroke-width="1.5" stroke-linecap="round"/></g></g>';
+  };
   const pillars = [70,175,280,385,615,720,825,930].map(x => '<g transform="translate('+x+' 0)"><path d="M-4 43h8v109h-8z" fill="#a48aa5" opacity=".27"/><path d="M-10 42h20m-15 104h10" stroke="#d9b9b1" stroke-opacity=".4" stroke-width="2"/></g>').join('');
   const lights = [145,250,355,645,750,855].map(x => '<g><path d="M'+x+' 43v21" stroke="#aaa0be" opacity=".45"/><circle cx="'+x+'" cy="66" r="6" fill="#f7c88b" opacity=".16"/><circle cx="'+x+'" cy="66" r="2.4" fill="#f7c88b" opacity=".75"/></g>').join('');
   const dust = [[430,120,0],[470,96,-3],[512,128,-6],[548,102,-1.5],[492,142,-8],[575,122,-4.5],[452,150,-9.5],[530,84,-2.4]]
@@ -111,7 +138,7 @@
     '<g class="pw-layer-bg"><ellipse class="pw-assembly-lamp" cx="500" cy="96" rx="314" ry="116" fill="url(#pwa-win)" opacity=".55"/>' +
     '<path d="M438 151v-53a62 62 0 0 1 124 0v53z" fill="#90758a" fill-opacity=".28" stroke="#d9ad9a" stroke-opacity=".46" stroke-width="2"/>' +
     '<path d="M500 37v103m-59-37h118m-89-53v92m60-92v92" fill="none" stroke="#cba99c" opacity=".31"/>' + pillars + lights +
-    '<path d="M0 64Q500 7 1000 64M0 76Q500 20 1000 76M0 155Q500 119 1000 155" fill="none" stroke="#9e84a0" opacity=".36" stroke-width="2"/></g>' +
+    '<g class="pw-curtain" fill="#5b3350"><path d="M0 0h64q-14 90 6 168H0z" opacity=".55"/><path d="M1000 0h-64q14 90-6 168h70z" opacity=".55"/></g>' +'<g opacity=".5"><circle cx="500" cy="58" r="17" fill="none" stroke="#d9b978" stroke-width="1.6"/><path d="M500 46v24M489 58h22M493 49q7 6 14 0" stroke="#d9b978" fill="none"/></g>' +'<path d="M0 64Q500 7 1000 64M0 76Q500 20 1000 76M0 155Q500 119 1000 155" fill="none" stroke="#9e84a0" opacity=".36" stroke-width="2"/></g>' +
     '<path d="M0 166 401 143h198l401 23v58H0z" fill="#251c33"/><path d="M80 224 413 145m-86 79 115-79m231 79-115-79m372 79-343-79" stroke="#7d617f" stroke-opacity=".28"/>' +
     '<g class="pw-layer-mid">' +
     '<g transform="translate(183 146)" opacity=".88"><g class="pw-assembly-aide"><ellipse cx="1" cy="19" rx="13" ry="3" fill="#0f0b1c" opacity=".5"/>' +
@@ -137,6 +164,7 @@
     '<g class="pw-assembly-note"><path d="m477 145 23-3 11 6-25 4z" fill="#f1d3a6"/><path d="m477 145 23-3 4 2-24 3z" fill="#fff" opacity=".35"/><path d="m486 147 13-3" stroke="#9d735f" stroke-width="1"/></g>' +
     '<path d="m569 144 18-5 13 4-20 5zm-177-1 20-3 7 5-20 4z" fill="#dcc2a5" opacity=".87"/>' +
     '<path d="M500 156V145m0 0 7-4" stroke="#43313f" fill="none" stroke-width="2.5" stroke-linecap="round"/>' +
+    '<g stroke="#7c563f" stroke-opacity=".35" fill="none"><path d="M300 146q200-13 400 0M292 154q208-12 416 0M330 139q170-9 340 0"/></g>' +'<g>' + [345,442,552,647].map(x=>'<g transform="translate('+x+' 0)"><path d="M-13 163h26l-3-7h-20z" fill="#3a2c46" stroke="#c9a86a" stroke-width=".8"/><path d="M-8 160h16" stroke="#e8d9b8" stroke-width="1.4" opacity=".8"/></g>').join('') + '</g>' +'<g stroke="#33263e" fill="none" stroke-width="2" stroke-linecap="round">' + [372,468,528,622].map(x=>'<path d="M'+x+' 158q2-13 9-19"/>').join('') + '</g>' +'<g fill="#241b30">' + [381,477,537,631].map(x=>'<ellipse cx="'+x+'" cy="138" rx="3.4" ry="4.6" transform="rotate(24 '+x+' 138)"/>').join('') + '</g>' +'<circle class="pw-mic-dot" cx="381" cy="136" r="1.3" fill="#ff7a6b"/><circle class="pw-mic-dot md2" cx="537" cy="136" r="1.3" fill="#ff7a6b"/>' +'<g>' + [402,596].map(x=>'<g transform="translate('+x+' 146)"><path d="M-4 0h8l-1.2 10h-5.6z" fill="#cfe4ea" fill-opacity=".34" stroke="#eaf6fa" stroke-opacity=".65"/><path d="M-3.4 4h6.8" stroke="#a8c8d8" stroke-opacity=".7"/><path class="pw-glass-shine" d="M-2 1l1 8" stroke="#fff" stroke-width="1.2"/></g>').join('') + '</g>' +'<g class="pw-paper-edge"><path d="m612 150 24-4 10 5-25 5z" fill="#efe0c4"/><path d="m617 151 16-3" stroke="#9d735f"/></g>' +'<path d="m330 152 22-3 9 5-23 4z" fill="#e6d2b2" opacity=".9"/><path d="m486 160 26 2" stroke="#3a4a7a" stroke-width="2" stroke-linecap="round"/>' +
     dust +
     '<g class="pw-layer-fg"><path d="M0 200q37-38 84-18 30-16 68 5l45 37H0zm1000 0q-37-38-84-18-30-16-68 5l-45 37h197z" fill="#18152a"/></g>' +
     '<rect width="1000" height="224" fill="url(#pwa-vignette)" pointer-events="none"/></svg>';
