@@ -8,8 +8,9 @@
   css.textContent = `
   .pw-desk-illustration:has(.pw-desk-reel-preview){display:block;background:#101724}
   .pw-desk-reel-preview{width:100%;height:100%;display:block;object-fit:cover;object-position:center 50%;pointer-events:none}
-  .pw-desk-watch{position:absolute;right:.55rem;bottom:.55rem;z-index:3;background:#101724ed;color:#fff;border:1px solid #ffffff6c;border-radius:999px;padding:0 .85rem;min-height:44px;font-size:.78rem;font-weight:700;cursor:pointer;box-shadow:0 4px 20px #0006}
-  .pw-desk-watch:focus-visible,.pw-reel-dialog button:focus-visible{outline:3px solid #83dcfb;outline-offset:3px}
+  .pw-desk-watch{position:absolute;inset:0;z-index:3;width:100%;height:100%;border:0;border-radius:inherit;padding:0;background:transparent;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .pw-desk-watch:focus-visible{outline:3px solid #83dcfb;outline-offset:-4px}
+  .pw-reel-dialog button:focus-visible{outline:3px solid #83dcfb;outline-offset:3px}
   .pw-reel-dialog{width:min(92vw,900px);max-width:92vw;max-height:90vh;border:1px solid #416176;border-radius:20px;background:#101724;color:#f4f7fa;padding:clamp(.85rem,3vw,1.5rem);box-shadow:0 24px 90px #000a}
   .pw-reel-dialog::backdrop{background:#030b15d9}
   .pw-reel-dialog h2{font-size:clamp(1.1rem,4vw,1.55rem);margin:0;font-weight:750}
@@ -62,7 +63,7 @@
     document.body.append(dialog);dialog.showModal();
     vid.src=reel;vid.play().catch(()=>{});
   }
-  window.PWStudyDeskIllustration=()=>'<video class="pw-desk-reel-preview" poster="'+poster+'" preload="none" muted loop playsinline aria-hidden="true"></video><button class="pw-desk-watch" type="button">▶ Watch film</button>';
+  window.PWStudyDeskIllustration=()=>'<video class="pw-desk-reel-preview" poster="'+poster+'" preload="none" muted loop playsinline aria-hidden="true"></video><button class="pw-desk-watch" type="button" aria-label="Play Study Desk film"></button>';
   function sync(v){
     if(!v.isConnected)return;
     const f=v.closest('figure'), b=v.getBoundingClientRect();
@@ -80,7 +81,7 @@
       mounted.add(v);
       f.setAttribute('aria-label','Political science film preview');
       const caption=f.querySelector('figcaption');
-      if(caption)caption.textContent='An illustrated film about institutions, thinkers, and political ideas. Use Watch film to play it with chapter controls.';
+      if(caption)caption.textContent='An illustrated film about institutions, thinkers, and political ideas. Activate the banner to play it with chapter controls.';
       b.onclick=()=>openPlayer(b);
       setTimeout(()=>{if(v.isConnected)observer.observe(v);},1500);
     });
