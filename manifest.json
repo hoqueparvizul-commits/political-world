@@ -1,13 +1,18 @@
 {
-  "name": "GU Political Science & UPSC PSIR Hub",
-  "short_name": "GU PolSci Hub",
-  "description": "Gauhati University Political Science Honours (Sem 1\u20138) & UPSC PSIR Optional Study Hub with Editorial Reader.",
+  "name": "Political World",
+  "short_name": "Political World",
+  "description": "Free Political Science notes, previous-year questions and MCQ practice for Gauhati University and UPSC PSIR students.",
+  "id": "./",
+  "lang": "en",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
-  "orientation": "portrait-primary",
-  "background_color": "#0f172a",
-  "theme_color": "#0f172a",
+  "orientation": "any",
+  "background_color": "#FAF9F5",
+  "theme_color": "#FAF9F5",
+  "categories": [
+    "education"
+  ],
   "icons": [
     {
       "src": "pencil-figure-192.png",
