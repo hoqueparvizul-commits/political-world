@@ -1,1 +1,40 @@
-LyogTUNRIGNodW5rcyB1bmRlciBkYXRhL21jcS8gYXJlIHJ1bnRpbWUtY2FjaGVkIG9uIGZpcnN0IGZldGNoIChvZmZsaW5lIHJldXNlKTsgbWFuaWZlc3QgcHJlY2FjaGVkLiAqLwpjb25zdCBDQUNIRV9OQU1FID0gJ3BvbGl0aWNhbC13b3JsZC1vcmlnaW5hbC1wYXBlcnMtdjUyJzsKY29uc3QgQVNTRVRTID0gWycuLycsICcuL3BvbGl0aWNhbC13b3JsZC1oZWFkZXItbG9nby53ZWJwJywgJy4vcG9saXRpY2FsLXdvcmxkLWxvZ28tbW90aW9uLm1wNCcsICcuL3BvbGl0aWNhbC13b3JsZC1sb2dvLW1vdGlvbi53ZWJwJywgJy4vaW5kZXguaHRtbCcsICcuL2RhdGEvbWNxL21hbmlmZXN0Lmpzb24nLCAnLi9tYW5pZmVzdC5qc29uJywgJy4vcGVuY2lsLXJvdW5kLTE2LnBuZycsICcuL3BlbmNpbC1yb3VuZC0zMi5wbmcnLCAnLi9wZW5jaWwtcm91bmQtNDgucG5nJywgJy4vZmF2aWNvbi5pY28nLCAnLi9wZW5jaWwtZmlndXJlLTE5Mi5wbmcnLCAnLi9wZW5jaWwtZmlndXJlLTUxMi5wbmcnLCAnLi9wZW5jaWwtZmlndXJlLWFwcGxlLnBuZycsICcuL3BlbmNpbC1maWd1cmUtbWFza2FibGUucG5nJ107CgpzZWxmLmFkZEV2ZW50TGlzdGVuZXIoJ2luc3RhbGwnLCAoZXZlbnQpID0+IHsKICBldmVudC53YWl0VW50aWwoCiAgICBjYWNoZXMub3BlbihDQUNIRV9OQU1FKS50aGVuKChjYWNoZSkgPT4gY2FjaGUuYWRkQWxsKEFTU0VUUykpLnRoZW4oKCkgPT4gc2VsZi5za2lwV2FpdGluZygpKQogICk7Cn0pOwoKc2VsZi5hZGRFdmVudExpc3RlbmVyKCdhY3RpdmF0ZScsIChldmVudCkgPT4gewogIGV2ZW50LndhaXRVbnRpbCgKICAgIGNhY2hlcy5rZXlzKCkudGhlbigoa2V5cykgPT4KICAgICAgUHJvbWlzZS5hbGwoa2V5cy5maWx0ZXIoKGspID0+IGsuc3RhcnRzV2l0aCgncG9saXRpY2FsLXdvcmxkLScpICYmIGsgIT09IENBQ0hFX05BTUUpLm1hcCgoaykgPT4gY2FjaGVzLmRlbGV0ZShrKSkpCiAgICApLnRoZW4oKCkgPT4gc2VsZi5jbGllbnRzLmNsYWltKCkpCiAgKTsKfSk7CgpzZWxmLmFkZEV2ZW50TGlzdGVuZXIoJ2ZldGNoJywgKGV2ZW50KSA9PiB7CiAgY29uc3QgcmVxdWVzdD1ldmVudC5yZXF1ZXN0OwogIGlmKHJlcXVlc3QubWV0aG9kIT09J0dFVCd8fG5ldyBVUkwocmVxdWVzdC51cmwpLm9yaWdpbiE9PXNlbGYubG9jYXRpb24ub3JpZ2luKXJldHVybjsKICBldmVudC5yZXNwb25kV2l0aCgoYXN5bmMoKT0+ewogICAgY29uc3QgY2FjaGU9YXdhaXQgY2FjaGVzLm9wZW4oQ0FDSEVfTkFNRSkuY2F0Y2goKCk9Pm51bGwpOwogICAgdHJ5IHsKICAgICAgY29uc3QgcmVzcG9uc2U9YXdhaXQgZmV0Y2gocmVxdWVzdCk7CiAgICAgIGlmKGNhY2hlICYmIHJlc3BvbnNlLm9rICYmIHJlc3BvbnNlLnR5cGU9PT0nYmFzaWMnKSB7CiAgICAgICAgZXZlbnQud2FpdFVudGlsKGNhY2hlLnB1dChyZXF1ZXN0LHJlc3BvbnNlLmNsb25lKCkpLmNhdGNoKCgpPT57fSkpOwogICAgICB9CiAgICAgIHJldHVybiByZXNwb25zZTsKICAgIH0gY2F0Y2goXykgewogICAgICBjb25zdCBjYWNoZWQ9YXdhaXQgY2FjaGU/Lm1hdGNoKHJlcXVlc3QpLmNhdGNoKCgpPT5udWxsKTsKICAgICAgaWYoY2FjaGVkKXJldHVybiBjYWNoZWQ7CiAgICAgIGlmKHJlcXVlc3QubW9kZT09PSduYXZpZ2F0ZScpIHsKICAgICAgICBjb25zdCBzaGVsbD1hd2FpdCBjYWNoZT8ubWF0Y2goJy4vaW5kZXguaHRtbCcpLmNhdGNoKCgpPT5udWxsKTsKICAgICAgICBpZihzaGVsbClyZXR1cm4gc2hlbGw7CiAgICAgIH0KICAgICAgcmV0dXJuIG5ldyBSZXNwb25zZSgnVGhpcyByZXNvdXJjZSBpcyBub3QgYXZhaWxhYmxlIG9mZmxpbmUuJywge3N0YXR1czo1MDMsaGVhZGVyczp7J0NvbnRlbnQtVHlwZSc6J3RleHQvcGxhaW47IGNoYXJzZXQ9dXRmLTgnfX0pOwogICAgfQogIH0pKCkpOwp9KTsK
+/* MCQ chunks under data/mcq/ are runtime-cached on first fetch (offline reuse); manifest precached. */
+const CACHE_NAME = 'political-world-original-papers-v52';
+const ASSETS = ['./', './political-world-header-logo.webp', './political-world-logo-motion.mp4', './political-world-logo-motion.webp', './index.html', './data/mcq/manifest.json', './manifest.json', './pencil-round-16.png', './pencil-round-32.png', './pencil-round-48.png', './favicon.ico', './pencil-figure-192.png', './pencil-figure-512.png', './pencil-figure-apple.png', './pencil-figure-maskable.png'];
+
+self.addEventListener('install', (event) => {
+  event.waitUntil(
+    caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS)).then(() => self.skipWaiting())
+  );
+});
+
+self.addEventListener('activate', (event) => {
+  event.waitUntil(
+    caches.keys().then((keys) =>
+      Promise.all(keys.filter((k) => k.startsWith('political-world-') && k !== CACHE_NAME).map((k) => caches.delete(k)))
+    ).then(() => self.clients.claim())
+  );
+});
+
+self.addEventListener('fetch', (event) => {
+  const request=event.request;
+  if(request.method!=='GET'||new URL(request.url).origin!==self.location.origin)return;
+  event.respondWith((async()=>{
+    const cache=await caches.open(CACHE_NAME).catch(()=>null);
+    try {
+      const response=await fetch(request);
+      if(cache && response.ok && response.type==='basic') {
+        event.waitUntil(cache.put(request,response.clone()).catch(()=>{}));
+      }
+      return response;
+    } catch(_) {
+      const cached=await cache?.match(request).catch(()=>null);
+      if(cached)return cached;
+      if(request.mode==='navigate') {
+        const shell=await cache?.match('./index.html').catch(()=>null);
+        if(shell)return shell;
+      }
+      return new Response('This resource is not available offline.', {status:503,headers:{'Content-Type':'text/plain; charset=utf-8'}});
+    }
+  })());
+});
