@@ -942,6 +942,465 @@
   </style>
 <style>.pw-reading-jump{margin-block:.25rem 1rem}.pw-reading-groups{display:grid;gap:.45rem;margin:.7rem}.pw-reading-groups>details{padding:.4rem .65rem}.pw-reading-groups ol{display:grid;gap:.35rem;margin:.55rem 0 .2rem 1.35rem;list-style:decimal}.pw-reading-groups button{white-space:normal;text-align:left;min-height:2.5rem}.pw-reading-jump+.unit-note-reading :is(h2,h3,h4){scroll-margin-block-start:5rem}</style>
 <style>.pw-topic-source-archive{margin-top:.65rem}.pw-topic-source-archive summary{cursor:pointer;font-weight:650}.pw-topic-source-archive button{display:block;margin-top:.48rem}</style>
+<style id="pw-violet-glass-v3">
+/* Political World UI v3 — light-violet identity preserved + Apple liquid glass.
+   Palette strictly existing violet family (#5A4BDA/#493AC4/#5040bb, lavender tints)
+   + neutrals. Additive only; remove pw-violet-glass style + pw-topic-images to revert. */
+/* ============================================================
+   Political World — Liquid Glass preview layer (additive only)
+   No content, ids or logic changed. Remove this <style> block
+   and the small script at the end of <body> to revert fully.
+   ============================================================ */
+:root{
+  --lg-glass:linear-gradient(135deg,rgba(255,255,255,.74),rgba(255,255,255,.42) 55%,rgba(255,255,255,.55));
+  --lg-glass-strong:linear-gradient(135deg,rgba(255,255,255,.88),rgba(255,255,255,.62));
+  --lg-border:rgba(255,255,255,.72);
+  --lg-edge:rgba(90,75,218,.14);
+  --lg-shadow:0 18px 44px -18px rgba(43,32,110,.28),0 4px 14px -6px rgba(43,32,110,.14);
+  --lg-spec:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(255,255,255,.28);
+  --lg-blur:blur(20px) saturate(170%);
+  --lg-radius:24px;
+  --lg-accent-grad:linear-gradient(135deg,#5a4bda,#7c6cff 58%,#493ac4);
+  --lg-canvas:#f5f5fa;
+}
+.dark{
+  --lg-glass:linear-gradient(135deg,rgba(44,46,72,.62),rgba(26,28,48,.48) 55%,rgba(38,34,66,.55));
+  --lg-glass-strong:linear-gradient(135deg,rgba(48,50,80,.82),rgba(28,30,52,.72));
+  --lg-border:rgba(255,255,255,.16);
+  --lg-edge:rgba(255,255,255,.07);
+  --lg-shadow:0 22px 48px -18px rgba(0,0,0,.65),0 4px 16px -6px rgba(0,0,0,.5);
+  --lg-spec:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -1px 0 rgba(255,255,255,.05);
+  --lg-canvas:#0b0c18;
+}
+/* ---- Ambient aurora canvas ---- */
+body{background:var(--lg-canvas)!important}
+body::before{
+  content:"";position:fixed;inset:-12vmax;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(44vmax 34vmax at 10% 4%,rgba(124,108,255,.20),transparent 62%),
+    radial-gradient(40vmax 32vmax at 90% 12%,rgba(90,75,218,.13),transparent 62%),
+    radial-gradient(42vmax 34vmax at 80% 94%,rgba(193,181,255,.20),transparent 64%),
+    linear-gradient(160deg,#f7f6ff 0%,#f5f5fa 52%,#efedf8 100%);
+  animation:lg-drift 30s ease-in-out infinite alternate;
+}
+.dark body::before,body.dark::before{
+  background:
+    radial-gradient(44vmax 34vmax at 10% 4%,rgba(90,75,218,.26),transparent 62%),
+    radial-gradient(40vmax 32vmax at 90% 12%,rgba(73,58,196,.18),transparent 62%),
+    radial-gradient(42vmax 34vmax at 80% 94%,rgba(124,108,255,.14),transparent 64%),
+    linear-gradient(160deg,#12101f 0%,#101119 52%,#17142a 100%);
+}
+@keyframes lg-drift{from{transform:translate3d(-1.2%,-1%,0) scale(1)}to{transform:translate3d(1.4%,1.2%,0) scale(1.05)}}
+#appRoot{position:relative;z-index:1}
+#mainScroll{background:transparent!important;scrollbar-width:thin}
+#pageContainer{padding-top:1.1rem}
+
+/* ---- Glass chrome: rail, header, tab bar ---- */
+#leftRail,.pw-app-header,#sidebarMobileNav{
+  background:var(--lg-glass-strong)!important;
+  -webkit-backdrop-filter:var(--lg-blur);backdrop-filter:var(--lg-blur);
+  border:1px solid var(--lg-border)!important;
+  box-shadow:var(--lg-shadow),var(--lg-spec);
+}
+@media(min-width:1024px){
+  #leftRail{margin:14px 0 14px 14px;border-radius:28px;height:calc(100% - 28px);overflow:hidden}
+  .pw-app-header{margin:14px 14px 0;border-radius:22px}
+}
+@media(max-width:1023.5px){
+  .pw-app-header{margin:10px 10px 0;border-radius:20px}
+  #mainScroll{padding-bottom:118px!important}
+}
+#sidebarMobileNav{
+  left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));
+  border-radius:28px;padding:6px;
+  min-height:0!important;
+}
+#sidebarMobileNav button{
+  border-radius:20px!important;margin:0!important;min-height:54px;
+  transition:background .25s,color .25s,transform .18s!important;
+}
+#sidebarMobileNav button:active{transform:scale(.94)}
+#sidebarMobileNav button[aria-current="page"],#sidebarMobileNav button[aria-expanded="true"]{
+  background:var(--lg-accent-grad)!important;color:#fff!important;
+  box-shadow:0 10px 22px -8px rgba(109,92,255,.65),inset 0 1px 0 rgba(255,255,255,.45);
+}
+#sidebarMobileNav button[aria-current="page"] svg{transform:scale(1.12)}
+#sidebarMobileNav button svg{transition:transform .25s cubic-bezier(.34,1.3,.64,1)}
+.rail-btn{border-radius:15px!important;transition:background .22s,color .22s,transform .18s!important}
+.rail-btn:hover{transform:translateX(2px);background:rgba(255,255,255,.5)!important}
+.dark .rail-btn:hover{background:rgba(255,255,255,.08)!important}
+.rail-btn[aria-current="page"]{
+  background:var(--lg-accent-grad)!important;color:#fff!important;
+  box-shadow:0 12px 24px -10px rgba(109,92,255,.7),inset 0 1px 0 rgba(255,255,255,.45);
+}
+.rail-btn:active{transform:scale(.98)}
+
+/* ---- Glass surfaces / cards ---- */
+.pw-panel,.pw-card,.pw-sem-card,.pw-tool-card,.pw-campus-choice,.uni-choice,
+.pw-thinker-card,.pw-home-semester,.unit-note-item,.pyq-panel,.pw-bridge-panel,
+.uni-panel,.pw-tools-card,.pw-home-resume,.pw-plan-list,.pw-saved-list{
+  background:var(--lg-glass)!important;
+  -webkit-backdrop-filter:blur(16px) saturate(160%);backdrop-filter:blur(16px) saturate(160%);
+  border:1px solid var(--lg-border)!important;
+  border-radius:var(--lg-radius)!important;
+  box-shadow:var(--lg-shadow),var(--lg-spec);
+  position:relative;
+}
+.pw-sem-card,.pw-tool-card,.pw-campus-choice,.uni-choice,.pw-thinker-card,.pw-home-semester,.pw-card{
+  transition:transform .28s cubic-bezier(.32,.72,0,1),box-shadow .28s!important;
+  overflow:hidden;
+}
+.pw-sem-card::after,.pw-tool-card::after,.pw-campus-choice::after,.uni-choice::after,.pw-thinker-card::after{
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s;
+  background:radial-gradient(240px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.5),transparent 65%);
+}
+.dark .pw-sem-card::after,.dark .pw-tool-card::after,.dark .pw-campus-choice::after,.dark .uni-choice::after,.dark .pw-thinker-card::after{
+  background:radial-gradient(240px circle at var(--mx,50%) var(--my,50%),rgba(190,175,255,.22),transparent 65%);
+}
+@media(hover:hover){
+  .pw-sem-card:hover,.pw-tool-card:hover,.pw-campus-choice:hover,.uni-choice:hover,.pw-thinker-card:hover,.pw-home-semester:hover{
+    transform:translateY(-4px);
+    box-shadow:0 28px 52px -20px rgba(43,32,110,.38),0 8px 20px -8px rgba(43,32,110,.18),var(--lg-spec);
+  }
+  .pw-sem-card:hover::after,.pw-tool-card:hover::after,.pw-campus-choice:hover::after,.uni-choice:hover::after,.pw-thinker-card:hover::after{opacity:1}
+}
+.pw-sem-card:active,.pw-tool-card:active,.pw-campus-choice:active,.uni-choice:active{transform:scale(.985)}
+
+/* ---- Hero panels ---- */
+.pw-desk-mast,.pw-resume,.uni-banner,.pw-welcome-hero{
+  border-radius:28px!important;border:1px solid rgba(255,255,255,.28)!important;
+  background:
+    radial-gradient(60% 120% at 85% 0%,rgba(193,181,255,.38),transparent 60%),
+    radial-gradient(55% 110% at 8% 100%,rgba(124,108,255,.34),transparent 60%),
+    linear-gradient(135deg,#3b2ea8,#5a4bda 55%,#493ac4)!important;
+  box-shadow:0 30px 60px -22px rgba(59,42,143,.65),inset 0 1px 0 rgba(255,255,255,.4)!important;
+  overflow:hidden;
+}
+.pw-desk-mast h1,.pw-resume h2{letter-spacing:-.04em}
+
+/* ---- Buttons, chips, search ---- */
+.pw-button,.sem-chip,.toc-pill,.jump-sem-btn,.unit-btn,.pw-topic-font button{
+  border-radius:999px!important;
+  background:var(--lg-glass-strong)!important;
+  -webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%);
+  border:1px solid var(--lg-border)!important;
+  box-shadow:0 8px 20px -10px rgba(43,32,110,.3),var(--lg-spec);
+  transition:transform .18s,box-shadow .22s,background .22s!important;
+}
+.pw-button:hover,.sem-chip:hover,.toc-pill:hover{transform:translateY(-1px)}
+.pw-button:active,.sem-chip:active,.toc-pill:active{transform:scale(.96)}
+.pw-button-primary{
+  background:var(--lg-accent-grad)!important;color:#fff!important;border-color:transparent!important;
+  box-shadow:0 14px 28px -10px rgba(109,92,255,.7),inset 0 1px 0 rgba(255,255,255,.45)!important;
+}
+.dark .pw-button-primary{color:#fff!important}
+.pw-header-search input,#globalSearch{
+  border-radius:999px!important;
+  background:rgba(255,255,255,.55)!important;
+  -webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%);
+  border:1px solid var(--lg-border)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 6px 16px -10px rgba(43,32,110,.3);
+}
+.dark .pw-header-search input,.dark #globalSearch{background:rgba(255,255,255,.07)!important}
+.pw-header-search input:focus,#globalSearch:focus{outline:2px solid rgba(109,92,255,.65);outline-offset:1px}
+.pw-search-toggle{border-radius:999px!important}
+
+/* ---- Icon chips ---- */
+.pw-tool-icon,.pw-paper-icon,.pw-home-sem-icon{
+  border-radius:14px!important;color:#fff!important;
+  background:var(--lg-accent-grad)!important;
+  box-shadow:0 10px 20px -8px rgba(109,92,255,.65),inset 0 1px 0 rgba(255,255,255,.5);
+}
+.pw-sem-token{color:var(--pw-accent)}
+.pw-header-mark{box-shadow:0 8px 20px -8px rgba(43,32,110,.5),0 0 0 2px rgba(255,255,255,.65)}
+
+/* ---- Reading surface: calm, high contrast ---- */
+.pw-topic-sheet{
+  background:linear-gradient(180deg,rgba(255,255,255,.92),rgba(255,255,255,.86))!important;
+  -webkit-backdrop-filter:blur(10px) saturate(140%);backdrop-filter:blur(10px) saturate(140%);
+  border-radius:28px!important;padding:clamp(1.1rem,3.5vw,2.2rem)!important;
+}
+.dark .pw-topic-sheet{background:linear-gradient(180deg,rgba(30,32,52,.94),rgba(24,26,44,.92))!important}
+.pw-topic-heading h1{letter-spacing:-.035em}
+.ed-article{letter-spacing:-.003em}
+.pw-topic-topbar{border-bottom:1px solid var(--lg-edge)!important}
+.unit-note-item summary{border-radius:var(--lg-radius)}
+.unit-note-item{margin-bottom:.6rem}
+
+/* ---- Modals & toast ---- */
+#univModal>div,#detailModal>div,#addEntryModal>div,#pwWelcome{
+  border-radius:28px!important;
+  background:var(--lg-glass-strong)!important;
+  -webkit-backdrop-filter:var(--lg-blur);backdrop-filter:var(--lg-blur);
+  border:1px solid var(--lg-border)!important;
+  box-shadow:0 36px 72px -24px rgba(20,14,60,.5),var(--lg-spec)!important;
+}
+#toastEl{border-radius:999px!important;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+
+/* ---- Typography & focus ---- */
+.pw-head h1,.pw-section-title,.pw-home-section-head h2{letter-spacing:-.035em}
+.pw-kicker{letter-spacing:.04em;text-transform:uppercase;font-size:.76rem}
+:focus-visible{outline:2px solid rgba(109,92,255,.8);outline-offset:2px}
+#readProgressBar{background:var(--lg-accent-grad)!important;border-radius:99px}
+
+/* ---- View entrance ---- */
+@keyframes lg-rise{from{opacity:0;transform:translateY(14px) scale(.995)}to{opacity:1;transform:none}}
+#pageContainer>*{animation:lg-rise .45s cubic-bezier(.32,.72,0,1) both}
+
+/* ---- Fallbacks & motion safety ---- */
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  .pw-panel,.pw-card,.pw-sem-card,.pw-tool-card,.pw-campus-choice,.uni-choice,.pw-thinker-card,
+  .pw-home-semester,.unit-note-item,#leftRail,.pw-app-header,#sidebarMobileNav,.pw-button{
+    background:var(--pw-panel)!important;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  body::before{animation:none}
+  #pageContainer>*{animation:none}
+  .pw-sem-card,.pw-tool-card,.pw-campus-choice,.uni-choice,.pw-thinker-card,.pw-button,.rail-btn,#sidebarMobileNav button{transition:none!important}
+  .pw-sem-card:hover,.pw-tool-card:hover,.pw-campus-choice:hover,.uni-choice:hover,.pw-thinker-card:hover,.pw-button:hover,.rail-btn:hover{transform:none}
+}
+@media print{body::before{display:none}.pw-topic-sheet{box-shadow:none!important}}
+
+/* ============================================================
+   Sidebar — premium translucent (macOS/iPadOS style)
+   Markup unchanged; visual restructure only.
+   ============================================================ */
+#leftRail{width:264px!important;padding:10px 10px 12px;gap:2px}
+#leftRail>*{border-color:transparent!important}
+/* Brand header */
+#leftRail>div:nth-of-type(1){height:auto!important;padding:12px 12px 14px!important;gap:12px!important}
+#leftRail .pw-header-mark--rail{--pw-mark-size:44px}
+#leftRail>div:nth-of-type(1) .font-bold{font-size:16px!important;letter-spacing:-.02em}
+#leftRail>div:nth-of-type(1) .text-\[11px\]{font-size:11.5px!important;letter-spacing:.01em}
+/* University selector as glass card */
+#leftRail>div:nth-of-type(2){padding:2px 2px 10px!important}
+#leftRail>div:nth-of-type(2)>div:first-child{
+  font-size:10px!important;letter-spacing:.14em!important;padding:0 10px!important;margin-bottom:7px!important;opacity:.75;
+}
+#openUnivModalBtn{
+  border-radius:18px!important;padding:11px 13px!important;
+  background:linear-gradient(135deg,rgba(255,255,255,.66),rgba(255,255,255,.34))!important;
+  border:1px solid var(--lg-border)!important;
+  box-shadow:var(--lg-spec),0 10px 22px -14px rgba(43,32,110,.4);
+  transition:transform .18s,box-shadow .22s!important;
+}
+.dark #openUnivModalBtn{background:linear-gradient(135deg,rgba(255,255,255,.1),rgba(255,255,255,.04))!important}
+#openUnivModalBtn:hover{transform:translateY(-1px)}
+#openUnivModalBtn:active{transform:scale(.985)}
+#railUnivShort{letter-spacing:.06em;font-size:11px!important}
+#railUnivName{font-size:13.5px!important;letter-spacing:-.01em}
+/* Nav groups */
+.pw-primary-rail{padding:4px 2px!important;scrollbar-width:thin;scrollbar-color:rgba(120,110,200,.35) transparent}
+.pw-primary-rail::-webkit-scrollbar{width:5px}
+.pw-primary-rail::-webkit-scrollbar-thumb{background:rgba(120,110,200,.35);border-radius:99px}
+.pw-side-section{
+  margin:16px 12px 7px!important;font-size:10.5px!important;font-weight:720!important;
+  letter-spacing:.15em;text-transform:uppercase;opacity:.62;
+}
+.pw-side-section:first-child{margin-top:6px!important}
+.pw-primary-rail [role="group"]{display:grid;gap:3px}
+.pw-primary-rail .rail-btn{
+  min-height:46px!important;padding:10px 12px!important;gap:12px!important;
+  border-radius:15px!important;font-size:14px!important;font-weight:600;letter-spacing:-.008em;
+  display:flex;align-items:center;width:100%;
+}
+.pw-primary-rail .rail-btn svg{width:19px!important;height:19px!important;flex:0 0 19px;stroke-width:2.1}
+.pw-primary-rail .rail-btn[aria-current="page"]{font-weight:700}
+.pw-primary-rail .rail-btn[aria-current="page"]::before{
+  content:"";position:absolute;left:-10px;top:22%;height:56%;width:4px;border-radius:99px;
+  background:var(--lg-accent-grad);box-shadow:0 0 12px rgba(109,92,255,.8);
+}
+/* Footer progress card */
+#pwRailProgress{padding:10px 2px 0!important}
+#pwRailProgress>div{
+  border-radius:18px!important;padding:13px 14px!important;
+  background:linear-gradient(135deg,rgba(255,255,255,.6),rgba(255,255,255,.3))!important;
+  border:1px solid var(--lg-border);box-shadow:var(--lg-spec);
+}
+.dark #pwRailProgress>div{background:linear-gradient(135deg,rgba(255,255,255,.09),rgba(255,255,255,.03))!important}
+#railPctBar{background:var(--lg-accent-grad)!important}
+#exportJsonBtn{border-radius:99px;padding:2px 8px}
+#exportJsonBtn:hover{background:rgba(109,92,255,.12);text-decoration:none!important}
+/* Mobile/tablet drawer: floating glass sheet + blurred backdrop */
+#sidebarBackdrop{background:rgba(24,20,54,.34)!important;-webkit-backdrop-filter:blur(10px) saturate(140%);backdrop-filter:blur(10px) saturate(140%)}
+@media(max-width:1023px){
+  body.pw-drawer-open #leftRail{
+    top:10px!important;left:10px!important;bottom:10px!important;
+    width:min(300px,86vw)!important;border-radius:28px;
+    animation:lg-drawer-in .38s cubic-bezier(.32,.72,0,1) both;
+  }
+  #sidebarMobileClose{
+    top:14px!important;right:14px!important;width:36px!important;height:36px!important;
+    border-radius:50%!important;font-size:17px!important;line-height:1;
+    background:var(--lg-glass-strong);border:1px solid var(--lg-border);
+    -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:var(--lg-spec);
+  }
+}
+@keyframes lg-drawer-in{from{opacity:0;transform:translateX(-26px) scale(.98)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){body.pw-drawer-open #leftRail{animation:none}}
+
+/* ============================================================
+   Whole-app design system — every screen, one language
+   ============================================================ */
+::selection{background:rgba(124,108,255,.32)}
+#mainScroll::-webkit-scrollbar{width:8px}
+#mainScroll::-webkit-scrollbar-thumb{background:rgba(120,110,200,.32);border-radius:99px;border:2px solid transparent;background-clip:content-box}
+#pageContainer{max-width:76rem}
+.pw-workspace{padding-inline:clamp(2px,1vw,10px)}
+/* Page headers */
+.pw-head{margin-bottom:.4rem}
+.pw-head h1{font-weight:800}
+.pw-section-head,.pw-home-section-head{margin-bottom:.65rem}
+/* Generic form controls everywhere */
+#pageContainer input[type="text"],#pageContainer input[type="search"],#pageContainer input[type="number"],
+#pageContainer select,#pageContainer textarea,.pw-modal input,.pw-modal select,.pw-modal textarea{
+  border-radius:16px!important;border:1px solid var(--lg-border)!important;
+  background:rgba(255,255,255,.55)!important;color:var(--pw-ink);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.7);
+  min-height:44px;padding:.6rem .9rem;
+}
+.dark #pageContainer input,.dark #pageContainer select,.dark #pageContainer textarea{background:rgba(255,255,255,.06)!important}
+#pageContainer input:focus,#pageContainer select:focus,#pageContainer textarea:focus{
+  outline:2px solid rgba(109,92,255,.6);outline-offset:1px;
+}
+input[type="checkbox"],input[type="radio"]{accent-color:#5a4bda;width:18px;height:18px;border-radius:6px}
+/* Tables (PYQ / syllabus / notes) */
+#pageContainer table{border-collapse:separate;border-spacing:0;width:100%;overflow:hidden;border-radius:18px}
+#pageContainer th{background:rgba(109,92,255,.1);font-weight:700;text-align:left}
+#pageContainer th,#pageContainer td{padding:.65rem .85rem;border-bottom:1px solid var(--lg-edge)}
+#pageContainer tr:last-child td{border-bottom:0}
+/* Details / accordions / list rows */
+#pageContainer details{border-radius:20px}
+#pageContainer summary{cursor:pointer;list-style:none}
+#pageContainer summary::-webkit-details-marker{display:none}
+.unit-index-nav button,.gu-unit-index button,.pw-topic-open,.open-paper-btn{border-radius:16px!important;transition:background .2s,transform .15s}
+.unit-index-nav button:hover,.gu-unit-index button:hover{background:rgba(109,92,255,.09)}
+/* PYQ bank */
+.pyq-panel,.pyq-question-list>*{border-radius:22px}
+.pyq-filters button,.pyq-filter{border-radius:999px!important}
+.pyq-filters button[aria-pressed="true"],.pyq-filter[aria-pressed="true"]{
+  background:var(--lg-accent-grad)!important;color:#fff!important;border-color:transparent!important;
+}
+.open-paper-btn{background:var(--lg-accent-grad)!important;color:#fff!important;border-radius:999px!important;
+  box-shadow:0 12px 24px -10px rgba(109,92,255,.65),inset 0 1px 0 rgba(255,255,255,.45)}
+/* Thinkers / timeline */
+.pw-thinker-portrait,.pw-thinker-portrait-lg{border-radius:22px!important;overflow:hidden;
+  box-shadow:0 18px 36px -16px rgba(43,32,110,.45)}
+.pw-thinker-filters button,.pw-thinker-filters-trad button{border-radius:999px!important}
+.pw-thinker-filters button[aria-pressed="true"]{background:var(--lg-accent-grad)!important;color:#fff!important}
+.pwtl-page .pwtl-brief,.pwtl-results>*{border-radius:22px}
+.pwtl-toolbar,.pwtl-controls{border-radius:20px}
+/* Tools / focus / flashcards */
+.pw-focus-face{border-radius:28px!important}
+.pw-focus-presets button,.pw-focus-controls button{border-radius:999px!important}
+.flashcard-box{border-radius:26px!important}
+.flashcard-face{border-radius:26px!important;box-shadow:var(--lg-shadow),var(--lg-spec)}
+/* Empty states & hints */
+.pw-topic-empty,.pwtl-empty{text-align:center;padding:2.2rem 1.2rem;border-radius:24px;
+  border:1.5px dashed rgba(124,108,255,.4);color:var(--pw-secondary)}
+/* Reader tools */
+.pw-topic-tools,.note-inline-tools,.unit-note-actions{gap:.45rem}
+.pw-topic-tools button,.note-tool-row button{border-radius:999px!important}
+.ed-quote{border-left:3px solid #7c6cff;border-radius:0 16px 16px 0;
+  background:rgba(124,108,255,.07);padding:.8rem 1rem}
+.ed-key-point{border-radius:18px;background:rgba(124,108,255,.09);padding:.85rem 1rem}
+.ed-table-region{border-radius:18px;overflow:auto}
+/* Header actions as glass circles/pills */
+.pw-app-header button{border-radius:999px}
+#openAddModalBtn,#addNoteBtn{border-radius:999px!important}
+#sidebarDisplayBtn{border-radius:14px!important;background:rgba(255,255,255,.45);
+  border:1px solid var(--lg-border);box-shadow:var(--lg-spec)}
+.dark #sidebarDisplayBtn{background:rgba(255,255,255,.07)}
+/* University modal choices */
+#univModalGrid>*{border-radius:20px!important;transition:transform .2s,box-shadow .2s}
+#univModalGrid>*:hover{transform:translateY(-2px)}
+/* iPad landscape: roomier rhythm */
+@media(min-width:1024px) and (max-width:1366px){
+  #leftRail{width:248px!important}
+  #pageContainer{padding-inline:1.4rem}
+}
+/* Phone safe areas */
+@media(max-width:640px){
+  #pageContainer{padding-inline:.85rem}
+  .pw-head h1{font-size:1.65rem}
+  .pw-topic-sheet{padding:1.05rem!important;border-radius:24px!important}
+}
+
+/* ---- v3 Apple-type animation refinements ---- */
+:root{--v3-spring:cubic-bezier(.32,.72,0,1);--v3-spring-soft:cubic-bezier(.25,.8,.35,1)}
+#pageContainer>*{animation-duration:.5s;animation-timing-function:var(--v3-spring)}
+@keyframes lg-rise{from{opacity:0;transform:translateY(16px) scale(.992)}to{opacity:1;transform:none}}
+#sidebarMobileNav button{transition:background .32s var(--v3-spring),color .32s var(--v3-spring),transform .18s var(--v3-spring)!important}
+#sidebarMobileNav button svg{transition:transform .38s cubic-bezier(.34,1.3,.64,1)}
+.rail-btn{transition:background .3s var(--v3-spring),color .3s var(--v3-spring),transform .22s var(--v3-spring)!important}
+#pageContainer details{transition:box-shadow .3s var(--v3-spring)}
+#pageContainer details[open]{box-shadow:var(--lg-shadow),var(--lg-spec)}
+#pageContainer summary{transition:background .25s var(--v3-spring)}
+.pw-skeleton,.skeleton{position:relative;overflow:hidden;background:rgba(124,108,255,.10);border-radius:16px}
+.pw-skeleton::after,.skeleton::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.55) 50%,transparent 70%);animation:v3-shimmer 1.5s var(--v3-spring-soft) infinite}
+.dark .pw-skeleton::after,.dark .skeleton::after{background:linear-gradient(100deg,transparent 30%,rgba(193,181,255,.16) 50%,transparent 70%)}
+@keyframes v3-shimmer{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+#univModal>div,#detailModal>div,#addEntryModal>div,#pwWelcome{animation:v3-pop .42s var(--v3-spring) both}
+@keyframes v3-pop{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:none}}
+#toastEl{transition:transform .4s var(--v3-spring),opacity .3s}
+@media(prefers-reduced-motion:reduce){#pageContainer>*,#univModal>div,#detailModal>div,#addEntryModal>div,#pwWelcome{animation:none}.pw-skeleton::after,.skeleton::after{animation:none}}
+
+/* ---- v3 hero cleanup (Parvizul): brand once, no hero button clutter ---- */
+.pw-desk-mast .pw-desk-title>p:first-child{display:none!important}
+.pw-desk-mast #switchUnivInlineBtn{display:none!important}
+.pw-desk-mast{justify-content:flex-start!important}
+/* Sidebar Active University card = the change-university control */
+#openUnivModalBtn{cursor:pointer}
+#openUnivModalBtn::after{
+  content:"Change";flex:none;margin-left:.35rem;padding:.28rem .62rem;border-radius:999px;
+  font-size:.72rem;font-weight:700;color:#fff;
+  background:linear-gradient(135deg,#5a4bda,#493ac4);
+  box-shadow:0 8px 16px -8px rgba(73,58,196,.7),inset 0 1px 0 rgba(255,255,255,.45);
+}
+.dark #openUnivModalBtn::after{background:linear-gradient(135deg,#7c6cff,#5a4bda)}
+#openUnivModalBtn>svg{display:none!important}
+#railUnivName{white-space:normal!important;line-height:1.25}
+.unit-btn[aria-pressed="true"],.unit-btn[aria-current="true"],.unit-btn.active{
+  background:linear-gradient(135deg,#5a4bda,#493ac4)!important;color:#fff!important;border-color:transparent!important;
+}
+/* Political World — per-topic thumbnail tiles, VIOLET (additive, decorative)
+   Light: soft lavender tile, violet line icon. Dark: deep violet tile, light-violet icon. */
+.pw-topic-tile{
+  position:relative;flex:none;width:56px;height:56px;border-radius:16px;
+  display:inline-flex;align-items:center;justify-content:center;
+  background:linear-gradient(145deg,#f2f0ff,#e5e1ff);color:#5040bb;border:1px solid rgba(124,108,255,.28);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 8px 18px -12px rgba(73,58,196,.55);
+  pointer-events:none;overflow:hidden;
+  transition:transform .2s ease,background .2s ease;
+}
+.dark .pw-topic-tile{background:linear-gradient(145deg,#282342,#1e1a38);color:#c1b5ff;border-color:rgba(193,181,255,.24);box-shadow:inset 0 1px 0 rgba(255,255,255,.14)}
+.pw-topic-tile svg,.pw-topic-tile i{width:27px;height:27px}
+.pw-topic-tile-num{
+  position:absolute;right:4px;bottom:4px;padding:1px 6px;border-radius:999px;
+  background:#5a4bda;color:#fff;font-size:.62rem;font-weight:750;line-height:1.5;
+  font-variant-numeric:tabular-nums;
+}
+.dark .pw-topic-tile-num{background:#c1b5ff;color:#241d52}
+.pw-topic-tile-hero{width:74px;height:74px;border-radius:20px;margin-bottom:.8rem}
+.pw-topic-tile-hero svg,.pw-topic-tile-hero i{width:36px;height:36px}
+.pw-topic-tile-sm{width:38px;height:38px;border-radius:11px;margin-right:.15rem}
+.pw-topic-tile-sm svg,.pw-topic-tile-sm i{width:19px;height:19px}
+.pw-topic-menu button[data-pw-tile]{grid-template-columns:auto minmax(0,1fr) auto;gap:.85rem;padding:.62rem .8rem;min-height:72px}
+.pw-topic-menu button[data-pw-tile] .pw-topic-number{display:none}
+.pw-topic-menu button[data-pw-tile]:hover .pw-topic-tile{background:linear-gradient(145deg,#e5e1ff,#d8d1ff)}
+.dark .pw-topic-menu button[data-pw-tile]:hover .pw-topic-tile{background:linear-gradient(145deg,#322a56,#282342)}
+.pw-topic-menu button[data-pw-tile]:active .pw-topic-tile{transform:scale(.96)}
+#cmdDropdown .cmd-hit[data-pw-tile]{align-items:center}
+@media (max-width:480px){
+  .pw-topic-tile{width:50px;height:50px;border-radius:14px}
+  .pw-topic-tile svg,.pw-topic-tile i{width:24px;height:24px}
+  .pw-topic-tile-hero{width:64px;height:64px;border-radius:18px}
+  .pw-topic-menu button[data-pw-tile]{min-height:66px;gap:.7rem}
+}
+@media (prefers-reduced-motion:reduce){.pw-topic-tile{transition:none}}
+@media print{.pw-topic-tile{display:none!important}}
+
+</style>
 </head>
 <body class="bg-[#F6F7FB] text-[#1B2124] dark:bg-[#0F1014] dark:text-[#F1F2F6] transition-colors duration-200 overflow-hidden">
 
@@ -5381,47 +5840,7 @@
     function renderTests(el) {
       let inner = '';
 
-      if (state.testSub === 'quiz') {
-        const cats = ['All', ...Array.from(new Set(QUIZ_BANK.map(x => x.cat || 'General')))];
-        const pool = state.quizCat === 'All' ? QUIZ_BANK : QUIZ_BANK.filter(x => (x.cat || 'General') === state.quizCat);
-        if (state.quizIdx >= pool.length) state.quizIdx = 0;
-        const qObj = pool[state.quizIdx] || QUIZ_BANK[0];
-        const qKey = QUIZ_BANK.indexOf(qObj);
-        const chosen = state.quizAnswered[qKey];
-        const answeredCount = Object.keys(state.quizAnswered).length;
-        inner = `
-          <div class="space-y-4">
-            <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
-              ${cats.map(c => `<button data-qcat="${esc(c)}" class="qcat-btn shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold border ${state.quizCat === c ? 'bg-brand-500 text-white border-brand-500' : 'bg-white dark:bg-[#16181E] text-[#545A68] dark:text-[#9CA3B5] border-[#E8EAF0] dark:border-[#242731]'}">${esc(c)}</button>`).join('')}
-            </div>
-            <div class="rounded-2xl bg-white dark:bg-[#16181E] border border-[#E8EAF0] dark:border-[#242731] p-6 space-y-5">
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <div class="flex items-center gap-2">
-                  <span class="px-3 py-1 rounded-full text-xs font-bold bg-brand-50 dark:bg-brand-500/15 text-brand-500">Question ${state.quizIdx + 1} of ${pool.length}</span>
-                  <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#F6F7FB] dark:bg-[#1E212A] text-[#757B8A]">${esc(qObj.cat || 'PolSci')}</span>
-                </div>
-                <span class="text-xs font-bold text-emerald-600 dark:text-emerald-400">Score: ${state.quizScore} / ${answeredCount}</span>
-              </div>
-              <h3 class="text-base sm:text-lg font-bold text-[#1B2124] dark:text-white leading-snug">${esc(qObj.q)}</h3>
-              <div class="space-y-2.5">
-                ${qObj.opts.map((opt, oi) => {
-                  let cls = 'bg-[#F6F7FB] dark:bg-[#1E212A] border-[#E8EAF0] dark:border-[#2D313F] hover:border-brand-500';
-                  if (chosen !== undefined) {
-                    if (oi === qObj.ans) cls = 'bg-emerald-50 dark:bg-emerald-500/15 border-emerald-500 text-emerald-800 dark:text-emerald-200';
-                    else if (oi === chosen) cls = 'bg-rose-50 dark:bg-rose-500/15 border-rose-500 text-rose-800 dark:text-rose-200';
-                  }
-                  return `<button data-oi="${oi}" class="quiz-opt w-full text-left px-4 py-3 rounded-xl border text-sm font-medium transition-all ${cls}">${String.fromCharCode(65+oi)}. ${esc(opt)}</button>`;
-                }).join('')}
-              </div>
-              ${chosen !== undefined ? `<div class="p-4 rounded-xl bg-brand-50/70 dark:bg-brand-500/10 text-xs sm:text-sm text-[#1B2124] dark:text-[#E8EAFF]"><strong>Explanation:</strong> ${esc(qObj.exp)}</div>` : ''}
-              <div class="flex items-center justify-between pt-2">
-                <button id="prevQuizBtn" class="px-4 py-2 rounded-xl text-xs font-bold bg-[#F6F7FB] dark:bg-[#1E212A] ${state.quizIdx === 0 ? 'opacity-40 pointer-events-none' : ''}">← Previous</button>
-                <button id="resetQuizBtn" class="text-xs font-semibold text-[#757B8A] hover:text-brand-500">Reset Score</button>
-                <button id="nextQuizBtn" class="px-4 py-2 rounded-xl text-xs font-bold bg-brand-500 text-white ${state.quizIdx === pool.length - 1 ? 'opacity-40 pointer-events-none' : ''}">Next →</button>
-              </div>
-            </div>
-          </div>
-        `;
+      if (state.testSub === 'quiz') { inner = '<div id="pwMcqMount"></div>';
       } else if (state.testSub === 'pyqs') {
         inner=renderPyqLibrary();
       } else {
@@ -5514,6 +5933,7 @@
       });
       if (resB) resB.addEventListener('click', () => { state.quizIdx = 0; state.quizScore = 0; state.quizAnswered = {}; renderTests(el); });
 
+      if (state.testSub==='quiz' && window.PWMCQ) PWMCQ.mount(document.getElementById('pwMcqMount'));
       if (state.testSub==='pyqs') wirePyqLibrary(el);
 
       // Mock Paper listeners
@@ -6412,6 +6832,447 @@
     document.querySelectorAll('.pw-study-gift').forEach(box=>box.remove());
   }, remaining);
 })();
+</script>
+<script id="pw-topic-images-v3">
+/* Political World — per-topic thumbnail tiles (additive enhancer).
+   Every topic in every topic-index list gets a small thematic "image":
+   a violet tile + Lucide icon chosen by keyword matching on the title,
+   with a deterministic hash fallback. No image files, no network requests,
+   works offline. Decorative only (aria-hidden); ids/routes/logic untouched. */
+(function () {
+  'use strict';
+  try {
+    /* [keywords regex, lucide icon] — first match wins, specific first */
+    var THEMES = [
+      [/panchayat|gram sabha|village|local self|municipal|urban local|rural development/, 'home'],
+      [/feminist|feminism|women|gender|patriarchy|matriarchy/, 'heart-handshake'],
+      [/constitution|constitutional|preamble|fundamental right|directive principle|amendment|article \d/, 'scroll-text'],
+      [/judiciar|judge|court|justice|judicial|tribunal|legal|law\b|rule of law/, 'gavel'],
+      [/parliament|legislat|lok sabha|rajya sabha|bill\b|bills|committee|motion|question hour|zero hour|speaker/, 'landmark'],
+      [/election|electoral|voting|vote|ballot|franchise|suffrage|constituency/, 'vote'],
+      [/democra|representative|participation|referendum|plebiscite/, 'megaphone'],
+      [/federal|centre.state|center.state|union.state|decentral|devolution|autonomy/, 'network'],
+      [/party|parties|coalition|opposition|ideolog|manifesto/, 'flag'],
+      [/executive|president|prime minister|governor|cabinet|ministry|bureaucra|administration|governance|civil service|public service|personnel|recruitment|neutrality/, 'building-2'],
+      [/war\b|warfare|military|defence|defense|army|security|terror|nuclear|weapon|conflict|violence|insurgen|naxal|extremis/, 'shield'],
+      [/cold war|superpower|bipolar|unipolar|multipolar|hegemon|balance of power|power\b/, 'swords'],
+      [/foreign policy|diplomacy|diplomat|international|global|world order|united nations|\bun\b|nato|asean|european union|brics|g20|multilateral|regional/, 'globe'],
+      [/econom|market|trade|capitalis|neoliberal|globalization|globalisation|imf|world bank|wto|bretton|finance|fiscal|budget|tax|banking|industry|industrial|agriculture|poverty|development|planning|liberalization|privatization/, 'coins'],
+      [/marx|socialis|communis|class\b|labour|labor|worker|proletariat|bourgeois/, 'factory'],
+      [/environment|ecolog|climate|pollution|forest|biodiversity|sustainable|conservation|river|water\b/, 'leaf'],
+      [/migration|migrant|refugee|diaspora|displacement|asylum/, 'compass'],
+      [/human right|rights\b|liberty|freedom|equality|dignity|civil liberties|minority|reservation|caste|untouchab|social justice|empowerment/, 'scale'],
+      [/religion|religious|secular|communal|hindu|muslim|islam|christian|temple|mosque|church/, 'moon-star'],
+      [/media|press|journalis|newspaper|television|radio|communication|propaganda|public opinion/, 'newspaper'],
+      [/technology|digital|internet|cyber|artificial intelligence|\bai\b|data\b|e-governance|ict\b|science/, 'cpu'],
+      [/health|disease|pandemic|medical|nutrition|sanitation/, 'heart-pulse'],
+      [/education|school|university|literacy|student|curriculum|learning/, 'graduation-cap'],
+      [/history|historical|ancient|medieval|colonial|freedom struggle|independence|movement|revolution|empire|dynasty|century/, 'hourglass'],
+      [/thinker|plato|aristotle|machiavelli|hobbes|locke|rousseau|mill\b|marx\b|gramsci|gandhi|ambedkar|nehru|kautilya|confucius|rawls|nozick|sandel|walzer|kymlicka|parekh|berlin\b|oakeshott|arendt|foucault|habermas|weber|durkheim|taylor|fayol|gulick|mayo|riggs|morgenthau|waltz|keohane|enloe|tickner|wallerstein|lenin|stivers|denhardt|hood\b/, 'book-open'],
+      [/theory|theoretical|approach|perspective|paradigm|concept|meaning|definition|nature and scope|significance|dimensions/, 'lightbulb'],
+      [/state\b|sovereign|sovereignty|nation|nationalis|territory|border|geopolit/, 'map'],
+      [/leadership|leader|charisma|elite|authority|legitimacy|obligation/, 'crown'],
+      [/corruption|accountability|transparency|ethics|ethical|integrity|ombudsman|lokpal|vigilance/, 'eye'],
+      [/policy|policies|welfare|scheme|programme|program|implementation|evaluation|reform/, 'target'],
+      [/research|methodology|method|survey|data collection|hypothesis|sampling/, 'flask-conical'],
+      [/culture|cultural|identity|ethnic|language|linguistic|tribal|indigenous|diversity|pluralis|multicultural/, 'palette'],
+      [/urban|city|cities|smart city|housing|slum/, 'building'],
+      [/energy|electricity|power sector|solar|petroleum|coal\b|renewable/, 'zap'],
+      [/space|satellite|missile|rocket|nuclear programme|isro/, 'satellite'],
+      [/disaster|flood|earthquake|cyclone|drought|crisis management/, 'waves'],
+      [/child|children|youth|adolescent|juvenile/, 'baby'],
+      [/disab|accessib|elderly|senior citizen|vulnerable/, 'accessibility'],
+      [/population|demograph|census|fertility|mortality/, 'users'],
+      [/transport|railway|road\b|highway|aviation|port\b|infrastructure/, 'train-front'],
+      [/food|hunger|famine|food security/, 'wheat'],
+      [/art\b|literature|cinema|film|music|theatre|theater/, 'clapperboard'],
+      [/sport|olympic|athlete/, 'trophy'],
+      [/gender|sexual|queer|lgbt/, 'users'],
+      [/peace|non-violence|ahimsa|harmony|cooperation|alliance|treaty|agreement|accord/, 'handshake'],
+      [/protest|agitation|strike|boycott|resistance|dissent|activis|civil society|ngo\b|social movement/, 'megaphone'],
+      [/politics|political|polity|government|regime|system\b/, 'landmark']
+    ];
+    var FALLBACK_ICONS = ['book-open', 'landmark', 'globe', 'scale', 'lightbulb', 'library', 'scroll-text', 'compass', 'flag', 'users'];
+    
+    function hash(str) {
+      var h = 2166136261;
+      for (var i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
+      return Math.abs(h);
+    }
+    function themeFor(title) {
+      var t = (title || '').toLowerCase();
+      for (var i = 0; i < THEMES.length; i++) {
+        if (THEMES[i][0].test(t)) return { icon: THEMES[i][1] };
+      }
+      var h = hash(t || 'topic');
+      return { icon: FALLBACK_ICONS[h % FALLBACK_ICONS.length] };
+    }
+    function makeTile(title, number, cls) {
+      var th = themeFor(title);
+      var tile = document.createElement('span');
+      tile.className = 'pw-topic-tile' + (cls ? ' ' + cls : '');
+      tile.setAttribute('aria-hidden', 'true');
+      var icon = document.createElement('i');
+      icon.setAttribute('data-lucide', th.icon);
+      tile.appendChild(icon);
+      if (number) {
+        var badge = document.createElement('span');
+        badge.className = 'pw-topic-tile-num';
+        badge.textContent = number;
+        tile.appendChild(badge);
+      }
+      return tile;
+    }
+    var iconsPending = false;
+    function paintIcons() {
+      if (iconsPending) return;
+      iconsPending = true;
+      requestAnimationFrame(function () {
+        iconsPending = false;
+        try {
+          if (window.lucide && window.lucide.createIcons) {
+            window.lucide.createIcons({ attrs: { 'stroke-width': 1.9 } });
+          }
+        } catch (e) { /* icons are decorative; never break the app */ }
+      });
+    }
+    function enhance() {
+      var changed = false;
+      /* 1) Topic-index rows (all universities/semesters/papers) */
+      document.querySelectorAll('.pw-topic-menu button[data-open-topic]:not([data-pw-tile])').forEach(function (btn) {
+        btn.setAttribute('data-pw-tile', '1');
+        var nameEl = btn.querySelector('.pw-topic-name');
+        var numEl = btn.querySelector('.pw-topic-number');
+        var title = nameEl ? nameEl.textContent : btn.textContent;
+        var number = numEl ? numEl.textContent.trim() : '';
+        if (number === 'Extra' || number === 'Read') number = '';
+        btn.insertBefore(makeTile(title, number), btn.firstChild);
+        changed = true;
+      });
+      /* 2) Reader hero tile, same theme as the index tile */
+      document.querySelectorAll('.pw-topic-heading:not([data-pw-tile])').forEach(function (head) {
+        var h1 = head.querySelector('h1');
+        if (!h1) return;
+        head.setAttribute('data-pw-tile', '1');
+        head.insertBefore(makeTile(h1.textContent, '', 'pw-topic-tile-hero'), head.firstChild);
+        changed = true;
+      });
+      /* 3) Search dropdown hits */
+      document.querySelectorAll('#cmdDropdown .cmd-hit:not([data-pw-tile])').forEach(function (hit) {
+        hit.setAttribute('data-pw-tile', '1');
+        var titleEl = hit.querySelector('div div');
+        hit.insertBefore(makeTile(titleEl ? titleEl.textContent : hit.textContent, '', 'pw-topic-tile-sm'), hit.firstChild);
+        changed = true;
+      });
+      if (changed) paintIcons();
+    }
+    var scheduled = false;
+    function schedule() {
+      if (scheduled) return;
+      scheduled = true;
+      requestAnimationFrame(function () { scheduled = false; enhance(); });
+    }
+    enhance();
+    new MutationObserver(schedule).observe(document.body, { childList: true, subtree: true });
+  } catch (err) { /* decorative layer: fail silent, app keeps working */ }
+})();
+
+</script>
+<style id="pw-mcq-style">
+/* Political World MCQ engine — violet identity (brand #5A4BDA), light + dark */
+.pw-mcq{--mq-bg:#ffffff;--mq-panel:#f2f0ff;--mq-ink:#171727;--mq-sub:#53566c;--mq-line:#e5e1ff;--mq-primary:#5a4bda;--mq-primary-deep:#493ac4;--mq-on-primary:#ffffff;--mq-hover:#eeebff;--mq-wrong-bg:#fff1f2;--mq-wrong-line:#fda4af}
+.dark .pw-mcq{--mq-bg:#181a25;--mq-panel:#221e3d;--mq-ink:#f1eff9;--mq-sub:#b1b5c9;--mq-line:#37315e;--mq-primary:#6d5df0;--mq-primary-deep:#5a4bda;--mq-on-primary:#ffffff;--mq-hover:#282342;--mq-wrong-bg:rgba(244,63,94,.12);--mq-wrong-line:rgba(251,113,133,.55)}
+.pw-mcq{color:var(--mq-ink);animation:pwMqIn .38s ease both}
+@keyframes pwMqIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.pw-mcq{animation:none}.pw-mcq *{transition:none!important}}
+.pw-mcq .mq-card{background:var(--mq-bg);border:1px solid var(--mq-line);border-radius:24px;padding:20px;box-shadow:0 12px 32px rgba(90,75,218,.10),inset 0 1px 0 rgba(255,255,255,.55)}
+.dark .pw-mcq .mq-card{box-shadow:0 12px 32px rgba(0,0,0,.35),inset 0 1px 0 rgba(193,181,255,.14)}
+.pw-mcq h2{font-size:20px;font-weight:800;letter-spacing:-.02em;margin:0 0 4px}
+.pw-mcq .mq-sub{color:var(--mq-sub);font-size:13px;line-height:1.5}
+.pw-mcq .mq-label{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--mq-sub);margin:18px 0 8px}
+.pw-mcq .mq-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.pw-mcq .mq-pill{border:1px solid var(--mq-line);background:var(--mq-bg);color:var(--mq-ink);border-radius:999px;padding:9px 16px;font-size:13px;font-weight:700;cursor:pointer;transition:all .18s}
+.pw-mcq .mq-pill:hover{background:var(--mq-hover)}
+.pw-mcq .mq-pill[aria-pressed="true"]{background:linear-gradient(135deg,var(--mq-primary),var(--mq-primary-deep));color:var(--mq-on-primary);border-color:var(--mq-primary);box-shadow:0 6px 16px rgba(90,75,218,.28)}
+.pw-mcq .mq-pill:disabled{opacity:.35;cursor:not-allowed}
+.pw-mcq select{border:1px solid var(--mq-line);background:var(--mq-bg);color:var(--mq-ink);border-radius:12px;padding:10px 12px;font-size:13px;font-weight:600;max-width:100%}
+.pw-mcq .mq-btn{background:linear-gradient(135deg,var(--mq-primary),var(--mq-primary-deep));color:var(--mq-on-primary);border:1px solid var(--mq-primary);box-shadow:0 8px 20px rgba(90,75,218,.30);border-radius:999px;padding:12px 22px;font-size:14px;font-weight:800;cursor:pointer;transition:transform .15s,opacity .15s}
+.pw-mcq .mq-btn:active{transform:scale(.98)}
+.pw-mcq .mq-btn.ghost{box-shadow:none;background:var(--mq-bg);color:var(--mq-ink);border-color:var(--mq-line)}
+.pw-mcq .mq-btn:disabled{opacity:.35;cursor:not-allowed}
+.pw-mcq .mq-note{background:var(--mq-panel);border:1px solid var(--mq-line);border-radius:14px;padding:12px 14px;font-size:13px;line-height:1.55;margin-top:14px}
+.pw-mcq .mq-bar{height:6px;border-radius:999px;background:var(--mq-panel);border:1px solid var(--mq-line);overflow:hidden;margin:14px 0}
+.pw-mcq .mq-bar>i{display:block;height:100%;background:linear-gradient(90deg,var(--mq-primary),var(--mq-primary-deep));border-radius:999px;transition:width .3s ease}
+.pw-mcq .mq-chip{display:inline-block;border:1px solid var(--mq-line);background:var(--mq-panel);border-radius:999px;padding:3px 10px;font-size:11px;font-weight:700;color:var(--mq-sub)}
+.pw-mcq .mq-q{font-size:17px;font-weight:750;line-height:1.55;white-space:pre-wrap;margin:14px 0 16px}
+.pw-mcq .mq-opt{display:flex;gap:10px;width:100%;text-align:left;border:1px solid var(--mq-line);background:var(--mq-panel);color:var(--mq-ink);border-radius:14px;padding:13px 15px;font-size:14px;line-height:1.5;cursor:pointer;margin-bottom:9px;transition:all .15s}
+.pw-mcq .mq-opt:hover{border-color:var(--mq-primary)}
+.pw-mcq .mq-opt .mq-letter{font-weight:800;flex:none;width:24px;height:24px;border:1px solid var(--mq-line);border-radius:999px;display:grid;place-items:center;font-size:12px;background:var(--mq-bg)}
+.pw-mcq .mq-opt.sel{border-color:var(--mq-primary);background:var(--mq-hover);box-shadow:inset 0 0 0 1px var(--mq-primary)}
+.pw-mcq .mq-opt.correct{background:linear-gradient(135deg,var(--mq-primary),var(--mq-primary-deep));color:var(--mq-on-primary);border-color:var(--mq-primary);box-shadow:0 8px 20px rgba(90,75,218,.30)}
+.pw-mcq .mq-opt.correct .mq-letter{background:var(--mq-on-primary);color:var(--mq-primary)}
+.pw-mcq .mq-opt.wrong{background:var(--mq-wrong-bg);border-color:var(--mq-wrong-line);opacity:.8;text-decoration:line-through}
+.pw-mcq .mq-opt:disabled{cursor:default}
+.pw-mcq .mq-exp{background:var(--mq-panel);border:1px solid var(--mq-line);border-left:4px solid var(--mq-primary);border-radius:14px;padding:14px 16px;font-size:13.5px;line-height:1.65;margin-top:14px;white-space:pre-wrap}
+.pw-mcq .mq-nav{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:18px;flex-wrap:wrap}
+.pw-mcq .mq-score{font-size:44px;font-weight:850;letter-spacing:-.03em;line-height:1}
+.pw-mcq details{border:1px solid var(--mq-line);border-radius:14px;padding:12px 14px;margin-bottom:9px;background:var(--mq-bg)}
+.pw-mcq summary{cursor:pointer;font-size:13.5px;font-weight:700;line-height:1.5}
+.pw-mcq .mq-review-body{font-size:13px;line-height:1.65;color:var(--mq-sub);margin-top:10px;white-space:pre-wrap}
+.pw-mcq .mq-review-body b{color:var(--mq-ink)}
+
+</style>
+<script id="pw-mcq-engine">
+/* Political World MCQ Practice engine (Phase A)
+   Daily seeded rotation, no-repeat cycle, session sizes 10/20/30/100/200.
+   Practice MCQs only — original PYQs stay in the PYQ Bank, separately labelled. */
+(function () {
+  'use strict';
+  var SIZES = [10, 20, 30, 100, 200];
+  var LS_SESSION = 'pwMcqSessionV1', LS_PROGRESS = 'pwMcqProgressV1', LS_PREF = 'pwMcqPrefV1';
+  var manifest = null, chunkCache = {}, mountEl = null, loadError = null;
+  var ui = { size: 20, scope: 'all', difficulty: 'mixed', view: 'setup', idx: 0 };
+
+  function hashStr(s) { var h = 2166136261; for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
+  function rng(seed) { var a = seed >>> 0; return function () { a |= 0; a = a + 0x6D2B79F5 | 0; var t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+  function shuffle(arr, seedStr) { var r = rng(hashStr(seedStr)), a = arr.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(r() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function todayIST(d) { d = d || new Date(); return new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata', year: 'numeric', month: '2-digit', day: '2-digit' }).format(d); }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function lsGet(k, fb) { try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : fb; } catch (e) { return fb; } }
+  function lsSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+
+  /* Pure rotation: given scoped ids + stored progress + date + size, return
+     {ids, progress} — same inputs give the same set; a new date advances to
+     the next non-repeating slice; cycle reshuffles only when exhausted. */
+  function nextSlice(ids, scopeKey, progress, dateStr, size) {
+    var p = progress ? JSON.parse(JSON.stringify(progress)) : { cycle: 0, pos: 0, lastDate: null, lastIds: [], lastSize: 0 };
+    if (!ids.length) return { ids: [], progress: p, capped: true };
+    if (p.lastDate === dateStr && p.lastIds && p.lastIds.length && p.lastSize === size && !p.consumed) {
+      return { ids: p.lastIds.slice(), progress: p, capped: size > ids.length };
+    }
+    var want = Math.min(size, ids.length), out = [], seen = {};
+    var guard = 0;
+    while (out.length < want && guard++ < 10000) {
+      var order = shuffle(ids, scopeKey + '|cycle' + p.cycle + '|v' + (manifest ? manifest.version : 1));
+      if (p.pos >= order.length) { p.cycle++; p.pos = 0; continue; }
+      var id = order[p.pos++];
+      if (seen[id]) continue; /* span across cycle boundary: never repeat inside one session */
+      seen[id] = 1; out.push(id);
+    }
+    p.lastDate = dateStr; p.lastIds = out.slice(); p.lastSize = size; p.consumed = false;
+    return { ids: out, progress: p, capped: size > ids.length };
+  }
+
+  function scopeIds() {
+    if (!manifest) return [];
+    return manifest.index.filter(function (e) {
+      if (ui.scope !== 'all') {
+        if (ui.scope.indexOf('cat:') === 0 && e.cat !== ui.scope.slice(4)) return false;
+        if (ui.scope.indexOf('sem:') === 0 && String(e.sem) !== ui.scope.slice(4)) return false;
+      }
+      if (ui.difficulty === 'tough' && e.difficulty < 2) return false;
+      if (ui.difficulty === 'verytough' && e.difficulty < 3) return false;
+      return true;
+    }).map(function (e) { return e.id; });
+  }
+  function scopeKey() { return ui.scope + '|' + ui.difficulty; }
+
+  function loadManifest() {
+    if (manifest) return Promise.resolve(manifest);
+    return fetch('data/mcq/manifest.json', { cache: 'no-cache' }).then(function (r) {
+      if (!r.ok) throw new Error('manifest ' + r.status); return r.json();
+    }).then(function (m) { manifest = m; return m; }).catch(function (e) {
+      /* Offline/file fallback: existing embedded bank only, honestly labelled. */
+      loadError = e;
+      var bank = (typeof QUIZ_BANK !== 'undefined') ? QUIZ_BANK : [];
+      manifest = { version: 0, total: bank.length, fallback: true,
+        chunks: [{ file: null, count: bank.length }],
+        index: bank.map(function (q, i) { return { id: 'legacy-' + i, cat: q.cat || 'General', sem: null, difficulty: 2, chunk: 0 }; }) };
+      chunkCache[0] = bank.map(function (q, i) { return { id: 'legacy-' + i, cat: q.cat, topic: q.cat, type: 'recall', difficulty: 2, q: q.q, opts: q.opts, ans: q.ans, exp: q.exp, sourceRef: 'Existing practice bank' }; });
+      return manifest;
+    });
+  }
+  function loadQuestions(ids) {
+    var byId = {}; manifest.index.forEach(function (e) { byId[e.id] = e; });
+    var need = {};
+    ids.forEach(function (id) { if (byId[id]) need[byId[id].chunk] = 1; });
+    var jobs = Object.keys(need).map(function (ci) {
+      if (chunkCache[ci]) return Promise.resolve();
+      var file = manifest.chunks[ci].file;
+      return fetch('data/mcq/' + file).then(function (r) { if (!r.ok) throw new Error(file + ' ' + r.status); return r.json(); })
+        .then(function (qs) { chunkCache[ci] = qs; });
+    });
+    return Promise.all(jobs).then(function () {
+      var map = {};
+      Object.keys(chunkCache).forEach(function (ci) { chunkCache[ci].forEach(function (q) { map[q.id] = q; }); });
+      return ids.map(function (id) { return map[id]; }).filter(Boolean);
+    });
+  }
+
+  function shuffledOpts(q, sessionId) {
+    var order = shuffle([0, 1, 2, 3], sessionId + '|' + q.id);
+    return { opts: order.map(function (i) { return q.opts[i]; }), ans: order.indexOf(q.ans) };
+  }
+
+  function getSession() { return lsGet(LS_SESSION, null); }
+  function saveSession(s) { lsSet(LS_SESSION, s); }
+
+  function startSession(retryIds) {
+    var date = todayIST();
+    var ids, capped = false, key = scopeKey();
+    if (retryIds && retryIds.length) { ids = retryIds.slice(); }
+    else {
+      var all = scopeIds();
+      var progressAll = lsGet(LS_PROGRESS, {});
+      var res = nextSlice(all, key, progressAll[key], date, ui.size);
+      ids = res.ids; capped = res.capped;
+      progressAll[key] = res.progress; lsSet(LS_PROGRESS, progressAll);
+    }
+    if (!ids.length) { render(); return; }
+    var sessionId = 's-' + hashStr(key + '|' + date + '|' + ids.join(',')).toString(36);
+    loadQuestions(ids).then(function (qs) {
+      var items = qs.map(function (q) { var so = shuffledOpts(q, sessionId); return { id: q.id, cat: q.cat, topic: q.topic, type: q.type, difficulty: q.difficulty, q: q.q, opts: so.opts, ans: so.ans, exp: q.exp, sourceRef: q.sourceRef }; });
+      saveSession({ id: sessionId, date: date, scope: key, size: ui.size, capped: capped, poolSize: scopeIds().length,
+        items: items, answers: {}, idx: 0, done: false, retry: !!retryIds });
+      ui.view = 'question'; ui.idx = 0; render();
+    }).catch(function () { mountEl.innerHTML = '<div class="pw-mcq"><div class="mq-card"><h2>Questions could not load</h2><p class="mq-sub">Check your connection once — after the first load, question sets are cached for offline practice.</p><div class="mq-nav"><button class="mq-btn" id="mqRetryLoad">Try again</button></div></div></div>';
+      var b = document.getElementById('mqRetryLoad'); if (b) b.onclick = function () { render(); }; });
+  }
+
+  function finishSession() {
+    var s = getSession(); if (!s) return;
+    s.done = true; saveSession(s);
+    /* Mark today's slice consumed so a fresh same-day session advances. */
+    var progressAll = lsGet(LS_PROGRESS, {});
+    if (progressAll[s.scope]) { progressAll[s.scope].consumed = true; lsSet(LS_PROGRESS, progressAll); }
+    ui.view = 'results'; render();
+  }
+
+  function render() {
+    if (!mountEl) return;
+    if (!manifest) { mountEl.innerHTML = '<div class="pw-mcq"><div class="mq-card"><p class="mq-sub">Loading practice questions…</p></div></div>';
+      loadManifest().then(function () { var p = lsGet(LS_PREF, null); if (p) { ui.size = p.size || 20; ui.scope = p.scope || 'all'; ui.difficulty = p.difficulty || 'mixed'; } render(); }); return; }
+    if (ui.view === 'question') return renderQuestion();
+    if (ui.view === 'results') return renderResults();
+    renderSetup();
+  }
+
+  function renderSetup() {
+    var cats = [], sems = [];
+    manifest.index.forEach(function (e) { if (cats.indexOf(e.cat) < 0) cats.push(e.cat); if (e.sem && sems.indexOf(e.sem) < 0) sems.push(e.sem); });
+    sems.sort();
+    var pool = scopeIds().length;
+    var s = getSession();
+    var resume = (s && !s.done && s.items && s.items.length) ? s : null;
+    var answered = resume ? Object.keys(resume.answers || {}).length : 0;
+    mountEl.innerHTML =
+      '<div class="pw-mcq"><div class="mq-card">' +
+      '<h2>MCQ Practice</h2><p class="mq-sub">Tough practice questions with explanations. Sets change every day and do not repeat until the pool cycle finishes. <b>Practice MCQs</b> — original previous-year papers are in the PYQ Bank.</p>' +
+      (manifest.fallback ? '<div class="mq-note">Offline fallback: showing the ' + manifest.total + ' questions built into the app. Connect once to load the full practice pool.</div>' : '') +
+      (resume ? '<div class="mq-note"><b>Session in progress</b> — ' + answered + ' of ' + resume.items.length + ' answered (' + esc(resume.date) + '). <div class="mq-row" style="margin-top:10px"><button class="mq-btn" id="mqResume">Resume session</button><button class="mq-btn ghost" id="mqDiscard">Discard</button></div></div>' : '') +
+      '<div class="mq-label">Questions in this session</div><div class="mq-row">' +
+      SIZES.map(function (n) { return '<button class="mq-pill" data-size="' + n + '" aria-pressed="' + (ui.size === n) + '">' + n + '</button>'; }).join('') + '</div>' +
+      '<div class="mq-label">Scope</div><div class="mq-row"><select id="mqScope" aria-label="Scope">' +
+      '<option value="all"' + (ui.scope === 'all' ? ' selected' : '') + '>All subjects (' + manifest.total + ')</option>' +
+      cats.map(function (c) { var n = manifest.index.filter(function (e) { return e.cat === c; }).length; return '<option value="cat:' + esc(c) + '"' + (ui.scope === 'cat:' + c ? ' selected' : '') + '>' + esc(c) + ' (' + n + ')</option>'; }).join('') +
+      sems.map(function (n) { var c = manifest.index.filter(function (e) { return e.sem === n; }).length; return '<option value="sem:' + n + '"' + (ui.scope === 'sem:' + n ? ' selected' : '') + '>Semester ' + n + ' (' + c + ')</option>'; }).join('') +
+      '</select></div>' +
+      '<div class="mq-label">Difficulty</div><div class="mq-row">' +
+      [['mixed', 'Mixed'], ['tough', 'Tough'], ['verytough', 'Very tough']].map(function (d) { return '<button class="mq-pill" data-diff="' + d[0] + '" aria-pressed="' + (ui.difficulty === d[0]) + '">' + d[1] + '</button>'; }).join('') + '</div>' +
+      '<div class="mq-note">Today\'s set (' + todayIST() + '): <b>' + Math.min(ui.size, pool) + ' questions</b> from a pool of ' + pool + ' in this scope.' +
+      (ui.size > pool ? ' You asked for ' + ui.size + ', but this scope has only ' + pool + ' — the session is capped at ' + pool + ' until the pool grows.' : '') + '</div>' +
+      '<div class="mq-nav"><span class="mq-sub">Pool: ' + manifest.total + ' practice MCQs · growing in verified phases</span>' +
+      '<button class="mq-btn" id="mqStart"' + (pool ? '' : ' disabled') + '>Start today\'s set</button></div>' +
+      '</div></div>';
+    mountEl.querySelectorAll('[data-size]').forEach(function (b) { b.onclick = function () { ui.size = +b.dataset.size; savePref(); renderSetup(); }; });
+    mountEl.querySelectorAll('[data-diff]').forEach(function (b) { b.onclick = function () { ui.difficulty = b.dataset.diff; savePref(); renderSetup(); }; });
+    var sel = document.getElementById('mqScope'); if (sel) sel.onchange = function () { ui.scope = sel.value; savePref(); renderSetup(); };
+    var st = document.getElementById('mqStart'); if (st) st.onclick = function () { startSession(); };
+    var rs = document.getElementById('mqResume'); if (rs) rs.onclick = function () { ui.view = 'question'; ui.idx = resume.idx || 0; render(); };
+    var dc = document.getElementById('mqDiscard'); if (dc) dc.onclick = function () { localStorage.removeItem(LS_SESSION); renderSetup(); };
+  }
+  function savePref() { lsSet(LS_PREF, { size: ui.size, scope: ui.scope, difficulty: ui.difficulty }); }
+
+  function renderQuestion() {
+    var s = getSession();
+    if (!s || !s.items.length) { ui.view = 'setup'; return renderSetup(); }
+    ui.idx = Math.max(0, Math.min(ui.idx, s.items.length - 1));
+    var q = s.items[ui.idx], chosen = s.answers[q.id];
+    var answered = Object.keys(s.answers).length;
+    var score = s.items.filter(function (it) { return s.answers[it.id] === it.ans; }).length;
+    mountEl.innerHTML =
+      '<div class="pw-mcq"><div class="mq-card">' +
+      '<div class="mq-row" style="justify-content:space-between"><span class="mq-chip">Question ' + (ui.idx + 1) + ' of ' + s.items.length + '</span>' +
+      '<span class="mq-sub"><b>Score ' + score + ' / ' + answered + '</b></span></div>' +
+      '<div class="mq-bar"><i style="width:' + Math.round(answered / s.items.length * 100) + '%"></i></div>' +
+      '<div class="mq-row"><span class="mq-chip">' + esc(q.cat) + '</span>' + (q.topic && q.topic !== q.cat ? '<span class="mq-chip">' + esc(q.topic) + '</span>' : '') +
+      '<span class="mq-chip">' + esc(q.type || 'practice') + '</span><span class="mq-chip">' + ['', 'Level 1', 'Level 2 · Tough', 'Level 3 · Very tough'][q.difficulty || 2] + '</span></div>' +
+      '<div class="mq-q">' + esc(q.q) + '</div>' +
+      q.opts.map(function (opt, oi) {
+        var cls = 'mq-opt', mark = '';
+        if (chosen !== undefined) {
+          if (oi === q.ans) { cls += ' correct'; mark = ' ✓'; }
+          else if (oi === chosen) { cls += ' wrong'; mark = ' ✗'; }
+        } else if (oi === chosen) cls += ' sel';
+        return '<button class="' + cls + '" data-oi="' + oi + '"' + (chosen !== undefined ? ' disabled' : '') + '><span class="mq-letter">' + 'ABCD'[oi] + '</span><span>' + esc(opt) + mark + '</span></button>';
+      }).join('') +
+      (chosen !== undefined ? '<div class="mq-exp"><b>' + (chosen === q.ans ? 'Correct.' : 'Not correct — answer is ' + 'ABCD'[q.ans] + '.') + '</b> ' + esc(q.exp) + (q.sourceRef ? '\n<span class="mq-sub">Source: ' + esc(q.sourceRef) + '</span>' : '') + '</div>' : '') +
+      '<div class="mq-nav"><button class="mq-btn ghost" id="mqPrev"' + (ui.idx === 0 ? ' disabled' : '') + '>← Previous</button>' +
+      '<button class="mq-btn ghost" id="mqQuit">Save &amp; exit</button>' +
+      (ui.idx < s.items.length - 1
+        ? '<button class="mq-btn" id="mqNext">Next →</button>'
+        : '<button class="mq-btn" id="mqFinish">Finish &amp; see results</button>') +
+      '</div></div></div>';
+    mountEl.querySelectorAll('.mq-opt').forEach(function (b) { b.onclick = function () {
+      var s2 = getSession(); if (s2.answers[q.id] !== undefined) return;
+      s2.answers[q.id] = +b.dataset.oi; s2.idx = ui.idx; saveSession(s2); renderQuestion();
+    }; });
+    var pv = document.getElementById('mqPrev'); if (pv) pv.onclick = function () { ui.idx--; persistIdx(); renderQuestion(); };
+    var nx = document.getElementById('mqNext'); if (nx) nx.onclick = function () { ui.idx++; persistIdx(); renderQuestion(); };
+    var fn = document.getElementById('mqFinish'); if (fn) fn.onclick = finishSession;
+    var qt = document.getElementById('mqQuit'); if (qt) qt.onclick = function () { persistIdx(); ui.view = 'setup'; render(); };
+    function persistIdx() { var s3 = getSession(); if (s3) { s3.idx = ui.idx; saveSession(s3); } }
+  }
+
+  function renderResults() {
+    var s = getSession();
+    if (!s) { ui.view = 'setup'; return renderSetup(); }
+    var total = s.items.length;
+    var correct = s.items.filter(function (it) { return s.answers[it.id] === it.ans; });
+    var wrong = s.items.filter(function (it) { return s.answers[it.id] !== undefined && s.answers[it.id] !== it.ans; });
+    var skipped = s.items.filter(function (it) { return s.answers[it.id] === undefined; });
+    mountEl.innerHTML =
+      '<div class="pw-mcq"><div class="mq-card">' +
+      '<h2>Session complete</h2><p class="mq-sub">' + esc(s.date) + ' · Practice MCQs (not PYQs)</p>' +
+      '<div class="mq-row" style="margin:16px 0;align-items:end;gap:16px"><span class="mq-score">' + correct.length + '/' + total + '</span>' +
+      '<span class="mq-sub">' + Math.round(correct.length / total * 100) + '% correct · ' + wrong.length + ' wrong · ' + skipped.length + ' skipped</span></div>' +
+      '<div class="mq-bar"><i style="width:' + Math.round(correct.length / total * 100) + '%"></i></div>' +
+      '<div class="mq-row" style="margin:14px 0">' +
+      (wrong.length ? '<button class="mq-btn" id="mqRetryWrong">Retry ' + wrong.length + ' wrong</button>' : '') +
+      '<button class="mq-btn ghost" id="mqNew">New session</button></div>' +
+      '<div class="mq-label">Review with explanations</div>' +
+      s.items.map(function (it, i) {
+        var a = s.answers[it.id];
+        var status = a === undefined ? 'Skipped' : (a === it.ans ? '✓ Correct' : '✗ Wrong');
+        return '<details><summary>' + (i + 1) + '. ' + esc(it.q.split('\n')[0].slice(0, 110)) + ' — ' + status + '</summary>' +
+          '<div class="mq-review-body">' + esc(it.q) + '\n\n' +
+          it.opts.map(function (o, oi) { return 'ABCD'[oi] + '. ' + esc(o) + (oi === it.ans ? '  ← correct' : (oi === a ? '  ← your answer' : '')); }).join('\n') +
+          '\n\n<b>Explanation:</b> ' + esc(it.exp) + (it.sourceRef ? '\nSource: ' + esc(it.sourceRef) : '') + '</div></details>';
+      }).join('') +
+      '</div></div>';
+    var rw = document.getElementById('mqRetryWrong');
+    if (rw) rw.onclick = function () { startSession(wrong.map(function (it) { return it.id; })); };
+    var nw = document.getElementById('mqNew');
+    if (nw) nw.onclick = function () { localStorage.removeItem(LS_SESSION); ui.view = 'setup'; render(); };
+  }
+
+  window.PWMCQ = {
+    mount: function (el) { if (!el) return; mountEl = el; var s = getSession(); ui.view = (s && s.done) ? 'results' : 'setup'; render(); },
+    _test: { nextSlice: nextSlice, todayIST: todayIST, shuffle: shuffle, hashStr: hashStr,
+      setManifest: function (m) { manifest = m; } }
+  };
+})();
+
 </script>
 </body>
 </html>
