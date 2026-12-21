@@ -1,0 +1,690 @@
+{
+ "version": 1,
+ "eras": [
+  {
+   "period": "c. 800 BCE – 500 CE",
+   "title": "Ancient Greece & Rome",
+   "intro": "Democracy, citizenship and republican government were first argued about here — Plato, Aristotle and Roman law still frame PSIR Paper I.",
+   "films": [
+    {
+     "title": "The Greeks: Crucible of Civilization",
+     "year": 2000,
+     "director": "Cassian Harrison / PBS",
+     "duration": "3 episodes, ca. 165 min",
+     "about": "Birth, golden age and decline of Athenian democracy through Cleisthenes, Themistocles and Socrates.",
+     "why": "It brings this era's key political ideas and events to life with real people and places, making textbook concepts easier to remember and use as examples in answers.",
+     "syllabus": "PSIR: Plato, Aristotle · Western Political Thought",
+     "link": "https://www.documentary.org/column/pbs-and-dde-shatter-mold-presenting-ancient-history"
+    },
+    {
+     "title": "Athens: The Dawn of Democracy",
+     "year": 2007,
+     "director": "Timothy Copestake / Channel 4, PBS",
+     "duration": "ca. 120 min",
+     "about": "Bettany Hughes investigates the reality of democratic Athens, voting, slavery and empire.",
+     "why": "It brings this era's key political ideas and events to life with real people and places, making textbook concepts easier to remember and use as examples in answers.",
+     "syllabus": "PSIR: Plato, Aristotle · Western Political Thought",
+     "link": "https://libguides.lib.msu.edu/c.php?g=95823&p=624731"
+    },
+    {
+     "title": "Meet the Romans with Mary Beard",
+     "year": 2012,
+     "director": "Hugo MacGregor / BBC",
+     "duration": "3 episodes, 180 min",
+     "about": "Ordinary citizens, slaves and social life in imperial Rome.",
+     "why": "It brings this era's key political ideas and events to life with real people and places, making textbook concepts easier to remember and use as examples in answers.",
+     "syllabus": "PSIR: Plato, Aristotle · Western Political Thought",
+     "link": "https://en.wikipedia.org/wiki/Meet_the_Romans_with_Mary_Beard"
+    }
+   ]
+  },
+  {
+   "period": "500 – 1500",
+   "title": "Medieval Power & Faith",
+   "intro": "Church, kingship and feudal hierarchy shaped ideas of authority, law and the state before modern politics.",
+   "films": [
+    {
+     "title": "Inside the Medieval Mind",
+     "year": 2008,
+     "director": "Robert Bartlett (presenter) / BBC Four",
+     "duration": "4 x 1 hour",
+     "about": "Medieval knowledge, belief, sex and power/class hierarchy.",
+     "why": "It brings this era's key political ideas and events to life with real people and places, making textbook concepts easier to remember and use as examples in answers.",
+     "syllabus": "Western Political Thought · Medieval political thought",
+     "link": "https://news.st-andrews.ac.uk/archive/medieval-minds/"
+    },
+    {
+     "title": "The Normans",
+     "year": 2010,
+     "director": "Robert Bartlett (presenter) / BBC Two",
+     "duration": "3 x 60 min",
+     "about": "Norman conquest, state-building and expansion, 10th-13th centuries.",
+     "why": "It brings this era's key political ideas and events to life with real people and places, making textbook concepts easier to remember and use as examples in answers.",
+     "syllabus": "Western Political Thought · Medieval political thought",
+     "link": "https://en.wikipedia.org/wiki/The_Normans_(TV_series)"
+    },
+    {
+     "title": "The Plantagenets",
+     "year": 2014,
+     "director": "Jamie Simpson / BBC Two",
+     "duration": "3 episodes",
+     "about": "Plantagenet kingship, empire, Parliament, rebellion and dynastic power, 1154-1485.",
+     "why": "It brings this era's key political ideas and events to life with real people and places, making textbook concepts easier to remember and use as examples in answers.",
+     "syllabus": "Western Political Thought · Medieval political thought",
+     "link": "https://en.wikipedia.org/wiki/The_Plantagenets"
+    }
+   ]
+  },
+  {
+   "period": "1400 – 1600",
+   "title": "Renaissance & Machiavelli",
+   "intro": "City-states, banking and humanism produced Machiavelli's hard-headed study of power and the modern state.",
+   "films": [
+    {
+     "title": "Medici: Godfathers of the Renaissance",
+     "year": 2004,
+     "director": "Justin Hardy / PBS",
+     "duration": "4 x 1 hour",
+     "about": "Medici banking, patronage, Florence and Renaissance political power.",
+     "why": "It brings this era's key political ideas and events to life with real people and places, making textbook concepts easier to remember and use as examples in answers.",
+     "syllabus": "PSIR: Machiavelli · Western Political Thought",
+     "link": "http://www.screeningthepast.com/issue-26-special-issue-early-europe/reel-medici-mobsters-the-medici-godfathers-of-the-renaissance%C2%A0reassessed/"
+    },
+    {
+     "title": "The Renaissance Unchained",
+     "year": 2016,
+     "director": "Waldemar Januszczak / BBC Four",
+     "duration": "4 episodes",
+     "about": "Revisionist account of Renaissance origins, religion, Venice and northern Europe.",
+     "why": "It brings this era's key political ideas and events to life with real people and places, making textbook concepts easier to remember and use as examples in answers.",
+     "syllabus": "PSIR: Machiavelli · Western Political Thought",
+     "link": "https://www.rottentomatoes.com/tv/the_renaissance_unchained/s01"
+    },
+    {
+     "title": "Machiavelli – Devil or Democrat",
+     "year": 2013,
+     "director": "Jonathan Freedland (presenter) / BBC Radio 4",
+     "duration": "",
+     "about": "Audio documentary reassessing Machiavelli, The Prince, power and republicanism.",
+     "why": "It brings this era's key political ideas and events to life with real people and places, making textbook concepts easier to remember and use as examples in answers.",
+     "syllabus": "PSIR: Machiavelli · Western Political Thought",
+     "link": "https://www.penguin.co.uk/books/475567/the-prince-and-the-mandrake-by-machiavelli-niccoli/9781529970166"
+    }
+   ]
+  },
+  {
+   "period": "1600 – 1800",
+   "title": "Social Contract Thinkers",
+   "intro": "Hobbes, Locke and Rousseau asked why we obey the state — the foundation of rights, consent and legitimacy.",
+   "films": [
+    {
+     "title": "POLITICAL THEORY - Thomas Hobbes",
+     "year": 2015,
+     "director": "The School of Life / YouTube",
+     "duration": "",
+     "about": "Short animated explainer: state of nature, Leviathan, obedience and security.",
+     "why": "It brings this era's key political ideas and events to life with real people and places, making textbook concepts easier to remember and use as examples in answers.",
+     "syllabus": "PSIR: Hobbes, Locke, Rousseau · Political Theory",
+     "link": "https://www.youtube.com/watch?v=9i4jb5XBX5s"
+    },
+    {
+     "title": "POLITICAL THEORY - John Locke",
+     "year": 2016,
+     "director": "The School of Life / YouTube",
+     "duration": "",
+     "about": "Short animated explainer: natural rights, toleration, consent and resistance.",
+     "why": "It brings this era's key political ideas and events to life with real people and places, making textbook concepts easier to remember and use as examples in answers.",
+     "syllabus": "PSIR: Hobbes, Locke, Rousseau · Political Theory",
+     "link": "https://www.youtube.com/watch?v=bZiWZJgJT7I"
+    },
+    {
+     "title": "POLITICAL THEORY – Jean-Jacques Rousseau",
+     "year": 2015,
+     "director": "The School of Life / YouTube",
+     "duration": "",
+     "about": "Short animated explainer: natural goodness, inequality, civilisation and the social contract.",
+     "why": "It brings this era's key political ideas and events to life with real people and places, making textbook concepts easier to remember and use as examples in answers.",
+     "syllabus": "PSIR: Hobbes, Locke, Rousseau · Political Theory",
+     "link": "https://www.youtube.com/watch?v=81KfDXTTtXE"
+    }
+   ]
+  },
+  {
+   "period": "1763 – 1815",
+   "title": "Revolutions",
+   "intro": "American and French revolutions turned liberty, equality and rights from philosophy into constitutions — and violence.",
+   "films": [
+    {
+     "title": "Liberty! The American Revolution",
+     "year": 1997,
+     "director": "Ellen Hovde and Muffie Meyer / PBS",
+     "duration": "6 hours",
+     "about": "American Revolution from 1763 to Constitution and Bill of Rights.",
+     "why": "It brings this era's key political ideas and events to life with real people and places, making textbook concepts easier to remember and use as examples in answers.",
+     "syllabus": "Political Theory · Comparative Politics: constitutions",
+     "link": "https://www.neh.gov/veterans/public-programs-funded-media-projects-the-history-and-experience-war"
+    },
+    {
+     "title": "The French Revolution",
+     "year": 2005,
+     "director": "Doug Shultz / History Channel",
+     "duration": "",
+     "about": "Louis XVI, Marie Antoinette, Robespierre, Napoleon and revolutionary legacy.",
+     "why": "It brings this era's key political ideas and events to life with real people and places, making textbook concepts easier to remember and use as examples in answers.",
+     "syllabus": "Political Theory · Comparative Politics: constitutions",
+     "link": "http://iucat.iu.edu/catalog/8608562"
+    },
+    {
+     "title": "Tearing up History: The Art of Revolution",
+     "year": 2014,
+     "director": "Nick Clarke Powell / BBC Four",
+     "duration": "",
+     "about": "French Revolution, iconoclasm and destruction of symbols of monarchy, church and aristocracy.",
+     "why": "It brings this era's key political ideas and events to life with real people and places, making textbook concepts easier to remember and use as examples in answers.",
+     "syllabus": "Political Theory · Comparative Politics: constitutions",
+     "link": "https://www.birmingham.ac.uk/news-archive/2014/tearing-up-history-the-art-of-revolution"
+    }
+   ]
+  },
+  {
+   "period": "1848 – 1991",
+   "title": "Marxism & Socialism",
+   "intro": "Marx's critique of capitalism inspired revolutions, welfare states and a century of ideological conflict.",
+   "films": [
+    {
+     "title": "Heaven on Earth: The Rise and Fall of Socialism",
+     "year": 2005,
+     "director": "Brittany Huckabee / PBS",
+     "duration": "3 hours",
+     "about": "Socialism from Owen and Marx/Engels through revolutions to collapse.",
+     "why": "It brings this era's key political ideas and events to life with real people and places, making textbook concepts easier to remember and use as examples in answers.",
+     "syllabus": "PSIR: Marx, Gramsci · Ideologies",
+     "link": "https://en.wikipedia.org/wiki/Heaven_on_Earth:_The_Rise_and_Fall_of_Socialism"
+    },
+    {
+     "title": "Marx Reloaded",
+     "year": 2011,
+     "director": "Jason Barker",
+     "duration": "52 min",
+     "about": "Relevance of Marx's ideas to the 2008-09 financial crisis.",
+     "why": "It brings this era's key political ideas and events to life with real people and places, making textbook concepts easier to remember and use as examples in answers.",
+     "syllabus": "PSIR: Marx, Gramsci · Ideologies",
+     "link": "https://en.wikipedia.org/wiki/Marx_Reloaded"
+    },
+    {
+     "title": "Masters of Money: Marx",
+     "year": 2012,
+     "director": "Stephanie Flanders (presenter) / BBC Two",
+     "duration": "58:58",
+     "about": "Marx, capitalism's instability and influence on modern economics/politics.",
+     "why": "It brings this era's key political ideas and events to life with real people and places, making textbook concepts easier to remember and use as examples in answers.",
+     "syllabus": "PSIR: Marx, Gramsci · Ideologies",
+     "link": "https://www.open.ac.uk/library/digital-archive/program/video:FKAY812S"
+    },
+    {
+     "title": "Genius of the Modern World",
+     "year": 2016,
+     "director": "Rob Cowling / BBC Four",
+     "duration": "3 episodes; Marx episode 60 min",
+     "about": "Episode 1, Marx: life, Communist Manifesto, Das Kapital and revolutionary ideas.",
+     "why": "It brings this era's key political ideas and events to life with real people and places, making textbook concepts easier to remember and use as examples in answers.",
+     "syllabus": "PSIR: Marx, Gramsci · Ideologies",
+     "link": "https://www.rottentomatoes.com/tv/genius_of_the_modern_world/s01"
+    }
+   ]
+  },
+  {
+   "period": "1757 – 1947",
+   "title": "Colonialism & India's Freedom Struggle",
+   "intro": "Empire, nationalism, Gandhi and Partition — essential for Indian Political Thought and modern Indian politics.",
+   "films": [
+    {
+     "title": "Mahatma: Life of Gandhi, 1869–1948",
+     "year": 1968,
+     "director": "Vithalbhai Jhaveri / Films Division of India",
+     "duration": "330 minutes",
+     "about": "Gandhi, satyagraha and India's freedom struggle.",
+     "why": "It brings this era's key political ideas and events to life with real people and places, making textbook concepts easier to remember and use as examples in answers.",
+     "syllabus": "Indian Political Thought · India's freedom movement",
+     "link": "https://en.wikipedia.org/wiki/Mahatma:_Life_of_Gandhi,_1869%E2%80%931948"
+    },
+    {
+     "title": "The Story of India",
+     "year": 2007,
+     "director": "Jeremy Jeffs, presented by Michael Wood / BBC Two",
+     "duration": "6 episodes, ~60 minutes each",
+     "about": "Indian history; final episode covers British Raj, Gandhi, Nehru and Partition.",
+     "why": "It brings this era's key political ideas and events to life with real people and places, making textbook concepts easier to remember and use as examples in answers.",
+     "syllabus": "Indian Political Thought · India's freedom movement",
+     "link": "https://en.wikipedia.org/wiki/The_Story_of_India"
+    },
+    {
+     "title": "Empire",
+     "year": 2012,
+     "director": "Presented by Jeremy Paxman / BBC One and Open University",
+     "duration": "5 episodes, ~60 minutes each",
+     "about": "Rise, rule and legacy of the British Empire, including India.",
+     "why": "It brings this era's key political ideas and events to life with real people and places, making textbook concepts easier to remember and use as examples in answers.",
+     "syllabus": "Indian Political Thought · India's freedom movement",
+     "link": "https://www.open.ac.uk/library/digital-archive/program/video:FKAJ981J"
+    },
+    {
+     "title": "India's Partition: The Forgotten Story",
+     "year": 2017,
+     "director": "Gurinder Chadha / BBC",
+     "duration": "60 minutes",
+     "about": "1947 Partition, displacement and British role in division of India and Pakistan.",
+     "why": "It brings this era's key political ideas and events to life with real people and places, making textbook concepts easier to remember and use as examples in answers.",
+     "syllabus": "Indian Political Thought · India's freedom movement",
+     "link": "https://in.1947partitionarchive.org/node/2726"
+    },
+    {
+     "title": "Exterminate All the Brutes",
+     "year": 2021,
+     "director": "Raoul Peck / HBO",
+     "duration": "4 episodes, 3 hours 52 minutes total",
+     "about": "European colonization, imperialism, slavery and genocide.",
+     "why": "It brings this era's key political ideas and events to life with real people and places, making textbook concepts easier to remember and use as examples in answers.",
+     "syllabus": "Indian Political Thought · India's freedom movement",
+     "link": "https://en.wikipedia.org/wiki/Exterminate_All_the_Brutes_(miniseries)"
+    }
+   ]
+  },
+  {
+   "period": "1914 – 1945",
+   "title": "World Wars",
+   "intro": "Two world wars destroyed empires, created the UN and reshaped international relations forever.",
+   "films": [
+    {
+     "title": "The Great War",
+     "year": 1964,
+     "director": "BBC TV with Imperial War Museum",
+     "duration": "26 episodes, 40 minutes each",
+     "about": "First World War, 1914-1918.",
+     "why": "It brings this era's key political ideas and events to life with real people and places, making textbook concepts easier to remember and use as examples in answers.",
+     "syllabus": "International Relations · Origins of the UN",
+     "link": "https://en.wikipedia.org/wiki/The_Great_War_(TV_series)"
+    },
+    {
+     "title": "The World at War",
+     "year": 1973,
+     "director": "David Elstein; produced by Jeremy Isaacs / Thames Television, ITV",
+     "duration": "26 episodes, 22 hours 32 minutes total",
+     "about": "Second World War, Holocaust, occupation and civilian experience.",
+     "why": "It brings this era's key political ideas and events to life with real people and places, making textbook concepts easier to remember and use as examples in answers.",
+     "syllabus": "International Relations · Origins of the UN",
+     "link": "https://en.wikipedia.org/wiki/The_World_at_War"
+    },
+    {
+     "title": "Shoah",
+     "year": 1985,
+     "director": "Claude Lanzmann",
+     "duration": "566 minutes",
+     "about": "Holocaust through survivor, witness and perpetrator interviews.",
+     "why": "It brings this era's key political ideas and events to life with real people and places, making textbook concepts easier to remember and use as examples in answers.",
+     "syllabus": "International Relations · Origins of the UN",
+     "link": "https://en.wikipedia.org/wiki/Shoah_(film)"
+    },
+    {
+     "title": "The War",
+     "year": 2007,
+     "director": "Ken Burns and Lynn Novick / PBS",
+     "duration": "7 parts, 14 hours total",
+     "about": "Second World War through American towns and personal accounts.",
+     "why": "It brings this era's key political ideas and events to life with real people and places, making textbook concepts easier to remember and use as examples in answers.",
+     "syllabus": "International Relations · Origins of the UN",
+     "link": "https://en.wikipedia.org/wiki/The_War_(documentary)"
+    },
+    {
+     "title": "They Shall Not Grow Old",
+     "year": 2018,
+     "director": "Peter Jackson / Imperial War Museums and BBC",
+     "duration": "99 minutes",
+     "about": "First World War Western Front using restored archive film and veterans' voices.",
+     "why": "It brings this era's key political ideas and events to life with real people and places, making textbook concepts easier to remember and use as examples in answers.",
+     "syllabus": "International Relations · Origins of the UN",
+     "link": "https://en.wikipedia.org/wiki/They_Shall_Not_Grow_Old"
+    }
+   ]
+  },
+  {
+   "period": "1945 – 1991",
+   "title": "Cold War",
+   "intro": "US–Soviet rivalry, nuclear fear, proxy wars and India's non-alignment defined post-war world politics.",
+   "films": [
+    {
+     "title": "The Atomic Cafe",
+     "year": 1982,
+     "director": "Kevin Rafferty, Jayne Loader and Pierce Rafferty",
+     "duration": "86 minutes",
+     "about": "Early Cold War nuclear propaganda, civil defence and atomic anxiety in the United States.",
+     "why": "It brings this era's key political ideas and events to life with real people and places, making textbook concepts easier to remember and use as examples in answers.",
+     "syllabus": "IR Theories · India's Foreign Policy: NAM",
+     "link": "https://en.wikipedia.org/wiki/The_Atomic_Cafe"
+    },
+    {
+     "title": "Cold War",
+     "year": 1998,
+     "director": "Produced by Pat Mitchell and Jeremy Isaacs / CNN and BBC Two",
+     "duration": "24 episodes, 46 minutes each",
+     "about": "US-Soviet rivalry from 1917/1945 to collapse of the USSR.",
+     "why": "It brings this era's key political ideas and events to life with real people and places, making textbook concepts easier to remember and use as examples in answers.",
+     "syllabus": "IR Theories · India's Foreign Policy: NAM",
+     "link": "https://en.wikipedia.org/wiki/Cold_War_(TV_series)"
+    },
+    {
+     "title": "The Fog of War",
+     "year": 2003,
+     "director": "Errol Morris",
+     "duration": "107 minutes",
+     "about": "McNamara, Cuban Missile Crisis, Vietnam War and modern warfare.",
+     "why": "It brings this era's key political ideas and events to life with real people and places, making textbook concepts easier to remember and use as examples in answers.",
+     "syllabus": "IR Theories · India's Foreign Policy: NAM",
+     "link": "https://en.wikipedia.org/wiki/The_Fog_of_War"
+    },
+    {
+     "title": "The Vietnam War",
+     "year": 2017,
+     "director": "Ken Burns and Lynn Novick / PBS",
+     "duration": "10 episodes, 1035 minutes total",
+     "about": "Vietnam War as Cold War proxy conflict and anti-war movement.",
+     "why": "It brings this era's key political ideas and events to life with real people and places, making textbook concepts easier to remember and use as examples in answers.",
+     "syllabus": "IR Theories · India's Foreign Policy: NAM",
+     "link": "https://en.wikipedia.org/wiki/The_Vietnam_War_(TV_series)"
+    },
+    {
+     "title": "Turning Point: The Bomb and the Cold War",
+     "year": 2024,
+     "director": "Brian Knappenberger / Netflix",
+     "duration": "9 episodes, 60-67 minutes each",
+     "about": "Atomic bomb, nuclear arms race, Cold War and its aftermath.",
+     "why": "It brings this era's key political ideas and events to life with real people and places, making textbook concepts easier to remember and use as examples in answers.",
+     "syllabus": "IR Theories · India's Foreign Policy: NAM",
+     "link": "https://en.wikipedia.org/wiki/Turning_Point:_The_Bomb_and_the_Cold_War"
+    }
+   ]
+  },
+  {
+   "period": "1945 – 1975",
+   "title": "Decolonization",
+   "intro": "Asia and Africa threw off empire; new nations, Fanon and postcolonial politics were born.",
+   "films": [
+    {
+     "title": "Afrique 50",
+     "year": 1950,
+     "director": "René Vautier",
+     "duration": "17 minutes",
+     "about": "French colonial rule in West Africa; early anti-colonial documentary.",
+     "why": "It brings this era's key political ideas and events to life with real people and places, making textbook concepts easier to remember and use as examples in answers.",
+     "syllabus": "Comparative Politics · Postcolonial theory",
+     "link": "https://en.wikipedia.org/wiki/Afrique_50"
+    },
+    {
+     "title": "Lumumba, la mort du prophète",
+     "year": 1990,
+     "director": "Raoul Peck",
+     "duration": "69 minutes",
+     "about": "Patrice Lumumba, Congolese independence and assassination.",
+     "why": "It brings this era's key political ideas and events to life with real people and places, making textbook concepts easier to remember and use as examples in answers.",
+     "syllabus": "Comparative Politics · Postcolonial theory",
+     "link": "https://en.wikipedia.org/wiki/Lumumba,_la_mort_d%27un_proph%C3%A8te"
+    },
+    {
+     "title": "African Independence",
+     "year": 2013,
+     "director": "Tukufu Zuberi",
+     "duration": "120 minutes",
+     "about": "African independence movements, end of colonialism and postcolonial republics.",
+     "why": "It brings this era's key political ideas and events to life with real people and places, making textbook concepts easier to remember and use as examples in answers.",
+     "syllabus": "Comparative Politics · Postcolonial theory",
+     "link": "https://en.wikipedia.org/wiki/African_Independence"
+    },
+    {
+     "title": "Concerning Violence",
+     "year": 2014,
+     "director": "Göran Hugo Olsson",
+     "duration": "89 minutes",
+     "about": "African liberation struggles in 1960s-1970s through Frantz Fanon's anti-colonial thought.",
+     "why": "It brings this era's key political ideas and events to life with real people and places, making textbook concepts easier to remember and use as examples in answers.",
+     "syllabus": "Comparative Politics · Postcolonial theory",
+     "link": "https://en.wikipedia.org/wiki/Concerning_Violence"
+    },
+    {
+     "title": "Soundtrack to a Coup d'Etat",
+     "year": 2024,
+     "director": "Johan Grimonprez",
+     "duration": "150 minutes",
+     "about": "Congo decolonization, Lumumba's murder, Cold War intervention and jazz diplomacy.",
+     "why": "It brings this era's key political ideas and events to life with real people and places, making textbook concepts easier to remember and use as examples in answers.",
+     "syllabus": "Comparative Politics · Postcolonial theory",
+     "link": "https://en.wikipedia.org/wiki/Soundtrack_to_a_Coup_d%27Etat"
+    }
+   ]
+  },
+  {
+   "period": "1991 – today",
+   "title": "Globalization & Market Power",
+   "intro": "Free markets, corporations and financial crises — who really governs in a global economy?",
+   "films": [
+    {
+     "title": "Commanding Heights: The Battle for the World Economy",
+     "year": 2002,
+     "director": "William Cran and Greg Barker / PBS",
+     "duration": "360 minutes (3 x 2-hour episodes)",
+     "about": "Rise of free markets, state vs marketplace, and globalization.",
+     "why": "It brings this era's key political ideas and events to life with real people and places, making textbook concepts easier to remember and use as examples in answers.",
+     "syllabus": "Globalization · Political Economy · IR",
+     "link": "https://en.wikipedia.org/wiki/Commanding_Heights:_The_Battle_for_the_World_Economy"
+    },
+    {
+     "title": "The Corporation",
+     "year": 2003,
+     "director": "Mark Achbar and Jennifer Abbott",
+     "duration": "145 minutes",
+     "about": "Power, legal personhood and social/environmental impact of multinational corporations.",
+     "why": "It brings this era's key political ideas and events to life with real people and places, making textbook concepts easier to remember and use as examples in answers.",
+     "syllabus": "Globalization · Political Economy · IR",
+     "link": "https://en.wikipedia.org/wiki/The_Corporation_(2003_film)"
+    },
+    {
+     "title": "Inside Job",
+     "year": 2010,
+     "director": "Charles Ferguson",
+     "duration": "108 minutes",
+     "about": "2008 global financial crisis, deregulation and regulatory capture.",
+     "why": "It brings this era's key political ideas and events to life with real people and places, making textbook concepts easier to remember and use as examples in answers.",
+     "syllabus": "Globalization · Political Economy · IR",
+     "link": "https://en.wikipedia.org/wiki/Inside_Job_(2010_film)"
+    },
+    {
+     "title": "American Factory",
+     "year": 2019,
+     "director": "Steven Bognar and Julia Reichert",
+     "duration": "110 minutes",
+     "about": "Chinese-owned Fuyao factory in Ohio; labour, culture and US-China economic interdependence.",
+     "why": "It brings this era's key political ideas and events to life with real people and places, making textbook concepts easier to remember and use as examples in answers.",
+     "syllabus": "Globalization · Political Economy · IR",
+     "link": "https://en.wikipedia.org/wiki/American_Factory"
+    }
+   ]
+  },
+  {
+   "period": "2000 – today",
+   "title": "Contemporary Democracy",
+   "intro": "Surveillance, data, elections and representation — democracy's new challenges in the digital age.",
+   "films": [
+    {
+     "title": "Citizenfour",
+     "year": 2014,
+     "director": "Laura Poitras",
+     "duration": "113 minutes",
+     "about": "Edward Snowden, NSA mass surveillance, privacy and democratic accountability.",
+     "why": "It brings this era's key political ideas and events to life with real people and places, making textbook concepts easier to remember and use as examples in answers.",
+     "syllabus": "Democracy · Governance · Ethics in Governance",
+     "link": "https://en.wikipedia.org/wiki/Citizenfour"
+    },
+    {
+     "title": "The Great Hack",
+     "year": 2019,
+     "director": "Karim Amer and Jehane Noujaim",
+     "duration": "113 minutes",
+     "about": "Facebook-Cambridge Analytica scandal, data exploitation and election manipulation.",
+     "why": "It brings this era's key political ideas and events to life with real people and places, making textbook concepts easier to remember and use as examples in answers.",
+     "syllabus": "Democracy · Governance · Ethics in Governance",
+     "link": "https://en.wikipedia.org/wiki/The_Great_Hack"
+    },
+    {
+     "title": "Knock Down the House",
+     "year": 2019,
+     "director": "Rachel Lears",
+     "duration": "86 minutes",
+     "about": "Insurgent congressional campaigns, representation and grassroots democratic mobilization in the US.",
+     "why": "It brings this era's key political ideas and events to life with real people and places, making textbook concepts easier to remember and use as examples in answers.",
+     "syllabus": "Democracy · Governance · Ethics in Governance",
+     "link": "https://en.wikipedia.org/wiki/Knock_Down_the_House"
+    }
+   ]
+  },
+  {
+   "period": "2000 – today",
+   "title": "Climate Politics",
+   "intro": "Climate change is now a core political question — science, denial, policy and global justice.",
+   "films": [
+    {
+     "title": "An Inconvenient Truth",
+     "year": 2006,
+     "director": "Davis Guggenheim",
+     "duration": "97 minutes",
+     "about": "Al Gore's campaign on global warming science and climate policy action.",
+     "why": "It brings this era's key political ideas and events to life with real people and places, making textbook concepts easier to remember and use as examples in answers.",
+     "syllabus": "Environment and Politics · Global governance",
+     "link": "https://en.wikipedia.org/wiki/An_Inconvenient_Truth"
+    },
+    {
+     "title": "Chasing Ice",
+     "year": 2012,
+     "director": "Jeff Orlowski",
+     "duration": "75 minutes",
+     "about": "James Balog's Extreme Ice Survey documenting glacier retreat and climate change.",
+     "why": "It brings this era's key political ideas and events to life with real people and places, making textbook concepts easier to remember and use as examples in answers.",
+     "syllabus": "Environment and Politics · Global governance",
+     "link": "https://en.wikipedia.org/wiki/Chasing_Ice"
+    },
+    {
+     "title": "Merchants of Doubt",
+     "year": 2014,
+     "director": "Robert Kenner",
+     "duration": "96 minutes",
+     "about": "Organized manufacture of doubt on climate science, modelled on tobacco-industry tactics.",
+     "why": "It brings this era's key political ideas and events to life with real people and places, making textbook concepts easier to remember and use as examples in answers.",
+     "syllabus": "Environment and Politics · Global governance",
+     "link": "https://en.wikipedia.org/wiki/Merchants_of_Doubt_(film)"
+    },
+    {
+     "title": "Before the Flood",
+     "year": 2016,
+     "director": "Fisher Stevens",
+     "duration": "96 minutes",
+     "about": "Leonardo DiCaprio on climate impacts, fossil fuels and global policy responses.",
+     "why": "It brings this era's key political ideas and events to life with real people and places, making textbook concepts easier to remember and use as examples in answers.",
+     "syllabus": "Environment and Politics · Global governance",
+     "link": "https://en.wikipedia.org/wiki/Before_the_Flood_(film)"
+    }
+   ]
+  },
+  {
+   "period": "2010 – today",
+   "title": "AI, Technology & Power",
+   "intro": "Algorithms, platforms and artificial intelligence are redistributing political power — PSIR's newest frontier.",
+   "films": [
+    {
+     "title": "AlphaGo",
+     "year": 2017,
+     "director": "Greg Kohs",
+     "duration": "90 minutes",
+     "about": "Google DeepMind's AlphaGo vs Lee Sedol and the breakthrough of machine learning.",
+     "why": "It brings this era's key political ideas and events to life with real people and places, making textbook concepts easier to remember and use as examples in answers.",
+     "syllabus": "Contemporary Political Theory · Governance & technology",
+     "link": "https://en.wikipedia.org/wiki/AlphaGo_(film)"
+    },
+    {
+     "title": "Coded Bias",
+     "year": 2020,
+     "director": "Shalini Kantayya",
+     "duration": "90 minutes",
+     "about": "Joy Buolamwini, racial/gender bias in facial recognition and algorithmic accountability.",
+     "why": "It brings this era's key political ideas and events to life with real people and places, making textbook concepts easier to remember and use as examples in answers.",
+     "syllabus": "Contemporary Political Theory · Governance & technology",
+     "link": "https://en.wikipedia.org/wiki/Coded_Bias"
+    },
+    {
+     "title": "The Social Dilemma",
+     "year": 2020,
+     "director": "Jeff Orlowski",
+     "duration": "94 minutes",
+     "about": "Social-media algorithms, attention economy, polarization and platform power.",
+     "why": "It brings this era's key political ideas and events to life with real people and places, making textbook concepts easier to remember and use as examples in answers.",
+     "syllabus": "Contemporary Political Theory · Governance & technology",
+     "link": "https://en.wikipedia.org/wiki/The_Social_Dilemma"
+    },
+    {
+     "title": "The Thinking Game",
+     "year": 2024,
+     "director": "Greg Kohs / Google DeepMind",
+     "duration": "83 minutes",
+     "about": "Demis Hassabis, DeepMind, AlphaFold and the pursuit of artificial general intelligence.",
+     "why": "It brings this era's key political ideas and events to life with real people and places, making textbook concepts easier to remember and use as examples in answers.",
+     "syllabus": "Contemporary Political Theory · Governance & technology",
+     "link": "https://en.wikipedia.org/wiki/The_Thinking_Game"
+    }
+   ]
+  },
+  {
+   "period": "1960 – today",
+   "title": "Human Rights & Feminism",
+   "intro": "Feminism, race and rights movements expanded who counts as a full citizen.",
+   "films": [
+    {
+     "title": "Miss Representation",
+     "year": 2011,
+     "director": "Jennifer Siebel Newsom",
+     "duration": "85 minutes",
+     "about": "Media portrayal of women and under-representation in positions of power.",
+     "why": "It brings this era's key political ideas and events to life with real people and places, making textbook concepts easier to remember and use as examples in answers.",
+     "syllabus": "Feminism · Human Rights · Political Theory",
+     "link": "https://en.wikipedia.org/wiki/Miss_Representation"
+    },
+    {
+     "title": "She's Beautiful When She's Angry",
+     "year": 2014,
+     "director": "Mary Dore",
+     "duration": "92 minutes",
+     "about": "Second-wave feminism and the US Women's Liberation Movement, 1966-1971.",
+     "why": "It brings this era's key political ideas and events to life with real people and places, making textbook concepts easier to remember and use as examples in answers.",
+     "syllabus": "Feminism · Human Rights · Political Theory",
+     "link": "https://en.wikipedia.org/wiki/She's_Beautiful_When_She's_Angry"
+    },
+    {
+     "title": "He Named Me Malala",
+     "year": 2015,
+     "director": "Davis Guggenheim",
+     "duration": "88 minutes",
+     "about": "Malala Yousafzai, Taliban attack and girls' right to education.",
+     "why": "It brings this era's key political ideas and events to life with real people and places, making textbook concepts easier to remember and use as examples in answers.",
+     "syllabus": "Feminism · Human Rights · Political Theory",
+     "link": "https://en.wikipedia.org/wiki/He_Named_Me_Malala"
+    },
+    {
+     "title": "13th",
+     "year": 2016,
+     "director": "Ava DuVernay",
+     "duration": "100 minutes",
+     "about": "Race, mass incarceration and the 13th Amendment in the US criminal-justice system.",
+     "why": "It brings this era's key political ideas and events to life with real people and places, making textbook concepts easier to remember and use as examples in answers.",
+     "syllabus": "Feminism · Human Rights · Political Theory",
+     "link": "https://en.wikipedia.org/wiki/13th_(film)"
+    }
+   ]
+  }
+ ]
+}
