@@ -1,10 +1,10 @@
 /* MCQ chunks under data/mcq/ are runtime-cached on first fetch (offline reuse); manifest precached. */
-const CACHE_NAME = 'political-world-original-papers-v54';
+const CACHE_NAME = 'political-world-original-papers-v55';
 const ASSETS = ['./', './political-world-header-logo.webp', './political-world-logo-motion.mp4', './political-world-logo-motion.webp', './index.html', './data/mcq/manifest.json', './manifest.json', './pencil-round-16.png', './pencil-round-32.png', './pencil-round-48.png', './favicon.ico', './pencil-figure-192.png', './pencil-figure-512.png', './pencil-figure-apple.png', './pencil-figure-maskable.png'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS)).then(() => self.skipWaiting())
+    caches.open(CACHE_NAME).then((cache) => Promise.allSettled(ASSETS.map((a) => cache.add(a)))).then(() => self.skipWaiting())
   );
 });
 
@@ -22,7 +22,7 @@ self.addEventListener('fetch', (event) => {
   event.respondWith((async()=>{
     const cache=await caches.open(CACHE_NAME).catch(()=>null);
     try {
-      const response=await fetch(request);
+      const response=await fetch(request.mode==='navigate' ? new Request(request,{cache:'no-cache'}) : request);
       if(cache && response.ok && response.type==='basic') {
         event.waitUntil(cache.put(request,response.clone()).catch(()=>{}));
       }
