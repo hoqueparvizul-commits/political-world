@@ -1,9 +1,9 @@
 /* Versioned app shell, responsive repeat opens, and offline notes. */
-const SHELL = 'political-world-shell-v68';
+const SHELL = 'political-world-shell-v69';
 const DATA = 'political-world-readings-v1';
 const OLD = 'political-world-shell-v66';
 const SHELL_FILES = ['./', './app-shell-v65.css', './app-core-v65.js',
-  './study-desk-animation.js?v=68', './lucide-0.460.0.min.js', './manifest.json',
+  './study-desk-animation.js?v=68', './documentaries.js?v=69', './lucide-0.460.0.min.js', './manifest.json',
   './political-world-header-logo.webp'];
 const versioned = /\/(app-shell-v65\.css|app-core-v65\.js|lucide-0\.460\.0\.min\.js)$/;
 const reading = /\/data\/(notes|psir|mcq)\/|\/fallback-psir-/;
@@ -43,7 +43,7 @@ self.addEventListener('fetch', event => {
     return;
   }
   const isReading=reading.test(url.pathname);
-  const isVersioned=versioned.test(url.pathname)||(url.pathname.endsWith('/study-desk-animation.js')&&url.searchParams.has('v'));
+  const isVersioned=versioned.test(url.pathname)||((url.pathname.endsWith('/study-desk-animation.js')||url.pathname.endsWith('/documentaries.js'))&&url.searchParams.has('v'));
   event.respondWith((async()=>{
     const cache=await caches.open(isReading?DATA:SHELL).catch(()=>null);
     const hit=await cache?.match(request).catch(()=>null);
