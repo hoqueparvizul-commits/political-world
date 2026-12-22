@@ -26,6 +26,7 @@ jobs:
       - name: Test actual app entry at phone and desktop widths
         run: |
           python3 -m http.server 8765 --bind 127.0.0.1 > /tmp/pw-server.log 2>&1 &
+          export PW_SERVER_PID=$!
           node <<'NODE'
           const {chromium}=require('playwright');
           const assert=require('node:assert/strict');
@@ -230,6 +231,16 @@ jobs:
               assert.equal(fresh.status,200);
               assert.equal(fresh.stale,false);
               assert.ok(fresh.total>0);
+              // The browser network-offline flag may not affect fetches initiated by a
+              // service worker in Chromium. Stop the disposable origin for a real failure.
+              process.kill(Number(process.env.PW_SERVER_PID),'SIGTERM');
+              let stopped=false;
+              for(let i=0;i<30;i++){
+                try{await fetch('http://127.0.0.1:8765/',{signal:AbortSignal.timeout(500)});}
+                catch(e){stopped=true;break;}
+                await new Promise(r=>setTimeout(r,100));
+              }
+              assert.ok(stopped,'Disposable HTTP origin must be unreachable');
               await offlineContext.setOffline(true);
               const cached=await offlinePage.evaluate(async()=>{
                 const response=await fetch('data/mcq/manifest.json');
