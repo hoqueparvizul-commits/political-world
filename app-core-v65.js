@@ -5247,7 +5247,7 @@
       });
 
       document.getElementById('exportJsonBtn').addEventListener('click', () => {
-        const blob = new Blob([JSON.stringify({ formatVersion:3, progress:state.progress, customNotes:state.customNotes, customPyqs:state.customPyqs, bookmarks:state.bookmarks, readPsirChapters:state.upscReadChaps, readerHighlights:loadEdStore(ED_HL_STORE_KEY,{}), readerBookmarks:loadEdStore(ED_BM_STORE_KEY,{}), readerPreferences:loadEdStore(ED_PREF_STORE_KEY,{}), calendarPins:loadEdStore('pw_study_calendar_pins_v1',{}), lastReadByCampus:state.lastReadByCampus, studyPreferences:{darkMode:state.darkMode,fontSize:state.fontSize,readerAutoHide:readerAutoHideEnabled(),videoPreview:homeMotionEnabled()} }, null, 2)], { type: 'application/json' });
+        const blob = new Blob([JSON.stringify({ formatVersion:4, practiceState:window.PWMCQ?.exportState?.(), progress:state.progress, customNotes:state.customNotes, customPyqs:state.customPyqs, bookmarks:state.bookmarks, readPsirChapters:state.upscReadChaps, readerHighlights:loadEdStore(ED_HL_STORE_KEY,{}), readerBookmarks:loadEdStore(ED_BM_STORE_KEY,{}), readerPreferences:loadEdStore(ED_PREF_STORE_KEY,{}), calendarPins:loadEdStore('pw_study_calendar_pins_v1',{}), lastReadByCampus:state.lastReadByCampus, studyPreferences:{darkMode:state.darkMode,fontSize:state.fontSize,readerAutoHide:readerAutoHideEnabled(),videoPreview:(()=>{try{return (homeMotionChoice??localStorage.getItem('pw_home_motion'))!=='off';}catch(_){return homeMotionChoice!=='off';}})()} }, null, 2)], { type: 'application/json' });
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a'); a.href = url; a.download = 'political_world_backup.json'; a.click();
         setTimeout(()=>URL.revokeObjectURL(url),1500);
@@ -5469,7 +5469,7 @@
   function nextSlice(ids, scopeKey, progress, dateStr, size) {
     var p = progress ? JSON.parse(JSON.stringify(progress)) : { cycle: 0, pos: 0, lastDate: null, lastIds: [], lastSize: 0 };
     if (!ids.length) return { ids: [], progress: p, capped: true };
-    if (p.lastDate === dateStr && p.lastIds && p.lastIds.length && p.lastSize === size && !p.consumed) {
+    if (p.lastDate === dateStr && p.lastIds && p.lastIds.length && p.lastSize === size && !p.consumed && p.lastIds.every(id=>ids.includes(id))) {
       return { ids: p.lastIds.slice(), progress: p, capped: size > ids.length };
     }
     var want = Math.min(size, ids.length), out = [], seen = {};
@@ -5554,6 +5554,44 @@
   function sessionSummary(s) {
     if (!s || !Array.isArray(s.items) || !s.items.length || !s.answers) return null;
     return {active:!s.done,total:s.items.length,answered:s.items.filter(it=>s.answers[it.id]!==undefined).length,correct:s.items.filter(it=>s.answers[it.id]===it.ans).length};
+  }
+  function objectRecord(value){return value!==null&&typeof value==='object'&&!Array.isArray(value);}
+  function validScope(scope){return typeof scope==='string'&&/^(all|sem:[1-8]|cat:[^|]+)$/.test(scope);}
+  function validDifficulty(difficulty){return ['mixed','tough','verytough'].includes(difficulty);}
+  function validSession(s){
+    if(s===null)return true;
+    if(!objectRecord(s)||typeof s.id!=='string'||typeof s.date!=='string'||typeof s.done!=='boolean'||!Array.isArray(s.items)||s.items.length<1||s.items.length>200||!objectRecord(s.answers)||!Number.isInteger(s.idx)||s.idx<0||s.idx>=s.items.length||typeof s.scope!=='string')return false;
+    var ids=new Set();
+    for(const q of s.items){
+      if(!objectRecord(q)||typeof q.id!=='string'||ids.has(q.id)||typeof q.q!=='string'||typeof q.exp!=='string'||!Array.isArray(q.opts)||q.opts.length!==4||q.opts.some(o=>typeof o!=='string')||!Number.isInteger(q.ans)||q.ans<0||q.ans>3)return false;
+      ids.add(q.id);
+    }
+    return Object.entries(s.answers).every(([key,value])=>ids.has(key)&&Number.isInteger(value)&&value>=0&&value<=3);
+  }
+  function validatePracticeState(value){
+    if(!objectRecord(value)||value.schema!==1||!validSession(value.session)||!objectRecord(value.rotation))throw new Error('Practice backup is damaged.');
+    if(value.preferences!==null&&(!objectRecord(value.preferences)||!SIZES.includes(value.preferences.size)||!validScope(value.preferences.scope)||!validDifficulty(value.preferences.difficulty)))throw new Error('Practice preferences are damaged.');
+    for(const [key,p] of Object.entries(value.rotation)){
+      const pieces=key.split('|');
+      if(pieces.length!==2||!validScope(pieces[0])||!validDifficulty(pieces[1])||!objectRecord(p)||!Number.isInteger(p.cycle)||p.cycle<0||!Number.isInteger(p.pos)||p.pos<0||!Array.isArray(p.lastIds)||p.lastIds.length>200||p.lastIds.some(x=>typeof x!=='string'))throw new Error('Practice rotation is damaged.');
+    }
+    if(value.lastResult!==null){
+      const r=value.lastResult;
+      if(!objectRecord(r)||r.active!==false||!Number.isInteger(r.total)||r.total<1||r.total>200||!Number.isInteger(r.answered)||!Number.isInteger(r.correct)||r.correct<0||r.answered<r.correct||r.answered>r.total)throw new Error('Practice result is damaged.');
+    }
+    return value;
+  }
+  function exportPracticeState(){
+    const record={schema:1,session:lsGet(LS_SESSION,null),rotation:lsGet(LS_PROGRESS,{}),preferences:lsGet(LS_PREF,null),lastResult:lsGet(LS_LAST,null)};
+    try{return validatePracticeState(record);}catch(e){return undefined;}
+  }
+  function restorePracticeState(value){
+    validatePracticeState(value);
+    for(const [key,item] of [[LS_SESSION,value.session],[LS_PROGRESS,value.rotation],[LS_PREF,value.preferences],[LS_LAST,value.lastResult]]){
+      if(item===null)localStorage.removeItem(key);else localStorage.setItem(key,JSON.stringify(item));
+    }
+    const p=value.preferences||{};
+    ui.size=p.size||20;ui.scope=p.scope||'all';ui.difficulty=p.difficulty||'mixed';ui.view='setup';ui.idx=0;
   }
   function practicalSummary(){
     var current=sessionSummary(getSession());
@@ -5719,6 +5757,7 @@
 
   window.PWMCQ = {
     summary: practicalSummary,
+    exportState: exportPracticeState, validateState: validatePracticeState, restoreState: restorePracticeState,
     resume: function(){var s=getSession();if(s&&!s.done&&s.items?.length){ui.view='question';ui.idx=s.idx||0;render();}},
     mount: function (el) { if (!el) return; mountEl = el; var s = getSession(); ui.view = (s && s.done) ? 'results' : 'setup'; render(); },
     _test: { nextSlice: nextSlice, todayIST: todayIST, shuffle: shuffle, hashStr: hashStr,
@@ -5997,7 +6036,7 @@ function renderNotebook(){
 }
 function validateBackup(data){
   if(!data||typeof data!=='object'||Array.isArray(data))throw new Error('This is not a Political World backup file.');
-  var fields=['progress','customNotes','customPyqs','bookmarks','readPsirChapters','readerHighlights','readerBookmarks','readerPreferences','calendarPins','lastReadByCampus','studyPreferences'];
+  var fields=['progress','customNotes','customPyqs','bookmarks','readPsirChapters','readerHighlights','readerBookmarks','readerPreferences','calendarPins','lastReadByCampus','studyPreferences','practiceState'];
   if(!fields.some(function(f){return f in data;}))throw new Error('No Political World data was found in this file.');
   ['progress','customNotes','bookmarks','readPsirChapters','readerHighlights','readerBookmarks','readerPreferences','calendarPins','lastReadByCampus','studyPreferences'].forEach(function(f){if(f in data&&(typeof data[f]!=='object'||data[f]===null||Array.isArray(data[f])))throw new Error('Backup field "'+f+'" is damaged.');});
   if('customPyqs' in data&&!Array.isArray(data.customPyqs))throw new Error('Backup field "customPyqs" is damaged.');
@@ -6005,10 +6044,12 @@ function validateBackup(data){
   if('lastReadByCampus' in data&&Object.values(data.lastReadByCampus).some(r=>!r||typeof r.code!=='string'||typeof r.title!=='string'||!Number.isInteger(r.unitIdx)||r.unitIdx<0))throw new Error('Saved reading locations are damaged.');
   if('studyPreferences' in data){const p=data.studyPreferences;if(('darkMode'in p&&typeof p.darkMode!=='boolean')||('fontSize'in p&&!['sm','md','lg'].includes(p.fontSize))||('readerAutoHide'in p&&typeof p.readerAutoHide!=='boolean')||('videoPreview'in p&&typeof p.videoPreview!=='boolean'))throw new Error('Study preferences are damaged.');}
 
+  if('practiceState' in data)window.PWMCQ.validateState(data.practiceState);
   return data;
 }
 function restoreBackup(data){
   validateBackup(data);
+  if('practiceState' in data)window.PWMCQ.restoreState(data.practiceState);
   if('progress' in data)state.progress=data.progress;
   if('customNotes' in data)state.customNotes=data.customNotes;
   if('customPyqs' in data)state.customPyqs=data.customPyqs;
@@ -6036,7 +6077,7 @@ function enhanceTools(){
   if(state.activeNav!=='tools'||notebookOpen)return;
   var host=document.querySelector('.pw-tools-layout');if(!host||document.getElementById('pwFixTools'))return;
   var sec=document.createElement('section');sec.className='pw-panel pw-tools-card';sec.id='pwFixTools';
-  sec.innerHTML='<h2>Notebook & backup</h2><p class="pw-muted mt-1">Your saved notes, calendar pins and reading preferences stay on this device. Download a backup to keep a copy.</p><div class="pw-fix-actions"><button type="button" class="pw-button pw-button-primary" id="pwOpenNotebook">Open Notebook</button><button type="button" class="pw-button" id="pwDownloadBackup">Download backup</button><button type="button" class="pw-button" id="pwRestoreBackup">Restore backup</button><input type="file" id="pwRestoreFile" accept="application/json,.json" hidden></div><p class="pw-muted mt-2" id="pwRestoreStatus" role="status"></p>';
+  sec.innerHTML='<h2>Notebook & backup</h2><p class="pw-muted mt-1">Your saved notes, calendar pins, reading preferences and practice sessions stay on this device. Download a backup to keep a copy.</p><div class="pw-fix-actions"><button type="button" class="pw-button pw-button-primary" id="pwOpenNotebook">Open Notebook</button><button type="button" class="pw-button" id="pwDownloadBackup">Download backup</button><button type="button" class="pw-button" id="pwRestoreBackup">Restore backup</button><input type="file" id="pwRestoreFile" accept="application/json,.json" hidden></div><p class="pw-muted mt-2" id="pwRestoreStatus" role="status"></p>';
   host.parentNode.insertBefore(sec,host);
   document.getElementById('pwOpenNotebook').onclick=function(){renderNotebook();};
   document.getElementById('pwDownloadBackup').onclick=function(){var b=document.getElementById('exportJsonBtn');if(b)b.click();};
@@ -6046,7 +6087,7 @@ function enhanceTools(){
     var file=input.files&&input.files[0];if(!file)return;
     file.text().then(function(text){
       var data=validateBackup(JSON.parse(text));
-      if(!confirm('Restore this backup? It will replace the study data included in the backup on this device (such as progress, bookmarks, notes, calendar pins and preferences).')){status.textContent='Restore cancelled. Nothing changed.';return;}
+      if(!confirm('Restore this backup? It will replace the study data included in the backup on this device (such as progress, bookmarks, notes, calendar pins, practice and preferences).')){status.textContent='Restore cancelled. Nothing changed.';return;}
       restoreBackup(data);status.textContent='Backup restored successfully.';
     }).catch(function(e){status.textContent='Could not restore: '+e.message;showToast('Backup not restored');}).finally(function(){input.value='';});
   };
