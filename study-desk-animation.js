@@ -230,7 +230,7 @@
     if(startInLibrary)showLessons(true);
     else{vid.src=reel;vid.play().catch(()=>{});}
   }
-  window.PWOpenStudyVideoLibrary=trigger=>openPlayer(trigger,true);
+  window.PWOpenStudyVideoLibrary=(trigger,semester=0)=>openPlayer(trigger,true,semester);
   window.PWStudyDeskIllustration=()=>'<video class="pw-desk-reel-preview" poster="'+previewPoster+'" preload="none" muted loop playsinline aria-hidden="true"></video><span class="pw-reel-topic" aria-hidden="true">United Nations</span><button class="pw-desk-watch" type="button" aria-label="Play Study Desk film"></button>';
   function sync(v){
     if(!v.isConnected)return;
@@ -242,24 +242,6 @@
   }
   const observer=new IntersectionObserver(items=>items.forEach(({target})=>sync(target)));
   function mount(){
-    const index=document.querySelector('.pw-home .pw-desk-full-index');
-    const selected=document.querySelector('.pw-home [data-select-sem][aria-pressed=true]');
-    const semester=Number(selected?.dataset.selectSem);
-    const isGU=/Gauhati University/i.test(document.getElementById('railUnivName')?.textContent||'');
-    if(index&&isGU&&semester>=1&&semester<=8){
-      let wrap=index.querySelector('.pw-sem-video-slot');
-      if(!wrap){
-        wrap=document.createElement('div');wrap.className='pw-sem-video-slot';
-        const btn=document.createElement('button');btn.type='button';btn.className='pw-button pw-sem-video-row';
-        wrap.append(btn);index.querySelector('summary').after(wrap);
-      }
-      const btn=wrap.querySelector('.pw-sem-video-row');
-      const title='Semester '+semester+' videos';
-      if(btn.getAttribute('aria-label')!==title){
-        btn.textContent='▶ '+title;btn.setAttribute('aria-label',title);
-      }
-      btn.onclick=()=>openPlayer(btn,true,semester);
-    }
     document.querySelectorAll('.pw-desk-illustration').forEach(f=>{
       if(!f.querySelector('.pw-desk-reel-preview')&&!f.querySelector('svg'))f.insertAdjacentHTML('afterbegin',window.PWStudyDeskIllustration());
       const v=f.querySelector('.pw-desk-reel-preview'), b=f.querySelector('.pw-desk-watch');
