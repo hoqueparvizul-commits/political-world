@@ -45,6 +45,14 @@ jobs:
                 await page.goto('http://127.0.0.1:8765/');
                 await page.locator('#pwHomeCalendar').waitFor();
                 assert.equal(await page.locator('.pw-home .pw-study-banner-block').count(),0);
+                assert.ok(await page.locator('.pw-desk-semester').evaluate(e=>e.nextElementSibling?.classList.contains('pw-desk-papers')));
+                const order=await page.evaluate(()=>['.pw-desk-semester','.pw-desk-papers','.pw-home-resume','.pw-daily-actions'].map(selector=>document.querySelector(selector).getBoundingClientRect().top));
+                assert.ok(order.every((y,i)=>i===0||y>order[i-1]),'Study workflow must appear in order');
+                if(viewport.width<1024){
+                  const practice=await page.locator('.pw-daily-actions').evaluate(e=>e.getBoundingClientRect().top);
+                  const calendar=await page.locator('#pwHomeCalendar').evaluate(e=>e.getBoundingClientRect().top);
+                  assert.ok(calendar>practice,'Calendar follows the study workflow on mobile');
+                }
                 const cal=page.locator('#pwHomeCalendar');
                 const month=await cal.locator('h2').innerText();
                 await cal.locator('[data-cal-move="1"]').click();

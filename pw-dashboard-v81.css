@@ -232,10 +232,10 @@ html,body,#appRoot,#mainWorkspace{background:var(--pw-canvas);color:var(--pw-ink
  .pw-home .pw-study-banner-block{order:0}
  .pw-dashboard-heading{order:1;align-self:stretch}
  .pw-home .pw-desk-semester{order:2;width:100%}
- .pw-home .pw-daily-actions{order:3;width:100%}
- .pw-home .pw-desk-papers{order:4;width:100%}
- .pw-home .pw-resume-heading{order:5;align-self:stretch}
- .pw-home .pw-home-resume{order:6;width:100%}
+ .pw-home .pw-desk-papers{order:3;width:100%}
+ .pw-home .pw-resume-heading{order:4;align-self:stretch}
+ .pw-home .pw-home-resume{order:5;width:100%}
+ .pw-home .pw-daily-actions{order:6;width:100%}
  .pw-home .pw-home-calendar{order:7;width:100%}
  .pw-home .pw-wide-plan{order:8;width:100%}
  .pw-home .pw-home-bookmarks{order:9;width:100%}
@@ -289,14 +289,7 @@ html,body,#appRoot,#mainWorkspace{background:var(--pw-canvas);color:var(--pw-ink
  .pw-home .pw-study-banner-block .pw-desk-mast{aspect-ratio:2.15/1;max-height:225px}
 }
 
-/* Keep the calendar close to the semester selection on compact screens. */
-@media(max-width:699px),(max-width:1023px) and (orientation:portrait){
- .pw-home .pw-home-calendar{order:3;width:100%}
- .pw-home .pw-daily-actions{order:4}
- .pw-home .pw-desk-papers{order:5}
- .pw-home .pw-resume-heading{order:6}
- .pw-home .pw-home-resume{order:7}
-}
+/* Desktop: calendar and checklist share the planning column. Mobile: semester papers immediately follow My Targets. */
 .pw-settings-head h1{font-size:clamp(1.4rem,3vw,1.85rem);font-weight:760;letter-spacing:-.03em}
 .pw-settings-top{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.9rem}
 .pw-settings-appearance,.pw-settings-reader{padding:1.05rem!important}
@@ -320,4 +313,11 @@ html,body,#appRoot,#mainWorkspace{background:var(--pw-canvas);color:var(--pw-ink
  .pw-dashboard-secondary>section:nth-of-type(2){animation-delay:45ms}
  .pw-action-row,.pw-paper-shortcut,.pw-cal-day,.pw-setting-row button,.mob-nav-btn,.rail-btn,#pwToolsShortcut{transition:background-color .16s,color .16s,border-color .16s,transform .14s}
  .pw-action-row:active,.pw-paper-shortcut:active,.pw-cal-day:active,.mob-nav-btn:active,.rail-btn:active,#pwToolsShortcut:active{transform:scale(.975)}
+}
+
+/* Desktop/tablet columns follow the accessible source order rather than the
+   legacy single-column layout's CSS order values. */
+@media(min-width:1024px),(min-width:700px) and (orientation:landscape){
+ .pw-home .pw-desk-primary > *,
+ .pw-home .pw-home-personal > *{order:0!important}
 }
