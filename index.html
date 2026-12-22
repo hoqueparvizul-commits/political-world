@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="pw-release" content="84">
+  <meta name="pw-release" content="85">
   <title>Political World — Smart Political Science Learning App</title>
   <link rel="stylesheet" href="./app-shell-v65.css">
   <script defer src="./study-desk-animation.js?v=81"></script>
   <script defer src="./documentaries.js?v=81"></script>
-  <script defer src="./app-core-v65.js?v=84"></script>
+  <script defer src="./app-core-v65.js?v=85"></script>
   <script async src="./lucide-0.460.0.min.js" onload="window.lucide&&lucide.createIcons()"></script>
   <script>
     try { const saved=JSON.parse(localStorage.getItem('political_world_pw_v6') || '{}'); if (saved.darkMode !== false) document.documentElement.classList.add('dark'); } catch (_) {}
@@ -1152,7 +1152,7 @@ img{max-width:100%}img.pw-img-broken{visibility:hidden}
 }
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 </style><style>.pw-opening{min-height:7rem;border:1px solid var(--pw-stroke);border-radius:1rem;padding:1.2rem;background:var(--pw-panel);color:var(--pw-ink)}.pw-opening>span{font-size:.8rem;color:var(--pw-accent);font-weight:700}.pw-opening h1{font-size:1.35rem;margin-top:.25rem;font-weight:730}</style>
-  <link rel="stylesheet" href="./pw-dashboard-v81.css?v=84">
+  <link rel="stylesheet" href="./pw-dashboard-v81.css?v=85">
   <style id="pw-home-no-banner">
     .pw-home .pw-study-banner-block,.pw-home .pw-desk-mast{display:none!important}
   </style>
@@ -1335,11 +1335,11 @@ img{max-width:100%}img.pw-img-broken{visibility:hidden}
   </div>
 
   <!-- ADD NOTE / PYQ MODAL -->
-  <div id="addEntryModal" class="no-print hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-[2px] flex items-center justify-center p-4">
+  <div id="addEntryModal" role="dialog" aria-modal="true" aria-labelledby="pwAddEntryTitle" class="no-print hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-[2px] flex items-center justify-center p-4">
     <div class="bg-white dark:bg-[#16181E] border border-[#E8EAF0] dark:border-[#242731] rounded-2xl max-w-md w-full shadow-2xl overflow-hidden anim-in">
       <div class="px-5 py-4 border-b border-[#E8EAF0] dark:border-[#242731] flex items-center justify-between">
-        <h3 class="text-base font-bold text-[#1B2124] dark:text-white">Save Personal Note or PYQ</h3>
-        <button id="closeAddModalBtn" class="p-1.5 rounded-lg hover:bg-[#F6F7FB] dark:hover:bg-[#242731] text-[#757B8A]">
+        <h3 id="pwAddEntryTitle" class="text-base font-bold text-[#1B2124] dark:text-white">Save Personal Note or PYQ</h3>
+        <button id="closeAddModalBtn" aria-label="Close note editor" class="p-1.5 rounded-lg hover:bg-[#F6F7FB] dark:hover:bg-[#242731] text-[#757B8A]">
           <i data-lucide="x" class="w-4 h-4"></i>
         </button>
       </div>
@@ -1350,28 +1350,28 @@ img{max-width:100%}img.pw-img-broken{visibility:hidden}
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <label class="block text-xs font-semibold mb-1 text-[#757B8A]">Paper</label>
+            <label for="entryPaperSelect" class="block text-xs font-semibold mb-1 text-[#757B8A]">Paper</label>
             <select id="entryPaperSelect" class="w-full px-3 py-2 rounded-xl text-xs bg-[#F6F7FB] dark:bg-[#1E212A] border border-[#E8EAF0] dark:border-[#2D313F]"></select>
           </div>
           <div>
-            <label class="block text-xs font-semibold mb-1 text-[#757B8A]">Unit</label>
+            <label for="entryUnitSelect" class="block text-xs font-semibold mb-1 text-[#757B8A]">Unit</label>
             <select id="entryUnitSelect" class="w-full px-3 py-2 rounded-xl text-xs bg-[#F6F7FB] dark:bg-[#1E212A] border border-[#E8EAF0] dark:border-[#2D313F]"></select>
           </div>
         </div>
         <div id="pyqExtraFields" class="hidden grid grid-cols-2 gap-3">
           <div>
-            <label class="block text-xs font-semibold mb-1 text-[#757B8A]">Year</label>
+            <label for="entryYearInput" class="block text-xs font-semibold mb-1 text-[#757B8A]">Year</label>
             <input id="entryYearInput" type="text" value="2025" class="w-full px-3 py-2 rounded-xl text-xs bg-[#F6F7FB] dark:bg-[#1E212A] border border-[#E8EAF0] dark:border-[#2D313F]" />
           </div>
           <div>
-            <label class="block text-xs font-semibold mb-1 text-[#757B8A]">Marks</label>
+            <label for="entryMarksSelect" class="block text-xs font-semibold mb-1 text-[#757B8A]">Marks</label>
             <select id="entryMarksSelect" class="w-full px-3 py-2 rounded-xl text-xs bg-[#F6F7FB] dark:bg-[#1E212A] border border-[#E8EAF0] dark:border-[#2D313F]">
               <option value="1">1 Mark</option><option value="2">2 Marks</option><option value="5">5 Marks</option><option value="10" selected>10 Marks</option>
             </select>
           </div>
         </div>
         <div>
-          <label id="entryContentLabel" class="block text-xs font-semibold mb-1 text-[#757B8A]">Note Content</label>
+          <label id="entryContentLabel" for="entryContentInput" class="block text-xs font-semibold mb-1 text-[#757B8A]">Note Content</label>
           <textarea id="entryContentInput" rows="4" required placeholder="Type your revision note, quote, or exam question..."
             class="w-full px-3 py-2.5 rounded-xl text-sm bg-[#F6F7FB] dark:bg-[#1E212A] border border-[#E8EAF0] dark:border-[#2D313F] focus:outline-none focus:border-brand-500"></textarea>
         </div>
