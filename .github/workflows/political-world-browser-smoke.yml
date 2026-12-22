@@ -93,7 +93,8 @@ jobs:
                 await page.locator('#pwDownloadBackup').click();
                 const downloaded=await dl;
                 const backup=JSON.parse(require('fs').readFileSync(await downloaded.path(),'utf8'));
-                assert.equal(backup.formatVersion,3);
+                assert.equal(backup.formatVersion,4);
+                assert.equal(backup.practiceState.schema,1);
                 assert.deepEqual(backup.calendarPins['2026-12-23'],['Test backup pin']);
                 assert.ok(Object.values(backup.customNotes).flat().includes('Audit-only test note'));
                 assert.equal(backup.studyPreferences.readerAutoHide,true);
@@ -186,10 +187,62 @@ jobs:
                 await page.locator('#pwDashboardQuiz').click();
                 await page.locator('.mq-opt.correct').waitFor();
                 assert.equal(await page.evaluate(()=>PWMCQ.summary().answered),1);
+                // Backup actual practice data via the same Settings entry used by students.
+                await page.locator('#pwToolsShortcut').click();
+                await page.locator('#pwDownloadBackup').waitFor();
+                const practiceDownload=page.waitForEvent('download');
+                await page.locator('#pwDownloadBackup').click();
+                const pb=JSON.parse(require('fs').readFileSync(await (await practiceDownload).path(),'utf8'));
+                assert.equal(Object.keys(pb.practiceState.session.answers).length,1);
+                const validation=await page.evaluate(backup=>{
+                  const bad=JSON.parse(JSON.stringify(backup));bad.practiceState.session.items[0].ans=99;
+                  try{PWFix.validateBackup(bad);return false;}catch(e){return true;}
+                },pb);
+                assert.equal(validation,true);
+                await page.evaluate(backup=>{localStorage.removeItem('pwMcqSessionV1');PWFix.restoreBackup(backup);},pb);
+                assert.equal(await page.evaluate(()=>PWMCQ.summary().answered),1);
+                await nav('study').click();
+                await page.locator('#pwDashboardQuiz').filter({hasText:'Resume MCQ practice'}).waitFor();
+                await page.locator('#pwDashboardQuiz').click();
+                await page.locator('.mq-opt.correct').waitFor();
                 assert.equal(errors.length,0,errors.join('\n'));
                 console.log('PASS',viewport.width,'Home, calendar, Settings, backup, notes, exact search/resume, PYQ, PSIR, Library, MCQ');
                 await ctx.close();
               }
+              // Exercise the real service worker with a stale cache and an offline transition.
+              const offlineContext=await browser.newContext({viewport:{width:390,height:844},serviceWorkers:'allow',reducedMotion:'reduce'});
+              const offlinePage=await offlineContext.newPage();
+              await offlinePage.addInitScript(()=>{
+                localStorage.setItem('political_world_welcome_seen_v1','yes');
+                localStorage.setItem('pw-christmas-flyover-2026-fullscreen','yes');
+              });
+              await offlinePage.goto('http://localhost:8765/');
+              await offlinePage.locator('#pwHomeCalendar').waitFor();
+              await offlinePage.waitForFunction(()=>!!navigator.serviceWorker.controller,null,{timeout:45000});
+              const fresh=await offlinePage.evaluate(async()=>{
+                const url=new URL('data/mcq/manifest.json',location.href).href;
+                const cache=await caches.open('political-world-readings-v1');
+                await cache.put(url,new Response(JSON.stringify({version:-1,stale:true}),{headers:{'Content-Type':'application/json'}}));
+                const result=await fetch(url);
+                const body=await result.json();
+                return {status:result.status,stale:body.stale||false,total:body.total};
+              });
+              assert.equal(fresh.status,200);
+              assert.equal(fresh.stale,false);
+              assert.ok(fresh.total>0);
+              await offlineContext.setOffline(true);
+              const cached=await offlinePage.evaluate(async()=>{
+                const response=await fetch('data/mcq/manifest.json');
+                const missed=await fetch('data/mcq/audit-uncached-test.json');
+                return {total:(await response.json()).total,missing:missed.status};
+              });
+              assert.equal(cached.total,fresh.total);
+              assert.equal(cached.missing,503);
+              await offlinePage.reload();
+              await offlinePage.locator('#pwHomeCalendar').waitFor();
+              assert.equal(await offlinePage.locator('meta[name="pw-release"]').getAttribute('content'),'87');
+              await offlineContext.close();
+              console.log('PASS service worker stale-cache refresh, offline fallback and shell reload');
             } finally {await browser.close();}
           })().catch(e=>{console.error(e);process.exit(1);});
           NODE
