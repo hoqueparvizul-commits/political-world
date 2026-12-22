@@ -1,0 +1,95 @@
+name: Political World browser smoke test
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: ['dot/banner-free-dashboard-v81']
+permissions:
+  contents: read
+jobs:
+  browser-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Syntax and browser setup
+        run: |
+          node --check app-core-v65.js
+          node --check study-desk-animation.js
+          node --check documentaries.js
+          node --check sw.js
+          npm install --no-save --no-package-lock playwright@1.51.1
+          npx playwright install --with-deps chromium
+      - name: Test actual app entry at phone and desktop widths
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 > /tmp/pw-server.log 2>&1 &
+          node <<'NODE'
+          const {chromium}=require('playwright');
+          const assert=require('node:assert/strict');
+          (async()=>{
+            const browser=await chromium.launch({headless:true});
+            try {
+              for(const viewport of [{width:390,height:844},{width:1366,height:900}]){
+                const ctx=await browser.newContext({viewport,reducedMotion:'reduce',serviceWorkers:'block'});
+                const page=await ctx.newPage();
+                page.setDefaultTimeout(25000);
+                const errors=[];
+                page.on('pageerror',e=>errors.push(e.message));
+                await page.addInitScript(()=>{
+                  localStorage.setItem('political_world_welcome_seen_v1','yes');
+                  localStorage.setItem('pw-christmas-flyover-2026-fullscreen','yes');
+                });
+                await page.goto('http://127.0.0.1:8765/');
+                await page.locator('#pwHomeCalendar').waitFor();
+                assert.equal(await page.locator('.pw-home .pw-study-banner-block').count(),0);
+                const cal=page.locator('#pwHomeCalendar');
+                const month=await cal.locator('h2').innerText();
+                await cal.locator('[data-cal-move="1"]').click();
+                assert.notEqual(await cal.locator('h2').innerText(),month);
+                await cal.locator('[data-cal-today]').click();
+                assert.equal(await cal.locator('h2').innerText(),month);
+                await cal.locator('input').fill('Smoke test pin');
+                await cal.locator('form button').click();
+                await cal.getByText('Smoke test pin',{exact:true}).waitFor();
+                await page.reload();
+                await cal.getByText('Smoke test pin',{exact:true}).waitFor();
+                await cal.locator('[data-cal-remove]').first().click();
+                assert.equal(await cal.getByText('Smoke test pin',{exact:true}).count(),0);
+                const nav=key=>page.locator((viewport.width<1024?'#sidebarMobileNav ':'#leftRail ')+'[data-nav="'+key+'"]');
+                await page.locator('[data-home-paper]').first().click();
+                await page.locator('[data-open-topic]').first().waitFor();
+                await page.locator('[data-open-topic]').first().click();
+                await page.locator('[data-topic-back]').first().waitFor();
+                await page.locator('[data-topic-font="lg"]').first().click();
+                await page.locator('[data-topic-back]').first().click();
+                await page.locator('[data-open-topic]').first().waitFor();
+                await nav('study').click();
+                await page.getByRole('heading',{name:'My Targets'}).waitFor();
+                await page.locator('#pwDashboardPyqs').click();
+                await page.locator('[data-pyq-paper]').first().waitFor();
+                const original=page.locator('a').filter({hasText:'Open original PDF'}).first();
+                assert.ok(await original.getAttribute('href'));
+                await nav('upsc').click();
+                await page.locator('.pw-psir-polish').first().waitFor();
+                await nav('library').click();
+                await page.locator('[data-ls="videos"]').click();
+                await page.locator('#pwAllVideos').waitFor();
+                assert.equal(await page.locator('[data-video-sem]').count(),8);
+                await page.locator('[data-video-sem="8"]').click();
+                await page.locator('.pw-reel-dialog[open]').waitFor();
+                await page.locator('.pw-reel-dialog [data-close]').click();
+                await nav('study').click();
+                await page.locator('#pwDashboardQuiz').click();
+                await page.locator('#mqStart').click();
+                await page.locator('.mq-q').waitFor();
+                assert.ok((await page.locator('.mq-q').innerText()).trim().length>5);
+                assert.equal(errors.length,0,errors.join('\n'));
+                console.log('PASS',viewport.width,'Home, calendar, notes, original PYQ, PSIR, Library, MCQ');
+                await ctx.close();
+              }
+            } finally {await browser.close();}
+          })().catch(e=>{console.error(e);process.exit(1);});
+          NODE
