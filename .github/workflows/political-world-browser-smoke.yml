@@ -32,7 +32,7 @@ jobs:
           (async()=>{
             const browser=await chromium.launch({headless:true});
             try {
-              for(const viewport of [{width:390,height:844},{width:1366,height:900}]){
+              for(const viewport of [{width:360,height:800},{width:390,height:844},{width:820,height:1180},{width:1366,height:900}]){
                 const ctx=await browser.newContext({viewport,reducedMotion:'reduce',serviceWorkers:'block'});
                 const page=await ctx.newPage();
                 page.setDefaultTimeout(25000);
@@ -53,6 +53,7 @@ jobs:
                   const calendar=await page.locator('#pwHomeCalendar').evaluate(e=>e.getBoundingClientRect().top);
                   assert.ok(calendar>practice,'Calendar follows the study workflow on mobile');
                 }
+                assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Home must fit without horizontal scroll');
                 const cal=page.locator('#pwHomeCalendar');
                 const month=await cal.locator('h2').innerText();
                 await cal.locator('[data-cal-move="1"]').click();
@@ -77,6 +78,27 @@ jobs:
                 assert.equal(await page.evaluate(()=>localStorage.getItem('pw_reader_auto_hide')),'off');
                 await page.locator('#pwReaderAutoHide').check();
                 assert.equal(await page.evaluate(()=>localStorage.getItem('pw_reader_auto_hide')),'on');
+                await page.locator('#openAddModalBtn').click();
+                await page.getByRole('dialog',{name:'Save Personal Note or PYQ'}).waitFor();
+                await page.locator('#entryContentInput').fill('Audit-only test note');
+                await page.getByRole('button',{name:'Save to Notebook'}).click();
+                await page.locator('#pwOpenNotebook').click();
+                await page.getByText('Audit-only test note',{exact:true}).waitFor();
+                await page.locator('#pwNotebookBack').click();
+                // Test a disposable backup round trip, never a student's real data.
+                await page.waitForFunction(()=>!!window.PWFix);
+                await page.evaluate(()=>PWFix.restoreBackup({calendarPins:{'2026-12-23':['Test backup pin']}}));
+                await page.locator('#pwDownloadBackup').waitFor();
+                const dl=page.waitForEvent('download');
+                await page.locator('#pwDownloadBackup').click();
+                const downloaded=await dl;
+                const backup=JSON.parse(require('fs').readFileSync(await downloaded.path(),'utf8'));
+                assert.equal(backup.formatVersion,3);
+                assert.deepEqual(backup.calendarPins['2026-12-23'],['Test backup pin']);
+                assert.ok(Object.values(backup.customNotes).flat().includes('Audit-only test note'));
+                assert.equal(backup.studyPreferences.readerAutoHide,true);
+                await page.evaluate(()=>PWFix.restoreBackup({calendarPins:{}}));
+
                 await page.locator('#pwScreenBack').waitFor();
                 await page.locator('#pwScreenBack').click();
                 await page.getByRole('heading',{name:'My Targets'}).waitFor();
@@ -102,7 +124,23 @@ jobs:
                 await page.waitForFunction(()=>document.querySelector('#mainWorkspace').classList.contains('pw-focus-chrome-away'));
                 await scroll.evaluate(e=>{e.scrollTop=0;});
                 await page.waitForFunction(()=>!document.querySelector('#mainWorkspace').classList.contains('pw-focus-chrome-away'));
+                // Global search while reading must not send the student back to the index.
+                const titleBefore=await page.locator('#single-topic-title').innerText();
+                if(!await page.locator('#globalSearch').isVisible())await page.locator('#pwSearchToggle').click();
+                await page.locator('#globalSearch').fill('Amartya Sen');
+                assert.equal(await page.locator('#single-topic-title').innerText(),titleBefore);
+                const exactTopic=page.locator('#cmdDropdown .cmd-hit').filter({hasText:'Capability Approach to Equality: Amartya Sen'}).first();
+                await exactTopic.click();
+                await page.locator('#single-topic-title').filter({hasText:'Capability Approach to Equality: Amartya Sen'}).waitFor();
+                await page.locator('.pw-topic-tools summary').first().waitFor();
+                assert.ok(await page.locator('.unit-note-reading').innerText().then(t=>t.length>100));
+                await nav('study').click();
+                await page.locator('.pw-resume-topic').filter({hasText:'Capability Approach to Equality: Amartya Sen'}).waitFor();
+                await page.locator('#resumeNowBtn').click();
+                await page.locator('#single-topic-title').filter({hasText:'Capability Approach to Equality: Amartya Sen'}).waitFor();
+                await page.locator('.pw-topic-tools summary').first().waitFor();
                 await page.locator('[data-topic-back]').first().click();
+
                 await page.locator('[data-open-topic]').first().waitFor();
                 await nav('study').click();
                 await page.getByRole('heading',{name:'My Targets'}).waitFor();
@@ -114,6 +152,15 @@ jobs:
                 await nav('upsc').click();
                 await page.locator('.pw-psir-polish').first().waitFor();
                 await nav('library').click();
+                await page.locator('[data-ls="thinkers"]').click();
+                await page.locator('#pwThinkerSearch').fill('Amartya Sen');
+                await page.locator('.open-th').first().click();
+                await page.locator('#pwThinkerTitle').filter({hasText:'Amartya Sen'}).waitFor();
+                await nav('library').click();
+                await page.locator('[data-ls="theories"]').click();
+                assert.ok(await page.locator('#pageContainer button:not(.lib-tab)').count()>0);
+                await page.locator('[data-ls="ideologies"]').click();
+                assert.ok(await page.locator('#pageContainer button:not(.lib-tab)').count()>0);
                 await page.locator('[data-ls="videos"]').click();
                 await page.locator('#pwAllVideos').waitFor();
                 assert.equal(await page.locator('[data-video-sem]').count(),8);
@@ -125,8 +172,10 @@ jobs:
                 await page.locator('#mqStart').click();
                 await page.locator('.mq-q').waitFor();
                 assert.ok((await page.locator('.mq-q').innerText()).trim().length>5);
+                await page.locator('.mq-opt').first().click();
+                assert.ok(await page.locator('.mq-opt.correct').count()===1);
                 assert.equal(errors.length,0,errors.join('\n'));
-                console.log('PASS',viewport.width,'Home, calendar, notes, original PYQ, PSIR, Library, MCQ');
+                console.log('PASS',viewport.width,'Home, calendar, Settings, backup, notes, exact search/resume, PYQ, PSIR, Library, MCQ');
                 await ctx.close();
               }
             } finally {await browser.close();}
