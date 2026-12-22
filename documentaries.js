@@ -95,7 +95,7 @@
       '<h1 tabindex="-1" id="pwDocHeading">Political Science Documentaries</h1>' +
       '<p class="pw-muted">' + total + ' documentaries arranged as a timeline — from ancient Greece to AI and climate politics. ' +
       playable + ' can be watched directly inside the app; tap “Watch in app” to open the embedded player. Watch in order to see how political ideas grew, or jump to the era you are studying.</p></div></header>' +
-      '<button type="button" id="pwDocBack" class="pw-button" style="align-self:flex-start">← Back to Reference tools</button>' +
+      '<button type="button" id="pwDocBack" class="pw-button" style="align-self:flex-start">← Back to Videos</button>' +
       '<section class="pw-panel pw-stack" aria-labelledby="pwDocLibraryTitle"><h2 id="pwDocLibraryTitle">Browse by political science subject</h2>' +
       '<p class="pw-muted">Find animated explainers and documentaries on political thought, Indian politics, international relations, public administration, and more.</p>' +
       '<button type="button" id="pwDocOpenLibrary" class="pw-button" style="align-self:flex-start">Open video library</button></section>';
@@ -108,7 +108,7 @@
     html += '<p class="pw-muted" style="margin-top:20px">In-app videos stream from YouTube only after you tap Watch, so the app stays light. Other links open the official page or a reference page for each film. Availability can differ by country and platform.</p></div>';
     el.innerHTML = html;
     var back = document.getElementById('pwDocBack');
-    if (back) back.onclick = function () { closePlayer(); history.back(); };
+    if (back) back.onclick = function () { closePlayer(); if(window.PWReturnToVideos)window.PWReturnToVideos();else history.back(); };
     var library = el.querySelector('#pwDocOpenLibrary');
     if (library && typeof window.PWOpenStudyVideoLibrary === 'function') {
       library.onclick = function () { window.PWOpenStudyVideoLibrary(library); };
@@ -128,29 +128,8 @@
     var el = document.getElementById('pageContainer');
     if (el) el.innerHTML = '<div class="pw-workspace"><p class="pw-muted" role="status">Loading documentaries…</p></div>';
     loadData().then(render).catch(function () {
-      if (el) el.innerHTML = '<div class="pw-workspace"><h1>Political Science Documentaries</h1><p class="pw-muted">The list could not load. Check your connection and try again.</p><button type="button" class="pw-button" onclick="history.back()">← Back</button></div>';
+      if (el) el.innerHTML = '<div class="pw-workspace"><h1>Political Science Documentaries</h1><p class="pw-muted">The list could not load. Check your connection and try again.</p><button type="button" class="pw-button" onclick="if(window.PWReturnToVideos)window.PWReturnToVideos();else history.back()">← Back</button></div>';
     });
   }
-  function addButton() {
-    var list = document.querySelector('.pw-more-reference .pw-more-link-list');
-    if (!list || list.querySelector('[data-pw-documentaries]')) return;
-    var b = document.createElement('button');
-    b.type = 'button';
-    b.setAttribute('data-pw-documentaries', '1');
-    b.innerHTML = '<i data-lucide="clapperboard" aria-hidden="true"></i><span><strong>Political Science Documentaries</strong><small>Browse by era or subject · watch in app</small></span><i data-lucide="chevron-right" aria-hidden="true"></i>';
-    b.onclick = function () {
-      try { history.pushState({ pwDocumentaries: 1 }, '', location.href); } catch (e) {}
-      open();
-    };
-    list.appendChild(b);
-    if (window.lucide) lucide.createIcons();
-  }
-  function watch() {
-    addButton();
-    var root = document.getElementById('pageContainer');
-    if (root && window.MutationObserver) new MutationObserver(addButton).observe(root, { childList: true, subtree: true });
-  }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', watch);
-  else watch();
   window.PWDocumentaries = { open: open, closePlayer: closePlayer };
 })();

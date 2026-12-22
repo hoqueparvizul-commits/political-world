@@ -875,7 +875,7 @@
       quizScore: 0,
       quizAnswered: {},
       searchQuery: '',
-      darkMode: false,
+      darkMode: true,
       lastOpenedCode: 'POL010104',
       lastOpenedUnit: 0,
       progress: {},
@@ -1016,7 +1016,7 @@
     }
     function renderNavState() {
       document.getElementById('appRoot').dataset.pwView=state.activeNav;
-      document.querySelectorAll('.rail-btn, .mob-nav-btn').forEach(b => {
+      document.querySelectorAll('.rail-btn, .mob-nav-btn, #pwToolsShortcut').forEach(b => {
         if (b.dataset.nav === state.activeNav) b.setAttribute('aria-current','page');
         else b.removeAttribute('aria-current');
       });
@@ -1032,6 +1032,18 @@
       if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return false;
       try{return (homeMotionChoice??localStorage.getItem('pw_home_motion'))!=='off';}
       catch(_){return homeMotionChoice!=='off';}
+    }
+
+    function studyDeskBanner(captionId) {
+      return `<div class="pw-study-banner-block">
+        <header class="pw-desk-mast" aria-labelledby="${captionId}">
+          <h2 id="${captionId}" class="pw-study-desk-caption">Study Desk: Political Science</h2>
+          <figure class="pw-desk-illustration" data-motion="${homeMotionEnabled()?'on':'off'}" aria-label="Animated political science illustrations">
+            ${window.PWStudyDeskIllustration?.()||''}
+            <figcaption class="pw-history-sr">An illustrated film about political institutions, thinkers, and ideas. Activate to watch the film.</figcaption>
+          </figure>
+        </header>
+      </div>`;
     }
 
     function renderStudyHub(el) {
@@ -1064,25 +1076,16 @@
       };
       el.innerHTML = `
         <div class="pw-workspace pw-home">
-          <div class="pw-study-banner-block">
-          <header class="pw-desk-mast" aria-labelledby="pw-desk-caption">
-            <h1 id="pw-desk-caption" class="pw-study-desk-caption">Study Desk: Political Science</h1>
-            <div class="pw-desk-title" aria-hidden="true"><p>Political World${Date.now() >= Date.parse('2026-12-20T00:00:00+05:30') && Date.now() < Date.parse('2026-12-27T00:00:00+05:30') ? '<svg class="pw-study-gift" viewBox="0 0 42 38" width="38" height="34" aria-hidden="true" focusable="false"><path d="M6 14v-6m-3 3h6m25 12v-8m-4 4h8" stroke="#f8d98c" stroke-width="1.5" stroke-linecap="round"/><path d="M17 13c-10-2-9-8-5-9 4-1 7 4 9 9m0 0c1-7 4-10 7-8 5 3 1 7-7 8" fill="none" stroke="#ffe2a0" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><rect x="10" y="17" width="22" height="17" rx="2.8" fill="#bf3751" stroke="#ff9a96" stroke-width="1.2"/><rect x="7.9" y="12.6" width="26.2" height="7" rx="2.5" fill="#f16a6e" stroke="#ffc0a6" stroke-width="1.2"/><path d="M18.4 13h5.2v21h-5.2z" fill="#ffd681"/><path d="M12 24v6.8" stroke="#ffd0bd" stroke-opacity=".58" stroke-linecap="round"/></svg>' : ''}</p><h1>Your study desk</h1><p class="pw-home-campus">${esc(u.name)}</p></div>
-            <figure class="pw-desk-illustration" data-motion="${homeMotionEnabled()?'on':'off'}" aria-label="Animated political science illustrations">
-              ${window.PWStudyDeskIllustration?.()||''}
-              <figcaption class="pw-history-sr">Illustrative scenes: Plato and Aristotle in debate, B. R. Ambedkar at a legislative meeting, and Albert Einstein in a study with an archival document about dictatorship. These are symbolic scenes, not depictions of real meetings.</figcaption>
-            </figure>
-          </header>
-          </div>
           <div class="pw-desk-layout">
-            <div class="pw-desk-primary">
+            <div class="pw-desk-primary pw-dashboard-primary">
+            <div class="pw-dashboard-heading"><h1>My Targets</h1></div>
             <section class="pw-panel pw-desk-semester" aria-labelledby="pw-sem-title">
-              <div class="pw-desk-section"><div><h2 id="pw-sem-title">Your semester</h2><p>Choose a semester and start where you need.</p></div><button type="button" id="openDashboardCatalog" class="pw-button">Syllabus directory</button></div>
+              <div class="pw-desk-section"><div><h2 id="pw-sem-title">${esc(u.name)}</h2></div><button type="button" id="openDashboardCatalog" class="pw-button">All syllabi</button></div>
               <div class="pw-sem-picker" role="group" aria-label="Select a semester">
                 ${semesters.map(sem=>`<button type="button" class="pw-button" data-select-sem="${sem}" aria-label="Select Semester ${sem}" aria-pressed="${selected===sem}">${sem}</button>`).join('')}
               </div>
               <div class="pw-sem-spotlight">
-                <div><p>Selected semester</p><h3 id="pwCurrentSemester" aria-live="polite">Semester ${selected}</h3></div>
+                <div><h3 id="pwCurrentSemester" aria-live="polite">Semester ${selected}</h3></div>
                 <div class="pw-sem-spotlight-links">
                   <button type="button" class="pw-button pw-button-primary" data-desk-open="notes" aria-label="Open selected semester notes"><i data-lucide="book-open" aria-hidden="true"></i><span>Notes</span></button>
                   <button type="button" class="pw-button" data-desk-open="pyqs" aria-label="Open selected semester PYQs"><i data-lucide="clipboard-list" aria-hidden="true"></i><span>PYQs</span></button>
@@ -1101,31 +1104,39 @@
                 </div>
               </details>
             </section>
+            <section class="pw-daily-actions" aria-labelledby="pwDailyTitle">
+                <h2 id="pwDailyTitle" class="pw-dashboard-label">Daily practice</h2>
+                <button type="button" id="pwDashboardQuiz" class="pw-action-row"><span class="pw-action-icon pw-action-blue"><i data-lucide="list-checks"></i></span><span><strong>MCQ Practice</strong></span><span class="pw-action-arrow"><i data-lucide="arrow-right"></i></span></button>
+                <button type="button" id="pwDashboardPyqs" class="pw-action-row"><span class="pw-action-icon pw-action-red"><i data-lucide="clipboard-list"></i></span><span><strong>Previous Year Questions</strong></span><span class="pw-action-arrow subdued"><i data-lucide="arrow-right"></i></span></button>
+                <button type="button" id="pwDashboardPSIR" class="pw-action-row pw-psir-action"><span class="pw-action-icon pw-action-gold"><i data-lucide="graduation-cap"></i></span><span><strong>UPSC PSIR</strong></span><span class="pw-action-arrow subdued"><i data-lucide="arrow-right"></i></span></button>
+              </section>
             <section class="pw-panel pw-desk-papers" aria-labelledby="pw-desk-papers-title">
               <div class="pw-desk-section">
-                <div><h2 id="pw-desk-papers-title">Papers in Semester ${selected}</h2><p>Open a paper to go straight to its unit index.</p></div>
+                <div><h2 id="pw-desk-papers-title">Semester ${selected} · Papers</h2></div>
                 <button type="button" id="pwHomeAllPapers" class="pw-button">All papers</button>
               </div>
               <ul class="pw-paper-shortcuts" id="pwHomePaperList">${paperShortcuts()}</ul>
             </section>
-            </div>
-            <aside class="pw-home-personal" aria-label="Your study space">
+            <h2 class="pw-dashboard-label pw-resume-heading">Continue learning</h2>
               ${lastP && lastU ? `
               <section class="pw-panel pw-home-resume" aria-labelledby="pw-resume-title">
                 <div class="pw-home-resume-copy">
-                  <p class="pw-home-label"><i data-lucide="book-open" aria-hidden="true"></i>Continue studying</p>
+
                   <h2 id="pw-resume-title">${esc(lastP.title)}</h2>
-                  <p class="pw-home-topic">${esc(topic)}</p>
+
                   <p class="pw-home-context">Semester ${lastP.sem}</p>
                 </div>
                 <button type="button" id="resumeNowBtn" class="pw-button pw-button-primary">Resume reading <i data-lucide="arrow-right" aria-hidden="true"></i></button>
               </section>` : ''}
-              <section class="pw-panel pw-wide-plan" aria-labelledby="pw-plan-title">
-                <header><h2 id="pw-plan-title">Today’s study checklist</h2><button type="button" id="pwPlanReset" class="pw-plan-reset">Reset</button></header>
-                <p class="pw-plan-context" id="pwPlanContext">Semester ${selected}</p>
+            </div>
+            <aside class="pw-home-personal pw-dashboard-secondary" aria-label="Your study space">
+          <section class="pw-panel pw-home-calendar" aria-label="Monthly study calendar" id="pwHomeCalendar"></section>
+<section class="pw-panel pw-wide-plan" aria-labelledby="pw-plan-title">
+                <header><h2 id="pw-plan-title">Today’s Checklist</h2><button type="button" id="pwPlanReset" class="pw-plan-reset">Reset</button></header>
+                <p class="pw-plan-context pw-history-sr" id="pwPlanContext">Semester ${selected}</p>
                 <ul class="pw-plan-list">${planSteps.map(([key,title,hint])=>`
-                  <li><label><input type="checkbox" data-plan-step="${key}" ${plan[key]===true?'checked':''}><span><strong>${title}</strong><small>${hint}</small></span></label></li>`).join('')}</ul>
-                <button type="button" id="pwPlanTimer" class="pw-button"><i data-lucide="timer" aria-hidden="true"></i>Open focus timer</button>
+                  <li><label><input type="checkbox" data-plan-step="${key}" ${plan[key]===true?'checked':''}><span><strong>${title}</strong></span></label></li>`).join('')}</ul>
+                <button type="button" id="pwPlanTimer" class="pw-button"><i data-lucide="timer" aria-hidden="true"></i>Focus timer</button>
                 <p id="pwPlanStatus" role="status" class="pw-plan-status" hidden></p>
               </section>
               ${bookmarks.length ? `
@@ -1148,6 +1159,10 @@
         else if(kind==='pyqs') routeSemesterPyqs(sem);
         else {state.selectedSem=String(sem);navigateWorkspace('syllabus');}
       };
+      mountStudyCalendar(el.querySelector('#pwHomeCalendar'));
+      el.querySelector('#pwDashboardQuiz').onclick=()=>{state.testSub='quiz';navigateWorkspace('tests');};
+      el.querySelector('#pwDashboardPyqs').onclick=()=>routeSemesterPyqs(selected);
+      el.querySelector('#pwDashboardPSIR').onclick=()=>navigateWorkspace('upsc');
       el.querySelectorAll('[data-desk-open]').forEach(button=>button.onclick=()=>openAction(selected,button.dataset.deskOpen));
       el.querySelector('#pwHomeAllPapers').onclick=()=>openAction(selected,'notes');
       const paperList=el.querySelector('#pwHomePaperList');
@@ -1178,7 +1193,7 @@
         el.querySelectorAll('[data-select-sem]').forEach(other=>other.setAttribute('aria-pressed',String(Number(other.dataset.selectSem)===selected)));
         el.querySelector('#pwCurrentSemester').textContent='Semester '+selected;
         el.querySelector('#pwPlanContext').textContent='Semester '+selected;
-        el.querySelector('#pw-desk-papers-title').textContent='Papers in Semester '+selected;
+        el.querySelector('#pw-desk-papers-title').textContent='Semester '+selected+' · Papers';
         paperList.innerHTML=paperShortcuts();
         if (window.lucide) window.lucide.createIcons();
         const spotlight=el.querySelector('.pw-sem-spotlight');
@@ -1206,6 +1221,52 @@
     /* =========================================================================
        VIEW 2: MY SYLLABUS & ELABORATE NOTES (SEM 1–8 BATCH CARDS + UNIT READER)
        ========================================================================= */
+
+    // A private browser-local planner. Pins are never synchronized or published.
+    function mountStudyCalendar(root) {
+      if(!root)return;
+      const storageKey='pw_study_calendar_pins_v1';
+      let pins={};
+      try{const saved=JSON.parse(localStorage.getItem(storageKey)||'{}'); if(saved && typeof saved==='object' && !Array.isArray(saved))pins=saved;}catch(_){}
+      const now=new Date();
+      const keyOf=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
+      let selected=keyOf(now), month=new Date(now.getFullYear(),now.getMonth(),1);
+      const records=()=>Array.isArray(pins[selected])?pins[selected].filter(x=>typeof x==='string'):[];
+      const save=()=>{try{localStorage.setItem(storageKey,JSON.stringify(pins));return true;}catch(_){return false;}};
+      const dayLabel=key=>new Date(key+'T12:00:00').toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'});
+      function render(){
+        const year=month.getFullYear(), m=month.getMonth(), start=(month.getDay()+6)%7;
+        const count=new Date(year,m+1,0).getDate();
+        const cellCount=Math.ceil((start+count)/7)*7;
+        const cells=Array.from({length:cellCount},(_,i)=>{
+          const day=new Date(year,m,i-start+1), key=keyOf(day);
+          const current=day.getMonth()===m, isToday=key===keyOf(new Date()), pinned=Array.isArray(pins[key])&&pins[key].length;
+          return '<button type="button" class="pw-cal-day'+(current?'':' inactive')+(i%7===6?' sunday':'')+(isToday?' today':'')+(pinned?' pinned':'')+'" aria-pressed="'+(selected===key)+'" '+(isToday?'aria-current="date"':'')+' data-cal-day="'+key+'" aria-label="'+esc(dayLabel(key)+(pinned?', '+pins[key].length+' pinned task(s)':''))+'"><span>'+day.getDate()+'</span>'+(pinned?'<span class="pw-cal-pin" aria-hidden="true"></span>':'')+'</button>';
+        }).join('');
+        root.innerHTML='<div class="pw-cal-head"><div><h2 aria-live="polite">'+esc(month.toLocaleDateString(undefined,{month:'long',year:'numeric'}))+'</h2></div><div class="pw-cal-controls"><button type="button" data-cal-move="-1" aria-label="Previous month">‹</button><button type="button" data-cal-today aria-label="Go to today"><i data-lucide="calendar-days" aria-hidden="true"></i></button><button type="button" data-cal-move="1" aria-label="Next month">›</button></div></div><div class="pw-cal-grid">'+['M','T','W','T','F','S','S'].map((x,i)=>'<span class="pw-cal-week '+(i===6?'sunday':'')+'">'+x+'</span>').join('')+cells+'</div><div class="pw-cal-detail"><div class="pw-cal-date"><strong>'+esc(dayLabel(selected))+'</strong><span>'+records().length+' '+(records().length===1?'pin':'pins')+'</span></div><ul class="pw-cal-pins">'+records().map((x,i)=>'<li><i data-lucide="pin" aria-hidden="true"></i><span>'+esc(x)+'</span><button type="button" data-cal-remove="'+i+'" aria-label="Remove pin: '+esc(x)+'">×</button></li>').join('')+'</ul><form class="pw-cal-form"><input type="text" maxlength="100" placeholder="Add a pin" aria-label="Study task or exam" required><button type="submit" aria-label="Pin task"><i data-lucide="pin" aria-hidden="true"></i></button></form><span class="pw-history-sr">Pins are saved on this device.</span><p class="pw-cal-status" role="status"></p></div>';
+        root.querySelectorAll('[data-cal-day]').forEach(btn=>btn.onclick=()=>{
+          selected=btn.dataset.calDay;const date=new Date(selected+'T12:00:00');
+          month=new Date(date.getFullYear(),date.getMonth(),1);render();
+        });
+        root.querySelectorAll('[data-cal-move]').forEach(btn=>btn.onclick=()=>{
+          month=new Date(year,m+Number(btn.dataset.calMove),1);selected=keyOf(month);render();
+        });
+        root.querySelector('[data-cal-today]').onclick=()=>{const d=new Date();selected=keyOf(d);month=new Date(d.getFullYear(),d.getMonth(),1);render();};
+        root.querySelectorAll('[data-cal-remove]').forEach(btn=>btn.onclick=()=>{
+          const items=records();items.splice(Number(btn.dataset.calRemove),1);
+          if(items.length)pins[selected]=items;else delete pins[selected];
+          const ok=save();render();root.querySelector('.pw-cal-status').textContent=ok?'Pin removed.':'Pin removed for this session only.';
+        });
+        root.querySelector('form').onsubmit=e=>{
+          e.preventDefault();const input=root.querySelector('input');const task=input.value.trim();if(!task)return;
+          const items=records();if(items.includes(task)){root.querySelector('.pw-cal-status').textContent='This task is already pinned.';return;}
+          pins[selected]=[...items,task];const ok=save();render();root.querySelector('.pw-cal-status').textContent=ok?'Task pinned.':'Task pinned for this session only.';
+        };
+        if(window.lucide)window.lucide.createIcons();
+      }
+      render();
+    }
+
 
     function routeSemesterSyllabus(sem) {
       if (isGuSelected()) { openGuSemesterSyllabus(sem); return; }
@@ -1982,6 +2043,15 @@
             <div class="text-xs font-semibold text-brand-500 pt-1">Open Elaborate Theory →</div>
           </button>
         `).join('')}</div>`;
+      } else if (state.libSub === 'videos') {
+        content = `<section class="pw-video-library pw-stack" aria-label="Political Science video library">
+          ${studyDeskBanner("pw-library-desk-caption")}
+          <div class="pw-video-actions">
+            <button type="button" id="pwAllVideos" class="pw-action-row"><span class="pw-action-icon pw-action-blue"><i data-lucide="play-circle" aria-hidden="true"></i></span><span><strong>All videos</strong></span><span class="pw-action-arrow"><i data-lucide="arrow-right" aria-hidden="true"></i></span></button>
+            <button type="button" id="pwVideoDocumentaries" class="pw-action-row"><span class="pw-action-icon pw-action-gold"><i data-lucide="clapperboard" aria-hidden="true"></i></span><span><strong>Documentaries</strong></span><span class="pw-action-arrow subdued"><i data-lucide="arrow-right" aria-hidden="true"></i></span></button>
+          </div>
+          <section class="pw-panel pw-video-semesters"><h2>GU semester videos</h2><div class="pw-video-sem-grid">${Array.from({length:8},(_,i)=>`<button type="button" class="pw-button" data-video-sem="${i+1}"><i data-lucide="play-circle" aria-hidden="true"></i>Semester ${i+1}</button>`).join('')}</div></section>
+        </section>`;
       } else {
         const items = IDEOLOGIES.filter(i => !q || (i.name + ' ' + i.tagline).toLowerCase().includes(q));
         content = `<div class="grid grid-cols-1 md:grid-cols-2 gap-4">${items.map(i => `
@@ -1995,15 +2065,15 @@
       }
 
       el.innerHTML = `
-        <div class="space-y-5">
+        <div class="space-y-5 pw-library-shell">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
               <h1 class="text-xl sm:text-2xl font-bold text-[#1B2124] dark:text-white">Knowledge Library</h1>
-              <p class="text-xs sm:text-sm text-[#757B8A]">Thinker profiles, political theories, and ideologies</p>
+
             </div>
             <div class="inline-flex p-1 rounded-xl bg-white dark:bg-[#16181E] border border-[#E8EAF0] dark:border-[#242731] self-start">
-              ${[['thinkers','Thinkers'],['theories','Theories'],['ideologies','Ideologies']].map(([k,lbl]) => `
-                <button data-ls="${k}" class="lib-tab px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all ${state.libSub === k ? 'bg-brand-500 text-white' : 'text-[#545A68] dark:text-[#9CA3B5]'}">${lbl}</button>
+              ${[['thinkers','Thinkers'],['theories','Theories'],['ideologies','Ideologies'],['videos','Videos']].map(([k,lbl]) => `
+                <button data-ls="${k}" aria-pressed="${state.libSub===k}" class="lib-tab px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all ${state.libSub === k ? 'bg-brand-500 text-white' : 'text-[#545A68] dark:text-[#9CA3B5]'}">${lbl}</button>
               `).join('')}
             </div>
           </div>
@@ -2012,6 +2082,11 @@
       `;
 
       el.querySelectorAll('.lib-tab').forEach(b => b.addEventListener('click', () => { state.openThinkerId=null; state.libSub = b.dataset.ls; renderLibrary(el); }));
+      el.querySelector('#pwAllVideos')?.addEventListener('click',event=>window.PWOpenStudyVideoLibrary?.(event.currentTarget));
+      el.querySelectorAll('[data-video-sem]').forEach(btn=>btn.addEventListener('click',()=>window.PWOpenStudyVideoLibrary?.(btn,Number(btn.dataset.videoSem))));
+      el.querySelector('#pwVideoDocumentaries')?.addEventListener('click',()=>window.PWDocumentaries?.open());
+      window.PWReturnToVideos=()=>{state.libSub='videos';navigateWorkspace('library');};
+      if(window.lucide)window.lucide.createIcons();
       const draw=()=>bindThinkerGallery(el);
       const refreshThinkerTimeline=()=>{
         const target=el.querySelector('#pwThinkerGallery');
@@ -4570,7 +4645,7 @@
       {section:'Notes',tag:'Study',title:'Read one topic at a time',lead:'Open a paper, choose a unit, then pick a topic from the index. Only that note opens. Use Topic index to go back, or open Reading tools to highlight, search or change text size.',tip:'Bookmark units you want to revisit. Use the + in the header to save a recap or a doubt under the current unit.',route:'syllabus',map:['Paper','Unit','Topic notes']},
       {section:'PYQs',tag:'Practise',title:'Try past questions before reading answers',lead:'Filter the PYQ bank by semester or paper. Write your own answer first, then compare with the model answer when one is available.',tip:'Note one argument or example you missed. Add it to your unit recap before the next revision.',route:'tests',map:['Filter past papers','Write an answer','Check the model']},
       {section:'PSIR',tag:'Connect',title:'Use your degree notes for UPSC PSIR',lead:'Open the separate PSIR tab to browse the four optional-paper sections. If you covered a thinker for your BA, look for the same topic here.',tip:'Keep one set of core concepts. Add an extra example or criticism for the UPSC answer rather than rewriting the same notes.',route:'upsc',map:['Paper I','Paper II','Optional notes']},
-      {section:'More',tag:'Revise',title:'Build a short study routine',lead:'Start a focus timer in More, study one unit, then use the break. The timer keeps time if you switch tabs. This is also where you can change the theme or replay this tour.',tip:'Try this routine: one topic, two points from memory, and one past question.',route:'tools',map:['Focus timer','Recall two points','Practise one PYQ']}
+      {section:'Tools',tag:'Revise',title:'Build a short study routine',lead:'Start a focus timer in study tools, study one unit, then use the break. The timer keeps time if you switch tabs. This is also where you can change the theme or replay this tour.',tip:'Try this routine: one topic, two points from memory, and one past question.',route:'tools',map:['Focus timer','Recall two points','Practise one PYQ']}
     ];
     let welcomeMode = '', welcomePlatform = '', welcomeTourIndex = 0, welcomeFromStartup = false, welcomeMemory = false, welcomeOpener = null;
 
@@ -4706,7 +4781,7 @@
       if (focusSession.status === 'running' && remaining <= 0) {
         focusSession.status = 'done'; focusSession.endsAt = 0; focusSession.remainingMs = 0;
         clearInterval(focusTick); focusTick = null; saveFocusSession();
-        if (!document.hidden && state.activeNav !== 'tools') showToast(focusSession.phase === 'work' ? 'Focus session complete. Open More for a break.' : 'Break complete. Open More for the next session.');
+        if (!document.hidden && state.activeNav !== 'tools') showToast(focusSession.phase === 'work' ? 'Focus session complete. Open study tools for a break.' : 'Break complete. Open study tools for the next session.');
       }
       const face = document.getElementById('focusClock');
       if (!face) return;
@@ -4758,7 +4833,7 @@
     function renderTools(el) {
       el.innerHTML = `
         <div class="pw-workspace pw-stack pw-more-polish">
-          <header class="pw-head"><div><p class="pw-kicker">Study workspace</p><h1 id="toolsHeading" tabindex="-1">More</h1><p class="pw-muted">References, focus, and app settings.</p></div></header>
+          <header class="pw-head"><div><p class="pw-kicker">Study workspace</p><h1 id="toolsHeading" tabindex="-1">Study Tools</h1><p class="pw-muted">References, focus, and app settings.</p></div></header>
               <section class="pw-panel pw-tools-card pw-more-reference" aria-labelledby="toolLinksTitle">
                 <h2 id="toolLinksTitle">Reference tools</h2>
                 <div class="pw-more-link-list">
@@ -4797,7 +4872,7 @@
                     <button class="pw-button self-end" type="submit">Apply</button>
                   </form>
                 </details>
-                <p class="pw-muted mt-3">The timer tracks elapsed time even if you switch tabs or reload. Open More to check it at any time.</p>
+                <p class="pw-muted mt-3">The timer tracks elapsed time even if you switch tabs or reload. Open study tools to check it at any time.</p>
               </div>
             </section>
             <div class="space-y-4">
@@ -4949,7 +5024,7 @@
       setupSidebarDisplay();
 
 
-      document.querySelectorAll('.rail-btn, .mob-nav-btn').forEach(b => b.addEventListener('click', () => navigateWorkspace(b.dataset.nav,b.dataset.defaultPyqs === 'true')));
+      document.querySelectorAll('.rail-btn, .mob-nav-btn, #pwToolsShortcut').forEach(b => b.addEventListener('click', () => navigateWorkspace(b.dataset.nav,b.dataset.defaultPyqs === 'true')));
       restoreFocusSession();
       window.addEventListener('storage', event => { if (event.key === FOCUS_SESSION_KEY) restoreFocusSession(); });
       document.addEventListener('visibilitychange', () => { if (!document.hidden) updateFocusSession(); });
@@ -5803,7 +5878,7 @@ function renderNotebook(){
   var el=document.getElementById('pageContainer');if(!el)return;
   var notes=noteEntries();
   var bookmarks=Object.keys(state.bookmarks||{}).filter(function(k){return state.bookmarks[k];});
-  el.innerHTML='<div class="pw-workspace pw-stack"><header class="pw-head"><div><p class="pw-kicker">Your saved work</p><h1>Notebook</h1><p class="pw-muted">Your Add-Notes, saved questions and bookmarked units, in one place.</p></div><button type="button" class="pw-button" id="pwNotebookBack">← More</button></header>'+
+  el.innerHTML='<div class="pw-workspace pw-stack"><header class="pw-head"><div><p class="pw-kicker">Your saved work</p><h1>Notebook</h1><p class="pw-muted">Your Add-Notes, saved questions and bookmarked units, in one place.</p></div><button type="button" class="pw-button" id="pwNotebookBack">← Tools</button></header>'+
   '<section class="pw-panel pw-tools-card"><h2>My notes ('+notes.length+')</h2>'+(notes.length?'<div class="pw-notebook-list mt-3">'+notes.map(function(n,i){
     var title=n.paper?n.paper.title:n.code,unit=n.paper&&n.paper.units[n.unit]?n.paper.units[n.unit].title:'Unit '+(n.unit+1);
     return '<article class="pw-notebook-item" data-note-row="'+i+'"><div class="pw-notebook-meta">'+escFix((n.paper?(n.paper.displayCode||n.paper.code):n.code)+' · '+title+' · '+unit)+'</div><p>'+escFix(n.text)+'</p><div class="pw-fix-actions"><button type="button" class="pw-button" data-note-open="'+i+'">Open unit</button><button type="button" class="pw-button" data-note-delete="'+i+'">Delete note</button></div></article>';

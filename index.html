@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Political World — Smart Political Science Learning App</title>
   <link rel="stylesheet" href="./app-shell-v65.css">
-  <script defer src="./study-desk-animation.js?v=80"></script>
-  <script defer src="./documentaries.js?v=77"></script>
+  <script defer src="./study-desk-animation.js?v=81"></script>
+  <script defer src="./documentaries.js?v=81"></script>
   <script defer src="./app-core-v65.js"></script>
   <script async src="./lucide-0.460.0.min.js" onload="window.lucide&&lucide.createIcons()"></script>
   <script>
-    try { const saved=JSON.parse(localStorage.getItem('political_world_pw_v6') || '{}'); if (saved.darkMode === true) document.documentElement.classList.add('dark'); } catch (_) {}
+    try { const saved=JSON.parse(localStorage.getItem('political_world_pw_v6') || '{}'); if (saved.darkMode !== false) document.documentElement.classList.add('dark'); } catch (_) {}
   </script>
   <style>
 
@@ -1151,6 +1151,7 @@ img{max-width:100%}img.pw-img-broken{visibility:hidden}
 }
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 </style><style>.pw-opening{min-height:7rem;border:1px solid var(--pw-stroke);border-radius:1rem;padding:1.2rem;background:var(--pw-panel);color:var(--pw-ink)}.pw-opening>span{font-size:.8rem;color:var(--pw-accent);font-weight:700}.pw-opening h1{font-size:1.35rem;margin-top:.25rem;font-weight:730}</style>
+  <link rel="stylesheet" href="./pw-dashboard-v81.css">
 </head>
 <body class="bg-[#F6F7FB] text-[#1B2124] dark:bg-[#0F1014] dark:text-[#F1F2F6] transition-colors duration-200 overflow-hidden">
 
@@ -1184,22 +1185,22 @@ img{max-width:100%}img.pw-img-broken{visibility:hidden}
 <nav aria-label="Study workspace navigation" class="flex-1 overflow-y-auto pw-primary-rail space-y-1">
 <div class="pw-side-section" id="pwStudyNav">Study</div><div role="group" aria-labelledby="pwStudyNav"><button data-nav="study" class="rail-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-[13.5px] font-semibold transition-all">
           <i data-lucide="home" class="w-[18px] h-[18px]"></i>
-          <span>Study Hub</span>
+          <span>Home</span>
         </button><button data-nav="syllabus" class="rail-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-[13.5px] font-semibold transition-all">
-          <i data-lucide="book-open" class="w-[18px] h-[18px]"></i>
-          <span>Notes &amp; syllabus</span>
+          <i data-lucide="graduation-cap" class="w-[18px] h-[18px]"></i>
+          <span>Learn</span>
         </button><button data-nav="tests" class="rail-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-[13.5px] font-semibold transition-all">
           <i data-lucide="clipboard-check" class="w-[18px] h-[18px]"></i>
-          <span>Practice &amp; PYQs</span>
-        </button><button type="button" data-nav="tools" class="rail-btn w-full flex items-center gap-3"><i data-lucide="layout-grid" class="w-[18px] h-[18px]" aria-hidden="true"></i><span>More</span></button></div><div class="pw-side-section" id="pwReferenceNav">Reference</div><div role="group" aria-labelledby="pwReferenceNav"><button data-nav="library" class="rail-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-[13.5px] font-semibold transition-all">
+          <span>Practice</span>
+        </button></div><div class="pw-side-section" id="pwReferenceNav">Reference</div><div role="group" aria-labelledby="pwReferenceNav"><button data-nav="library" class="rail-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-[13.5px] font-semibold transition-all">
           <i data-lucide="library" class="w-[18px] h-[18px]"></i>
-          <span>Thinkers & Theories</span>
+          <span>Library</span>
         </button><button data-nav="timeline" class="rail-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-[13.5px] font-semibold transition-all">
           <i data-lucide="history" class="w-[18px] h-[18px]"></i>
-          <span>Timeline Notes</span>
+          <span>Timeline</span>
         </button><button data-nav="upsc" class="rail-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-[13.5px] font-semibold transition-all">
           <i data-lucide="award" class="w-[18px] h-[18px]"></i>
-          <span>UPSC PSIR Optional</span>
+          <span>PSIR</span>
         </button></div></nav>
 
       <!-- Bottom Readiness Progress Card -->
@@ -1231,7 +1232,7 @@ img{max-width:100%}img.pw-img-broken{visibility:hidden}
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/></svg>
           </button>
         <!-- Mobile Brand + University Switcher -->
-        <div id="brandMobile" class="flex items-center gap-1.5 sm:gap-2.5 lg:hidden shrink-0">
+        <div id="brandMobile" class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
           <span class="pw-header-mark pw-header-mark--mobile ring-1 ring-black/10 dark:ring-white/15" aria-hidden="true"><img src="political-world-header-logo.webp" alt="" width="34" height="34" /></span>
           <div class="shrink-0 whitespace-nowrap">
             <div class="font-bold text-[13px] tracking-tight text-[#1B2124] dark:text-white leading-tight">Political World</div>
@@ -1260,6 +1261,7 @@ img{max-width:100%}img.pw-img-broken{visibility:hidden}
         <div class="flex items-center gap-1 sm:gap-2 shrink-0">
           <button type="button" id="pwSearchToggle" class="pw-search-toggle" aria-label="Open search" aria-expanded="false" aria-controls="pwHeaderSearch"><i data-lucide="search" class="w-5 h-5" aria-hidden="true"></i></button>
           
+          <button id="pwToolsShortcut" type="button" data-nav="tools" aria-label="Study tools and settings" title="Study tools and settings"><i data-lucide="settings" aria-hidden="true"></i></button>
           <button id="openAddModalBtn" type="button" aria-label="Add note" title="Add note" class="inline-flex items-center gap-1.5 min-h-[44px] min-w-[44px] justify-center px-3 rounded-xl text-xs font-semibold bg-brand-500 hover:bg-brand-600 text-white shadow-sm shadow-brand-500/20 transition-colors">
             <i data-lucide="plus" class="w-5 h-5" aria-hidden="true"></i>
             <span class="hidden sm:inline">Add Note</span>
@@ -1286,10 +1288,10 @@ img{max-width:100%}img.pw-img-broken{visibility:hidden}
       <!-- MOBILE BOTTOM NAVIGATION BAR (Authentic PW Android/iOS App Bar!) -->
       <nav id="sidebarMobileNav" aria-label="Main navigation" class="no-print lg:hidden fixed bottom-0 inset-x-0 z-30 bg-white dark:bg-[#16181E] border-t border-[#E8EAF0] dark:border-[#242731] grid grid-cols-5 px-1">
         <button type="button" data-nav="study" class="mob-nav-btn"><i data-lucide="home" aria-hidden="true"></i><span>Home</span></button>
-        <button type="button" data-nav="syllabus" class="mob-nav-btn"><i data-lucide="book-open" aria-hidden="true"></i><span>Notes</span></button>
+        <button type="button" data-nav="syllabus" class="mob-nav-btn"><i data-lucide="graduation-cap" aria-hidden="true"></i><span>Learn</span></button>
         <button type="button" data-nav="tests" data-default-pyqs="true" class="mob-nav-btn"><i data-lucide="clipboard-check" aria-hidden="true"></i><span>PYQs</span></button>
         <button type="button" data-nav="upsc" class="mob-nav-btn" aria-label="UPSC PSIR"><i data-lucide="award" aria-hidden="true"></i><span>PSIR</span></button>
-        <button type="button" data-nav="tools" class="mob-nav-btn"><i data-lucide="layout-grid" aria-hidden="true"></i><span>More</span></button>
+        <button type="button" data-nav="library" class="mob-nav-btn"><i data-lucide="library" aria-hidden="true"></i><span>Library</span></button>
       </nav>
     </div>
   </div>
