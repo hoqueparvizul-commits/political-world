@@ -4830,10 +4830,29 @@
       if (w && r) { w.value=work; r.value=rest; }
       syncFocusSchedule();
     }
+    function readerAutoHideEnabled(){
+      try{return localStorage.getItem('pw_reader_auto_hide')!=='off';}catch(_){return true;}
+    }
     function renderTools(el) {
       el.innerHTML = `
         <div class="pw-workspace pw-stack pw-more-polish">
-          <header class="pw-head"><div><p class="pw-kicker">Study workspace</p><h1 id="toolsHeading" tabindex="-1">Study Tools</h1><p class="pw-muted">References, focus, and app settings.</p></div></header>
+          <header class="pw-head pw-settings-head"><div><h1 id="toolsHeading" tabindex="-1">Settings</h1></div></header>
+          <div class="pw-settings-top">              <section class="pw-panel pw-tools-card pw-settings-appearance" aria-labelledby="appearanceTitle">
+                <h2 id="appearanceTitle">Appearance</h2>
+                <div class="pw-row mt-3" role="group" aria-label="Color theme">
+                  <button type="button" data-theme-mode="light" class="pw-button"><i data-lucide="sun" aria-hidden="true"></i>Light</button>
+                  <button type="button" data-theme-mode="dark" class="pw-button"><i data-lucide="moon" aria-hidden="true"></i>Dark</button>
+                </div>
+                <label class="pw-row mt-3"><input type="checkbox" id="pwHomeMotionPreference" ${homeMotionEnabled()?'checked':''} ${window.matchMedia('(prefers-reduced-motion: reduce)').matches?'disabled aria-describedby="pwMotionHint"':''}> <span>Play video previews in Library</span></label>
+                <p class="pw-muted mt-1" id="pwMotionHint">Respects your device’s Reduce Motion setting.</p>
+              </section>
+              <section class="pw-panel pw-tools-card pw-settings-reader" aria-labelledby="readerSettingsTitle">
+                <h2 id="readerSettingsTitle">Reading</h2>
+                <div class="pw-setting-row"><div><label for="pwReaderAutoHide"><strong>Full-screen reading</strong></label><small>Hide controls as you scroll down; scroll up to reveal them.</small></div><input id="pwReaderAutoHide" type="checkbox" role="switch" ${readerAutoHideEnabled()?'checked':''}></div>
+                <div class="pw-setting-row"><div><strong>Text size</strong><small>Default size for notes</small></div><div class="pw-reader-size-pills" role="group" aria-label="Default note text size">${[['sm','A−'],['md','A'],['lg','A+']].map(([k,label])=>`<button type="button" class="pw-button" data-default-font="${k}" aria-pressed="${state.fontSize===k}">${label}</button>`).join('')}</div></div>
+              </section>
+          </div>
+
               <section class="pw-panel pw-tools-card pw-more-reference" aria-labelledby="toolLinksTitle">
                 <h2 id="toolLinksTitle">Reference tools</h2>
                 <div class="pw-more-link-list">
@@ -4876,15 +4895,7 @@
               </div>
             </section>
             <div class="space-y-4">
-              <section class="pw-panel pw-tools-card" aria-labelledby="appearanceTitle">
-                <h2 id="appearanceTitle">Appearance</h2>
-                <p class="pw-muted mt-1">Your theme applies throughout Political World.</p>
-                <div class="pw-row mt-3" role="group" aria-label="Color theme">
-                  <button type="button" data-theme-mode="light" class="pw-button"><i data-lucide="sun" aria-hidden="true"></i>Light</button>
-                  <button type="button" data-theme-mode="dark" class="pw-button"><i data-lucide="moon" aria-hidden="true"></i>Dark</button>
-                </div>
-                <label class="pw-row mt-3"><input type="checkbox" id="pwHomeMotionPreference" ${homeMotionEnabled()?'checked':''} ${window.matchMedia('(prefers-reduced-motion: reduce)').matches?'disabled aria-describedby="pwMotionHint"':''}> <span>Play home banner animation</span></label>
-                <p class="pw-muted mt-1" id="pwMotionHint">The banner stays still if your device uses Reduce Motion.</p>
+              <section class="pw-panel pw-tools-card" aria-label="Documentary archive">
                 <details class="mt-3 text-sm">
                   <summary class="cursor-pointer font-semibold">Political science documentary collection</summary>
                   <div class="mt-3 flex flex-wrap items-center gap-2">
@@ -4933,6 +4944,14 @@
       archiveFilm.onended=()=>playArchive((archiveIndex+1)%pwDeskDocumentaries.length);
       archiveFilm.onerror=()=>{archiveStatus.textContent='This film could not play here. Open its source below or choose another film.';};
       archiveFilm.closest('details').addEventListener('toggle',()=>{if(!archiveFilm.closest('details').open)archiveFilm.pause();});
+      el.querySelector('#pwReaderAutoHide').onchange=event=>{
+        try{localStorage.setItem('pw_reader_auto_hide',event.target.checked?'on':'off');}catch(_){}
+        document.dispatchEvent(new Event('pw-reader-preference'));
+      };
+      el.querySelectorAll('[data-default-font]').forEach(button=>button.onclick=()=>{
+        state.fontSize=button.dataset.defaultFont;saveState();
+        el.querySelectorAll('[data-default-font]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+      });
       el.querySelector('#pwHomeMotionPreference').onchange = event => {
         homeMotionChoice=event.target.checked?'on':'off';
         try{localStorage.setItem('pw_home_motion',homeMotionChoice);}catch(_){}
@@ -5647,7 +5666,7 @@ function updateNavButtons(){
   var i=navIndex(),nav=document.getElementById('pwScreenHistory');
   var back=document.getElementById('pwScreenBack'),forward=document.getElementById('pwScreenForward');
   var away=location.hash && location.hash!=='#/home' && location.hash!=='#/';
-  var canBack=!!away && i>0,canForward=!!away && i>=0 && i<navMax;
+  var canBack=!!away && i>0,canForward=i>=0 && i<navMax;
   if(back){back.hidden=!canBack;back.disabled=!canBack;}
   if(forward){forward.hidden=!canForward;forward.disabled=!canForward;}
   if(nav)nav.hidden=!(canBack||canForward);
@@ -5658,6 +5677,12 @@ function writeRoute(route,replace){
   if(!replace){i++;navMax=i;}
   history[replace?'replaceState':'pushState']({pwRoute:route,pwNavSession:navSession,pwNavIndex:i},'',route);
   updateNavButtons();
+}
+function ensureNavHistory(){
+  if(navIndex()>=0)return false;
+  lastRoute=(location.hash&&location.hash!=='#/')?location.hash:currentRoute();
+  writeRoute(lastRoute,true);
+  return true;
 }
 function topicIndexFromDom(){
   if(pendingTopic&&state.openPaperCode===pendingTopic.code&&state.activeUnitIdx===pendingTopic.unit)return pendingTopic.index;
@@ -5684,7 +5709,7 @@ function currentRoute(){
       return '#/notes'+(state.selectedSem&&state.selectedSem!=='all'?'/sem/'+state.selectedSem:'');
     }
     if(state.activeNav==='tests')return state.testSub==='quiz'?'#/mcq':state.testSub==='mock'?'#/mock':'#/pyq';
-    if(state.activeNav==='library')return '#/thinkers';
+    if(state.activeNav==='library')return state.libSub&&state.libSub!=='thinkers'?'#/library/'+state.libSub:'#/thinkers';
     if(state.activeNav==='timeline')return '#/timeline';
     if(state.activeNav==='upsc')return '#/psir/'+(state.upscTab==='syllabus'?'cards/'+(state.upscSection||'1A'):'book/'+encodeURIComponent(state.upscBookId||'psir_1a')+'/'+(state.upscChapIdx||0));
     if(state.activeNav==='tools')return '#/tools';
@@ -5720,7 +5745,8 @@ function applyRoute(route){
     else if(parts[0]==='pyq'){navigateWorkspace('tests',true);}
     else if(parts[0]==='mcq'){state.testSub='quiz';navigateWorkspace('tests',false);state.testSub='quiz';renderAll();}
     else if(parts[0]==='mock'){state.testSub='mock';navigateWorkspace('tests',false);state.testSub='mock';renderAll();}
-    else if(parts[0]==='thinkers')navigateWorkspace('library');
+    else if(parts[0]==='thinkers'){state.libSub='thinkers';navigateWorkspace('library');}
+    else if(parts[0]==='library'){state.libSub=['thinkers','theories','ideologies','videos'].includes(parts[1])?parts[1]:'thinkers';navigateWorkspace('library');}
     else if(parts[0]==='timeline')navigateWorkspace('timeline');
     else if(parts[0]==='catalog')openUniversityCatalog(parts[1]||state.selectedUnivId,Number(parts[2])||1);
     else if(parts[0]==='gu-syllabus')openGuSemesterSyllabus(Number(parts[1])||1);
@@ -5748,6 +5774,7 @@ function enhanceTabs(){
 }
 document.addEventListener('click',function(e){
   if(!e.target.closest)return;
+  try{ensureNavHistory();}catch(_){}
   var open=e.target.closest('[data-open-topic]');
   if(open)pendingTopic={code:state.openPaperCode,unit:state.activeUnitIdx,index:Number(open.dataset.openTopic)};
   var next=e.target.closest('[data-topic-next]');
@@ -5762,10 +5789,9 @@ window.addEventListener('hashchange',function(){if(location.hash!==lastRoute)app
 window.PWSmallImprove={currentRoute:currentRoute,applyRoute:applyRoute};
 document.addEventListener('DOMContentLoaded',function(){
   setTimeout(function(){
-    var startHash=location.hash;
-    lastRoute=startHash&&startHash!=='#/'?startHash:currentRoute();
-    try{writeRoute(lastRoute,true);}catch(e){}
-    if(startHash&&startHash!=='#/'&&startHash!=='#/home')applyRoute(startHash);
+    var startHash=location.hash,initialized=false;
+    try{initialized=ensureNavHistory();}catch(e){}
+    if(initialized&&startHash&&startHash!=='#/'&&startHash!=='#/home')applyRoute(startHash);
     var back=document.getElementById('pwScreenBack'),forward=document.getElementById('pwScreenForward');
     if(back)back.onclick=function(){if(navIndex()>0)history.back();};
     if(forward)forward.onclick=function(){var i=navIndex();if(i>=0&&i<navMax)history.forward();};
@@ -5773,7 +5799,7 @@ document.addEventListener('DOMContentLoaded',function(){
     var root=document.getElementById('pageContainer');
     if(root&&window.MutationObserver)new MutationObserver(scheduleSync).observe(root,{childList:true,subtree:false});
     setInterval(function(){if(!applying&&Date.now()>=applyingUntil&&currentRoute()!==location.hash)syncRoute(false);enhanceTabs();},900);
-  },350);
+  },0);
 });
 })();
 
@@ -5818,14 +5844,15 @@ document.addEventListener('DOMContentLoaded',()=>{
     const max=Math.max(0,scroll.scrollHeight-scroll.clientHeight);
     const y=Math.max(0,Math.min(scroll.scrollTop,max)),delta=y-last;
     last=y;
-    if(y<=18||max<100||locked()){setChrome(false);direction=0;distance=0;return;}
+    if(!readerAutoHideEnabled()||y<=12||max<70||locked()){setChrome(false);direction=0;distance=0;return;}
     if(Math.abs(delta)<1)return;
     const sign=Math.sign(delta);
     if(sign!==direction){direction=sign;distance=0;}
     distance+=Math.abs(delta);
-    if(!hidden&&sign>0&&distance>=38&&y>=64){setChrome(true);distance=0;}
-    else if(hidden&&sign<0&&distance>=24){setChrome(false);distance=0;}
+    if(!hidden&&sign>0&&distance>=28&&y>=44){setChrome(true);distance=0;}
+    else if(hidden&&sign<0&&distance>=18){setChrome(false);distance=0;}
   };
+  document.addEventListener('pw-reader-preference',()=>{setChrome(false);reset();});
   scroll.addEventListener('scroll',()=>{if(reader&&!frame)frame=requestAnimationFrame(scrollFrame);},{passive:true});
   page.addEventListener('toggle',event=>{if(event.target.matches?.('details.unit-note-item'))updateReader();},true);
   new MutationObserver(updateReader).observe(page,{subtree:true,childList:true});

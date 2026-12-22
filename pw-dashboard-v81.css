@@ -288,3 +288,36 @@ html,body,#appRoot,#mainWorkspace{background:var(--pw-canvas);color:var(--pw-ink
 @media(max-width:699px),(max-width:1023px) and (orientation:portrait){
  .pw-home .pw-study-banner-block .pw-desk-mast{aspect-ratio:2.15/1;max-height:225px}
 }
+
+/* Keep the calendar close to the semester selection on compact screens. */
+@media(max-width:699px),(max-width:1023px) and (orientation:portrait){
+ .pw-home .pw-home-calendar{order:3;width:100%}
+ .pw-home .pw-daily-actions{order:4}
+ .pw-home .pw-desk-papers{order:5}
+ .pw-home .pw-resume-heading{order:6}
+ .pw-home .pw-home-resume{order:7}
+}
+.pw-settings-head h1{font-size:clamp(1.4rem,3vw,1.85rem);font-weight:760;letter-spacing:-.03em}
+.pw-settings-top{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.9rem}
+.pw-settings-appearance,.pw-settings-reader{padding:1.05rem!important}
+.pw-settings-appearance h2,.pw-settings-reader h2{font-size:1.14rem;font-weight:730}
+.pw-settings-appearance [data-theme-mode]{flex:1;min-height:48px;justify-content:center}
+.pw-settings-appearance [data-theme-mode][aria-pressed=true],.pw-reader-size-pills button[aria-pressed=true]{background:var(--brand-action);color:white;border-color:transparent}
+.pw-setting-row{display:flex;align-items:center;justify-content:space-between;gap:.9rem;padding:.88rem 0;border-bottom:1px solid var(--pw-stroke)}
+.pw-setting-row:last-child{border-bottom:0;padding-bottom:0}
+.pw-setting-row strong,.pw-setting-row small{display:block}
+.pw-setting-row small{color:var(--pw-secondary);font-size:.78rem;line-height:1.35;margin-top:.23rem}
+.pw-setting-row input{width:22px;height:22px;accent-color:var(--brand-action);flex-shrink:0}
+.pw-reader-size-pills{display:flex;flex-shrink:0;gap:.3rem}
+.pw-reader-size-pills .pw-button{min-width:39px;min-height:42px;padding:.4rem .55rem}
+@media(max-width:740px){.pw-settings-top{grid-template-columns:1fr}}
+#mainWorkspace.pw-focus-chrome-away #pwScreenHistory{visibility:hidden}
+/* Lightweight interactive motion; preserve reduced-motion accessibility. */
+@media(prefers-reduced-motion:no-preference){
+ @keyframes pwSoftAppear{from{opacity:.65;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+ .pw-dashboard-primary>section,.pw-dashboard-secondary>section,.pw-settings-top>section,.pw-more-reference{animation:pwSoftAppear .23s cubic-bezier(.2,.7,.3,1) both}
+ .pw-dashboard-primary>section:nth-of-type(2){animation-delay:35ms}
+ .pw-dashboard-secondary>section:nth-of-type(2){animation-delay:45ms}
+ .pw-action-row,.pw-paper-shortcut,.pw-cal-day,.pw-setting-row button,.mob-nav-btn,.rail-btn,#pwToolsShortcut{transition:background-color .16s,color .16s,border-color .16s,transform .14s}
+ .pw-action-row:active,.pw-paper-shortcut:active,.pw-cal-day:active,.mob-nav-btn:active,.rail-btn:active,#pwToolsShortcut:active{transform:scale(.975)}
+}
