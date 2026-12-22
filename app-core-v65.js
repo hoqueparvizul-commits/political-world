@@ -4830,10 +4830,29 @@
       if (w && r) { w.value=work; r.value=rest; }
       syncFocusSchedule();
     }
+    function readerAutoHideEnabled(){
+      try{return localStorage.getItem('pw_reader_auto_hide')!=='off';}catch(_){return true;}
+    }
     function renderTools(el) {
       el.innerHTML = `
         <div class="pw-workspace pw-stack pw-more-polish">
-          <header class="pw-head"><div><p class="pw-kicker">Study workspace</p><h1 id="toolsHeading" tabindex="-1">Study Tools</h1><p class="pw-muted">References, focus, and app settings.</p></div></header>
+          <header class="pw-head pw-settings-head"><div><h1 id="toolsHeading" tabindex="-1">Settings</h1></div></header>
+          <div class="pw-settings-top">              <section class="pw-panel pw-tools-card pw-settings-appearance" aria-labelledby="appearanceTitle">
+                <h2 id="appearanceTitle">Appearance</h2>
+                <div class="pw-row mt-3" role="group" aria-label="Color theme">
+                  <button type="button" data-theme-mode="light" class="pw-button"><i data-lucide="sun" aria-hidden="true"></i>Light</button>
+                  <button type="button" data-theme-mode="dark" class="pw-button"><i data-lucide="moon" aria-hidden="true"></i>Dark</button>
+                </div>
+                <label class="pw-row mt-3"><input type="checkbox" id="pwHomeMotionPreference" ${homeMotionEnabled()?'checked':''} ${window.matchMedia('(prefers-reduced-motion: reduce)').matches?'disabled aria-describedby="pwMotionHint"':''}> <span>Play video previews in Library</span></label>
+                <p class="pw-muted mt-1" id="pwMotionHint">Respects your device’s Reduce Motion setting.</p>
+              </section>
+              <section class="pw-panel pw-tools-card pw-settings-reader" aria-labelledby="readerSettingsTitle">
+                <h2 id="readerSettingsTitle">Reading</h2>
+                <div class="pw-setting-row"><div><label for="pwReaderAutoHide"><strong>Full-screen reading</strong></label><small>Hide controls as you scroll down; scroll up to reveal them.</small></div><input id="pwReaderAutoHide" type="checkbox" role="switch" ${readerAutoHideEnabled()?'checked':''}></div>
+                <div class="pw-setting-row"><div><strong>Text size</strong><small>Default size for notes</small></div><div class="pw-reader-size-pills" role="group" aria-label="Default note text size">${[['sm','A−'],['md','A'],['lg','A+']].map(([k,label])=>`<button type="button" class="pw-button" data-default-font="${k}" aria-pressed="${state.fontSize===k}">${label}</button>`).join('')}</div></div>
+              </section>
+          </div>
+
               <section class="pw-panel pw-tools-card pw-more-reference" aria-labelledby="toolLinksTitle">
                 <h2 id="toolLinksTitle">Reference tools</h2>
                 <div class="pw-more-link-list">
@@ -4876,15 +4895,7 @@
               </div>
             </section>
             <div class="space-y-4">
-              <section class="pw-panel pw-tools-card" aria-labelledby="appearanceTitle">
-                <h2 id="appearanceTitle">Appearance</h2>
-                <p class="pw-muted mt-1">Your theme applies throughout Political World.</p>
-                <div class="pw-row mt-3" role="group" aria-label="Color theme">
-                  <button type="button" data-theme-mode="light" class="pw-button"><i data-lucide="sun" aria-hidden="true"></i>Light</button>
-                  <button type="button" data-theme-mode="dark" class="pw-button"><i data-lucide="moon" aria-hidden="true"></i>Dark</button>
-                </div>
-                <label class="pw-row mt-3"><input type="checkbox" id="pwHomeMotionPreference" ${homeMotionEnabled()?'checked':''} ${window.matchMedia('(prefers-reduced-motion: reduce)').matches?'disabled aria-describedby="pwMotionHint"':''}> <span>Play home banner animation</span></label>
-                <p class="pw-muted mt-1" id="pwMotionHint">The banner stays still if your device uses Reduce Motion.</p>
+              <section class="pw-panel pw-tools-card" aria-label="Documentary archive">
                 <details class="mt-3 text-sm">
                   <summary class="cursor-pointer font-semibold">Political science documentary collection</summary>
                   <div class="mt-3 flex flex-wrap items-center gap-2">
@@ -4933,6 +4944,14 @@
       archiveFilm.onended=()=>playArchive((archiveIndex+1)%pwDeskDocumentaries.length);
       archiveFilm.onerror=()=>{archiveStatus.textContent='This film could not play here. Open its source below or choose another film.';};
       archiveFilm.closest('details').addEventListener('toggle',()=>{if(!archiveFilm.closest('details').open)archiveFilm.pause();});
+      el.querySelector('#pwReaderAutoHide').onchange=event=>{
+        try{localStorage.setItem('pw_reader_auto_hide',event.target.checked?'on':'off');}catch(_){}
+        document.dispatchEvent(new Event('pw-reader-preference'));
+      };
+      el.querySelectorAll('[data-default-font]').forEach(button=>button.onclick=()=>{
+        state.fontSize=button.dataset.defaultFont;saveState();
+        el.querySelectorAll('[data-default-font]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+      });
       el.querySelector('#pwHomeMotionPreference').onchange = event => {
         homeMotionChoice=event.target.checked?'on':'off';
         try{localStorage.setItem('pw_home_motion',homeMotionChoice);}catch(_){}
@@ -5647,7 +5666,7 @@ function updateNavButtons(){
   var i=navIndex(),nav=document.getElementById('pwScreenHistory');
   var back=document.getElementById('pwScreenBack'),forward=document.getElementById('pwScreenForward');
   var away=location.hash && location.hash!=='#/home' && location.hash!=='#/';
-  var canBack=!!away && i>0,canForward=!!away && i>=0 && i<navMax;
+  var canBack=!!away && i>0,canForward=i>=0 && i<navMax;
   if(back){back.hidden=!canBack;back.disabled=!canBack;}
   if(forward){forward.hidden=!canForward;forward.disabled=!canForward;}
   if(nav)nav.hidden=!(canBack||canForward);
@@ -5818,14 +5837,15 @@ document.addEventListener('DOMContentLoaded',()=>{
     const max=Math.max(0,scroll.scrollHeight-scroll.clientHeight);
     const y=Math.max(0,Math.min(scroll.scrollTop,max)),delta=y-last;
     last=y;
-    if(y<=18||max<100||locked()){setChrome(false);direction=0;distance=0;return;}
+    if(!readerAutoHideEnabled()||y<=12||max<70||locked()){setChrome(false);direction=0;distance=0;return;}
     if(Math.abs(delta)<1)return;
     const sign=Math.sign(delta);
     if(sign!==direction){direction=sign;distance=0;}
     distance+=Math.abs(delta);
-    if(!hidden&&sign>0&&distance>=38&&y>=64){setChrome(true);distance=0;}
-    else if(hidden&&sign<0&&distance>=24){setChrome(false);distance=0;}
+    if(!hidden&&sign>0&&distance>=28&&y>=44){setChrome(true);distance=0;}
+    else if(hidden&&sign<0&&distance>=18){setChrome(false);distance=0;}
   };
+  document.addEventListener('pw-reader-preference',()=>{setChrome(false);reset();});
   scroll.addEventListener('scroll',()=>{if(reader&&!frame)frame=requestAnimationFrame(scrollFrame);},{passive:true});
   page.addEventListener('toggle',event=>{if(event.target.matches?.('details.unit-note-item'))updateReader();},true);
   new MutationObserver(updateReader).observe(page,{subtree:true,childList:true});
