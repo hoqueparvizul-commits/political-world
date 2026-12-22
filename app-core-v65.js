@@ -1104,12 +1104,6 @@
                 </div>
               </details>
             </section>
-            <section class="pw-daily-actions" aria-labelledby="pwDailyTitle">
-                <h2 id="pwDailyTitle" class="pw-dashboard-label">Daily practice</h2>
-                <button type="button" id="pwDashboardQuiz" class="pw-action-row"><span class="pw-action-icon pw-action-blue"><i data-lucide="list-checks"></i></span><span><strong>MCQ Practice</strong></span><span class="pw-action-arrow"><i data-lucide="arrow-right"></i></span></button>
-                <button type="button" id="pwDashboardPyqs" class="pw-action-row"><span class="pw-action-icon pw-action-red"><i data-lucide="clipboard-list"></i></span><span><strong>Previous Year Questions</strong></span><span class="pw-action-arrow subdued"><i data-lucide="arrow-right"></i></span></button>
-                <button type="button" id="pwDashboardPSIR" class="pw-action-row pw-psir-action"><span class="pw-action-icon pw-action-gold"><i data-lucide="graduation-cap"></i></span><span><strong>UPSC PSIR</strong></span><span class="pw-action-arrow subdued"><i data-lucide="arrow-right"></i></span></button>
-              </section>
             <section class="pw-panel pw-desk-papers" aria-labelledby="pw-desk-papers-title">
               <div class="pw-desk-section">
                 <div><h2 id="pw-desk-papers-title">Semester ${selected} · Papers</h2></div>
@@ -1117,8 +1111,8 @@
               </div>
               <ul class="pw-paper-shortcuts" id="pwHomePaperList">${paperShortcuts()}</ul>
             </section>
-            <h2 class="pw-dashboard-label pw-resume-heading">Continue learning</h2>
               ${lastP && lastU ? `
+              <h2 class="pw-dashboard-label pw-resume-heading">Continue learning</h2>
               <section class="pw-panel pw-home-resume" aria-labelledby="pw-resume-title">
                 <div class="pw-home-resume-copy">
 
@@ -1128,6 +1122,12 @@
                 </div>
                 <button type="button" id="resumeNowBtn" class="pw-button pw-button-primary">Resume reading <i data-lucide="arrow-right" aria-hidden="true"></i></button>
               </section>` : ''}
+            <section class="pw-daily-actions" aria-labelledby="pwDailyTitle">
+                <h2 id="pwDailyTitle" class="pw-dashboard-label">Daily practice</h2>
+                <button type="button" id="pwDashboardQuiz" class="pw-action-row"><span class="pw-action-icon pw-action-blue"><i data-lucide="list-checks"></i></span><span><strong>MCQ Practice</strong></span><span class="pw-action-arrow"><i data-lucide="arrow-right"></i></span></button>
+                <button type="button" id="pwDashboardPyqs" class="pw-action-row"><span class="pw-action-icon pw-action-red"><i data-lucide="clipboard-list"></i></span><span><strong>Previous Year Questions</strong></span><span class="pw-action-arrow subdued"><i data-lucide="arrow-right"></i></span></button>
+                <button type="button" id="pwDashboardPSIR" class="pw-action-row pw-psir-action"><span class="pw-action-icon pw-action-gold"><i data-lucide="graduation-cap"></i></span><span><strong>UPSC PSIR</strong></span><span class="pw-action-arrow subdued"><i data-lucide="arrow-right"></i></span></button>
+              </section>
             </div>
             <aside class="pw-home-personal pw-dashboard-secondary" aria-label="Your study space">
           <section class="pw-panel pw-home-calendar" aria-label="Monthly study calendar" id="pwHomeCalendar"></section>
