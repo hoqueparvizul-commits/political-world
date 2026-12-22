@@ -249,7 +249,7 @@ html,body,#appRoot,#mainWorkspace{background:var(--pw-canvas);color:var(--pw-ink
  .pw-home .pw-desk-primary .pw-home-resume{padding:.85rem}
  .pw-home .pw-desk-primary #resumeNowBtn{font-size:.8rem;padding:.45rem .55rem;white-space:nowrap}
 }
-@media(max-width:360px){#pwToolsShortcut{min-width:36px;width:36px}#openAddModalBtn{min-width:37px;padding:0}#brandMobile .pw-header-mark{display:none}#sidebarDisplayBtn{min-width:35px!important;width:35px!important}}
+@media(max-width:360px){#pwToolsShortcut{min-width:36px;width:36px}#openAddModalBtn{min-width:37px;padding:0}#brandMobile .pw-header-mark{width:25px;height:25px}#brandMobile>div>div:first-child{font-size:.71rem}#brandMobile>div>div:last-child{font-size:.57rem}#sidebarDisplayBtn{min-width:35px!important;width:35px!important}}
 @media(prefers-reduced-motion:reduce){#pwToolsShortcut{transition:none}}
 /* Dedicated video collection; Home plays only the compact existing preview loop. */
 .pw-library-shell .lib-tab{min-height:44px;font-size:.86rem;padding-inline:.85rem}
@@ -321,3 +321,36 @@ html,body,#appRoot,#mainWorkspace{background:var(--pw-canvas);color:var(--pw-ink
  .pw-home .pw-desk-primary > *,
  .pw-home .pw-home-personal > *{order:0!important}
 }
+
+/* UX audit: less empty navigation space; readable search and precise resume. */
+@media(min-width:1024px){#leftRail .pw-primary-rail{justify-content:flex-start;padding-top:1.1rem}}
+.pw-home .pw-resume-topic{color:var(--pw-secondary);font-size:.81rem;line-height:1.4;margin:0;overflow-wrap:anywhere}
+.pw-sem-progress{display:grid;grid-template-columns:1fr auto;align-items:center;gap:.38rem;margin:.36rem 0 .55rem;font-size:.76rem;color:var(--pw-target-ink)}
+.pw-sem-progress progress{grid-column:1/-1;width:100%;height:5px;accent-color:var(--brand-action);border-radius:999px}
+#cmdDropdown .cmd-hit{min-height:48px;align-items:center}
+#cmdDropdown .cmd-hit>div{flex:1;min-width:0}
+#cmdDropdown .cmd-hit .truncate{white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;line-height:1.35}
+#cmdDropdown .cmd-hit>span{max-width:38%;white-space:normal;text-align:right}
+#cmdDropdown .cmd-hit:focus-visible{outline:2px solid var(--pw-accent);outline-offset:-2px}
+@media(max-width:360px){
+ #brandMobile{gap:.2rem!important}#brandMobile .pw-header-mark{width:24px;height:24px;flex-shrink:0}
+ #pwSearchToggle{min-width:35px;width:35px;padding:0}
+ #mainWorkspace>.pw-app-header{gap:.2rem!important;padding-inline:.35rem}
+}
+/* Short, compositor-friendly motion across real app interactions,
+   never a repeating animation in the reading flow. */
+@media(prefers-reduced-motion:no-preference){
+ @keyframes pwScreenReveal{from{opacity:.72;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+ @keyframes pwFeedbackPop{0%{transform:scale(.985)}65%{transform:scale(1.008)}100%{transform:scale(1)}}
+ @keyframes pwTinyShake{0%,100%{transform:translateX(0)}35%{transform:translateX(-3px)}70%{transform:translateX(3px)}}
+ #pageContainer>.pw-workspace,#pageContainer>.pw-paper-page,#pageContainer>.pw-library-shell,#pageContainer>.pw-psir-polish{animation:pwScreenReveal .2s ease-out both}
+ .pw-topic-reader,.pw-pyq-paper[open]>.pw-pyq-paper-body,.pw-cal-detail{animation:pwScreenReveal .17s ease-out both}
+ .pw-paper-shortcut,.pw-card,.pw-thinker-card,.pw-psir-modes button,.lib-tab,.ts-tab,.mq-opt,.pw-reader-size-pills button,.pw-button{transition:background-color .16s,border-color .16s,color .16s,box-shadow .16s,transform .14s}
+ .pw-cal-day[aria-pressed=true],.mq-opt.correct,.pw-sem-picker button[aria-pressed=true]{animation:pwFeedbackPop .22s ease-out}
+ .mq-opt.wrong{animation:pwTinyShake .22s ease-out}
+ .pw-paper-shortcut:hover,.pw-thinker-card:hover,.pw-card:hover{transform:translateY(-1px)}
+ .pw-button:active,.lib-tab:active,.ts-tab:active,.mq-opt:active{transform:scale(.98)}
+}
+
+#addEntryModal>div{max-height:calc(100dvh - 2rem);overflow-y:auto;overscroll-behavior:contain}
+@supports not (height:100dvh){#addEntryModal>div{max-height:calc(100vh - 2rem)}}

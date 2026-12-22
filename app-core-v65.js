@@ -878,6 +878,7 @@
       darkMode: true,
       lastOpenedCode: 'POL010104',
       lastOpenedUnit: 0,
+      lastReadByCampus: {},
       progress: {},
       bookmarks: {},
       customNotes: {},
@@ -895,6 +896,7 @@
         if (p.selectedUnivId) state.selectedUnivId = p.selectedUnivId;
         if (p.lastOpenedCode) state.lastOpenedCode = p.lastOpenedCode;
         if (typeof p.lastOpenedUnit === 'number') state.lastOpenedUnit = p.lastOpenedUnit;
+        if(p.lastReadByCampus && typeof p.lastReadByCampus==='object'&&!Array.isArray(p.lastReadByCampus))state.lastReadByCampus=p.lastReadByCampus;
         if (p.progress) state.progress = p.progress;
         if (p.bookmarks) state.bookmarks = p.bookmarks;
         if (p.customNotes) state.customNotes = p.customNotes;
@@ -911,6 +913,7 @@
           selectedUnivId: state.selectedUnivId,
           lastOpenedCode: state.lastOpenedCode,
           lastOpenedUnit: state.lastOpenedUnit,
+          lastReadByCampus:state.lastReadByCampus,
           progress: state.progress,
           bookmarks: state.bookmarks,
           customNotes: state.customNotes,
@@ -975,7 +978,16 @@
       document.getElementById('clearSearchBtn')?.classList.add('hidden');
       document.getElementById('cmdDropdown')?.classList.add('hidden');
     }
+    let pendingNamedTopic=null;
+    const normalizeTopicTitle=title=>String(title||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+    function openNamedTopic(code,unitIdx,title,resource=0){
+      const paper=getPaperByCode(code);
+      if(!paper?.units[unitIdx])return;
+      pendingNamedTopic={code,unitIdx,title:String(title||''),resource};
+      openPaper(code,unitIdx);
+    }
     function openPaper(code, unitIdx = 0) {
+      if(pendingNamedTopic&&(pendingNamedTopic.code!==code||pendingNamedTopic.unitIdx!==unitIdx))pendingNamedTopic=null;
       pwClearGlobalSearch();
       catalogOpen = false;
       guSyllabusMode = false;
@@ -999,6 +1011,7 @@
       universityDialogOpener?.focus({preventScroll:true});
     }
     function navigateWorkspace(nav, showPyqs = false) {
+      pendingNamedTopic=null;
       pwClearGlobalSearch();
       state.openThinkerId = null;
       catalogOpen = false;
@@ -1049,8 +1062,10 @@
     function renderStudyHub(el) {
       const u = UNIVERSITIES.find(x => x.id === state.selectedUnivId) || UNIVERSITIES[0];
       const activePs = getActivePapers();
-      const lastP = activePs.find(p => p.code === state.lastOpenedCode) || activePs[0];
-      const resumeIndex = lastP && lastP.code===state.lastOpenedCode && lastP.units[state.lastOpenedUnit] ? state.lastOpenedUnit : 0;
+      const remembered=state.lastReadByCampus?.[u.id];
+      const recent=remembered&&Number.isInteger(remembered.unitIdx)&&activePs.find(p=>p.code===remembered.code&&p.units[remembered.unitIdx]);
+      const lastP=recent||activePs.find(p=>p.code===state.lastOpenedCode)||activePs[0];
+      const resumeIndex=recent?remembered.unitIdx:(lastP&&lastP.code===state.lastOpenedCode&&lastP.units[state.lastOpenedUnit]?state.lastOpenedUnit:0);
       const lastU = lastP?.units[resumeIndex];
       const semesters = [...new Set(activePs.map(p=>p.sem))].sort((x,y)=>x-y);
       const bookmarks = Object.entries(state.bookmarks || {}).flatMap(([key,saved])=>{
@@ -1070,6 +1085,9 @@
       let plan=readPlan();
       const topic = lastU?.title.replace(/^Unit\s+(?:\d+|[IVXLCDM]+)\s*[:.–—-]\s*/i,'');
       const shortPapers = () => activePs.filter(p => p.sem===selected).slice(0,4);
+      const semesterProgress=()=>{const papers=activePs.filter(p=>p.sem===selected);let total=0,done=0;for(const p of papers)p.units.forEach((_,i)=>{total++;if(getUnitProgress(p.code,i)==='read')done++;});return total?Math.round(done/total*100):0;};
+      const progressMarkup=()=>{const pc=semesterProgress();return pc>0?'<div class="pw-sem-progress"><span>Study progress</span><strong>'+pc+'%</strong><progress value="'+pc+'" max="100" aria-label="Selected semester unit completion">'+pc+'%</progress></div>':'';};
+
       const paperShortcuts = () => {
         const list=shortPapers();
         return list.length?list.map(p=>`<li><button type="button" class="pw-paper-shortcut" data-home-paper="${esc(p.code)}" aria-label="Open notes: ${esc(p.title)}, ${esc(p.displayCode || p.code)}, ${esc(p.track)}"><span class="pw-paper-icon"><i data-lucide="book-open" aria-hidden="true"></i></span><span>${esc(p.title)}<small>${esc(p.displayCode || p.code)} · ${esc(p.track)}</small></span><i data-lucide="chevron-right" aria-hidden="true"></i></button></li>`).join(''):'<li class="pw-muted">No papers are listed for this semester yet.</li>';
@@ -1092,6 +1110,7 @@
                   <button type="button" class="pw-button" data-desk-open="syllabus" aria-label="Open selected semester syllabus"><i data-lucide="files" aria-hidden="true"></i><span>Syllabus</span></button>
                 </div>
               </div>
+              <div id="pwSemesterProgress">${progressMarkup()}</div>
               <details class="pw-desk-full-index">
                 <summary>All semesters</summary>
                 <div class="pw-home-semesters">
@@ -1118,7 +1137,8 @@
 
                   <h2 id="pw-resume-title">${esc(lastP.title)}</h2>
 
-                  <p class="pw-home-context">Semester ${lastP.sem}</p>
+                  <p class="pw-home-context">Semester ${lastP.sem} · Unit ${resumeIndex+1}</p>
+                  ${recent?'<p class="pw-resume-topic">'+esc(remembered.title)+'</p>':'<p class="pw-resume-topic">'+esc(topic)+'</p>'}
                 </div>
                 <button type="button" id="resumeNowBtn" class="pw-button pw-button-primary">Resume reading <i data-lucide="arrow-right" aria-hidden="true"></i></button>
               </section>` : ''}
@@ -1195,6 +1215,7 @@
         el.querySelector('#pwPlanContext').textContent='Semester '+selected;
         el.querySelector('#pw-desk-papers-title').textContent='Semester '+selected+' · Papers';
         paperList.innerHTML=paperShortcuts();
+        el.querySelector('#pwSemesterProgress').innerHTML=progressMarkup();
         if (window.lucide) window.lucide.createIcons();
         const spotlight=el.querySelector('.pw-sem-spotlight');
         spotlight.classList.remove('pw-sem-shift');
@@ -1211,7 +1232,7 @@
         timer?.setAttribute('tabindex','-1'); timer?.focus({preventScroll:true}); timer?.scrollIntoView({block:'start'});
       };
       el.querySelector('#openDashboardCatalog').onclick = () => openUniversityCatalog(state.selectedUnivId);
-      el.querySelector('#resumeNowBtn')?.addEventListener('click', () => openPaper(lastP.code, resumeIndex));
+      el.querySelector('#resumeNowBtn')?.addEventListener('click',()=>recent?openNamedTopic(lastP.code,resumeIndex,remembered.title,remembered.resource||0):openPaper(lastP.code,resumeIndex));
       el.querySelectorAll('.gu-dashboard-syl').forEach(b => b.onclick = () => routeSemesterSyllabus(Number(b.dataset.syllabusSem)));
       el.querySelectorAll('[data-pyq-sem]').forEach(b => b.onclick = () => routeSemesterPyqs(Number(b.dataset.pyqSem)));
       el.querySelectorAll('.jump-sem-btn').forEach(b => b.onclick = () => {state.selectedSem=b.dataset.jumpsem;navigateWorkspace('syllabus');});
@@ -3915,7 +3936,7 @@
         host?.classList.add('pw-topic-open');
         document.getElementById('bottomPaperBackBtn').classList.add('pw-hidden-while-reading');
         const rendering = (contents, ready) => {
-          container.innerHTML='<div class="pw-topic-reader">' +
+          container.innerHTML='<div class="pw-topic-reader" data-topic-index="' + i + '">' +
             '<div class="pw-topic-topbar no-print"><button type="button" class="pw-button" data-topic-back>← Topic index</button><span>' + esc(paper.isPractical?'Practical guide':'Unit ' + (unitIdx+1)) + '</span></div>' +
             '<article class="unit-note-item pw-topic-sheet" aria-labelledby="single-topic-title"><header class="pw-topic-heading"><p>' + esc(paper.title + (earlyGuPrimary ? ' · Topic ' + entry.code : '')) + '</p><h1 id="single-topic-title" tabindex="-1">' + esc(entry.title) + '</h1></header>' +
             (resources.length>1 ? '<div class="pw-topic-resources no-print" role="group" aria-label="Materials for this topic">' + resources.map((item,j)=>'<button type="button" class="pw-button" data-topic-resource="' + j + '" aria-pressed="' + String(j===resourceIndex) + '">' + esc(item.resourceLabel) + '</button>').join('') + '</div>' : '') +
@@ -4000,12 +4021,26 @@
         n.docKey=n.doc?'sem7_'+n.doc.id:'unit_note:'+stateKey+':'+n.title;
         n.readingHtml=blocks.length?blocks.map(b=>b.html).join(''):'<p>This note could not be loaded. Go back to the index and try again.</p>';
         rendering(n.readingHtml,true);
+        if(blocks.length){
+          (state.lastReadByCampus||={})[state.selectedUnivId]={code:paper.code,unitIdx,title:entry.title,resource:resourceIndex};
+          saveState();
+        }
         mainScroll.scrollTop=0;
         (resourceIndex ? container.querySelector('[data-topic-resource="'+resourceIndex+'"]') : null)?.focus({preventScroll:true});
         if (!resourceIndex) container.querySelector('#single-topic-title').focus({preventScroll:true});
       }
 
       showIndex();
+      const requested=pendingNamedTopic;
+      if(requested&&requested.code===paper.code&&requested.unitIdx===unitIdx){
+        pendingNamedTopic=null;
+        const target=normalizeTopicTitle(requested.title);
+        const exact=collection.findIndex(e=>normalizeTopicTitle(e.title)===target);
+        if(exact>=0){
+          const entry=collection[exact];
+          showTopic(exact,Math.max(0,Math.min(entry.resources?.length-1||0,requested.resource||0)));
+        }else showToast('Topic index opened. Choose the matching syllabus topic.');
+      }
     }
 
     function mountSem7UnitDocs(container, paperCode, unitIdx) {
@@ -4641,11 +4676,11 @@
       }
     };
     const PW_TOUR = [
-      {section:'Home',tag:'Set up',title:'Pick your university and semester',lead:'Tap Change university on the Study Hub. Each semester gives you separate Notes, PYQs and Syllabus buttons.',tip:'Start with the syllabus so you can match your paper and unit before opening the notes.', route:'study', map:['Change university','Semester cards','Syllabus']},
+      {section:'Home',tag:'Set up',title:'Pick your university and semester',lead:'Open the sidebar and choose your university. On Home, select a semester in My Targets; its papers appear directly below.',tip:'Start with the syllabus so you can match your paper and unit before opening the notes.', route:'study', map:['Sidebar → university','My Targets','Semester papers']},
       {section:'Notes',tag:'Study',title:'Read one topic at a time',lead:'Open a paper, choose a unit, then pick a topic from the index. Only that note opens. Use Topic index to go back, or open Reading tools to highlight, search or change text size.',tip:'Bookmark units you want to revisit. Use the + in the header to save a recap or a doubt under the current unit.',route:'syllabus',map:['Paper','Unit','Topic notes']},
       {section:'PYQs',tag:'Practise',title:'Try past questions before reading answers',lead:'Filter the PYQ bank by semester or paper. Write your own answer first, then compare with the model answer when one is available.',tip:'Note one argument or example you missed. Add it to your unit recap before the next revision.',route:'tests',map:['Filter past papers','Write an answer','Check the model']},
-      {section:'PSIR',tag:'Connect',title:'Use your degree notes for UPSC PSIR',lead:'Open the separate PSIR tab to browse the four optional-paper sections. If you covered a thinker for your BA, look for the same topic here.',tip:'Keep one set of core concepts. Add an extra example or criticism for the UPSC answer rather than rewriting the same notes.',route:'upsc',map:['Paper I','Paper II','Optional notes']},
-      {section:'Tools',tag:'Revise',title:'Build a short study routine',lead:'Start a focus timer in study tools, study one unit, then use the break. The timer keeps time if you switch tabs. This is also where you can change the theme or replay this tour.',tip:'Try this routine: one topic, two points from memory, and one past question.',route:'tools',map:['Focus timer','Recall two points','Practise one PYQ']}
+      {section:'PSIR',tag:'Connect',title:'Use your degree notes for UPSC PSIR',lead:'Open the PSIR tab to browse the four optional-paper sections. If you covered a thinker for your BA, look for the same topic here.',tip:'Keep one set of core concepts. Add an extra example or criticism for the UPSC answer rather than rewriting the same notes.',route:'upsc',map:['Paper I','Paper II','Optional notes']},
+      {section:'Settings',tag:'Revise',title:'Build a short study routine',lead:'Tap the settings gear to change theme or reading mode, start the focus timer, and back up your notes. Use the calendar on Home to pin study tasks.',tip:'Try this routine: one topic, two points from memory, and one past question.',route:'tools',map:['Settings','Calendar pins','Focus timer']}
     ];
     let welcomeMode = '', welcomePlatform = '', welcomeTourIndex = 0, welcomeFromStartup = false, welcomeMemory = false, welcomeOpener = null;
 
@@ -5083,8 +5118,16 @@
         const hits = [];
         getActivePapers().forEach(p => {
           p.units.forEach((u, ui) => {
+            const plan=GU_SEM7_TOPIC_PLAN[p.code]?.[ui]??GU_UNIFIED_TOPIC_PLAN[p.code]?.[ui];
+            const topicNames=plan?plan.map(x=>x[0]):(u.topics||[]);
+            const searchTitle=normalizeTopicTitle(q);
+            if(searchTitle)for(const title of topicNames){
+              if(normalizeTopicTitle(title).includes(searchTitle)){
+                hits.push({kind:'Topic',rank:normalizeTopicTitle(title)===searchTitle?0:1,badge:`Topic · Sem ${p.sem}`,title,sub:p.title+' · '+(p.displayCode||p.code),action:()=>openNamedTopic(p.code,ui,title)});
+              }
+            }
             if ((p.code + ' ' + (p.displayCode||'') + ' ' + p.title + ' ' + u.title + ' ' + (u.topics||[]).join(' ')).toLowerCase().includes(q) || (qNorm && (p.code + (p.displayCode||'')).toLowerCase().replace(/[^a-z0-9]/g,'').includes(qNorm))) {
-              hits.push({ kind: 'Unit', badge: `Sem ${p.sem} · ${p.displayCode || p.code}`, title: u.title, sub: p.title, action: () => openPaper(p.code, ui) });
+              hits.push({ kind: 'Unit', key:p.code+':'+ui, badge: `Sem ${p.sem} · ${p.displayCode || p.code}`, title: u.title, sub: p.title, action: () => openPaper(p.code, ui) });
             }
           });
         });
@@ -5116,9 +5159,9 @@
         (state.customPyqs || []).forEach(pq => { if (String(pq.q || '').toLowerCase().includes(q)) hits.unshift({ kind:'My question', badge:'Notebook', title:pq.q, sub:(pq.paperCode || '') + ' · ' + (pq.year || '') + ' · ' + (pq.marks || '') + ' marks', action:() => { if (window.PWFix) PWFix.openNotebook(); } }); });
         const seenUnits = new Map();
         for (let i = hits.length - 1; i >= 0; i--) { const h = hits[i]; if (h.kind !== 'Unit') continue;
-          const k = (h.title + '|' + h.sub).toLowerCase();
+          const k = h.key;
           if (seenUnits.has(k)) { const kept = seenUnits.get(k); if (!/Major \+ Minor/.test(kept.badge)) kept.badge += ' · Major + Minor'; hits.splice(i, 1); } else seenUnits.set(k, h); }
-        const top = hits.slice(0, 10);
+        const top=hits.sort((a,b)=>(a.rank??(a.kind==='My note'||a.kind==='My question'?2:a.kind==='Thinker'?3:a.kind==='Unit'?4:5))-(b.rank??(b.kind==='My note'||b.kind==='My question'?2:b.kind==='Thinker'?3:b.kind==='Unit'?4:5))).slice(0,12);
         window.__cmdHits = top;
         if (!top.length) {
           dd.innerHTML = '<div class="p-3 text-xs text-[#757B8A] text-center">No matches. Try a topic, paper code, thinker, or words from your saved notes.</div>';
@@ -5150,18 +5193,31 @@
           if(hit){event.preventDefault();hit.click();}
         }
       });
+      const applySearchFilter=()=>{
+        if((state.activeNav==='syllabus'&&!state.openPaperCode&&!catalogOpen&&!guSyllabusMode)||
+           (state.activeNav==='library'&&!state.openThinkerId&&state.libSub!=='videos')||
+           (state.activeNav==='upsc'&&state.upscTab==='syllabus'))renderAll();
+      };
+      document.getElementById('cmdDropdown').addEventListener('keydown',event=>{
+        const hits=[...event.currentTarget.querySelectorAll('.cmd-hit')],idx=hits.indexOf(document.activeElement);
+        if(event.key==='ArrowDown'||event.key==='ArrowUp'){
+          event.preventDefault();
+          const next=idx+(event.key==='ArrowDown'?1:-1);
+          if(next<0)globalSearch.focus();else hits[Math.min(next,hits.length-1)]?.focus();
+        }else if(event.key==='Escape'){event.preventDefault();setHeaderSearch(false,true);globalSearch.focus();}
+      });
       document.getElementById('globalSearch').addEventListener('input', e => {
         state.searchQuery = e.target.value.trim();
         document.getElementById('clearSearchBtn').classList.toggle('hidden', !state.searchQuery);
         renderCmdDropdown(state.searchQuery);
-        renderAll();
+        applySearchFilter();
       });
       document.getElementById('clearSearchBtn').addEventListener('click', () => {
         document.getElementById('globalSearch').value = '';
         state.searchQuery = '';
         document.getElementById('clearSearchBtn').classList.add('hidden');
         const dd = document.getElementById('cmdDropdown'); if (dd) dd.classList.add('hidden');
-        renderAll();
+        applySearchFilter();
       });
       document.addEventListener('click', e => {
         const dd = document.getElementById('cmdDropdown');
@@ -5190,7 +5246,7 @@
       });
 
       document.getElementById('exportJsonBtn').addEventListener('click', () => {
-        const blob = new Blob([JSON.stringify({ formatVersion:2, progress:state.progress, customNotes:state.customNotes, customPyqs:state.customPyqs, bookmarks:state.bookmarks, readPsirChapters:state.upscReadChaps, readerHighlights:loadEdStore(ED_HL_STORE_KEY,{}), readerBookmarks:loadEdStore(ED_BM_STORE_KEY,{}), readerPreferences:loadEdStore(ED_PREF_STORE_KEY,{}) }, null, 2)], { type: 'application/json' });
+        const blob = new Blob([JSON.stringify({ formatVersion:3, progress:state.progress, customNotes:state.customNotes, customPyqs:state.customPyqs, bookmarks:state.bookmarks, readPsirChapters:state.upscReadChaps, readerHighlights:loadEdStore(ED_HL_STORE_KEY,{}), readerBookmarks:loadEdStore(ED_BM_STORE_KEY,{}), readerPreferences:loadEdStore(ED_PREF_STORE_KEY,{}), calendarPins:loadEdStore('pw_study_calendar_pins_v1',{}), lastReadByCampus:state.lastReadByCampus, studyPreferences:{darkMode:state.darkMode,fontSize:state.fontSize,readerAutoHide:readerAutoHideEnabled(),videoPreview:homeMotionEnabled()} }, null, 2)], { type: 'application/json' });
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a'); a.href = url; a.download = 'political_world_backup.json'; a.click();
         setTimeout(()=>URL.revokeObjectURL(url),1500);
@@ -5685,8 +5741,10 @@ function ensureNavHistory(){
   return true;
 }
 function topicIndexFromDom(){
+  var currentReader=document.querySelector('.pw-topic-reader');
+  if(!currentReader)return null;
+  if(currentReader.dataset.topicIndex!==undefined)return Number(currentReader.dataset.topicIndex);
   if(pendingTopic&&state.openPaperCode===pendingTopic.code&&state.activeUnitIdx===pendingTopic.unit)return pendingTopic.index;
-  if(!document.querySelector('.pw-topic-reader'))return null;
   var foot=document.querySelector('.pw-topic-foot');
   if(foot){
     var btns=[].slice.call(foot.querySelectorAll('[data-topic-next]'));
@@ -5920,10 +5978,14 @@ function renderNotebook(){
 }
 function validateBackup(data){
   if(!data||typeof data!=='object'||Array.isArray(data))throw new Error('This is not a Political World backup file.');
-  var fields=['progress','customNotes','customPyqs','bookmarks','readPsirChapters','readerHighlights','readerBookmarks','readerPreferences'];
+  var fields=['progress','customNotes','customPyqs','bookmarks','readPsirChapters','readerHighlights','readerBookmarks','readerPreferences','calendarPins','lastReadByCampus','studyPreferences'];
   if(!fields.some(function(f){return f in data;}))throw new Error('No Political World data was found in this file.');
-  ['progress','customNotes','bookmarks','readPsirChapters','readerHighlights','readerBookmarks','readerPreferences'].forEach(function(f){if(f in data&&(typeof data[f]!=='object'||data[f]===null||Array.isArray(data[f])))throw new Error('Backup field "'+f+'" is damaged.');});
+  ['progress','customNotes','bookmarks','readPsirChapters','readerHighlights','readerBookmarks','readerPreferences','calendarPins','lastReadByCampus','studyPreferences'].forEach(function(f){if(f in data&&(typeof data[f]!=='object'||data[f]===null||Array.isArray(data[f])))throw new Error('Backup field "'+f+'" is damaged.');});
   if('customPyqs' in data&&!Array.isArray(data.customPyqs))throw new Error('Backup field "customPyqs" is damaged.');
+  if('calendarPins' in data&&Object.entries(data.calendarPins).some(([day,pins])=>!/^\d{4}-\d{2}-\d{2}$/.test(day)||!Array.isArray(pins)||pins.some(pin=>typeof pin!=='string')))throw new Error('Calendar pins are damaged.');
+  if('lastReadByCampus' in data&&Object.values(data.lastReadByCampus).some(r=>!r||typeof r.code!=='string'||typeof r.title!=='string'||!Number.isInteger(r.unitIdx)||r.unitIdx<0))throw new Error('Saved reading locations are damaged.');
+  if('studyPreferences' in data){const p=data.studyPreferences;if(('darkMode'in p&&typeof p.darkMode!=='boolean')||('fontSize'in p&&!['sm','md','lg'].includes(p.fontSize))||('readerAutoHide'in p&&typeof p.readerAutoHide!=='boolean')||('videoPreview'in p&&typeof p.videoPreview!=='boolean'))throw new Error('Study preferences are damaged.');}
+
   return data;
 }
 function restoreBackup(data){
@@ -5933,18 +5995,29 @@ function restoreBackup(data){
   if('customPyqs' in data)state.customPyqs=data.customPyqs;
   if('bookmarks' in data)state.bookmarks=data.bookmarks;
   if('readPsirChapters' in data)state.upscReadChaps=data.readPsirChapters;
+  if('lastReadByCampus' in data)state.lastReadByCampus=data.lastReadByCampus;
+  if('studyPreferences' in data){const p=data.studyPreferences;
+    if(typeof p.darkMode==='boolean')state.darkMode=p.darkMode;
+    if(['sm','md','lg'].includes(p.fontSize))state.fontSize=p.fontSize;
+    try{
+      if(typeof p.readerAutoHide==='boolean')localStorage.setItem('pw_reader_auto_hide',p.readerAutoHide?'on':'off');
+      if(typeof p.videoPreview==='boolean'){homeMotionChoice=p.videoPreview?'on':'off';localStorage.setItem('pw_home_motion',homeMotionChoice);}
+    }catch(_){}
+  }
+
   try{
     if('readerHighlights' in data)localStorage.setItem(ED_HL_STORE_KEY,JSON.stringify(data.readerHighlights));
     if('readerBookmarks' in data)localStorage.setItem(ED_BM_STORE_KEY,JSON.stringify(data.readerBookmarks));
     if('readerPreferences' in data)localStorage.setItem(ED_PREF_STORE_KEY,JSON.stringify(data.readerPreferences));
+    if('calendarPins' in data)localStorage.setItem('pw_study_calendar_pins_v1',JSON.stringify(data.calendarPins));
   }catch(e){}
-  saveState();updateProgressUI();renderAll();showToast('Backup restored');
+  saveState();applyTheme();updateProgressUI();renderAll();showToast('Backup restored');
 }
 function enhanceTools(){
   if(state.activeNav!=='tools'||notebookOpen)return;
   var host=document.querySelector('.pw-tools-layout');if(!host||document.getElementById('pwFixTools'))return;
   var sec=document.createElement('section');sec.className='pw-panel pw-tools-card';sec.id='pwFixTools';
-  sec.innerHTML='<h2>Notebook & backup</h2><p class="pw-muted mt-1">Open your saved notes, download a backup, or restore one on this device.</p><div class="pw-fix-actions"><button type="button" class="pw-button pw-button-primary" id="pwOpenNotebook">Open Notebook</button><button type="button" class="pw-button" id="pwDownloadBackup">Download backup</button><button type="button" class="pw-button" id="pwRestoreBackup">Restore backup</button><input type="file" id="pwRestoreFile" accept="application/json,.json" hidden></div><p class="pw-muted mt-2" id="pwRestoreStatus" role="status"></p>';
+  sec.innerHTML='<h2>Notebook & backup</h2><p class="pw-muted mt-1">Your saved notes, calendar pins and reading preferences stay on this device. Download a backup to keep a copy.</p><div class="pw-fix-actions"><button type="button" class="pw-button pw-button-primary" id="pwOpenNotebook">Open Notebook</button><button type="button" class="pw-button" id="pwDownloadBackup">Download backup</button><button type="button" class="pw-button" id="pwRestoreBackup">Restore backup</button><input type="file" id="pwRestoreFile" accept="application/json,.json" hidden></div><p class="pw-muted mt-2" id="pwRestoreStatus" role="status"></p>';
   host.parentNode.insertBefore(sec,host);
   document.getElementById('pwOpenNotebook').onclick=function(){renderNotebook();};
   document.getElementById('pwDownloadBackup').onclick=function(){var b=document.getElementById('exportJsonBtn');if(b)b.click();};
@@ -5954,7 +6027,7 @@ function enhanceTools(){
     var file=input.files&&input.files[0];if(!file)return;
     file.text().then(function(text){
       var data=validateBackup(JSON.parse(text));
-      if(!confirm('Restore this backup? It will replace your current progress, bookmarks, saved notes and reader data on this device.')){status.textContent='Restore cancelled. Nothing changed.';return;}
+      if(!confirm('Restore this backup? It will replace the study data included in the backup on this device (such as progress, bookmarks, notes, calendar pins and preferences).')){status.textContent='Restore cancelled. Nothing changed.';return;}
       restoreBackup(data);status.textContent='Backup restored successfully.';
     }).catch(function(e){status.textContent='Could not restore: '+e.message;showToast('Backup not restored');}).finally(function(){input.value='';});
   };
