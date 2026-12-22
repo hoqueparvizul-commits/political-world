@@ -1,8 +1,8 @@
 /* Versioned app shell, responsive repeat opens, and offline notes. */
-const SHELL = 'political-world-shell-v81';
+const SHELL = 'political-world-shell-v82';
 const DATA = 'political-world-readings-v1';
 const OLD = 'political-world-shell-v66';
-const SHELL_FILES = ['./', './app-shell-v65.css', './pw-dashboard-v81.css', './app-core-v65.js',
+const SHELL_FILES = ['./', './app-shell-v65.css', './pw-dashboard-v81.css?v=82', './app-core-v65.js?v=82',
   './study-desk-animation.js?v=81', './study-desk-poster.webp', './study-desk-frame-v74.webp', './documentaries.js?v=81', './lucide-0.460.0.min.js', './manifest.json',
   './political-world-header-logo.webp'];
 const versioned = /\/(app-shell-v65\.css|app-core-v65\.js|lucide-0\.460\.0\.min\.js)$/;
@@ -27,7 +27,7 @@ self.addEventListener('fetch', event => {
     const shell=caches.open(SHELL).catch(()=>null);
     const canonical=new URL('./',self.registration.scope).href;
     const eligible=url.pathname===new URL(canonical).pathname||url.pathname===new URL('index.html',canonical).pathname;
-    const refresh=fetch(new Request(request,{cache:'no-cache'})).then(async result=>{
+    const refresh=fetch(new Request(request,{cache:'reload'})).then(async result=>{
       const cache=await shell;
       if(cache&&eligible&&result.ok) await cache.put(canonical,result.clone()).catch(()=>{});
       return result;
@@ -37,19 +37,19 @@ self.addEventListener('fetch', event => {
       const cache=await shell;
       const saved=eligible ? await cache?.match(canonical).catch(()=>null) : null;
       if(!saved) return await refresh||offline();
-      const fast=await Promise.race([refresh,new Promise(resolve=>setTimeout(resolve,650,null))]);
+      const fast=await Promise.race([refresh,new Promise(resolve=>setTimeout(resolve,2500,null))]);
       return fast?.ok?fast:saved;
     })());
     return;
   }
   const isReading=reading.test(url.pathname);
-  const isVersioned=versioned.test(url.pathname)||((url.pathname.endsWith('/study-desk-animation.js')||url.pathname.endsWith('/documentaries.js'))&&url.searchParams.has('v'));
+  const isVersioned=(versioned.test(url.pathname)||/\/(study-desk-animation\.js|documentaries\.js|pw-dashboard-v81\.css)$/.test(url.pathname))&&url.searchParams.has('v');
   event.respondWith((async()=>{
     const cache=await caches.open(isReading?DATA:SHELL).catch(()=>null);
     const hit=await cache?.match(request).catch(()=>null);
     if(hit&&(isReading||isVersioned))return hit;
     try{
-      const result=await fetch(request);
+      const result=await fetch(new Request(request,{cache:(!isReading&&!isVersioned)?'no-cache':request.cache}));
       if(cache&&result.ok&&result.type==='basic')event.waitUntil(cache.put(request,result.clone()).catch(()=>{}));
       return result;
     }catch(_){
