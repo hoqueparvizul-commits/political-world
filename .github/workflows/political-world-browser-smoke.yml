@@ -63,7 +63,9 @@ jobs:
                 await page.locator('[data-open-topic]').first().waitFor();
                 await page.locator('[data-open-topic]').first().click();
                 await page.locator('[data-topic-back]').first().waitFor();
+                await page.locator('.pw-topic-tools summary').first().click();
                 await page.locator('[data-topic-font="lg"]').first().click();
+                assert.equal(await page.locator('[data-topic-font="lg"]').first().getAttribute('aria-pressed'),'true');
                 await page.locator('[data-topic-back]').first().click();
                 await page.locator('[data-open-topic]').first().waitFor();
                 await nav('study').click();
