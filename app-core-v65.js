@@ -1086,6 +1086,7 @@
       const topic = lastU?.title.replace(/^Unit\s+(?:\d+|[IVXLCDM]+)\s*[:.–—-]\s*/i,'');
       const shortPapers = () => activePs.filter(p => p.sem===selected).slice(0,4);
       const semesterProgress=()=>{const papers=activePs.filter(p=>p.sem===selected);let total=0,done=0;for(const p of papers)p.units.forEach((_,i)=>{total++;if(getUnitProgress(p.code,i)==='read')done++;});return total?Math.round(done/total*100):0;};
+      const practiceStatus=window.PWMCQ?.summary?.()||null;
       const progressMarkup=()=>{const pc=semesterProgress();return pc>0?'<div class="pw-sem-progress"><span>Study progress</span><strong>'+pc+'%</strong><progress value="'+pc+'" max="100" aria-label="Selected semester unit completion">'+pc+'%</progress></div>':'';};
 
       const paperShortcuts = () => {
@@ -1144,7 +1145,7 @@
               </section>` : ''}
             <section class="pw-daily-actions" aria-labelledby="pwDailyTitle">
                 <h2 id="pwDailyTitle" class="pw-dashboard-label">Daily practice</h2>
-                <button type="button" id="pwDashboardQuiz" class="pw-action-row"><span class="pw-action-icon pw-action-blue"><i data-lucide="list-checks"></i></span><span><strong>MCQ Practice</strong></span><span class="pw-action-arrow"><i data-lucide="arrow-right"></i></span></button>
+                <button type="button" id="pwDashboardQuiz" class="pw-action-row"><span class="pw-action-icon pw-action-blue"><i data-lucide="list-checks"></i></span><span><strong>${practiceStatus?.active?'Resume MCQ practice':'MCQ Practice'}</strong>${practiceStatus?.active?'<small>'+practiceStatus.answered+' of '+practiceStatus.total+' answered</small>':practiceStatus?'<small>Last session: '+practiceStatus.correct+'/'+practiceStatus.total+' correct</small>':''}</span><span class="pw-action-arrow"><i data-lucide="arrow-right"></i></span></button>
                 <button type="button" id="pwDashboardPyqs" class="pw-action-row"><span class="pw-action-icon pw-action-red"><i data-lucide="clipboard-list"></i></span><span><strong>Previous Year Questions</strong></span><span class="pw-action-arrow subdued"><i data-lucide="arrow-right"></i></span></button>
                 <button type="button" id="pwDashboardPSIR" class="pw-action-row pw-psir-action"><span class="pw-action-icon pw-action-gold"><i data-lucide="graduation-cap"></i></span><span><strong>UPSC PSIR</strong></span><span class="pw-action-arrow subdued"><i data-lucide="arrow-right"></i></span></button>
               </section>
@@ -1180,7 +1181,7 @@
         else {state.selectedSem=String(sem);navigateWorkspace('syllabus');}
       };
       mountStudyCalendar(el.querySelector('#pwHomeCalendar'));
-      el.querySelector('#pwDashboardQuiz').onclick=()=>{state.testSub='quiz';navigateWorkspace('tests');};
+      el.querySelector('#pwDashboardQuiz').onclick=()=>{state.testSub='quiz';navigateWorkspace('tests');if(practiceStatus?.active)window.PWMCQ?.resume?.();};
       el.querySelector('#pwDashboardPyqs').onclick=()=>routeSemesterPyqs(selected);
       el.querySelector('#pwDashboardPSIR').onclick=()=>navigateWorkspace('upsc');
       el.querySelectorAll('[data-desk-open]').forEach(button=>button.onclick=()=>openAction(selected,button.dataset.deskOpen));
@@ -5450,8 +5451,8 @@
 (function () {
   'use strict';
   var SIZES = [10, 20, 30, 100, 200];
-  var LS_SESSION = 'pwMcqSessionV1', LS_PROGRESS = 'pwMcqProgressV1', LS_PREF = 'pwMcqPrefV1';
-  var manifest = null, chunkCache = {}, mountEl = null, loadError = null;
+  var LS_SESSION = 'pwMcqSessionV1', LS_PROGRESS = 'pwMcqProgressV1', LS_PREF = 'pwMcqPrefV1', LS_LAST = 'pwMcqLastResultV1';
+  var manifest = null, chunkCache = {}, mountEl = null, loadError = null, starting = false;
   var ui = { size: 20, scope: 'all', difficulty: 'mixed', view: 'setup', idx: 0 };
 
   function hashStr(s) { var h = 2166136261; for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
@@ -5550,8 +5551,21 @@
 
   function getSession() { return lsGet(LS_SESSION, null); }
   function saveSession(s) { lsSet(LS_SESSION, s); }
+  function sessionSummary(s) {
+    if (!s || !Array.isArray(s.items) || !s.items.length || !s.answers) return null;
+    return {active:!s.done,total:s.items.length,answered:s.items.filter(it=>s.answers[it.id]!==undefined).length,correct:s.items.filter(it=>s.answers[it.id]===it.ans).length};
+  }
+  function practicalSummary(){
+    var current=sessionSummary(getSession());
+    if(current)return current;
+    var last=lsGet(LS_LAST,null);
+    return last && Number.isInteger(last.total) && last.total>0 && Number.isInteger(last.correct) && last.correct>=0 && last.correct<=last.total ? last : null;
+  }
 
   function startSession(retryIds) {
+    if(starting)return;
+    var existing=getSession();
+    if(existing && !existing.done && existing.items?.length && !confirm('Start a new set and replace your unfinished practice session?'))return;
     var date = todayIST();
     var ids, capped = false, key = scopeKey();
     if (retryIds && retryIds.length) { ids = retryIds.slice(); }
@@ -5563,6 +5577,9 @@
       progressAll[key] = res.progress; lsSet(LS_PROGRESS, progressAll);
     }
     if (!ids.length) { render(); return; }
+    starting=true;
+    var startButton=document.getElementById('mqStart');
+    if(startButton){startButton.disabled=true;startButton.textContent='Loading questions…';}
     var sessionId = 's-' + hashStr(key + '|' + date + '|' + ids.join(',')).toString(36);
     loadQuestions(ids).then(function (qs) {
       var items = qs.map(function (q) { var so = shuffledOpts(q, sessionId); return { id: q.id, cat: q.cat, topic: q.topic, type: q.type, difficulty: q.difficulty, q: q.q, opts: so.opts, ans: so.ans, exp: q.exp, sourceRef: q.sourceRef }; });
@@ -5570,12 +5587,12 @@
         items: items, answers: {}, idx: 0, done: false, retry: !!retryIds });
       ui.view = 'question'; ui.idx = 0; render();
     }).catch(function () { mountEl.innerHTML = '<div class="pw-mcq"><div class="mq-card"><h2>Questions could not load</h2><p class="mq-sub">Check your connection once — after the first load, question sets are cached for offline practice.</p><div class="mq-nav"><button class="mq-btn" id="mqRetryLoad">Try again</button></div></div></div>';
-      var b = document.getElementById('mqRetryLoad'); if (b) b.onclick = function () { render(); }; });
+      var b = document.getElementById('mqRetryLoad'); if (b) b.onclick = function () { render(); }; }).finally(function(){starting=false;});
   }
 
   function finishSession() {
     var s = getSession(); if (!s) return;
-    s.done = true; saveSession(s);
+    s.done = true; saveSession(s);lsSet(LS_LAST,sessionSummary(s));
     /* Mark today's slice consumed so a fresh same-day session advances. */
     var progressAll = lsGet(LS_PROGRESS, {});
     if (progressAll[s.scope]) { progressAll[s.scope].consumed = true; lsSet(LS_PROGRESS, progressAll); }
@@ -5623,7 +5640,7 @@
     var sel = document.getElementById('mqScope'); if (sel) sel.onchange = function () { ui.scope = sel.value; savePref(); renderSetup(); };
     var st = document.getElementById('mqStart'); if (st) st.onclick = function () { startSession(); };
     var rs = document.getElementById('mqResume'); if (rs) rs.onclick = function () { ui.view = 'question'; ui.idx = resume.idx || 0; render(); };
-    var dc = document.getElementById('mqDiscard'); if (dc) dc.onclick = function () { localStorage.removeItem(LS_SESSION); renderSetup(); };
+    var dc = document.getElementById('mqDiscard'); if (dc) dc.onclick = function () { if(!confirm('Discard your unfinished practice session?'))return; localStorage.removeItem(LS_SESSION); renderSetup(); };
   }
   function savePref() { lsSet(LS_PREF, { size: ui.size, scope: ui.scope, difficulty: ui.difficulty }); }
 
@@ -5701,6 +5718,8 @@
   }
 
   window.PWMCQ = {
+    summary: practicalSummary,
+    resume: function(){var s=getSession();if(s&&!s.done&&s.items?.length){ui.view='question';ui.idx=s.idx||0;render();}},
     mount: function (el) { if (!el) return; mountEl = el; var s = getSession(); ui.view = (s && s.done) ? 'results' : 'setup'; render(); },
     _test: { nextSlice: nextSlice, todayIST: todayIST, shuffle: shuffle, hashStr: hashStr,
       setManifest: function (m) { manifest = m; } }

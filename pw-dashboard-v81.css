@@ -354,3 +354,16 @@ html,body,#appRoot,#mainWorkspace{background:var(--pw-canvas);color:var(--pw-ink
 
 #addEntryModal>div{max-height:calc(100dvh - 2rem);overflow-y:auto;overscroll-behavior:contain}
 @supports not (height:100dvh){#addEntryModal>div{max-height:calc(100vh - 2rem)}}
+
+/* Motion follows study actions rather than keeping the interface moving. */
+@media(prefers-reduced-motion:no-preference){
+ @keyframes pwCheckPop{0%{scale:.83}60%{scale:1.12}100%{scale:1}}
+ @keyframes pwQuizFeedback{from{opacity:.5;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+ @keyframes pwDialogEntrance{from{opacity:.65;transform:translateY(7px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+ .pw-plan-list input:checked{animation:pwCheckPop .24s ease-out}
+ .mq-exp,.mq-review-body{animation:pwQuizFeedback .22s ease-out both}
+ .mq-bar i{transition:width .25s ease-out}
+ #addEntryModal:not(.hidden)>div,.pw-reel-dialog[open]{animation:pwDialogEntrance .22s ease-out both}
+ .pw-action-row .pw-action-arrow{transition:transform .18s ease-out}
+ .pw-action-row:hover .pw-action-arrow{transform:translateX(3px)}
+}

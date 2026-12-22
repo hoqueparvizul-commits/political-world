@@ -1,8 +1,8 @@
 /* Versioned app shell, responsive repeat opens, and offline notes. */
-const SHELL = 'political-world-shell-v85';
+const SHELL = 'political-world-shell-v86';
 const DATA = 'political-world-readings-v1';
 const OLD = 'political-world-shell-v66';
-const SHELL_FILES = ['./', './app-shell-v65.css', './pw-dashboard-v81.css?v=85', './app-core-v65.js?v=85',
+const SHELL_FILES = ['./', './app-shell-v65.css', './pw-dashboard-v81.css?v=86', './app-core-v65.js?v=86',
   './study-desk-animation.js?v=81', './study-desk-poster.webp', './study-desk-frame-v74.webp', './documentaries.js?v=81', './lucide-0.460.0.min.js', './manifest.json',
   './political-world-header-logo.webp'];
 const versioned = /\/(app-shell-v65\.css|app-core-v65\.js|lucide-0\.460\.0\.min\.js)$/;
