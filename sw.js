@@ -1,12 +1,12 @@
 /* Versioned app shell, responsive repeat opens, and offline notes. */
-const SHELL = 'political-world-shell-v86';
+const SHELL = 'political-world-shell-v87';
 const DATA = 'political-world-readings-v1';
 const OLD = 'political-world-shell-v66';
-const SHELL_FILES = ['./', './app-shell-v65.css', './pw-dashboard-v81.css?v=86', './app-core-v65.js?v=86',
+const SHELL_FILES = ['./', './app-shell-v65.css', './pw-dashboard-v81.css?v=87', './app-core-v65.js?v=87',
   './study-desk-animation.js?v=81', './study-desk-poster.webp', './study-desk-frame-v74.webp', './documentaries.js?v=81', './lucide-0.460.0.min.js', './manifest.json',
   './political-world-header-logo.webp'];
 const versioned = /\/(app-shell-v65\.css|app-core-v65\.js|lucide-0\.460\.0\.min\.js)$/;
-const reading = /\/data\/(notes|psir|mcq)\/|\/fallback-psir-/;
+const reading = /\/data\/(notes|psir|mcq)\/|\/fallback-psir-|\/data\/documentaries\.json$/;
 const offline = () => new Response('This resource is not available offline.', {
   status: 503, headers: {'Content-Type':'text/plain; charset=utf-8'}
 });
@@ -23,6 +23,8 @@ self.addEventListener('activate', event => {
 self.addEventListener('fetch', event => {
   const request=event.request, url=new URL(request.url);
   if(request.method!=='GET'||url.origin!==self.location.origin)return;
+  // Stream videos using normal HTTP range semantics; avoid storing whole movies.
+  if(request.headers.has('range')||/\.(mp4|webm|m4v)$/i.test(url.pathname))return;
   if(request.mode==='navigate'){
     const shell=caches.open(SHELL).catch(()=>null);
     const canonical=new URL('./',self.registration.scope).href;
@@ -44,20 +46,36 @@ self.addEventListener('fetch', event => {
   }
   const isReading=reading.test(url.pathname);
   const isVersioned=(versioned.test(url.pathname)||/\/(study-desk-animation\.js|documentaries\.js|pw-dashboard-v81\.css)$/.test(url.pathname))&&url.searchParams.has('v');
+  if(isReading){
+    // The previous cache-first strategy could serve old notes forever after updates.
+    // Revalidate online, with bounded waiting when a previously read copy exists.
+    const cachePromise=caches.open(DATA).catch(()=>null);
+    const network=fetch(new Request(request,{cache:'no-cache'})).then(async result=>{
+      const cache=await cachePromise;
+      if(cache&&result.ok&&result.type==='basic')await cache.put(request,result.clone()).catch(()=>{});
+      return result;
+    }).catch(()=>null);
+    event.waitUntil(network.then(()=>{}));
+    event.respondWith((async()=>{
+      const cache=await cachePromise;
+      const saved=await cache?.match(request).catch(()=>null)
+        ||await caches.match(request,{cacheName:OLD}).catch(()=>null);
+      if(!saved)return await network||offline();
+      const fresh=await Promise.race([network,new Promise(resolve=>setTimeout(resolve,2500,null))]);
+      return fresh && (fresh.ok||fresh.status<500) ? fresh : saved;
+    })());
+    return;
+  }
   event.respondWith((async()=>{
-    const cache=await caches.open(isReading?DATA:SHELL).catch(()=>null);
+    const cache=await caches.open(SHELL).catch(()=>null);
     const hit=await cache?.match(request).catch(()=>null);
-    if(hit&&(isReading||isVersioned))return hit;
+    if(hit&&isVersioned)return hit;
     try{
-      const result=await fetch(new Request(request,{cache:(!isReading&&!isVersioned)?'no-cache':request.cache}));
+      const result=await fetch(new Request(request,{cache:!isVersioned?'no-cache':request.cache}));
       if(cache&&result.ok&&result.type==='basic')event.waitUntil(cache.put(request,result.clone()).catch(()=>{}));
       return result;
     }catch(_){
       if(hit)return hit;
-      if(isReading){
-        const old=await caches.match(request,{cacheName:OLD}).catch(()=>null);
-        if(old)return old;
-      }
       return offline();
     }
   })());
