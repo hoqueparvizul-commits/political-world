@@ -5678,6 +5678,12 @@ function writeRoute(route,replace){
   history[replace?'replaceState':'pushState']({pwRoute:route,pwNavSession:navSession,pwNavIndex:i},'',route);
   updateNavButtons();
 }
+function ensureNavHistory(){
+  if(navIndex()>=0)return false;
+  lastRoute=(location.hash&&location.hash!=='#/')?location.hash:currentRoute();
+  writeRoute(lastRoute,true);
+  return true;
+}
 function topicIndexFromDom(){
   if(pendingTopic&&state.openPaperCode===pendingTopic.code&&state.activeUnitIdx===pendingTopic.unit)return pendingTopic.index;
   if(!document.querySelector('.pw-topic-reader'))return null;
@@ -5703,7 +5709,7 @@ function currentRoute(){
       return '#/notes'+(state.selectedSem&&state.selectedSem!=='all'?'/sem/'+state.selectedSem:'');
     }
     if(state.activeNav==='tests')return state.testSub==='quiz'?'#/mcq':state.testSub==='mock'?'#/mock':'#/pyq';
-    if(state.activeNav==='library')return '#/thinkers';
+    if(state.activeNav==='library')return state.libSub&&state.libSub!=='thinkers'?'#/library/'+state.libSub:'#/thinkers';
     if(state.activeNav==='timeline')return '#/timeline';
     if(state.activeNav==='upsc')return '#/psir/'+(state.upscTab==='syllabus'?'cards/'+(state.upscSection||'1A'):'book/'+encodeURIComponent(state.upscBookId||'psir_1a')+'/'+(state.upscChapIdx||0));
     if(state.activeNav==='tools')return '#/tools';
@@ -5739,7 +5745,8 @@ function applyRoute(route){
     else if(parts[0]==='pyq'){navigateWorkspace('tests',true);}
     else if(parts[0]==='mcq'){state.testSub='quiz';navigateWorkspace('tests',false);state.testSub='quiz';renderAll();}
     else if(parts[0]==='mock'){state.testSub='mock';navigateWorkspace('tests',false);state.testSub='mock';renderAll();}
-    else if(parts[0]==='thinkers')navigateWorkspace('library');
+    else if(parts[0]==='thinkers'){state.libSub='thinkers';navigateWorkspace('library');}
+    else if(parts[0]==='library'){state.libSub=['thinkers','theories','ideologies','videos'].includes(parts[1])?parts[1]:'thinkers';navigateWorkspace('library');}
     else if(parts[0]==='timeline')navigateWorkspace('timeline');
     else if(parts[0]==='catalog')openUniversityCatalog(parts[1]||state.selectedUnivId,Number(parts[2])||1);
     else if(parts[0]==='gu-syllabus')openGuSemesterSyllabus(Number(parts[1])||1);
@@ -5767,6 +5774,7 @@ function enhanceTabs(){
 }
 document.addEventListener('click',function(e){
   if(!e.target.closest)return;
+  try{ensureNavHistory();}catch(_){}
   var open=e.target.closest('[data-open-topic]');
   if(open)pendingTopic={code:state.openPaperCode,unit:state.activeUnitIdx,index:Number(open.dataset.openTopic)};
   var next=e.target.closest('[data-topic-next]');
@@ -5781,10 +5789,9 @@ window.addEventListener('hashchange',function(){if(location.hash!==lastRoute)app
 window.PWSmallImprove={currentRoute:currentRoute,applyRoute:applyRoute};
 document.addEventListener('DOMContentLoaded',function(){
   setTimeout(function(){
-    var startHash=location.hash;
-    lastRoute=startHash&&startHash!=='#/'?startHash:currentRoute();
-    try{writeRoute(lastRoute,true);}catch(e){}
-    if(startHash&&startHash!=='#/'&&startHash!=='#/home')applyRoute(startHash);
+    var startHash=location.hash,initialized=false;
+    try{initialized=ensureNavHistory();}catch(e){}
+    if(initialized&&startHash&&startHash!=='#/'&&startHash!=='#/home')applyRoute(startHash);
     var back=document.getElementById('pwScreenBack'),forward=document.getElementById('pwScreenForward');
     if(back)back.onclick=function(){if(navIndex()>0)history.back();};
     if(forward)forward.onclick=function(){var i=navIndex();if(i>=0&&i<navMax)history.forward();};
@@ -5792,7 +5799,7 @@ document.addEventListener('DOMContentLoaded',function(){
     var root=document.getElementById('pageContainer');
     if(root&&window.MutationObserver)new MutationObserver(scheduleSync).observe(root,{childList:true,subtree:false});
     setInterval(function(){if(!applying&&Date.now()>=applyingUntil&&currentRoute()!==location.hash)syncRoute(false);enhanceTabs();},900);
-  },350);
+  },0);
 });
 })();
 
