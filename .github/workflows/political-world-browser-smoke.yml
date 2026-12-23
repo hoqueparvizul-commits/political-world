@@ -483,6 +483,23 @@ jobs:
                 assert.equal(await page.locator('[data-open-topic]').count(),2);
                 await page.locator('[data-open-topic]').last().click();
                 await page.locator('.unit-note-reading').getByText('5.2.3 Boundaries and civil disobedience',{exact:true}).waitFor();
+                await nav('syllabus').click();
+                await page.locator('#pwNotesUniversity').click();
+                await page.locator('#univModalGrid [data-picku="du"]').click();
+                await page.locator('[data-op="DU::DSC-2"]').click();
+                assert.equal(await page.locator('[data-ui]').count(),6,'DU DSC-2 official six units');
+                const topicCounts=[2,3,2,1,2,2];
+                for(let u=0;u<topicCounts.length;u++){
+                  await page.locator('[data-ui="'+u+'"]').click();
+                  await page.locator('[data-open-topic]').first().waitFor();
+                  assert.equal(await page.locator('[data-open-topic]').count(),topicCounts[u]);
+                  await page.locator('[data-open-topic]').last().click();
+                  await page.locator('.unit-note-reading').getByText((u+1)+'.'+topicCounts[u]+'.4 Comparative example and exam application',{exact:true}).waitFor();
+                  await page.locator('.unit-note-reading a[href*="du.ac.in/uploads/06-10-2022"]').waitFor();
+                  if(u===5&&viewport.width===390)await draftPreview(page,'du-dsc2-390');
+                  await page.locator('[data-topic-back]').first().click();
+                }
+
                 assert.equal(errors.length,0,errors.join('\n'));
                 console.log('PASS',viewport.width,'Home, calendar, Settings, backup, notes, exact search/resume, PYQ, PSIR, Library, MCQ');
                 await ctx.close();
