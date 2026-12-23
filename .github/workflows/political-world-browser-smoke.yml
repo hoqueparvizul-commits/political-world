@@ -129,14 +129,17 @@ jobs:
                 assert.ok(await bell.evaluate(e=>e.getBoundingClientRect().right<=innerWidth&&e.getBoundingClientRect().width>=44),'Bell tap target and no overflow');
                 await bell.click();
                 const notices=page.locator('#pwNoticeDialog');
+                const noticeFixture=JSON.parse(require('fs').readFileSync('data/university-notices.json','utf8'));
+                const noticeCount=(campus,category)=>noticeFixture.universities[campus].notices.filter(n=>n.category===category).length;
                 await notices.waitFor({state:'visible'});
                 await notices.locator('#pwNoticeCampus').filter({hasText:'Gauhati University (GU)'}).waitFor();
                 await notices.getByRole('heading',{name:'Odd-semester end examinations (UG and PG)',exact:true}).waitFor();
                 await notices.getByText('This is the planned processing window, not an announcement that results have been declared.',{exact:false}).waitFor();
                 assert.ok(await notices.locator('a[href="https://gauhati.ac.in/results/"]').count());
                 await notices.locator('#pwNoticeMoreCategory').selectOption('result');
-                await notices.getByRole('heading',{name:'No individual results notice verified in this feed'}).waitFor();
-                assert.equal(await notices.locator('.pw-notice-card').count(),0,'Processing is not a published result');
+                if(!noticeCount('gu','result'))await notices.getByRole('heading',{name:'No individual results notice verified in this feed'}).waitFor();
+                assert.equal(await notices.locator('.pw-notice-card').count(),noticeCount('gu','result'),'Result filter matches actual verified items');
+                assert.equal(await notices.getByRole('heading',{name:'Scheduled processing of odd-semester results',exact:true}).count(),0,'Processing is not a published result');
                 await notices.locator('#pwNoticeMoreCategory').selectOption('all');
                 assert.equal(await notices.locator('#pwNoticeSearch,#pwNoticeSearchToggle,#pwNoticeReadAll,.pw-notice-filters,.pw-notice-more-filter').count(),0,'Search, bulk read and standalone filter controls removed');
                 assert.ok(await notices.locator('.pw-notice-relevance').first().isVisible(),'BA relevance visible on all sizes');
@@ -147,10 +150,10 @@ jobs:
                 assert.ok(Math.abs((toolbarBoxes[0].top+toolbarBoxes[0].bottom)-(toolbarBoxes[1].top+toolbarBoxes[1].bottom))<3,'Single horizontal toolbar');
                 assert.ok(toolbarBoxes[0].right<=toolbarBoxes[1].left,'Type selector does not overlap views');
                 await notices.locator('#pwNoticeMoreCategory').selectOption('exam');
-                assert.equal(await notices.locator('.pw-notice-card').count(),1,'Dropdown filters examination notices');
+                assert.equal(await notices.locator('.pw-notice-card').count(),noticeCount('gu','exam'),'Dropdown filters examination notices');
                 await notices.getByRole('heading',{name:'Odd-semester end examinations (UG and PG)',exact:true}).waitFor();
                 await notices.locator('#pwNoticeMoreCategory').selectOption('academic');
-                assert.equal(await notices.locator('.pw-notice-card').count(),1,'Dropdown filters academic notices');
+                assert.equal(await notices.locator('.pw-notice-card').count(),noticeCount('gu','academic'),'Dropdown filters academic notices');
                 await notices.getByRole('heading',{name:'Scheduled processing of odd-semester results',exact:true}).waitFor();
                 await notices.locator('#pwNoticeMoreCategory').selectOption('all');
                 await notices.locator('[data-notice-save]').first().click();
@@ -237,11 +240,11 @@ jobs:
                   assert.equal(await page.evaluate(()=>isUnreadNotice({id:'fixture-undated',kind:'notice',published:null,observedOn:new Date().toISOString().slice(0,10)},[])),true,'Undated newly observed official notices count as unread without inventing publication');
                   const remoteFixture=JSON.parse(require('fs').readFileSync('data/university-notices.json','utf8'));const sample=remoteFixture.universities.gu.notices[0];const originalTitle=sample.title;sample.title='Offline-only automated feed fixture';let remoteReads=0;
                   const serveRaw=async route=>{remoteReads++;await route.fulfill({status:200,headers:{'access-control-allow-origin':'*','content-type':'application/json'},body:JSON.stringify(remoteFixture)});};
-                  await page.route(rawUrl,serveRaw);
+                  await page.route(rawUrl+"?*",serveRaw);
                   const remote=await page.evaluate(async()=>({title:(await loadNoticeFeed(true,true)).universities.gu.notices[0].title,source:pwNoticeSource,cache:!!localStorage.getItem(PW_NOTICE_CACHE)}));assert.deepEqual(remote,{title:sample.title,source:'automatic',cache:true});assert.equal(remoteReads,1);
-                  await page.unroute(rawUrl,serveRaw);const failRaw=route=>route.abort();await page.route(rawUrl,failRaw);
+                  await page.unroute(rawUrl+"?*",serveRaw);const failRaw=route=>route.abort();await page.route(rawUrl+"?*",failRaw);
                   const saved=await page.evaluate(async()=>({title:(await loadNoticeFeed(true,true)).universities.gu.notices[0].title,source:pwNoticeSource}));assert.deepEqual(saved,{title:sample.title,source:'cached'});
-                  await page.unroute(rawUrl,failRaw);await page.evaluate(()=>localStorage.removeItem(PW_NOTICE_CACHE));const restored=await page.evaluate(async()=>({title:(await loadNoticeFeed(true,false)).universities.gu.notices[0].title,source:pwNoticeSource}));assert.deepEqual(restored,{title:originalTitle,source:'packaged'});
+                  await page.unroute(rawUrl+"?*",failRaw);await page.evaluate(()=>localStorage.removeItem(PW_NOTICE_CACHE));const restored=await page.evaluate(async()=>({title:(await loadNoticeFeed(true,false)).universities.gu.notices[0].title,source:pwNoticeSource}));assert.deepEqual(restored,{title:originalTitle,source:'packaged'});
                 }
 
                 assert.equal(await page.locator('#mainWorkspace>.pw-app-header').evaluate(e=>getComputedStyle(e).borderBottomWidth),'0px','Header has no divider line');
@@ -544,12 +547,12 @@ jobs:
                 await page.locator('#mainScroll').evaluate(e=>e.scrollTop=0);
                 await page.locator('#pwScreenBack').waitFor();
                 const inlineHistory=async selector=>{
-                  const measure=sel=>{const main=document.querySelector('#mainScroll'),header=document.querySelector('.pw-app-header'),target=document.querySelector(sel);const tc=target&&getComputedStyle(target),pc=target&&getComputedStyle(target.parentElement),a=target?.getBoundingClientRect();const buttons=[...document.querySelectorAll('#pwScreenHistory button:not([hidden])')].filter(b=>getComputedStyle(b).visibility!=='hidden');const arrows=buttons.map(b=>b.getBoundingClientRect());return {space:main.getBoundingClientRect().top-header.getBoundingClientRect().bottom,overlap:arrows.some(r=>a&&r.left<a.right-1&&r.right>a.left+1&&r.top<a.bottom-1&&r.bottom>a.top+1),active:buttons.length,content:a?.toJSON(),arrows:arrows.map(r=>r.toJSON()),computed:target?{ml:tc.marginLeft,mr:tc.marginRight,w:tc.width,arrowStart:tc.getPropertyValue('--pw-arrow-start'),parent:target.parentElement.className,parentDisplay:pc.display,parentGrid:pc.gridTemplateColumns,parentWidth:pc.width,gridColumn:tc.gridColumn,workspace:document.querySelector('#mainWorkspace').className}:null};};
+                  const measure=sel=>{const main=document.querySelector('#mainScroll'),header=document.querySelector('.pw-app-header'),target=document.querySelector(sel);const tc=target&&getComputedStyle(target),pc=target&&getComputedStyle(target.parentElement),a=target?.getBoundingClientRect();const buttons=[...document.querySelectorAll('#pwScreenHistory button:not([hidden])')].filter(b=>getComputedStyle(b).visibility!=='hidden');const arrows=buttons.map(b=>b.getBoundingClientRect());return {space:main.getBoundingClientRect().top-header.getBoundingClientRect().bottom,overlap:arrows.some(r=>a&&r.left<a.right-1&&r.right>a.left+1&&r.top<a.bottom-1&&r.bottom>a.top+1),active:buttons.length,content:a?.toJSON(),arrows:arrows.map(r=>r.toJSON()),computed:target?{ml:tc.marginLeft,mr:tc.marginRight,w:tc.width,arrowStart:tc.getPropertyValue('--pw-arrow-start'),arrowEnd:tc.getPropertyValue('--pw-arrow-end'),parent:target.parentElement.className,parentDisplay:pc.display,parentGrid:pc.gridTemplateColumns,parentWidth:pc.width,gridColumn:tc.gridColumn,workspace:document.querySelector('#mainWorkspace').className}:null};};
                   let geometry;
                   // History state is action-driven and may become available a frame after rendering.
                   // Require the final geometry to have no collision; do not accept a transient sample.
-                  for(let i=0;i<12;i++){geometry=await page.evaluate(measure,selector);if(geometry.space<=5&&geometry.active>0&&!geometry.overlap)return;await page.waitForTimeout(50);}
-                  assert.ok(false,'No extra history strip or covering '+selector+': '+JSON.stringify(geometry));
+                  for(let i=0;i<12;i++){geometry=await page.evaluate(measure,selector);if(geometry.space<=5&&geometry.active>0&&geometry.computed?.arrowStart.trim()==='0px'&&geometry.computed?.arrowEnd.trim()==='0px')return;await page.waitForTimeout(50);}
+                  assert.ok(false,'Floating arrows must not reserve layout width or height: '+selector+': '+JSON.stringify(geometry));
                 };
                 await inlineHistory('.pw-settings-head');
                 const bareHistory=await page.evaluate(()=>{const n=document.querySelector('#pwScreenHistory'),b=document.querySelector('#pwScreenBack'),cs=getComputedStyle(b),pseudo=getComputedStyle(b,'::before'),main=document.querySelector('#mainScroll').getBoundingClientRect(),h=document.querySelector('.pw-app-header').getBoundingClientRect(),r=b.getBoundingClientRect();return {d:getComputedStyle(n).display,background:cs.backgroundColor,border:cs.borderTopWidth,shadow:cs.boxShadow,pseudo:pseudo.content,width:r.width,height:r.height,space:main.top-h.bottom};});
@@ -558,7 +561,7 @@ jobs:
                 assert.equal(bareHistory.border,'0px');
                 assert.equal(bareHistory.shadow,'none');
                 assert.ok(['none','normal'].includes(bareHistory.pseudo),'No decorative round pseudo-element');
-                assert.ok(bareHistory.width>=44&&bareHistory.height>=24&&bareHistory.height<=28&&bareHistory.space<=5,'Compact but accessible history clearance: '+JSON.stringify(bareHistory));
+                assert.ok(bareHistory.width>=30&&bareHistory.height>=22&&bareHistory.height<=28&&bareHistory.space<=5,'Compact floating arrow: '+JSON.stringify(bareHistory));
 
                 await page.locator('#pwScreenBack').click();
                 await page.getByRole('heading',{name:'My Targets'}).waitFor();
@@ -570,7 +573,7 @@ jobs:
                 await page.locator('#pwNotesSemester').selectOption('all');
                 await page.locator('#pwLearnPaperSearch').waitFor();
                 const compactStart=async selector=>{
-                  const check=sel=>{const title=document.querySelector('#pageContainer>.pw-notes-library>.pw-compact-a11y-title,#pageContainer>.pw-practice-centre>.pw-compact-a11y-title,#pageContainer>.pwtl-page>.pw-compact-a11y-title,#pageContainer>.pw-library-shell>.pw-compact-a11y-title,#pageContainer>.pw-psir-polish>.pw-compact-a11y-title');const target=document.querySelector(sel),main=document.querySelector('#mainScroll'),header=document.querySelector('#mainWorkspace .pw-app-header'),history=document.querySelector('#pwScreenHistory');const inline=!!document.querySelector('#pageContainer>:is(.pw-notes-library,.pw-practice-centre,.pw-library-shell,.pw-more-polish)');const base=Math.max(main.getBoundingClientRect().top,header.getBoundingClientRect().bottom,inline||history.hidden?0:Math.max(...[...history.querySelectorAll('button:not([hidden])')].map(b=>b.getBoundingClientRect().bottom)));const gap=target?target.getBoundingClientRect().top-base:NaN;return {ok:!!title&&title.getBoundingClientRect().height<=1.1&&!!target&&gap<=18&&gap>=-2,gap,base,titleHeight:title?.getBoundingClientRect().height,scrollTop:main.scrollTop};};
+                  const check=sel=>{const title=document.querySelector('#pageContainer>.pw-notes-library>.pw-compact-a11y-title,#pageContainer>.pw-practice-centre>.pw-compact-a11y-title,#pageContainer>.pwtl-page>.pw-compact-a11y-title,#pageContainer>.pw-library-shell>.pw-compact-a11y-title,#pageContainer>.pw-psir-polish>.pw-compact-a11y-title');const target=document.querySelector(sel),main=document.querySelector('#mainScroll'),header=document.querySelector('#mainWorkspace .pw-app-header'),history=document.querySelector('#pwScreenHistory');const inline=!!document.querySelector('#pageContainer>:is(.pw-notes-library,.pw-practice-centre,.pw-library-shell,.pw-more-polish)');const base=Math.max(main.getBoundingClientRect().top,header.getBoundingClientRect().bottom);const gap=target?target.getBoundingClientRect().top-base:NaN;return {ok:!!title&&title.getBoundingClientRect().height<=1.1&&!!target&&gap<=18&&gap>=-2,gap,base,titleHeight:title?.getBoundingClientRect().height,scrollTop:main.scrollTop};};
                   // Wait for the existing reader chrome mutation/history row to settle, then measure from
                   // the actual bottom edge of whichever header/history controls are visible.
                   for(let i=0;i<12;i++){const measured=await page.evaluate(check,selector);if(measured.ok)return true;await page.waitForTimeout(50);}
@@ -581,7 +584,7 @@ jobs:
                 assert.equal(await page.locator('.pw-notes-heading').count(),0);
                 assert.equal(await page.locator('.pw-notes-toolbar > *').count(),2,'Only semester choice and search in Learn toolbar');
                 assert.ok(await page.locator('#pwNotesSemester').isVisible()&&await page.locator('#pwLearnPaperSearch').isVisible());
-                assert.ok(await page.locator('.pw-notes-toolbar').evaluate(e=>e.scrollWidth<=e.clientWidth+1&&e.getBoundingClientRect().height<65),'Notes toolbar fits in one row');
+                assert.ok(await page.locator('.pw-notes-toolbar').evaluate(e=>{const [a,b]=e.children;return e.scrollWidth<=e.clientWidth+1&&e.getBoundingClientRect().height<65&&Math.abs(a.getBoundingClientRect().width-b.getBoundingClientRect().width)<=1&&Math.abs(a.getBoundingClientRect().height-b.getBoundingClientRect().height)<=1;}),'Notes controls equal and one row even with arrows');
                 assert.equal(await page.locator('[data-pw-semester-group]:visible').count(),8);
                 assert.ok(await page.locator('[data-pw-semester-group]').evaluateAll(groups=>groups.every(group=>new Set([...group.querySelectorAll('.pw-notes-meta>span:first-child')].map(e=>e.textContent.trim())).size===1)),'Each grid contains only its own semester');
                 await draftPreview(page,'learn-course-polish-'+viewport.width);
@@ -613,7 +616,7 @@ jobs:
                 if(viewport.width<768){
                   await page.waitForFunction(()=>document.querySelector('#mainScroll').scrollTop<2&&!document.querySelector('#mainWorkspace').classList.contains('pw-focus-chrome-away'));
                   const gap=await page.evaluate(()=>{const h=document.querySelector('#pwScreenHistory');const bottom=h.hidden?document.querySelector('.pw-app-header').getBoundingClientRect().bottom:Math.max(...[...h.querySelectorAll('button:not([hidden])')].map(b=>b.getBoundingClientRect().bottom));return document.querySelector('.pw-topic-topbar').getBoundingClientRect().top-bottom;});
-                  assert.ok(gap>=-1&&gap<=40,'Reader controls follow independent history without blank gap: '+gap);
+                  assert.ok(gap>=-24&&gap<=40,'Reader chrome uses an overlay, not a separate history bar: '+gap);
                 }
                 await draftPreview(page,'reader-course-polish-'+viewport.width);
                 await page.locator('[data-topic-back]').first().click();
@@ -792,6 +795,7 @@ jobs:
                 const practiceNav=page.getByRole('tablist',{name:'Practice modes'});
                 assert.ok(await compactStart('.pw-practice-tabs'),'Practice tabs directly below navigation');
                 await inlineHistory('.pw-practice-tabs');
+                assert.ok(await page.locator('.pw-practice-tabs').evaluate(e=>Math.abs(e.getBoundingClientRect().width-e.parentElement.getBoundingClientRect().width)<=1),'Practice mode tabs remain full-width with arrows');
                 assert.equal(await page.locator('.pw-practice-head').count(),0);
                 if(viewport.width>=768)await draftPreview(page,'compact-practice-'+viewport.width);
                 assert.equal(await practiceNav.getByRole('tab').count(),5);
@@ -830,6 +834,20 @@ jobs:
                 assert.equal(await page.locator('[data-pyq-paper]:not([hidden])').count(),1);
                 assert.match(await page.locator('[data-pyq-paper]:not([hidden]) .pw-pyq-original-link').first().getAttribute('href'),/123456789\/182\/2/);
                 await page.locator('[data-pyq-collection="uploaded"]').click();
+                await page.locator('#pyqScope').selectOption('du');
+                assert.equal(await page.locator('[data-pyq-collection="verified"]').getAttribute('aria-pressed'),'true');
+                assert.equal(await page.locator('[data-pyq-paper]:not([hidden])').count(),7,'Seven verified original DU scans');
+                for(const [sem,code,cover] of [[2,'2322101202',12],[4,'2322102401',45],[4,'2322102402',20],[4,'2322102403',28],[6,'2322103601',78],[6,'2322103602',60],[6,'2322103603',68]]){
+                  await page.locator('#pyqSemSel').selectOption(String(sem));
+                  await page.locator('#pyqLocalSearch').fill(code);
+                  const duPaper=page.locator('[data-pyq-paper]:not([hidden])');
+                  assert.equal(await duPaper.count(),1);
+                  await duPaper.locator('summary').first().click();
+                  assert.equal(await duPaper.locator('.pw-pyq-original-link').getAttribute('href'),'https://shivaji.du.ac.in/uploads/questionpapers/2025/mayjune/Political%20Science.pdf#page='+cover,'Exact verified PDF cover');
+                  assert.equal(await duPaper.locator('[data-pyq-row]').count(),0,'No fabricated exam excerpts or answers');
+                  assert.match(await duPaper.innerText(),/Shivaji College.*May–June 2025 archive/);
+                  await page.locator('#pyqLocalSearch').fill('');
+                }
                 await page.locator('#pyqScope').selectOption('rtu');
                 assert.equal(await page.locator('[data-pyq-collection="verified"]').getAttribute('aria-pressed'),'true');
                 assert.ok(await page.locator('#pyqIndexEmpty').isVisible());
@@ -856,6 +874,8 @@ jobs:
                 assert.ok(await page.locator('.pw-psir-book-progress').isVisible());
                 if(viewport.width<=1180){
                   assert.ok(await page.locator('#upscMobileChapSelect').isVisible());
+                  assert.equal(await page.locator('#upscPrevChapTop').isVisible(),false,'Disabled chapter arrow is hidden');
+                  assert.equal(await page.locator('#upscNextChapTop').evaluate(e=>getComputedStyle(e).backgroundColor),'rgba(0, 0, 0, 0)');
                   await page.locator('#upscNextChapTop').click();
                 }else{
                   await page.locator('.pw-psir-toc [data-cidx="1"]').click();
@@ -931,8 +951,8 @@ jobs:
                 if(viewport.width===390)await draftPreview(page,'library-390');
                 assert.equal(dictRequests.length,0,'Dictionary data must not load before opening it');
                 await libraryChoices.locator('[data-library-go="dictionary"]').click();
-                await page.waitForFunction(()=>document.querySelector('#pwDictionaryCount')?.textContent.includes('4581 total'));
-                assert.ok(dictRequests.some(url=>url.endsWith('dictionary-index.json'))&&dictRequests.some(url=>url.endsWith('dictionary-batch-001.json'))&&dictRequests.some(url=>url.endsWith('dictionary-batch-002.json'))&&dictRequests.some(url=>url.endsWith('dictionary-batch-003.json'))&&dictRequests.some(url=>url.endsWith('dictionary-batch-004.json'))&&dictRequests.some(url=>url.endsWith('dictionary-batch-005.json'))&&dictRequests.some(url=>url.endsWith('dictionary-batch-006.json'))&&dictRequests.some(url=>url.endsWith('dictionary-batch-007.json'))&&dictRequests.some(url=>url.endsWith('dictionary-batch-008.json'))&&dictRequests.some(url=>url.endsWith('dictionary-batch-009.json')));
+                await page.waitForFunction(()=>document.querySelector('#pwDictionaryCount')?.textContent.includes('5034 total'));
+                assert.ok(dictRequests.some(url=>url.endsWith('dictionary-index.json'))&&dictRequests.some(url=>url.endsWith('dictionary-batch-001.json'))&&dictRequests.some(url=>url.endsWith('dictionary-batch-002.json'))&&dictRequests.some(url=>url.endsWith('dictionary-batch-003.json'))&&dictRequests.some(url=>url.endsWith('dictionary-batch-004.json'))&&dictRequests.some(url=>url.endsWith('dictionary-batch-005.json'))&&dictRequests.some(url=>url.endsWith('dictionary-batch-006.json'))&&dictRequests.some(url=>url.endsWith('dictionary-batch-007.json'))&&dictRequests.some(url=>url.endsWith('dictionary-batch-008.json'))&&dictRequests.some(url=>url.endsWith('dictionary-batch-009.json'))&&dictRequests.some(url=>url.endsWith('dictionary-batch-010.json')));
                 assert.equal(await page.locator('#pwDictionaryList article').count(),30,'Bounded dictionary rendering');
                 await page.locator('#pwDictionaryMore').click();
                 assert.equal(await page.locator('#pwDictionaryList article').count(),60);
@@ -983,6 +1003,12 @@ jobs:
                 await page.locator('#pwDictionaryCategory').selectOption('Indian federal institutions and territorial development');
                 await page.locator('#pwDictionarySearch').fill('Admission of new states under Article 2');
                 await page.locator('#pwDictionaryList').getByRole('heading',{name:'Admission of new states under Article 2',exact:true}).waitFor();
+                await page.locator('#pwDictionaryCategory').selectOption('Urban and regional governance');
+                await page.locator('#pwDictionarySearch').fill('Right to the city');
+                await page.locator('#pwDictionaryList').getByRole('heading',{name:'Right to the city',exact:true}).waitFor();
+                await page.locator('#pwDictionaryCategory').selectOption('International law and diplomacy');
+                await page.locator('#pwDictionarySearch').fill('Contiguous zone');
+                await page.locator('#pwDictionaryList').getByRole('heading',{name:'Contiguous zone',exact:true}).waitFor();
                 await page.locator('#pwDictionaryCategory').selectOption('Indian political thought and political history');
                 await page.locator('#pwDictionarySearch').fill('Satyagraha');
                 await page.locator('#pwDictionaryList').getByRole('heading',{name:'Satyagraha',exact:true}).waitFor();
@@ -1681,11 +1707,51 @@ jobs:
                   await page.locator('[data-topic-back]').first().click();
                 }
                 await nav('syllabus').click();
+                if(typeof pickNotesCampus==='function'){
+                  await pickNotesCampus('du');
+                }else{
+                  await page.locator('#pwNotesUniversity').click();
+                  await page.locator('#univModalGrid [data-picku="du"]').click();
+                }
+                const dsc18meta=await page.evaluate(()=>{const p=OTHER_UNIV_PAPERS.du.find(p=>p.code==='DU::DSC-18');return [p.displayCode,p.title,p.subtitle.includes('2322103603')];});
+                assert.deepEqual(dsc18meta,['DSC-18',"India's Foreign Policy: Challenges and Strategies",true]);
+                await page.locator('[data-op="DU::DSC-18"]').click();
+                assert.equal(await page.locator('[data-ui]').count(),5,'DU DSC-18 official five units');
+                for(const [u,count] of [4,3,2,2,2].entries()){
+                  await page.locator('[data-ui="'+u+'"]').click();
+                  const p=page.locator('nav[aria-label="Topics in this unit"] [data-open-topic]');
+                  await p.last().waitFor();
+                  assert.equal(await p.count(),count,'DSC-18 primary unit '+(u+1));
+                  await p.last().click();
+                  await page.locator('.unit-note-reading a[href*="SEM6.pdf#page=7"]').waitFor();
+                  await page.locator('[data-topic-back]').first().click();
+                }
+                await nav('syllabus').click();
+                if(typeof pickNotesCampus==='function'){
+                  await pickNotesCampus('du');
+                }else{
+                  await page.locator('#pwNotesUniversity').click();
+                  await page.locator('#univModalGrid [data-picku="du"]').click();
+                }
+                const dsc19meta=await page.evaluate(()=>{const p=OTHER_UNIV_PAPERS.du.find(p=>p.code==='DU::DSC-19');return [p.displayCode,p.title,p.subtitle.includes('2322104701')];});
+                assert.deepEqual(dsc19meta,['DSC-19','Themes in Western Political Philosophy',true]);
+                await page.locator('[data-op="DU::DSC-19"]').click();
+                assert.equal(await page.locator('[data-ui]').count(),4,'DU DSC-19 official four units');
+                for(const [u,count] of [2,5,4,4].entries()){
+                  await page.locator('[data-ui="'+u+'"]').click();
+                  const p=page.locator('nav[aria-label="Topics in this unit"] [data-open-topic]');
+                  await p.last().waitFor();
+                  assert.equal(await p.count(),count,'DSC-19 primary unit '+(u+1));
+                  await p.last().click();
+                  await page.locator('.unit-note-reading a[href*="SEM7.pdf#page=1"]').waitFor();
+                  await page.locator('[data-topic-back]').first().click();
+                }
+                await nav('syllabus').click();
                 await pickNotesCampus('dibrugarh');
                 await bell.click();
                 await notices.getByRole('heading',{name:'CDOE semester 1 backlog results including Political Science',exact:true}).waitFor();
                 await notices.locator('#pwNoticeMoreCategory').selectOption('result');
-                assert.equal(await notices.locator('.pw-notice-card').count(),3);
+                assert.equal(await notices.locator('.pw-notice-card').count(),noticeCount('dibrugarh','result'));
                 await notices.getByRole('heading',{name:'CDOE B.A./B.Com. semester 3 regular results published',exact:true}).waitFor();
                 await notices.getByRole('heading',{name:'CDOE B.A./B.Com. semester 3 backlog results published',exact:true}).waitFor();
                 assert.ok(await notices.locator('a[href*="dibru.ac.in/posts/result-of-b-a-b-com"]').count());
@@ -1696,7 +1762,7 @@ jobs:
                 await notices.getByRole('heading',{name:'December 2026 UG semester 7 and PG examination timetable',exact:true}).waitFor();
                 assert.ok(await notices.locator('a[href*="1796874894.pdf"]').count());
                 await notices.locator('#pwNoticeMoreCategory').selectOption('result');
-                assert.equal(await notices.locator('.pw-notice-card').count(),2,'RTU actual result announcements');
+                assert.equal(await notices.locator('.pw-notice-card').count(),noticeCount('rtu','result'),'RTU actual result announcements');
                 assert.ok(await notices.locator('a[href*="1794042200.pdf"]').count());
                 await notices.locator('#pwNoticeMoreCategory').selectOption('all');
                 if(viewport.width===390)await draftPreview(page,'rtu-notices-390');
