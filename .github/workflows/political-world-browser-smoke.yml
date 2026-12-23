@@ -21,9 +21,30 @@ jobs:
           node --check study-desk-animation.js
           node --check documentaries.js
           node --check sw.js
+          node .github/scripts/lucide-coverage.cjs
           node --check pw-study-learning.js
           node --check pw-app-update.js
           node --check test-pwa-update.cjs
+          # Keep first-install cache bounded; teaching content is fetched only when needed.
+          python3 - <<'SIZEPY'
+          from pathlib import Path
+          import gzip, re
+          root=Path('.')
+          source=(root/'sw.js').read_text()
+          shell=re.search(r'const SHELL_FILES = \[(.*?)\];',source,re.S)
+          assert shell, 'Service-worker shell inventory missing'
+          entries=re.findall(r"'([^']+)'",shell.group(1))
+          raw=compressed=0
+          for entry in entries:
+              path=entry.split('?')[0].removeprefix('./') or 'index.html'
+              assert not re.search(r'(^data/|^fallback-psir-|\.(mp4|webm|m4v)$)',path,re.I), 'Content or movies should not be in startup cache: '+path
+              payload=(root/path).read_bytes()
+              raw+=len(payload)
+              compressed+=len(gzip.compress(payload,compresslevel=9,mtime=0)) if Path(path).suffix in {'.html','.js','.css','.json'} else len(payload)
+          print(f'PWA base shell: {raw:,} raw bytes, {compressed:,} gzip-estimate bytes (one copy of each asset)')
+          assert raw<=4_000_000, 'Startup cache budget exceeded; reduce or defer assets'
+          assert compressed<=950_000, 'Compressed shell budget exceeded; reduce or defer assets'
+          SIZEPY
           npm install --no-save --no-package-lock playwright@1.51.1
           npx playwright install --with-deps chromium
       - name: Test actual app entry at phone and desktop widths
@@ -51,6 +72,8 @@ jobs:
                 page.setDefaultTimeout(25000);
                 const errors=[];
                 const dictRequests=[];
+                const heavyStartup=[];
+                page.on('request',r=>{const path=new URL(r.url()).pathname;if(/\/data\/(notes|psir|mcq)\/|\/data\/dictionary-.*\.json|\/fallback-psir-|\.(mp4|webm|m4v)$/i.test(path))heavyStartup.push(path);});
                 page.on('request',r=>{if(/\/data\/dictionary-.*\.json/.test(r.url()))dictRequests.push(r.url());});
                 page.on('pageerror',e=>errors.push(e.message));
                 await page.addInitScript(()=>{
@@ -59,6 +82,7 @@ jobs:
                 });
                 await page.goto('http://127.0.0.1:8765/');
                 await page.locator('#pwHomeCalendar').waitFor();
+                assert.deepEqual(heavyStartup,[],'Fresh homepage must not fetch notes, MCQ bank, dictionary or videos');
                 assert.equal(await page.locator('.pw-home .pw-study-banner-block').count(),0);
                 const toggle=page.locator('#sidebarDisplayBtn'),rail=page.locator('#leftRail');
                 const bell=page.locator('#pwNoticeToggle');
@@ -511,6 +535,9 @@ jobs:
                 assert.ok(await page.locator('#resetPyqFiltersBtn').isVisible(),'Clear filters accessible when advanced filters collapsed');
                 const practiceNav=page.getByRole('tablist',{name:'Practice modes'});
                 assert.equal(await practiceNav.getByRole('tab').count(),5);
+                for(const [mode,icon] of [['quiz','list-checks'],['pyqs','file-text'],['mock','clipboard-list'],['writing','pen-line'],['analytics','chart-no-axes-column']]){
+                  await page.locator('#pwPracticeTab-'+mode+' svg[data-lucide="'+icon+'"]').waitFor({state:'attached'});
+                }
                 assert.ok(await practiceNav.getByRole('tab').evaluateAll(t=>t.every(b=>b.getBoundingClientRect().height>=44&&b.querySelector('svg'))),'Practice navigation offers real tap targets and icons');
                 await page.locator('#pwPracticeTab-pyqs').focus();
                 await page.keyboard.press('ArrowRight');
@@ -610,8 +637,8 @@ jobs:
                 if(viewport.width===390)await draftPreview(page,'library-390');
                 assert.equal(dictRequests.length,0,'Dictionary data must not load before opening it');
                 await island.locator('[data-library-go="dictionary"]').click();
-                await page.waitForFunction(()=>document.querySelector('#pwDictionaryCount')?.textContent.includes('3100 total'));
-                assert.ok(dictRequests.some(url=>url.endsWith('dictionary-index.json'))&&dictRequests.some(url=>url.endsWith('dictionary-batch-001.json'))&&dictRequests.some(url=>url.endsWith('dictionary-batch-002.json'))&&dictRequests.some(url=>url.endsWith('dictionary-batch-003.json'))&&dictRequests.some(url=>url.endsWith('dictionary-batch-004.json'))&&dictRequests.some(url=>url.endsWith('dictionary-batch-005.json'))&&dictRequests.some(url=>url.endsWith('dictionary-batch-006.json')));
+                await page.waitForFunction(()=>document.querySelector('#pwDictionaryCount')?.textContent.includes('3601 total'));
+                assert.ok(dictRequests.some(url=>url.endsWith('dictionary-index.json'))&&dictRequests.some(url=>url.endsWith('dictionary-batch-001.json'))&&dictRequests.some(url=>url.endsWith('dictionary-batch-002.json'))&&dictRequests.some(url=>url.endsWith('dictionary-batch-003.json'))&&dictRequests.some(url=>url.endsWith('dictionary-batch-004.json'))&&dictRequests.some(url=>url.endsWith('dictionary-batch-005.json'))&&dictRequests.some(url=>url.endsWith('dictionary-batch-006.json'))&&dictRequests.some(url=>url.endsWith('dictionary-batch-007.json')));
                 assert.equal(await page.locator('#pwDictionaryList article').count(),30,'Bounded dictionary rendering');
                 await page.locator('#pwDictionaryMore').click();
                 assert.equal(await page.locator('#pwDictionaryList article').count(),60);
@@ -644,6 +671,12 @@ jobs:
                 await page.locator('#pwDictionaryCategory').selectOption('East Asian comparative politics and political history');
                 await page.locator('#pwDictionarySearch').fill('Mandate of Heaven');
                 await page.locator('#pwDictionaryList').getByRole('heading',{name:'Mandate of Heaven',exact:true}).waitFor();
+                await page.locator('#pwDictionaryCategory').selectOption('Indian political history and constitutional development');
+                await page.locator('#pwDictionarySearch').fill('Sarkaria Commission');
+                await page.locator('#pwDictionaryList').getByRole('heading',{name:'Sarkaria Commission',exact:true}).waitFor();
+                await page.locator('#pwDictionaryCategory').selectOption('Gender politics and social policy');
+                await page.locator('#pwDictionarySearch').fill('Caring democracy');
+                await page.locator('#pwDictionaryList').getByRole('heading',{name:'Caring democracy',exact:true}).waitFor();
                 await page.locator('#pwDictionaryCategory').selectOption('Indian political thought and political history');
                 await page.locator('#pwDictionarySearch').fill('Satyagraha');
                 await page.locator('#pwDictionaryList').getByRole('heading',{name:'Satyagraha',exact:true}).waitFor();
@@ -792,13 +825,30 @@ jobs:
                 assert.match(await scopedVideo.locator('[data-video-id="qz2-X1LrOPg"] .pw-video-match').innerText(),/Understanding Political Theory.*democracy/i);
                 assert.equal(await scopedVideo.locator('[data-video-id="2K9GsKHczZs"],[data-video-id="J0gosGXSgsI"],[data-video-id="_URf07Rb_EU"]').count(),0,'No irrelevant GU or foreign-specific clips leak into this semester');
                 assert.equal(await scopedVideo.locator('.pw-episode-list').evaluate(e=>getComputedStyle(e).gridTemplateColumns.split(' ').length),viewport.width<=620?1:2);
+                assert.equal(await scopedVideo.locator('[data-clear-search]').isVisible(),false,'No empty-search clear button consuming space');
+                assert.equal(await scopedVideo.locator('label[for="pwVideoSearch"]').textContent(),'Search videos');
+                assert.match(await scopedVideo.locator('[data-sem-note]').innerText(),/not official or complete coverage/i);
+                assert.equal(await scopedVideo.locator('[data-library-intro]').isVisible(),false,'No repeated introductory paragraph for scoped videos');
+                if(viewport.width<=620){
+                  const metrics=await scopedVideo.evaluate(e=>{
+                    const dialog=e.getBoundingClientRect(),card=e.querySelector('[data-video-id]').getBoundingClientRect(),controls=e.querySelector('.pw-catalog-controls').getBoundingClientRect();
+                    return {firstCardTop:card.top-dialog.top,controlsHeight:controls.height,dialogWidth:dialog.width};
+                  });
+                  assert.ok(metrics.firstCardTop>=0&&metrics.firstCardTop<=235,'First video card within compact top controls budget: '+JSON.stringify(metrics));
+                  assert.ok(metrics.controlsHeight<=60,'Semester search should fit one row: '+JSON.stringify(metrics));
+                  assert.ok(metrics.dialogWidth<=viewport.width,'Video dialog fits phone: '+JSON.stringify(metrics));
+                }
+                assert.equal(await scopedVideo.evaluate(e=>getComputedStyle(e).backgroundColor),await page.locator('.pw-video-semesters').evaluate(e=>getComputedStyle(e).backgroundColor),'Lesson catalogue uses the app panel theme');
                 await draftPreview(page,'semester-video-dib-'+viewport.width);
                 const scopedSearch=scopedVideo.locator('.pw-catalog-controls input');
                 await scopedSearch.fill('Gandhi');
+                await scopedVideo.locator('[data-clear-search]').waitFor();
                 await scopedVideo.locator('.pw-video-empty').waitFor();
                 assert.equal(await scopedVideo.locator('[data-video-id]').count(),0);
                 assert.equal(await scopedVideo.locator('[data-show-all-videos]').isVisible(),false,'A search miss does not imply no reliable semester matches');
                 await scopedVideo.locator('[data-clear-search]').click();
+                assert.equal(await scopedVideo.locator('[data-clear-search]').isVisible(),false);
+                assert.equal(await page.evaluate(()=>document.activeElement.id),'pwVideoSearch');
                 assert.equal(await scopedVideo.locator('[data-video-id]').count(),5);
                 // Keep playback/back behavior and focus; no need to depend on remote streaming uptime.
                 await scopedVideo.locator('[data-video-id="qz2-X1LrOPg"]').click();
@@ -839,6 +889,21 @@ jobs:
                 assert.equal(await page.locator('[data-video-sem]').count(),8,'Return to GU without changing curated playlists');
                 await nav('study').click();
                 await page.locator('#pwDashboardQuiz').click();
+                // Real DU source-referenced original question bank, never presented as past papers.
+                await page.locator('#mqScope').waitFor();
+                assert.ok(await page.locator('#mqScope option').filter({hasText:'Colonialism & Nationalism (25)'}).count(),'DU practice category exposed');
+                await page.locator('#mqScope').selectOption('cat:Colonialism & Nationalism');
+                await page.locator('[data-diff="mixed"]').click();
+                await page.locator('#mqStart').click();
+                await page.locator('.mq-q').waitFor();
+                const authoredDU=await page.evaluate(()=>JSON.parse(localStorage.getItem('pwMcqSessionV1')).items);
+                assert.ok(authoredDU.length>0&&authoredDU.every(q=>q.id.startsWith('mcq-du1-03-')&&q.sourceRef.startsWith('Original practice · DU DSC-3,')),'Real DU authored practice records loaded');
+                assert.equal(new Set(authoredDU.map(q=>q.id)).size,authoredDU.length);
+                await page.locator('#mqQuit').click();
+                page.once('dialog',dialog=>dialog.accept());
+                await page.locator('#mqDiscard').click();
+                await page.locator('#mqResume').waitFor({state:'hidden'});
+                await page.locator('#mqScope').selectOption('all');
                 await page.locator('#mqStart').click();
                 await page.locator('.mq-q').waitFor();
                 assert.equal(await page.locator('.pw-mcq').first().evaluate(e=>getComputedStyle(e).getPropertyValue('--mq-primary').trim()),'#1768ce');
@@ -1131,6 +1196,27 @@ jobs:
                   assert.equal(await p.count(),count,'DSC-10 primary unit '+(u+1));
                   await p.last().click();
                   await page.locator('.unit-note-reading a[href*="SEM4.pdf#page=1"]').waitFor();
+                  await page.locator('[data-topic-back]').first().click();
+                }
+                await nav('syllabus').click();
+                await page.locator('#pwNotesUniversity').click();
+                await page.locator('#univModalGrid [data-picku="du"]').click();
+                const dsc11meta=await page.evaluate(()=>{const p=OTHER_UNIV_PAPERS.du.find(p=>p.code==='DU::DSC-11');return [p.displayCode,p.title,p.subtitle.includes('2322102402')];});
+                assert.deepEqual(dsc11meta,['DSC-11','Concepts in Comparative Political Analysis',true]);
+                await page.locator('[data-op="DU::DSC-11"]').click();
+                assert.equal(await page.locator('[data-ui]').count(),7,'DU DSC-11 official seven units');
+                for(const [u,count] of [4,2,2,2,4,1,1].entries()){
+                  await page.locator('[data-ui="'+u+'"]').click();
+                  const p=page.locator('nav[aria-label="Topics in this unit"] [data-open-topic]');
+                  await p.last().waitFor();
+                  assert.equal(await p.count(),count,'DSC-11 primary unit '+(u+1));
+                  await p.last().click();
+                  await page.locator('.unit-note-reading a[href*="SEM4.pdf#page=5"]').waitFor();
+                  if(u===5){
+                    const extra=page.locator('.pw-topic-extra');
+                    await extra.locator('summary').click();
+                    await extra.getByText('FPTP, proportional representation and mixed-member design',{exact:true}).waitFor();
+                  }
                   await page.locator('[data-topic-back]').first().click();
                 }
                 await nav('syllabus').click();
