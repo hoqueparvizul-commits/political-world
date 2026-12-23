@@ -46,6 +46,12 @@ jobs:
                 await page.goto('http://127.0.0.1:8765/');
                 await page.locator('#pwHomeCalendar').waitFor();
                 assert.equal(await page.locator('.pw-home .pw-study-banner-block').count(),0);
+                const logo=page.locator('#brandMobile .pw-header-mark');
+                assert.ok(await logo.isVisible());
+                assert.equal(await logo.locator('img').getAttribute('src'),'pencil-figure-192.png');
+                assert.equal(await logo.locator('.pw-walk-logo').count(),0,'Reduced motion keeps logo still');
+                const logoSize=await logo.evaluate(el=>({w:el.getBoundingClientRect().width,h:el.getBoundingClientRect().height,r:getComputedStyle(el).borderRadius}));
+                assert.equal(logoSize.w,logoSize.h);assert.equal(logoSize.r,'50%');
                 assert.ok(await page.locator('.pw-desk-semester').evaluate(e=>e.nextElementSibling?.classList.contains('pw-desk-papers')));
                 const order=await page.evaluate(()=>['.pw-desk-semester','.pw-desk-papers','.pw-home-resume','.pw-daily-actions'].map(selector=>document.querySelector(selector).getBoundingClientRect().top));
                 assert.ok(order.every((y,i)=>i===0||y>order[i-1]),'Study workflow must appear in order');
@@ -313,6 +319,17 @@ jobs:
                 console.log('PASS',viewport.width,'Home, calendar, Settings, backup, notes, exact search/resume, PYQ, PSIR, Library, MCQ');
                 await ctx.close();
               }
+              const animatedContext=await browser.newContext({viewport:{width:390,height:844},reducedMotion:'no-preference',serviceWorkers:'block'});
+              const animatedPage=await animatedContext.newPage();
+              await animatedPage.addInitScript(()=>{localStorage.setItem('political_world_welcome_seen_v1','yes');localStorage.setItem('pw-christmas-flyover-2026-fullscreen','yes');});
+              await animatedPage.goto('http://127.0.0.1:8765/');
+              const walking=animatedPage.locator('#brandMobile .pw-walk-logo');
+              await walking.waitFor({state:'visible'});
+              assert.equal(await walking.locator('.pw-walk-leg').count(),2);
+              assert.equal(await walking.locator('.pw-walk-leg-front').evaluate(e=>getComputedStyle(e).animationName),'pwPencilStep');
+              await walking.waitFor({state:'detached',timeout:8000});
+              assert.ok(await animatedPage.locator('#brandMobile .pw-header-mark img').isVisible());
+              await animatedContext.close();
               // Exercise the real service worker with a stale cache and an offline transition.
               const offlineContext=await browser.newContext({viewport:{width:390,height:844},serviceWorkers:'allow',reducedMotion:'reduce'});
               const offlinePage=await offlineContext.newPage();
