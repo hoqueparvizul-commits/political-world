@@ -523,7 +523,7 @@ jobs:
                 await page.evaluate(()=>PWFix.restoreBackup({calendarPins:{}}));
 
                 await page.locator('#pwScreenBack').waitFor();
-                assert.ok(await page.evaluate(()=>document.querySelector('#pwScreenBack').getBoundingClientRect().bottom<=document.querySelector('#mainScroll').getBoundingClientRect().top+1 || document.querySelector('#mainWorkspace').classList.contains('pw-focus-reader')),'Arrow must not overlap content');
+                const arrowGap=await page.evaluate(()=>{const a=document.querySelector('#pwScreenBack').getBoundingClientRect(),m=document.querySelector('#mainScroll').getBoundingClientRect();return {gap:m.top-a.bottom,arrowHeight:a.height,focusReader:document.querySelector('#mainWorkspace').classList.contains('pw-focus-reader')};});assert.ok(arrowGap.gap>=-1||arrowGap.focusReader,'Arrow must not overlap content: '+JSON.stringify(arrowGap));
                 const bareHistory=await page.evaluate(()=>{const n=document.querySelector('#pwScreenHistory'),b=document.querySelector('#pwScreenBack'),cs=getComputedStyle(b),pseudo=getComputedStyle(b,'::before'),main=document.querySelector('#mainScroll').getBoundingClientRect(),h=document.querySelector('.pw-app-header').getBoundingClientRect(),r=b.getBoundingClientRect();return {d:getComputedStyle(n).display,background:cs.backgroundColor,border:cs.borderTopWidth,shadow:cs.boxShadow,pseudo:pseudo.content,width:r.width,height:r.height,space:main.top-h.bottom};});
                 assert.equal(bareHistory.d,'contents','No full history row is allocated');
                 assert.equal(bareHistory.background,'rgba(0, 0, 0, 0)');
