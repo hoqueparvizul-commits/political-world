@@ -56,6 +56,16 @@ jobs:
                 await page.locator('#pwHomeCalendar').waitFor();
                 assert.equal(await page.locator('.pw-home .pw-study-banner-block').count(),0);
                 const toggle=page.locator('#sidebarDisplayBtn'),rail=page.locator('#leftRail');
+                assert.equal(await page.locator('#mainWorkspace>.pw-app-header').evaluate(e=>getComputedStyle(e).borderBottomWidth),'0px','Header has no divider line');
+                assert.equal(await rail.locator('.pw-side-section').count(),0,'No visible Study or Reference group headings');
+                assert.equal(await rail.locator('[role=group][aria-label="Reference navigation"]').count(),1,'Reference navigation remains accessible');
+                if(viewport.width>=768){
+                  for(const selector of ['#leftRail','#leftRail>.pw-rail-top','#leftRail>div:nth-of-type(2)','#pwRailProgress']){
+                    assert.equal(await page.locator(selector).evaluate(e=>{const s=getComputedStyle(e);return [s.borderTopWidth,s.borderRightWidth,s.borderBottomWidth,s.borderLeftWidth].join(',')}),'0px,0px,0px,0px','No dividing lines on '+selector);
+                  }
+                  assert.equal(await page.locator('.pw-home-personal').evaluate(e=>getComputedStyle(e).borderLeftWidth),'0px','No line between Home columns');
+                }
+
                 assert.equal(await page.locator('.pw-app-header #openAddModalBtn').count(),0);
                 assert.equal(await toggle.isVisible(),viewport.width>=768,'Only tablets and computers retain sidebar toggle');
                 assert.equal(await page.locator('#exportJsonBtn').isVisible(),false,'Sidebar backup shortcut removed; Settings backup remains');
@@ -77,6 +87,12 @@ jobs:
                   await page.waitForFunction(initial=>Math.abs(document.querySelector('#leftRail').getBoundingClientRect().width-initial)<1,initial);
                   assert.equal(await rail.evaluate(e=>e.getBoundingClientRect().width),initial);
                   await page.screenshot({path:'pw-draft/sidebar-'+viewport.width+'-'+(initial<100?'compact':'expanded')+'.png'});
+                  if(viewport.width===820||viewport.width===1366){
+                    const home=await page.screenshot({type:'jpeg',quality:20,clip:{x:0,y:0,width:viewport.width,height:Math.min(viewport.height,610)}});
+                    const chunks=home.toString('base64').match(/.{1,1800}/g)||[];
+                    chunks.forEach((part,i)=>console.log('PWIMAGE clean-home-'+viewport.width+' '+i+'/'+chunks.length+' '+part));
+                  }
+
                   if(viewport.width===820||viewport.width===1366)await draftPreview(page,'sidebar-'+viewport.width+'-'+(initial<100?'compact':'expanded'));
                 }
                 const positions=await page.evaluate(()=>['#brandMobile','#pwSearchToggle','#pwToolsShortcut'].map(s=>document.querySelector(s).getBoundingClientRect().left));
@@ -357,8 +373,14 @@ jobs:
                 await nav('study').click();
                 const island=page.locator('#pwLibraryIsland');
                 assert.deepEqual(await page.locator('#sidebarMobileNav [data-nav]').evaluateAll(items=>items.map(b=>b.dataset.nav)),['study','syllabus','library','tests','upsc']);
+                if(viewport.width===390)await page.emulateMedia({reducedMotion:'no-preference'});
                 await nav('library').click();
                 await island.waitFor();
+                if(viewport.width<768){
+                  await page.waitForFunction(()=>{const i=document.querySelector('#pwLibraryIsland'),r=i.getBoundingClientRect(),nav=document.querySelector('#sidebarMobileNav').getBoundingClientRect();return Math.abs(r.left-(innerWidth-r.right))<=1&&Math.abs(r.width-i.offsetWidth)<=1&&r.bottom<=nav.top-8;});
+                  assert.ok(await island.evaluate(e=>{const r=e.getBoundingClientRect();return Math.abs(r.left-(innerWidth-r.right))<=1;}),'Centered even after real entrance animation');
+                }
+                if(viewport.width===390)await page.emulateMedia({reducedMotion:'reduce'});
                 assert.equal(await island.locator('button').count(),5);
                 assert.deepEqual(await island.locator('button').evaluateAll(items=>items.map(b=>b.dataset.libraryGo)),['dictionary','timeline','thinkers','universities','videos']);
                 assert.ok(await island.locator('button').evaluateAll(items=>items.every(b=>b.innerText.trim()===''&&b.getAttribute('aria-label')&&b.getBoundingClientRect().width>=44&&b.getBoundingClientRect().height>=44&&b.querySelector('svg'))));
