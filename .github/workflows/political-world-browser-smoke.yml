@@ -52,14 +52,17 @@ jobs:
                 assert.equal(await toggle.isVisible(),viewport.width>=768,'Only tablets and computers retain sidebar toggle');
                 if(viewport.width<768)assert.equal(await rail.isVisible(),false);
                 else {
-                  const initial=await rail.isVisible();
-                  await toggle.click();assert.equal(await rail.isVisible(),!initial);
-                  if(viewport.width>=1024) {
-                    assert.ok(await page.locator('#sidebarMobileNav').isVisible(),'Collapsed desktop still has navigation');
-                    await toggle.click();assert.equal(await rail.isVisible(),initial);
-                  } else {
-                    await page.locator('#sidebarMobileClose').click();assert.equal(await rail.isVisible(),false);
-                  }
+                  assert.ok(await rail.isVisible());
+                  const initial=await rail.evaluate(e=>e.getBoundingClientRect().width);
+                  await toggle.click();
+                  const changed=await rail.evaluate(e=>e.getBoundingClientRect().width);
+                  assert.ok(Math.abs(initial-changed)>80,'Sidebar must contract to an icon rail or expand');
+                  assert.ok(await rail.isVisible(),'Collapsed sidebar remains present');
+                  assert.equal(await page.locator('#sidebarMobileNav').isVisible(),false);
+                  await page.screenshot({path:'pw-draft/sidebar-'+viewport.width+'-'+(changed<100?'compact':'expanded')+'.png'});
+                  await toggle.click();
+                  assert.equal(await rail.evaluate(e=>e.getBoundingClientRect().width),initial);
+                  await page.screenshot({path:'pw-draft/sidebar-'+viewport.width+'-'+(initial<100?'compact':'expanded')+'.png'});
                 }
                 const positions=await page.evaluate(()=>['#brandMobile','#pwSearchToggle','#pwToolsShortcut'].map(s=>document.querySelector(s).getBoundingClientRect().left));
                 assert.ok(positions[0]<positions[1]&&positions[1]<positions[2]);
@@ -103,7 +106,7 @@ jobs:
                 await cal.getByText('Smoke test pin',{exact:true}).waitFor();
                 await cal.locator('[data-cal-remove]').first().click();
                 assert.equal(await cal.getByText('Smoke test pin',{exact:true}).count(),0);
-                const nav=key=>page.locator((viewport.width<1024?'#sidebarMobileNav ':'#leftRail ')+'[data-nav="'+key+'"]');
+                const nav=key=>page.locator((viewport.width<768?'#sidebarMobileNav ':'#leftRail ')+'[data-nav="'+key+'"]');
                 await page.locator('#pwToolsShortcut').click();
                 await page.getByRole('heading',{name:'Settings',exact:true}).waitFor();
                 await page.locator('[data-theme-mode="light"]').click();
