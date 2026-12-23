@@ -6521,7 +6521,7 @@
    Routing approach adapted from fix-batch1-2 (routing part only). */
 (function(){
 'use strict';
-var applying=false,applyingUntil=0,lastRoute='',pendingTopic=null,observerTimer=null;
+var applying=false,applyingUntil=0,lastRoute='',pendingTopic=null,observerTimer=null,restoreGeneration=0;
 var navSession=String(Date.now())+':'+Math.random(),navMax=0;
 function navIndex(){var h=history.state;return h&&h.pwNavSession===navSession&&Number.isInteger(h.pwNavIndex)?h.pwNavIndex:-1;}
 function updateNavButtons(){
@@ -6601,9 +6601,10 @@ function waitFor(sel,cb,tries){
 function applyRoute(route){
   route=route||location.hash||'#/home';
   var parts=route.replace(/^#\//,'').split('/').map(function(x){try{return decodeURIComponent(x)}catch(e){return x}});
+  var restoreToken=++restoreGeneration;
   applying=true;applyingUntil=Date.now()+1600;lastRoute=route;
   try{
-    if(parts[0]==='topic'&&parts[1]){pendingTopic={code:parts[1],unit:Number(parts[2]||0),index:Number(parts[3]||0)};openPaper(parts[1],pendingTopic.unit);waitFor('[data-open-topic="'+pendingTopic.index+'"]',function(b){b.click();});}
+    if(parts[0]==='topic'&&parts[1]){pendingTopic={code:parts[1],unit:Number(parts[2]||0),index:Number(parts[3]||0)};openPaper(parts[1],pendingTopic.unit);waitFor('[data-open-topic="'+pendingTopic.index+'"]',function(b){if(restoreToken===restoreGeneration)b.click();});}
     else if(parts[0]==='paper'&&parts[1]){pendingTopic=null;openPaper(parts[1],Number(parts[3]||0));}
     else if(parts[0]==='notes'){state.selectedSem=parts[1]==='sem'&&parts[2]?parts[2]:'all';navigateWorkspace('syllabus');}
     else if(parts[0]==='pyq'){navigateWorkspace('tests',true);}
@@ -6624,7 +6625,7 @@ function applyRoute(route){
     else navigateWorkspace('study');
   }catch(e){try{showToast('That link could not be opened. Showing Home.');navigateWorkspace('study');}catch(_){}}
   /* Keep lastRoute = the restored route, not whatever the DOM still shows. */
-  setTimeout(function(){applying=false;lastRoute=route;enhanceTabs();},500);
+  setTimeout(function(){if(restoreToken!==restoreGeneration)return;applying=false;lastRoute=route;enhanceTabs();},500);
 }
 /* Tabs: proper tablist/tab roles + aria-selected, labels/order untouched. */
 function enhanceTabs(){
@@ -6639,6 +6640,14 @@ function enhanceTabs(){
 }
 document.addEventListener('click',function(e){
   if(!e.target.closest)return;
+  /* A trusted click into or out of the learning workspace is a newer
+     navigation decision. Its view renders synchronously; do not hold its
+     URL behind an earlier restore guard, or immediate reload could return
+     to the old workspace instead of the Home now visible to the student.
+     Programmatic clicks used to restore topic routes stay protected. */
+  if(e.isTrusted&&(e.target.closest('#pwSettingsLearning')||(document.getElementById('pwLearningTitle')&&e.target.closest('[data-nav="study"],#pwLearningBack,#pwToolsShortcut,[data-lp-open],[data-lc-source]')))){
+    restoreGeneration++;applying=false;applyingUntil=0;
+  }
   try{ensureNavHistory();}catch(_){}
   var open=e.target.closest('[data-open-topic]');
   if(open)pendingTopic={code:state.openPaperCode,unit:state.activeUnitIdx,index:Number(open.dataset.openTopic)};
