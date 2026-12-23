@@ -31,6 +31,12 @@ jobs:
           const {chromium}=require('playwright');
           const assert=require('node:assert/strict');
           require('fs').mkdirSync('pw-draft',{recursive:true});
+          async function draftPreview(page,label){
+            const bytes=await page.screenshot({type:'jpeg',quality:35});
+            const encoded=bytes.toString('base64');
+            const chunks=encoded.match(/.{1,1800}/g)||[];
+            chunks.forEach((part,i)=>console.log('PWIMAGE '+label+' '+i+'/'+chunks.length+' '+part));
+          }
           (async()=>{
             const browser=await chromium.launch({headless:true});
             try {
@@ -54,15 +60,21 @@ jobs:
                 else {
                   assert.ok(await rail.isVisible());
                   const initial=await rail.evaluate(e=>e.getBoundingClientRect().width);
+                  const initialExpanded=await toggle.getAttribute('aria-expanded');
                   await toggle.click();
+                  assert.notEqual(await toggle.getAttribute('aria-expanded'),initialExpanded);
+                  await page.waitForFunction(initial=>Math.abs(document.querySelector('#leftRail').getBoundingClientRect().width-initial)>80,initial);
                   const changed=await rail.evaluate(e=>e.getBoundingClientRect().width);
                   assert.ok(Math.abs(initial-changed)>80,'Sidebar must contract to an icon rail or expand');
                   assert.ok(await rail.isVisible(),'Collapsed sidebar remains present');
                   assert.equal(await page.locator('#sidebarMobileNav').isVisible(),false);
                   await page.screenshot({path:'pw-draft/sidebar-'+viewport.width+'-'+(changed<100?'compact':'expanded')+'.png'});
+                  if(viewport.width===820||viewport.width===1366)await draftPreview(page,'sidebar-'+viewport.width+'-'+(changed<100?'compact':'expanded'));
                   await toggle.click();
+                  await page.waitForFunction(initial=>Math.abs(document.querySelector('#leftRail').getBoundingClientRect().width-initial)<1,initial);
                   assert.equal(await rail.evaluate(e=>e.getBoundingClientRect().width),initial);
                   await page.screenshot({path:'pw-draft/sidebar-'+viewport.width+'-'+(initial<100?'compact':'expanded')+'.png'});
+                  if(viewport.width===820||viewport.width===1366)await draftPreview(page,'sidebar-'+viewport.width+'-'+(initial<100?'compact':'expanded'));
                 }
                 const positions=await page.evaluate(()=>['#brandMobile','#pwSearchToggle','#pwToolsShortcut'].map(s=>document.querySelector(s).getBoundingClientRect().left));
                 assert.ok(positions[0]<positions[1]&&positions[1]<positions[2]);
@@ -122,6 +134,7 @@ jobs:
                 await page.locator('#pwReaderAutoHide').check();
                 assert.equal(await page.evaluate(()=>localStorage.getItem('pw_reader_auto_hide')),'on');
                 await page.screenshot({path:'pw-draft/settings-'+viewport.width+'.png'});
+                if(viewport.width===390)await draftPreview(page,'settings-390');
                 await page.locator('#pwSettingsUniversity').click();
                 await page.locator('#univModal').waitFor();
                 const cards=await page.locator('#univModalGrid .pick-u').evaluateAll(items=>items.map(e=>{
@@ -312,6 +325,7 @@ jobs:
                 assert.ok(await island.locator('button').evaluateAll(items=>items.every(b=>b.innerText.trim()===''&&b.getAttribute('aria-label')&&b.getBoundingClientRect().width>=44&&b.getBoundingClientRect().height>=44&&b.querySelector('svg'))));
                 assert.ok(await island.evaluate(e=>{const r=e.getBoundingClientRect();return r.left>=0&&r.right<=innerWidth&&r.top>=0&&r.bottom<=innerHeight;}));
                 await page.screenshot({path:'pw-draft/library-'+viewport.width+'.png'});
+                if(viewport.width===390)await draftPreview(page,'library-390');
                 await island.locator('[data-library-go="dictionary"]').click();
                 await page.locator('#pwDictionarySearch').fill('federalism');
                 await page.locator('#pwDictionaryList h2').filter({hasText:'Federalism'}).waitFor();
