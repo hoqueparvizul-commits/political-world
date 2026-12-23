@@ -9,7 +9,7 @@ permissions:
 jobs:
   browser-smoke:
     runs-on: ubuntu-24.04
-    timeout-minutes: 8
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -22,6 +22,8 @@ jobs:
           node --check documentaries.js
           node --check sw.js
           node --check pw-study-learning.js
+          node --check pw-app-update.js
+          node --check test-pwa-update.cjs
           npm install --no-save --no-package-lock playwright@1.51.1
           npx playwright install --with-deps chromium
       - name: Test actual app entry at phone and desktop widths
@@ -286,6 +288,11 @@ jobs:
                 const nav=key=>page.locator((viewport.width<768?'#sidebarMobileNav ':'#leftRail ')+'[data-nav="'+key+'"]');
                 await page.locator('#pwToolsShortcut').click();
                 await page.getByRole('heading',{name:'Settings',exact:true}).waitFor();
+                const currentRelease=await page.locator('meta[name="pw-release"]').getAttribute('content');
+                await page.locator('#pwAppUpdateSettings').getByText('Version '+currentRelease,{exact:true}).waitFor();
+                assert.ok(await page.locator('#pwAppUpdateSettings').evaluate(e=>e.getBoundingClientRect().bottom<document.querySelector('.pw-settings-top').getBoundingClientRect().top),'Version check near top of Settings');
+                await page.getByRole('heading',{name:'Personal notebook',exact:true}).waitFor();
+                await page.getByRole('heading',{name:'Device backup',exact:true}).waitFor();
                 await page.locator('[data-theme-mode="light"]').click();
                 assert.equal(await page.locator('html').evaluate(e=>e.classList.contains('dark')),false);
                 assert.equal(await page.evaluate(()=>getComputedStyle(document.documentElement).getPropertyValue('--brand-action').trim()),'#1768ce');
@@ -352,6 +359,47 @@ jobs:
                 await page.locator('#pwScreenForward').click();
                 await page.getByRole('heading',{name:'Settings',exact:true}).waitFor();
                 await nav('syllabus').click();
+                // Learn grouping and exact paper lookup work at each viewport.
+                if(viewport.width<=690) await page.locator('#pwNotesSemester').selectOption('all');
+                else await page.locator('[data-sem="all"]').click();
+                await page.locator('#pwLearnPaperSearch').waitFor();
+                assert.equal(await page.locator('[data-pw-semester-group]:visible').count(),8);
+                assert.ok(await page.locator('[data-pw-semester-group]').evaluateAll(groups=>groups.every(group=>new Set([...group.querySelectorAll('.pw-notes-meta>span:first-child')].map(e=>e.textContent.trim())).size===1)),'Each grid contains only its own semester');
+                await draftPreview(page,'learn-course-polish-'+viewport.width);
+                const paperFind=page.locator('#pwLearnPaperSearch');
+                await paperFind.fill('POL4100104MJ');
+                assert.equal(await page.locator('.pw-notes-card:visible').count(),1);
+                assert.equal(await page.locator('#pwLearnPaperCount').innerText(),'1 paper');
+                assert.equal(await page.locator('[data-pw-semester-group]:visible').count(),1);
+                await page.locator('.pw-notes-card:visible .pw-notes-unit-list summary').click();
+                await page.locator('.pw-notes-card:visible [data-open-learn-unit="1"]').click();
+                await page.locator('[data-ui="1"][aria-pressed=true]').waitFor();
+                await page.locator('[data-ui="0"]').click();
+                await page.locator('[data-open-topic]').first().click();
+                await page.locator('.pw-printed-outline').waitFor();
+                assert.equal(await page.locator('.pw-printed-outline').evaluate(e=>e.open),false);
+                assert.ok(await page.locator('.pw-printed-outline li').count()>=10,'Printed source outline is preserved');
+                assert.ok(await page.locator('.unit-note-reading').innerText().then(t=>t.includes('Why the Definition of Politics Matters')));
+                assert.match(await page.locator('.pw-reader-position').innerText(),/Topic 1 of 3/);
+                assert.ok(await page.locator('.pw-topic-topbar').evaluate(e=>e.scrollWidth<=e.clientWidth+1),'Reader actions fit viewport');
+                await page.locator('.pw-printed-outline summary').click();
+                assert.ok(await page.locator('.pw-printed-outline').evaluate(e=>e.open));
+                await page.locator('.pw-printed-outline summary').click();
+                await page.locator('#pwReaderBookmark').waitFor({state:'attached'});
+                assert.equal(await page.locator('.pw-topic-topbar #pwReaderBookmark').count(),0);
+                await page.locator('.pw-topic-tools summary').first().click();
+                await page.locator('.pw-unit-action-slot #pwReaderBookmark').waitFor();
+                await page.locator('.pw-topic-tools summary').first().click();
+                await page.locator('#mainScroll').evaluate(e=>e.scrollTop=0);
+                await draftPreview(page,'reader-course-polish-'+viewport.width);
+                await page.locator('[data-topic-back]').first().click();
+                await page.locator('#backToSymBtn').click();
+                await paperFind.waitFor();
+                assert.equal(await paperFind.inputValue(),'POL4100104MJ','Course search survives returning from a unit');
+                await paperFind.fill('nonexistent-paper-xyz');
+                await page.locator('#pwLearnNoPapers').waitFor();
+                await paperFind.fill('');
+                assert.equal(await page.locator('[data-pw-semester-group]:visible').count(),8);
                 if(viewport.width<=690) await page.locator('#pwNotesSemester').selectOption('5');
                 else await page.locator('[data-sem="5"]').click();
                 const earlierCards=page.locator('.pw-notes-card').filter({hasText:'Earlier study edition'});
@@ -454,6 +502,26 @@ jobs:
                 await page.locator('[data-select-sem="2"]').click();
                 await page.locator('#pwDashboardPyqs').click();
                 await page.locator('[data-pyq-paper]').first().waitFor();
+                assert.equal(await page.locator('#pyqScope option').count(),9,'PYQ filter includes all nine campuses');
+                assert.ok(await page.locator('#resetPyqFiltersBtn').isVisible(),'Clear filters accessible when advanced filters collapsed');
+                const practiceNav=page.getByRole('tablist',{name:'Practice modes'});
+                assert.equal(await practiceNav.getByRole('tab').count(),5);
+                assert.ok(await practiceNav.getByRole('tab').evaluateAll(t=>t.every(b=>b.getBoundingClientRect().height>=44&&b.querySelector('svg'))),'Practice navigation offers real tap targets and icons');
+                await page.locator('#pwPracticeTab-pyqs').focus();
+                await page.keyboard.press('ArrowRight');
+                await page.locator('#pwMockCoverage').waitFor();
+                assert.equal(await page.evaluate(()=>document.activeElement.id),'pwPracticeTab-mock');
+                assert.equal(await page.locator('#pwPracticeTab-mock').getAttribute('aria-selected'),'true');
+                await page.locator('#mockPaperSel').selectOption('POL070104');
+                const available=Number(await page.locator('#pwMockCoverage').getAttribute('data-available-marks'));
+                assert.ok(available>=0&&available<=60);
+                assert.ok((await page.locator('#pwMockCoverage').innerText()).includes(available+' / 60 practice marks available'));
+                assert.ok((await page.locator('#pwMockCoverage').innerText()).includes(available===60?'not a verified university paper pattern':'Missing material is not counted'));
+                if(viewport.width===390)await draftPreview(page,'practice-centre-390');
+                await page.locator('#pwPracticeTab-mock').focus();
+                await page.keyboard.press('ArrowLeft');
+                await page.locator('[data-pyq-paper]').first().waitFor();
+                assert.equal(await page.evaluate(()=>document.activeElement.id),'pwPracticeTab-pyqs');
                 const original=page.locator('a').filter({hasText:'Open original PDF'}).first();
                 assert.ok(await original.getAttribute('href'));
                 // Source start pages and collection scope must survive actual user navigation.
@@ -487,6 +555,37 @@ jobs:
                 await nav('upsc').click();
                 await page.locator('.pw-psir-polish').first().waitFor();
                 assert.equal(await page.locator('.pw-psir-polish .bg-brand-500').first().evaluate(e=>getComputedStyle(e).backgroundColor),'rgb(23, 104, 206)');
+                assert.equal(await page.locator('.pw-psir-collections>[aria-label="PSIR papers"] [data-ubid]').count(),4,'Core papers separated from references');
+                assert.equal(await page.locator('.pw-psir-references [data-ubid]').count(),4);
+                await page.locator('[data-ubid="psir_1a"]').click();
+                assert.ok(await page.locator('.pw-psir-book-progress').isVisible());
+                if(viewport.width<=1180){
+                  assert.ok(await page.locator('#upscMobileChapSelect').isVisible());
+                  await page.locator('#upscNextChapTop').click();
+                }else{
+                  await page.locator('.pw-psir-toc [data-cidx="1"]').click();
+                }
+                assert.match(await page.locator('.pw-psir-reader-meta').innerText(),/Chapter 2 of 10/);
+                await page.locator('[data-ubid="psir_1b"]').click();
+                await page.locator('[data-ubid="psir_1a"]').click();
+                assert.match(await page.locator('.pw-psir-reader-meta').innerText(),/Chapter 2 of 10/,'Switching papers retains chapter position');
+                const countBefore=Number(await page.locator('.pw-psir-book-progress').getAttribute('value'));
+                const wasRead=await page.locator('#upscToggleRead').getAttribute('aria-pressed')==='true';
+                await page.locator('#upscToggleRead').click();
+                assert.equal(Number(await page.locator('.pw-psir-book-progress').getAttribute('value')),countBefore+(wasRead?-1:1));
+                await page.locator('#upscToggleRead').click();
+                assert.equal(Number(await page.locator('.pw-psir-book-progress').getAttribute('value')),countBefore);
+                await page.locator('.pw-psir-references summary').click();
+                await page.locator('.pw-psir-references [data-ubid="thinkers_1a"]').click();
+                assert.equal(await page.locator('.pw-psir-references [data-ubid="thinkers_1a"]').getAttribute('aria-pressed'),'true');
+                await page.locator('[data-ubid="psir_1a"]').click();
+                if(viewport.width===390||viewport.width===1366)await draftPreview(page,'psir-collections-'+viewport.width);
+                await page.locator('[data-utab="syllabus"]').click();
+                await page.locator('#upscQuickFilter').fill('zz-unmatched-study-topic');
+                assert.ok(await page.locator('.pw-psir-empty').isVisible());
+                await page.locator('#upscQuickFilter').fill('');
+                assert.ok(await page.locator('.pw-psir-quick-card').count()>0);
+                await page.locator('[data-utab="library"]').click();
                 await nav('study').click();
                 const island=page.locator('#pwLibraryIsland');
                 assert.deepEqual(await page.locator('#sidebarMobileNav [data-nav]').evaluateAll(items=>items.map(b=>b.dataset.nav)),['study','syllabus','library','tests','upsc']);
@@ -537,6 +636,9 @@ jobs:
                 await nav('library').click();
                 await island.locator('[data-library-go="timeline"]').click();
                 await page.getByRole('heading',{name:'Timeline Notes',exact:true}).waitFor();
+                assert.equal(await page.locator('.pwtl-intro').count(),0,'Timeline opens to compact title and real controls');
+                assert.ok(await page.locator('.pwtl-heading').isVisible());
+                assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Timeline is not wider than viewport');
                 await nav('library').click();
                 await island.locator('[data-library-go="universities"]').click();
                 await page.locator('#univModal').waitFor();
@@ -751,6 +853,26 @@ jobs:
                 }
                 await nav('syllabus').click();
                 await page.locator('#pwNotesUniversity').click();
+                await page.locator('#univModalGrid [data-picku="du"]').click();
+                await page.locator('[data-op="DU::DSC-6"]').click();
+                assert.equal(await page.locator('[data-ui]').count(),4,'DU DSC-6 official four units');
+                const dsc6Last = ['Genealogy of the IR discipline in India','Constructivism','International Order','A Relational Turn?'];
+                for(const [u,count] of [4,6,4,2].entries()){
+                  await page.locator('[data-ui="'+u+'"]').click();
+                  const primaryTopics=page.locator('nav[aria-label="Topics in this unit"] [data-open-topic]');
+                  await primaryTopics.last().getByText(dsc6Last[u],{exact:true}).waitFor();
+                  assert.equal(await primaryTopics.count(),count,'DSC-6 primary unit '+(u+1));
+                  if(u===0){
+                    const extra=page.locator('.pw-topic-extra');
+                    await extra.locator('summary').click();
+                    await extra.getByText('Why 1648 and 1919 are not single birth dates for international relations',{exact:true}).waitFor();
+                  }
+                  await primaryTopics.last().click();
+                  await page.locator('.unit-note-reading a[href*="29122022_Appendix-27.pdf#page=10"]').waitFor();
+                  await page.locator('[data-topic-back]').first().click();
+                }
+                await nav('syllabus').click();
+                await page.locator('#pwNotesUniversity').click();
                 await page.locator('#univModalGrid [data-picku="dibrugarh"]').click();
                 await bell.click();
                 await notices.getByRole('heading',{name:'CDOE semester 1 backlog results including Political Science',exact:true}).waitFor();
@@ -773,7 +895,7 @@ jobs:
                 if(viewport.width===390){
                   for(const [univ,title] of [
                     ['jnu','Winter semester 2027 physical registration circular'],
-                    ['bhu','Christmas Day in BHU’s 2026 holiday list'],
+                    ['bhu','CUET (PG) 2027: BHU programme eligibility and test-paper codes'],
                     ['uoh','Monsoon semester 2026 examination notification'],
                     ['jmi','National Scholarship Portal application circular'],
                     ['amu','University winter vacation memorandum for 2026–27']]){
@@ -907,6 +1029,8 @@ jobs:
             } finally {await browser.close();}
           })().catch(e=>{console.error(e);process.exit(1);});
           NODE
+      - name: Verify installed app version migration and saved data
+        run: node test-pwa-update.cjs
       - name: Upload rendered draft screenshots
         if: always()
         uses: actions/upload-artifact@v4
