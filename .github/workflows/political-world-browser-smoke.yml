@@ -1210,13 +1210,13 @@ jobs:
                   const p=page.locator('nav[aria-label="Topics in this unit"] [data-open-topic]');
                   await p.last().waitFor();
                   assert.equal(await p.count(),count,'DSC-11 primary unit '+(u+1));
-                  await p.last().click();
-                  await page.locator('.unit-note-reading a[href*="SEM4.pdf#page=5"]').waitFor();
                   if(u===5){
                     const extra=page.locator('.pw-topic-extra');
                     await extra.locator('summary').click();
-                    await extra.getByText('FPTP, proportional representation and mixed-member design',{exact:true}).waitFor();
+                    await extra.getByText('FPTP, proportional representation and mixed-member design',{exact:true}).waitFor({state:'visible'});
                   }
+                  await p.last().click();
+                  await page.locator('.unit-note-reading a[href*="SEM4.pdf#page=5"]').waitFor();
                   await page.locator('[data-topic-back]').first().click();
                 }
                 await nav('syllabus').click();
