@@ -26,3 +26,9 @@ Required shell: **3,627,289 bytes raw**; **827,711 bytes estimated gzip** (previ
 Notification controls and calendar refinements work at all viewport sizes; the native Library sidebar is desktop/tablet only. There are no added media files or dependency bundles. The Lucide icon subset includes one additional exact upstream icon (44 names total).
 
 Required shell: **3,649,026 bytes raw** and **832,394 bytes estimated gzip**, compared to v116 (3,627,289 raw / 827,711 gzip). Growth is 21,737 raw bytes (0.60%) and 4,683 estimated compressed bytes (0.57%). DU DSC-13, notice annotations and tests add only bounded on-demand or source data.
+
+## v118 follow-up
+
+One compact notice toolbar replaces the separate search/category rows. While notices are open and the tab is visible/online, 1-second lightweight HEAD checks revalidate the same published feed; full JSON loads only when its validator changes or a bounded 30-second fallback is needed, with backoff on errors. No university portal is polled by the browser. No new media or dependencies.
+
+Required shell: **3,648,083 bytes raw** and **832,639 bytes estimated gzip**; v117: 3,649,026 raw / 832,394 estimated gzip. Raw decreases 943 bytes; estimated gzip increases 245 bytes.
