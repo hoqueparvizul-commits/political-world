@@ -48,6 +48,7 @@ const server=http.createServer((req,res)=>{
     const expectVersion=n=>page.waitForFunction(n=>document.querySelector('meta[name="pw-release"]')?.content===String(n),n);
     await page.goto(origin+'/#/home');await page.locator('#pwHomeCalendar').waitFor();await expectVersion(108);
     assert.equal(await page.locator('#pwSmartPlanner').count(),1,'Exact v108 contains the former Home planner');
+    for(const icon of ['book-open','calendar-days','bell','home'])await page.locator('svg[data-lucide="'+icon+'"]').first().waitFor({state:'attached'});
     await page.waitForFunction(()=>!!navigator.serviceWorker.controller,null,{timeout:45000});
     const saved=await page.evaluate(async()=>{
       const now=new Date(),date=[now.getFullYear(),String(now.getMonth()+1).padStart(2,'0'),String(now.getDate()).padStart(2,'0')].join('-');
@@ -66,6 +67,7 @@ const server=http.createServer((req,res)=>{
     await page.evaluate(async()=>{const r=await navigator.serviceWorker.ready;try{await r.update();}catch(_){}});
     await page.reload();await expectVersion(109);await page.locator('#pwHomeCalendar').waitFor();
     assert.equal(await page.locator('#pwSmartPlanner,#pwSmartRevision').count(),0,'Exact v109 restores clean Home');
+    for(const icon of ['book-open','calendar-days','bell','home'])await page.locator('svg[data-lucide="'+icon+'"]').first().waitFor({state:'attached'});
     assert.equal(await page.evaluate(date=>JSON.parse(localStorage.getItem('pw_study_calendar_pins_v1'))[date][0],saved.date),'Migration test exam pin');
     phase=current;
     await page.reload();await expectVersion(current);await page.locator('#pwHomeCalendar').waitFor();

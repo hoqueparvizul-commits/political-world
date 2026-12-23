@@ -4,7 +4,7 @@ Audit started 23 December 2026 (IST). Scope is the universities actually listed 
 
 | University | Papers currently indexed | Baseline dedicated-note papers | Baseline missing full notes |
 |---|---:|---:|---:|
-| Delhi University | 20 | 10 | 10 (overview-only) |
+| Delhi University | 20 | 11 | 9 (overview-only) |
 | Jawaharlal Nehru University | 12 | 0 | 12 (overview-only; M.A.) |
 | Banaras Hindu University | 20 | 0 | 20 (overview-only) |
 | University of Hyderabad | 12 | 0 | 12 (overview-only; M.A.) |
@@ -30,5 +30,6 @@ The counts above measure **existing app entries**, not the official full course 
 - DU, Semester III, current DSC-8 (UPC 2322102302), Political Theory: Concepts and Debates — [current programme register](https://academicaffairs.du.ac.in/syllabi/department-of-political-science/) and [official Appendix 29](https://www.du.ac.in/uploads/new-web/17022023_Appendix-29.pdf#page=2); five official units and 16 original indexed lessons (approximately 2479 words). All five debates are included. Legacy internal ID and saved progress preserved. Foundational depth; further expansion pending.
 - DU, Semester III, DSC-9 (UPC 2322102303), Constitutional Government and Democracy in India — [current programme register](https://academicaffairs.du.ac.in/syllabi/department-of-political-science/) and [official Appendix 29](https://www.du.ac.in/uploads/new-web/17022023_Appendix-29.pdf#page=10); four official units and nine original indexed lessons, including all nine syllabus groupings (approximately 1533 body words). Original app ID and existing progress preserved. Foundational depth; expansion pending.
 - DU, Semester IV, DSC-10 (UPC 2322102401), Public Administration in India — six official units and 19 original indexed topic lessons (~3,192 body words); verified against [current DU register](https://academicaffairs.du.ac.in/syllabi/department-of-political-science/) and [official Semester IV syllabus](https://academicaffairs.du.ac.in/syllabus/ug/B.A.%20%28Hons.%29%20Political%20Science/DSC/SEM4.pdf#page=1). The earlier four-unit simplified outline is corrected without deleting other course materials. Foundational depth; expansion pending.
-- Next: DU DSC-11. Continue DU in semester/paper order. Distinguish official courses not yet indexed from existing shortened notes. Preserve original PYQs and all prior notes.
+- DU, Semester IV, DSC-11 (UPC 2322102402), Concepts in Comparative Political Analysis — [current programme register](https://academicaffairs.du.ac.in/syllabi/department-of-political-science/) and [official Semester IV syllabus](https://academicaffairs.du.ac.in/syllabus/ug/B.A.%20%28Hons.%29%20Political%20Science/DSC/SEM4.pdf#page=5); seven official units / 16 original indexed lessons (2,694 words). Earlier four-unit overview corrected; electoral systems bridge preserved and placed in Unit VI. Foundational depth; expansion pending.
+- Next: DU DSC-12. Continue DU in semester/paper order. Distinguish official courses not yet indexed from existing shortened notes. Preserve original PYQs and all prior notes.
 
