@@ -5373,7 +5373,7 @@
       el.innerHTML = `
         <div class="pw-ref-page pw-practice-centre">
           <h1 class="pw-compact-a11y-title">Practice centre</h1>
-          <div class="pw-practice-tabs" role="tablist" aria-label="Practice modes">
+          <div class="pw-practice-tabs" style="margin-inline-start:var(--pw-arrow-start)!important;margin-inline-end:var(--pw-arrow-end)!important;width:calc(100% - var(--pw-arrow-start) - var(--pw-arrow-end))!important" role="tablist" aria-label="Practice modes">
             ${[['quiz','MCQs','list-checks','MCQ Practice'],['pyqs','PYQs','file-text','PYQ Bank'],['mock','Mock','clipboard-list','Mock Paper'],['writing','Writing','pen-line','Answer writing'],['analytics','Insights','chart-no-axes-column','Practice insights']].map(([k,lbl,icon,full])=>`
               <button type="button" id="pwPracticeTab-${k}" aria-label="${full}" title="${full}" data-ts="${k}" role="tab" aria-controls="pwPracticePane" aria-selected="${state.testSub===k}" tabindex="${state.testSub===k?0:-1}" class="ts-tab ${state.testSub===k?'bg-brand-500 text-white':''}"><i data-lucide="${icon}" aria-hidden="true"></i><span>${lbl}</span></button>
             `).join('')}
