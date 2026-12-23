@@ -18,9 +18,10 @@ for(const [release,commit] of Object.entries(oldCommits)){
 const current=Number(fs.readFileSync(path.join(root,'index.html'),'utf8').match(/name="pw-release" content="(\d+)"/)?.[1]);
 assert.ok(current>109,'Run on v110 or later candidate.');
 const future=current+1;
-let phase=108,slowNavigation=false;
+let phase=108,slowNavigation=false,thinkerNetworkRequests=0,blockThinkerNetwork=false;
 const server=http.createServer((req,res)=>{
   const url=new URL(req.url,'http://localhost'),file=decodeURIComponent(url.pathname).replace(/^\/+|\/+$/g,'')||'index.html';
+  if(file==='data/thinker-profiles.json'){thinkerNetworkRequests++;if(blockThinkerNetwork){res.writeHead(503).end('Offline test');return;}}
   const location=path.resolve(root,file);
   if(!(location.startsWith(root+path.sep))){res.writeHead(403).end();return;}
   const reply=()=>{
@@ -69,9 +70,32 @@ const server=http.createServer((req,res)=>{
     assert.equal(await page.locator('#pwSmartPlanner,#pwSmartRevision').count(),0,'Exact v109 restores clean Home');
     for(const icon of ['book-open','calendar-days','bell','home'])await page.locator('svg[data-lucide="'+icon+'"]').first().waitFor({state:'attached'});
     assert.equal(await page.evaluate(date=>JSON.parse(localStorage.getItem('pw_study_calendar_pins_v1'))[date][0],saved.date),'Migration test exam pin');
+    await page.waitForFunction(async()=>{
+      const keys=await caches.keys();if(!keys.includes('political-world-shell-v109')||keys.includes('political-world-shell-v108'))return false;
+      const cache=await caches.open('political-world-shell-v109'),response=await cache.match(new URL('app-core-v65.js?v=109',location.href).href);
+      if(!response)return false;
+      const text=await response.text(),marker='const PW_THINKER_PROFILES = ',start=text.indexOf(marker);
+      if(start<0)return false;const end=text.indexOf(';\n',start+marker.length);
+      try{return !!JSON.parse(text.slice(start+marker.length,end)).arendt.references.length;}catch(_){return false;}
+    },null,{timeout:45000});
     phase=current;
     await page.reload();await expectVersion(current);await page.locator('#pwHomeCalendar').waitFor();
     await page.waitForFunction(()=>!!window.PWAppUpdate);
+    const migrationTarget=origin+'/data/thinker-profiles.json';
+    await page.waitForFunction(async url=>!!await (await caches.open('political-world-readings-v1')).match(url),migrationTarget,{timeout:45000});
+    assert.equal(thinkerNetworkRequests,0,'Old embedded offline dossiers migrated locally without new startup download');
+    const migrated=await page.evaluate(async url=>await (await (await caches.open('political-world-readings-v1')).match(url)).json(),migrationTarget);
+    assert.ok(migrated.profiles.arendt.sections.length>0&&migrated.profiles.arendt.references.some(r=>r.url.includes('loc.gov')),'Exact old profile content migrated');
+    await page.waitForFunction(async release=>{const names=await caches.keys();return names.includes('political-world-shell-v'+release)&&!names.includes('political-world-shell-v109');},current,{timeout:45000});
+    await page.reload();await expectVersion(current);await page.locator('#pwHomeCalendar').waitFor();
+    assert.equal(thinkerNetworkRequests,0,'Reopened updated Home still has no dossier network request');
+    blockThinkerNetwork=true;
+    await page.evaluate(()=>openThinkerModal('arendt'));
+    await page.locator('.pw-thinker-prose[data-pw-dossier-ready="true"]').waitFor();
+    assert.ok(await page.locator('.pw-thinker-prose a[href*="loc.gov"]').count()>0,'Migrated old dossier survives blocked network');
+    blockThinkerNetwork=false;
+    await page.locator('[data-nav="study"]:visible').first().click();
+    await page.locator('#pwHomeCalendar').waitFor();
     await page.evaluate(()=>window.PWAppUpdate.check(true));
     assert.equal(await page.locator('#pwToolsShortcut').getAttribute('data-pw-update-available'),null,'No indicator when app version is current');
     await page.locator('#pwToolsShortcut').click();
