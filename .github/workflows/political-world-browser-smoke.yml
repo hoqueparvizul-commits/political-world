@@ -836,8 +836,8 @@ jobs:
                 await page.locator('[data-pyq-collection="uploaded"]').click();
                 await page.locator('#pyqScope').selectOption('du');
                 assert.equal(await page.locator('[data-pyq-collection="verified"]').getAttribute('aria-pressed'),'true');
-                assert.equal(await page.locator('[data-pyq-paper]:not([hidden])').count(),7,'Seven verified original DU scans');
-                for(const [sem,code,cover] of [[2,'2322101202',12],[4,'2322102401',45],[4,'2322102402',20],[4,'2322102403',28],[6,'2322103601',78],[6,'2322103602',60],[6,'2322103603',68]]){
+                assert.equal(await page.locator('[data-pyq-paper]:not([hidden])').count(),9,'Nine verified original DU scans');
+                for(const [sem,code,cover] of [[2,'2322101201',16],[2,'2322101203',5],[2,'2322101202',12],[4,'2322102401',45],[4,'2322102402',20],[4,'2322102403',28],[6,'2322103601',78],[6,'2322103602',60],[6,'2322103603',68]]){
                   await page.locator('#pyqSemSel').selectOption(String(sem));
                   await page.locator('#pyqLocalSearch').fill(code);
                   const duPaper=page.locator('[data-pyq-paper]:not([hidden])');
@@ -951,8 +951,8 @@ jobs:
                 if(viewport.width===390)await draftPreview(page,'library-390');
                 assert.equal(dictRequests.length,0,'Dictionary data must not load before opening it');
                 await libraryChoices.locator('[data-library-go="dictionary"]').click();
-                await page.waitForFunction(()=>document.querySelector('#pwDictionaryCount')?.textContent.includes('5034 total'));
-                assert.ok(dictRequests.some(url=>url.endsWith('dictionary-index.json'))&&dictRequests.some(url=>url.endsWith('dictionary-batch-001.json'))&&dictRequests.some(url=>url.endsWith('dictionary-batch-002.json'))&&dictRequests.some(url=>url.endsWith('dictionary-batch-003.json'))&&dictRequests.some(url=>url.endsWith('dictionary-batch-004.json'))&&dictRequests.some(url=>url.endsWith('dictionary-batch-005.json'))&&dictRequests.some(url=>url.endsWith('dictionary-batch-006.json'))&&dictRequests.some(url=>url.endsWith('dictionary-batch-007.json'))&&dictRequests.some(url=>url.endsWith('dictionary-batch-008.json'))&&dictRequests.some(url=>url.endsWith('dictionary-batch-009.json'))&&dictRequests.some(url=>url.endsWith('dictionary-batch-010.json')));
+                await page.waitForFunction(()=>document.querySelector('#pwDictionaryCount')?.textContent.includes('5513 total'));
+                assert.ok(dictRequests.some(url=>url.endsWith('dictionary-index.json'))&&dictRequests.some(url=>url.endsWith('dictionary-batch-001.json'))&&dictRequests.some(url=>url.endsWith('dictionary-batch-002.json'))&&dictRequests.some(url=>url.endsWith('dictionary-batch-003.json'))&&dictRequests.some(url=>url.endsWith('dictionary-batch-004.json'))&&dictRequests.some(url=>url.endsWith('dictionary-batch-005.json'))&&dictRequests.some(url=>url.endsWith('dictionary-batch-006.json'))&&dictRequests.some(url=>url.endsWith('dictionary-batch-007.json'))&&dictRequests.some(url=>url.endsWith('dictionary-batch-008.json'))&&dictRequests.some(url=>url.endsWith('dictionary-batch-009.json'))&&dictRequests.some(url=>url.endsWith('dictionary-batch-010.json'))&&dictRequests.some(url=>url.endsWith('dictionary-batch-011.json')));
                 assert.equal(await page.locator('#pwDictionaryList article').count(),30,'Bounded dictionary rendering');
                 await page.locator('#pwDictionaryMore').click();
                 assert.equal(await page.locator('#pwDictionaryList article').count(),60);
@@ -1009,6 +1009,12 @@ jobs:
                 await page.locator('#pwDictionaryCategory').selectOption('International law and diplomacy');
                 await page.locator('#pwDictionarySearch').fill('Contiguous zone');
                 await page.locator('#pwDictionaryList').getByRole('heading',{name:'Contiguous zone',exact:true}).waitFor();
+                await page.locator('#pwDictionaryCategory').selectOption('Comparative public law and judicial institutions');
+                await page.locator('#pwDictionarySearch').fill('Curative petition');
+                await page.locator('#pwDictionaryList').getByRole('heading',{name:'Curative petition',exact:true}).waitFor();
+                await page.locator('#pwDictionaryCategory').selectOption('Energy, resources and environmental public policy');
+                await page.locator('#pwDictionarySearch').fill('Energy democracy');
+                await page.locator('#pwDictionaryList').getByRole('heading',{name:'Energy democracy',exact:true}).waitFor();
                 await page.locator('#pwDictionaryCategory').selectOption('Indian political thought and political history');
                 await page.locator('#pwDictionarySearch').fill('Satyagraha');
                 await page.locator('#pwDictionaryList').getByRole('heading',{name:'Satyagraha',exact:true}).waitFor();
@@ -1708,6 +1714,26 @@ jobs:
                 }
                 await nav('syllabus').click();
                 if(typeof pickNotesCampus==='function'){
+                  await pickNotesCampus('jnu');
+                }else{
+                  await page.locator('#pwNotesUniversity').click();
+                  await page.locator('#univModalGrid [data-picku="jnu"]').click();
+                }
+                const po414meta=await page.evaluate(()=>{const p=OTHER_UNIV_PAPERS.jnu.find(p=>p.code==='JNU::PO401');return [p.displayCode,p.title,p.sem,p.credits,p.syllabusStatus.includes('not verified')];});
+                assert.deepEqual(po414meta,['PO414','Political Philosophy: Key Concepts I',1,4,true]);
+                await page.locator('[data-op="JNU::PO401"]').click();
+                assert.equal(await page.locator('[data-ui]').count(),5,'JNU PO414 five archive themes');
+                for(const [u,count] of [2,2,2,2,2].entries()){
+                  await page.locator('[data-ui="'+u+'"]').click();
+                  const p=page.locator('nav[aria-label="Topics in this unit"] [data-open-topic]');
+                  await p.last().waitFor();
+                  assert.equal(await p.count(),count,'PO414 study theme '+(u+1));
+                  await p.last().click();
+                  await page.locator('.unit-note-reading a[href*="cps/PO414N.pdf"]').waitFor();
+                  await page.locator('[data-topic-back]').first().click();
+                }
+                await nav('syllabus').click();
+                if(typeof pickNotesCampus==='function'){
                   await pickNotesCampus('du');
                 }else{
                   await page.locator('#pwNotesUniversity').click();
@@ -1744,6 +1770,51 @@ jobs:
                   assert.equal(await p.count(),count,'DSC-19 primary unit '+(u+1));
                   await p.last().click();
                   await page.locator('.unit-note-reading a[href*="SEM7.pdf#page=1"]').waitFor();
+                  await page.locator('[data-topic-back]').first().click();
+                }
+                await nav('syllabus').click();
+                if(typeof pickNotesCampus==='function'){
+                  await pickNotesCampus('du');
+                }else{
+                  await page.locator('#pwNotesUniversity').click();
+                  await page.locator('#univModalGrid [data-picku="du"]').click();
+                }
+                const dsc20meta=await page.evaluate(()=>{const p=OTHER_UNIV_PAPERS.du.find(p=>p.code==='DU::DSC-20');return [p.displayCode,p.title,p.subtitle.includes('2322104801')];});
+                assert.deepEqual(dsc20meta,['DSC-20','Development Process and Social Movements in Contemporary India',true]);
+                await page.locator('[data-op="DU::DSC-20"]').click();
+                assert.equal(await page.locator('[data-ui]').count(),4,'DU DSC-20 official four units');
+                for(const [u,count] of [3,3,3,6].entries()){
+                  await page.locator('[data-ui="'+u+'"]').click();
+                  const p=page.locator('nav[aria-label="Topics in this unit"] [data-open-topic]');
+                  await p.last().waitFor();
+                  assert.equal(await p.count(),count,'DSC-20 primary unit '+(u+1));
+                  if(u===0){
+                    const extra=page.locator('.pw-topic-extra');
+                    await extra.locator('summary').click();
+                    await extra.getByText('Habermas and Mouffe: disagreement in a democratic public sphere',{exact:true}).waitFor();
+                  }
+                  await p.last().click();
+                  await page.locator('.unit-note-reading a[href*="SEM8.pdf#page=1"]').waitFor();
+                  await page.locator('[data-topic-back]').first().click();
+                }
+                await nav('syllabus').click();
+                if(typeof pickNotesCampus==='function'){
+                  await pickNotesCampus('bhu');
+                }else{
+                  await page.locator('#pwNotesUniversity').click();
+                  await page.locator('#univModalGrid [data-picku="bhu"]').click();
+                }
+                const bhumeta=await page.evaluate(()=>{const p=OTHER_UNIV_PAPERS.bhu.find(p=>p.code==='BHU::POLMJ11');return [p.displayCode,p.title,p.sem,p.credits];});
+                assert.deepEqual(bhumeta,['POLMJ11','Principles of Political Science-I',1,4]);
+                await page.locator('[data-op="BHU::POLMJ11"]').click();
+                assert.equal(await page.locator('[data-ui]').count(),4,'BHU POLMJ11 four official units');
+                for(const [u,count] of [2,2,2,3].entries()){
+                  await page.locator('[data-ui="'+u+'"]').click();
+                  const p=page.locator('nav[aria-label="Topics in this unit"] [data-open-topic]');
+                  await p.last().waitFor();
+                  assert.equal(await p.count(),count,'BHU POLMJ11 primary unit '+(u+1));
+                  await p.last().click();
+                  await page.locator('.unit-note-reading a[href*="vkm.ac.in/uploads/college-syllabus"]').waitFor();
                   await page.locator('[data-topic-back]').first().click();
                 }
                 await nav('syllabus').click();
