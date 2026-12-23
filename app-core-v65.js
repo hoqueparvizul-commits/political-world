@@ -1063,11 +1063,14 @@
         const mobile=document.querySelector('#sidebarMobileNav [data-library-launch]');
         const anchor=pwLibraryAnchor?.getClientRects().length?pwLibraryAnchor:mobile;
         if(!anchor?.getClientRects().length){closeLibraryIsland();return;}
-        const rect=anchor.getBoundingClientRect(),size=island.getBoundingClientRect();
-        const isBottom=anchor.closest('#sidebarMobileNav');
-        const left=isBottom?rect.left+rect.width/2-size.width/2:rect.right+10;
-        island.style.left=Math.max(8,Math.min(innerWidth-size.width-8,left))+'px';
-        island.style.top=Math.max(8,Math.min(innerHeight-size.height-8,isBottom?rect.top-size.height-10:rect.top+rect.height/2-size.height/2))+'px';
+        const rect=anchor.getBoundingClientRect(),width=island.offsetWidth,height=island.offsetHeight;
+        const bottomNav=anchor.closest('#sidebarMobileNav');
+        // Layout size stays stable while entrance animation scales the island.
+        // On phones center relative to the viewport, not the animated anchor.
+        const left=bottomNav?(innerWidth-width)/2:rect.right+10;
+        const top=bottomNav?bottomNav.getBoundingClientRect().top-height-12:rect.top+rect.height/2-height/2;
+        island.style.left=Math.max(8,Math.min(innerWidth-width-8,left))+'px';
+        island.style.top=Math.max(8,Math.min(innerHeight-height-8,top))+'px';
       };
       launchers.forEach(b=>b.addEventListener('click',()=>{
         if(!island.hidden){closeLibraryIsland(true);return;}
