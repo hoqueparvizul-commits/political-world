@@ -92,3 +92,9 @@ Required shell: **3,656,916 bytes raw** and **835,466 bytes estimated gzip**; v1
 Corrects 78 definite typos or lost spaces in existing note files only, preserving all 49 document IDs, 1,330 fragments and original reading ranges. No new note content or startup dependencies.
 
 Required shell: **3,656,916 bytes raw**, **835,467 bytes estimated gzip**.
+
+## v129 follow-up
+
+Automatic version refresh on fresh app launch or safe Home resume; stale shell recovery retried with a bounded fresh navigation, no forced reload during engaged reading or quiz work. Optional Settings shortcut retained. Home shows the count of all papers when four shortcuts hide additional minor papers. Adds 17,562 original words across BHU POLMJ32, JNU PO410 and JMI C150, 482 dictionary definitions and 156 practice MCQs through on-demand chunks. No GU7 note edits or new dependencies/media.
+
+Required shell: **3,662,979 bytes raw** and **836,942 bytes estimated gzip**; v128: 3,656,916 raw / 835,467 estimated gzip.

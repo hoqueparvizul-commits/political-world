@@ -625,3 +625,56 @@ All 5,034 existing terms checked; 121 of 600 candidate entries excluded for exac
 ## Western European constitutional institutions
 - German Bundestag official Basic Law: https://www.bundestag.de/parlament/aufgaben/rechtsgrundlagen/grundgesetz/ ; framework of parliamentary law: https://www.bundestag.de/en/parliament/function/legal/legal-197642 ; legislative passage: https://www.bundestag.de/en/parliament/function/legislation/passage-245704 ; mediation procedure: https://www.bundestag.de/en/parliament/function/legislation/mediation-245702 ; joint Mediation Committee: https://www.bundestag.de/en/committees/mediation .
 - French Presidency, official translated Constitution of 1958 and institutional history: https://www.elysee.fr/en/french-presidency/constitution-of-4-october-1958 ; French public administration constitutional information service, missions of Constitutional Council and review mechanisms: https://www.vie-publique.fr/fiches/19551-quelles-sont-les-missions-du-conseil-constitutionnel .
+
+---
+
+## Dictionary batch 013: international monetary governance, development finance, tax, dispute settlement and comparative institutions
+
+482 new original educational definitions. Previous total 5,989; new total 6,471. Selected source checks support the thematic coverage, not individual external verification of every entry.
+
+# Batch 013 main reconstruction source record
+
+Original educational definitions in five categories: international monetary governance, sovereign debt and development financing, international investment and commercial governance, international taxation governance, constitutional and parliamentary procedures. None depends on today's officeholder, a current lending rate or current membership count. Historical arrangements and prospective proposals are labelled as such where appropriate.
+
+Primary references consulted for the framework and factual checks:
+- IMF lending facilities, conditions and resources: https://www.imf.org/en/about/factsheets/imf-lending ; https://www.imf.org/en/about/glossary ; https://www.imf.org/annual-report/2026/who-we-are/resources/
+- IMF low-income country support: https://www.imf.org/en/about/factsheets/imf-support-for-low-income-countries
+- IMF financing assurances and sovereign arrears guidance: https://www.imf.org/en/publications/policy-papers/issues/2024/11/18/guidance-note-on-the-financing-assurances-and-sovereign-arrears-policies-and-the-fund-s-557389
+- IMF safeguards assessment: https://www.imf.org/en/about/factsheets/sheets/2023/protecting-imf-resources-safeguards-assessments-of-central-banks
+- World Bank financing instruments: https://www.worldbank.org/en/what-we-do/products-and-services/financing-instruments ; https://www.worldbank.org/en/programs/program-for-results-financing
+- World Bank Independent Evaluation Group glossary: https://ieg.worldbankgroup.org/evaluations/world-bank-group-outcome-orientation/glossary-0
+- Paris Club official framework: https://clubdeparis.org/
+- UNCITRAL dispute settlement and transparency rules: https://uncitral.un.org/en/texts/isds ; https://uncitral.un.org/en/texts/arbitration/transparency/faqs ; https://uncitral.un.org/en/transparencyregistry
+- ICSID Convention, regulations and rules: https://icsid.worldbank.org/
+- OECD corporate taxation reporting: https://www.oecd.org/en/topics/country-by-country-reporting-for-tax-purposes.html ; https://www.oecd.org/en/topics/global-minimum-tax.html ; https://www.oecd.org/en/topics/sub-issues/beps-multilateral-instrument.html
+- OECD global minimum tax administrative guidance: https://www.oecd.org/content/dam/oecd/en/topics/policy-sub-issues/global-minimum-tax/administrative-guidance-global-anti-base-erosion-rules-pillar-two-june-2024.pdf
+- UK Parliament procedural guidance: https://guidetoprocedure.parliament.uk/articles/O6TVkCLh/bill-stages-overview ; https://guidetoprocedure.parliament.uk/articles/c6K8cej2/delegated-legislation-overview
+- International IDEA constitutional court fundamentals: https://www.idea.int/sites/default/files/publications/the-fundamentals-of-constitutional-courts.pdf
+- Hague Conference conventions: https://www.hcch.net/
+- UNIDROIT legal instruments: https://www.unidroit.org/
+
+Validated against canonical 5,989 entries and reconstructed regional complement of 177. Normalized names and parenthetical aliases are unique. Removed four exact collisions and ten semantic overlaps, including already indexed constitutional doctrines. Text recreated after workspace loss, not byte-identical to lost draft. No repository edits.
+
+# Batch 013 regional recovery
+
+Reconstructed after workspace loss; equivalent original content, not a byte-identical copy of the previously prepared file. The definitions are original short explanations rather than copied passages. Coverage spans Asian regional economic cooperation, South Asian constitutional institutions and Southeast Asian institutional development. It avoids current officeholders and treats historical systems as historical. Constitutional descriptions are not claims of uninterrupted contemporary institutional operation.
+
+Primary-source reference points used for preparation:
+- ASEAN legal instruments and institutional structure: https://asean.org/ and https://agreement.asean.org/
+- Mekong River Commission, 1995 Mekong Agreement and procedures: https://www.mrcmekong.org/
+- BIMSTEC charter and sectors: https://bimstec.org/
+- Asian Development Bank regional cooperation and development funding: https://www.adb.org/what-we-do/regional-cooperation-integration/overview
+- ASEAN+3 Macroeconomic Research Office: https://amro-asia.org/
+- Asia-Pacific Economic Cooperation: https://www.apec.org/
+- Asian Infrastructure Investment Bank: https://www.aiib.org/
+- Pakistan National Assembly constitutional texts: https://na.gov.pk/en/downloads.php
+- Bangladesh Constitution: http://bdlaws.minlaw.gov.bd/act-367.html
+- Nepal Constitution and legislation: https://lawcommission.gov.np/
+- Indonesia legal database: https://peraturan.bpk.go.id/
+- Philippines Constitution and statutes: https://www.officialgazette.gov.ph/constitutions/1987-constitution/
+- Philippines Supreme Court decisions: https://elibrary.judiciary.gov.ph/
+- Bangsamoro Parliament: https://parliament.bangsamoro.gov.ph/
+- Cambodia Extraordinary Chambers: https://www.eccc.gov.kh/
+- Vietnam National Assembly: https://quochoi.vn/
+
+Prior canonical dictionary: 5,989 records inclusive of inline starter and indexed chunks. Normalized and terminal-parenthetical unique-name comparison performed against all records. Removed several overlapping candidates (constitutional articles already represented by their associated institution, historical renamed agreement, and an already indexed ceasefire arrangement). No repository modifications.
