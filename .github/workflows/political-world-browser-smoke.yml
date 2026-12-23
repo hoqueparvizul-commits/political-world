@@ -534,6 +534,16 @@ jobs:
                 if(viewport.width<=690) await page.locator('#pwNotesSemester').selectOption('all');
                 else await page.locator('[data-sem="all"]').click();
                 await page.locator('#pwLearnPaperSearch').waitFor();
+                const compactStart=async selector=>{
+                  const check=sel=>{const title=document.querySelector('#pageContainer>.pw-notes-library>.pw-compact-a11y-title,#pageContainer>.pw-practice-centre>.pw-compact-a11y-title,#pageContainer>.pwtl-page>.pw-compact-a11y-title,#pageContainer>.pw-library-shell>.pw-compact-a11y-title,#pageContainer>.pw-psir-polish>.pw-compact-a11y-title');const target=document.querySelector(sel),main=document.querySelector('#mainScroll'),header=document.querySelector('#mainWorkspace .pw-app-header'),history=document.querySelector('#pwScreenHistory');const base=Math.max(main.getBoundingClientRect().top,header.getBoundingClientRect().bottom,history.hidden?0:history.getBoundingClientRect().bottom);const gap=target?target.getBoundingClientRect().top-base:NaN;return {ok:!!title&&title.getBoundingClientRect().height<=1.1&&!!target&&gap<=18&&gap>=-2,gap,base,titleHeight:title?.getBoundingClientRect().height,scrollTop:main.scrollTop};};
+                  // Wait for the existing reader chrome mutation/history row to settle, then measure from
+                  // the actual bottom edge of whichever header/history controls are visible.
+                  for(let i=0;i<12;i++){const measured=await page.evaluate(check,selector);if(measured.ok)return true;await page.waitForTimeout(50);}
+                  console.log('Compact workspace geometry',selector,await page.evaluate(check,selector));return false;
+                };
+                assert.ok(await compactStart('.pw-notes-toolbar'),'Learn starts with search and controls without a visible banner');
+                assert.equal(await page.locator('.pw-notes-heading').count(),0);
+                assert.ok(await page.locator('.pw-notes-toolbar #pwNotesUniversity').isVisible(),'University chooser remains usable on every device');
                 assert.equal(await page.locator('[data-pw-semester-group]:visible').count(),8);
                 assert.ok(await page.locator('[data-pw-semester-group]').evaluateAll(groups=>groups.every(group=>new Set([...group.querySelectorAll('.pw-notes-meta>span:first-child')].map(e=>e.textContent.trim())).size===1)),'Each grid contains only its own semester');
                 await draftPreview(page,'learn-course-polish-'+viewport.width);
@@ -743,6 +753,9 @@ jobs:
                 assert.equal(await page.locator('#pyqScope option').count(),9,'PYQ filter includes all nine campuses');
                 assert.ok(await page.locator('#resetPyqFiltersBtn').isVisible(),'Clear filters accessible when advanced filters collapsed');
                 const practiceNav=page.getByRole('tablist',{name:'Practice modes'});
+                assert.ok(await compactStart('.pw-practice-tabs'),'Practice tabs directly below navigation');
+                assert.equal(await page.locator('.pw-practice-head').count(),0);
+                if(viewport.width>=768)await draftPreview(page,'compact-practice-'+viewport.width);
                 assert.equal(await practiceNav.getByRole('tab').count(),5);
                 for(const [mode,icon] of [['quiz','list-checks'],['pyqs','file-text'],['mock','clipboard-list'],['writing','pen-line'],['analytics','chart-no-axes-column']]){
                   await page.locator('#pwPracticeTab-'+mode+' svg[data-lucide="'+icon+'"]').waitFor({state:'attached'});
@@ -795,7 +808,10 @@ jobs:
                 assert.ok(await page.locator('[data-pyq-paper]:not([hidden])').filter({hasText:'POL0100104'}).count());
                 await nav('upsc').click();
                 await page.locator('.pw-psir-polish').first().waitFor();
-                assert.equal(await page.locator('.pw-psir-polish .bg-brand-500').first().evaluate(e=>getComputedStyle(e).backgroundColor),'rgb(23, 104, 206)');
+                assert.ok(await compactStart('.pw-psir-search'),'PSIR search starts the workspace');
+                assert.equal(await page.locator('.pw-psir-head,.pw-psir-modes').count(),0,'No redundant headings or top mode buttons');
+                assert.equal(await page.locator('[data-utab=syllabus]').isVisible(),false,'Quick cards remain inside the closed reference collection');
+                assert.ok(await page.locator('.pw-psir-papers [aria-pressed=true]').count()===1,'Current paper remains selected');
                 assert.equal(await page.locator('.pw-psir-collections>[aria-label="PSIR papers"] [data-ubid]').count(),4,'Core papers separated from references');
                 assert.equal(await page.locator('.pw-psir-references [data-ubid]').count(),4);
                 await page.locator('[data-ubid="psir_1a"]').click();
@@ -821,7 +837,9 @@ jobs:
                 assert.equal(await page.locator('.pw-psir-references [data-ubid="thinkers_1a"]').getAttribute('aria-pressed'),'true');
                 await page.locator('[data-ubid="psir_1a"]').click();
                 if(viewport.width===390||viewport.width===1366)await draftPreview(page,'psir-collections-'+viewport.width);
-                await page.locator('[data-utab="syllabus"]').click();
+                await page.locator('.pw-psir-references summary').click();
+                await page.locator('.pw-psir-references [data-utab="syllabus"]').click();
+                assert.ok(await compactStart('.pw-psir-quick-toolbar'),'Quick card search is first');
                 await page.locator('#upscQuickFilter').fill('zz-unmatched-study-topic');
                 assert.ok(await page.locator('.pw-psir-empty').isVisible());
                 await page.locator('#upscQuickFilter').fill('');
@@ -835,6 +853,7 @@ jobs:
                 const paneFits=()=>page.evaluate(()=>{const rail=document.querySelector('#leftRail').getBoundingClientRect(),pane=document.querySelector('#pwLibraryPane').getBoundingClientRect(),page=document.querySelector('#pageContainer').getBoundingClientRect(),scroll=document.querySelector('#mainScroll');return !!document.querySelector('#leftRail #pwLibraryPane')&& !document.querySelector('#mainScroll #pwLibraryPane') && pane.left>=rail.left&&pane.right<=rail.right+1&&page.left>=rail.right-1&&page.right<=innerWidth+1&&scroll.scrollWidth<=scroll.clientWidth+2;});
                 await page.waitForFunction(()=>location.hash==='#/home'&&window.PWSmallImprove.currentRoute()==='#/home');
                 assert.deepEqual(await page.locator('#sidebarMobileNav [data-nav]').evaluateAll(items=>items.map(b=>b.dataset.nav)),['study','syllabus','library','tests','upsc']);
+                assert.deepEqual(await page.locator('#leftRail .rail-btn[data-nav]').evaluateAll(items=>items.map(b=>b.dataset.nav)),['study','syllabus','tests','timeline','upsc','library'],'Library is last in desktop sidebar');
                 if(viewport.width===390)await page.emulateMedia({reducedMotion:'no-preference'});
                 await openLibraryChoices();
                 if(viewport.width<768){
@@ -948,8 +967,9 @@ jobs:
                 if(viewport.width<768)await libraryChoices.locator('[data-library-go="timeline"]').click();
                 else await nav('timeline').click();
                 await page.getByRole('heading',{name:'Timeline Notes',exact:true}).waitFor();
-                assert.equal(await page.locator('.pwtl-intro').count(),0,'Timeline opens to compact title and real controls');
-                assert.ok(await page.locator('.pwtl-heading').isVisible());
+                assert.equal(await page.locator('.pwtl-intro,.pwtl-heading').count(),0,'Timeline has no visual title banner');
+                assert.ok(await compactStart('.pwtl-controls'),'Timeline opens directly to filters');
+                if(viewport.width>=768)await draftPreview(page,'compact-timeline-'+viewport.width);
                 assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Timeline is not wider than viewport');
                 await openUniversityChooser();
                 await page.locator('#univModal').waitFor();
@@ -960,7 +980,8 @@ jobs:
                 if(viewport.width<768){await page.keyboard.press('Escape');await island.waitFor({state:'hidden'});await openLibraryChoices();}
                 else {assert.ok(await libraryPane.isVisible());assert.equal(await island.isVisible(),false);}
                 await libraryChoices.locator('[data-library-go="thinkers"]').click();
-
+                assert.ok(await compactStart(viewport.width<768?'.pw-library-switcher':'.pw-thinker-browser'),'Thinker catalogue starts with controls');
+                assert.ok(await page.locator('#pw-thinker-time-title').evaluate(e=>e.getBoundingClientRect().height<=1.1));
                 assert.equal(thinkerRequests.length,0,'Thinker details must not load on Home, Timeline or catalogue browse');
                 assert.equal(await page.locator('.pw-library-shell .lib-tab:visible').count(),viewport.width<768?3:0,'Native pane replaces horizontal resource tabs only on tablets and desktops');
                 if(viewport.width>=768){
@@ -1005,6 +1026,9 @@ jobs:
                 }
                 const refSearch=page.locator('#pwReferenceSearch'),refCategory=page.locator('#pwReferenceCategory');
                 await refSearch.waitFor();
+                assert.ok(await compactStart(viewport.width<768?'.pw-library-switcher':'.pw-reference-browser'),'Theory catalogue starts with controls');
+                assert.ok(await page.locator('#pwReferenceBrowserTitle').evaluate(e=>e.getBoundingClientRect().height<=1.1));
+                if(viewport.width>=768)await draftPreview(page,'compact-theories-'+viewport.width);
                 await refSearch.focus();
                 assert.equal(await refSearch.evaluate(e=>getComputedStyle(e).outlineStyle),'none','Search input uses a single parent focus ring');
                 assert.equal(await refSearch.evaluate(e=>getComputedStyle(e.parentElement).outlineStyle),'solid');
@@ -1052,6 +1076,7 @@ jobs:
                 }
                 await (viewport.width<768?page.locator('[data-ls="ideologies"]'):libraryPane.locator('[data-library-go="ideologies"]')).click();
                 await page.locator('#pwReferenceSearch').waitFor();
+                assert.ok(await compactStart(viewport.width<768?'.pw-library-switcher':'.pw-reference-browser'),'Ideology catalogue starts with controls');
                 assert.equal(await page.locator('.open-id:visible').count(),18);
                 assert.equal(await page.locator('#pwReferenceCategory').count(),0,'Do not fabricate ideology categories');
                 await page.locator('#pwReferenceSearch').fill('Ambedkarite Thought');
