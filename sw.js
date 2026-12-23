@@ -1,10 +1,10 @@
 /* Versioned app shell, responsive repeat opens, and offline notes. */
-const SHELL = 'political-world-shell-v108';
+const SHELL = 'political-world-shell-v109';
 const DATA = 'political-world-readings-v1';
 const OLD = 'political-world-shell-v66';
-const SHELL_FILES = ['./', './app-shell-v65.css?v=97', './pw-dashboard-v81.css?v=108', './app-core-v65.js?v=108',
+const SHELL_FILES = ['./', './app-shell-v65.css?v=97', './pw-dashboard-v81.css?v=109', './app-core-v65.js?v=109',
   './study-desk-animation.js?v=81', './study-desk-poster.webp', './study-desk-frame-v74.webp', './documentaries.js?v=81', './lucide-0.460.0.min.js', './manifest.json',
-  './political-world-header-logo.webp', './pencil-figure-192.png', './pw-study-learning.js?v=1', './pw-study-learning.css?v=1'];
+  './political-world-header-logo.webp', './pencil-figure-192.png', './pw-study-learning.js?v=1', './pw-study-learning.css?v=2'];
 const versioned = /\/(app-shell-v65\.css|app-core-v65\.js|lucide-0\.460\.0\.min\.js)$/;
 const reading = /\/data\/(notes|psir|mcq)\/|\/fallback-psir-|\/data\/(documentaries|university-notices|dictionary-index|dictionary-batch-\d+)\.json$/;
 const offline = () => new Response('This resource is not available offline.', {

@@ -162,7 +162,13 @@ jobs:
                   assert.ok(Math.max(...heights)-Math.min(...heights)<=1,'Desktop paper cards align');
                 }
                 await page.locator('[data-select-sem="1"]').click();
+                assert.equal(await page.locator('#pwSmartPlanner, #pwSmartRevision').count(),0,'Smart planner and revision are absent from Home');
+                const goLearningHome=async()=>{await page.locator((viewport.width<768?'#sidebarMobileNav ':'#leftRail ')+'[data-nav="study"]').click();await page.waitForFunction(()=>location.hash==='#/home');};
+                const openLearning=async()=>{await page.locator('#pwToolsShortcut').click();await page.locator('#pwSettingsLearning').click();await page.locator('#pwLearningTitle').waitFor();await page.waitForFunction(()=>location.hash==='#/tools/learning');};
+                await openLearning();
+                assert.equal(await page.locator('#pwLearningSemester').inputValue(),'1','Workspace uses selected Home semester');
                 const planner=page.locator('#pwSmartPlanner'),revision=page.locator('#pwSmartRevision');
+                assert.equal(await planner.count(),1);assert.equal(await revision.count(),1);
                 await planner.getByRole('heading',{name:'Study planner',exact:true}).waitFor();
                 await revision.getByRole('heading',{name:'Smart revision',exact:true}).waitFor();
                 assert.equal(await planner.locator('[data-lp-done]').count(),3,'Three daily semester topic targets by default');
@@ -192,6 +198,23 @@ jobs:
                 await cardEditor.getByRole('button',{name:'Save flashcard'}).click();
                 await cardEditor.waitFor({state:'hidden'});
                 assert.equal(await page.evaluate(()=>window.PWStudyLearning.load().cards[0].answer),'Legitimate and accepted exercise of power.');
+                await planner.locator('[data-lp-open]').first().click();
+                await page.locator('.pw-paper-page').waitFor();
+                await page.waitForFunction(()=>/^#\/(topic|paper)\//.test(location.hash));
+                await page.goto('http://127.0.0.1:8765/#/tools/learning');
+                await page.reload();
+                await page.locator('#pwLearningTitle').waitFor();
+                assert.equal(await page.locator('#pwLearningSemester').inputValue(),'1','Learning route and selected semester restored after reload');
+                assert.equal(await planner.locator('[data-lp-done]').first().isChecked(),true,'Study target completion survives route restoration');
+                await page.locator('#pwLearningSemester').selectOption('2');
+                await page.locator('#pwLearningBack').click();
+                await page.getByRole('heading',{name:'Settings',exact:true}).waitFor();
+                assert.equal(await page.locator('#pwSmartPlanner, #pwSmartRevision').count(),0,'Learning widgets only render within their workspace');
+                await goLearningHome();
+                await page.locator('#pwHomeCalendar').waitFor();
+                assert.equal(await page.locator('#pwSmartPlanner, #pwSmartRevision').count(),0,'Home is still clean after leaving learning workspace');
+                assert.equal(await page.locator('#pwCurrentSemester').innerText(),'Semester 2','Workspace semester selection synchronizes Home');
+                await page.locator('[data-select-sem="1"]').click();
                 const cal=page.locator('#pwHomeCalendar');
                 const month=await cal.locator('h2').innerText();
                 await cal.locator('[data-cal-move="1"]').click();
@@ -208,6 +231,7 @@ jobs:
                 await cal.locator('form button').click();
                 const nextDate=await cal.locator('[data-cal-day][aria-pressed="true"]').getAttribute('data-cal-day');
                 assert.notEqual(firstDate,nextDate);
+                await openLearning();
                 const targetOption=await planner.locator('[data-lp-pin] option').evaluateAll(options=>options.find(o=>o.textContent.includes('Next month exam; Paper 2'))?.value);
                 assert.ok(targetOption!==undefined&&targetOption!=='','Planner uses real calendar pin');
                 await planner.locator('[data-lp-pin]').selectOption(targetOption);
@@ -215,6 +239,9 @@ jobs:
                 assert.equal(await page.evaluate(()=>window.PWStudyLearning.load().plans.find(p=>p.id==='gu|1').pin.text),'Next month exam; Paper 2');
                 if(viewport.width===390){await revision.scrollIntoViewIfNeeded();await draftPreview(page,'smart-revision-390');await planner.scrollIntoViewIfNeeded();await draftPreview(page,'study-planner-390');}
                 assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Learning workspace must not widen the app');
+                await goLearningHome();
+                await page.locator('#pwHomeCalendar').waitFor();
+                assert.equal(await page.locator('#pwSmartPlanner, #pwSmartRevision').count(),0,'Neither panel returns to Home');
                 const agenda=cal.locator('.pw-pin-list');
                 await agenda.getByText('Smoke test pin',{exact:true}).waitFor();
                 await agenda.getByText('Next month exam; Paper 2',{exact:true}).waitFor();
@@ -240,7 +267,13 @@ jobs:
                   const chunks=bytes.toString('base64').match(/.{1,800}/g)||[];
                   chunks.forEach((part,i)=>console.log('PWIMAGE calendar-'+viewport.width+' '+i+'/'+chunks.length+' '+part));
                 }
+                await page.waitForFunction(()=>location.hash==='#/home');
+                assert.equal(await page.evaluate(()=>location.hash),'#/home','Visible Home must have its own URL before a reload');
+                const storedPins=await page.evaluate(()=>JSON.parse(localStorage.getItem('pw_study_calendar_pins_v1')||'{}'));
+                assert.ok(storedPins[firstDate]?.includes('Smoke test pin')&&storedPins[nextDate]?.includes('Next month exam; Paper 2'),'Both calendar pins actually persisted before reload');
                 await page.reload();
+                await page.locator('#pwHomeCalendar').waitFor();
+                assert.equal(await page.evaluate(()=>location.hash),'#/home','Reload remains on Home rather than learning workspace');
                 await agenda.getByText('Smoke test pin',{exact:true}).waitFor();
                 await agenda.getByText('Next month exam; Paper 2',{exact:true}).waitFor();
                 assert.equal(await page.evaluate(()=>window.PWStudyLearning.load().cards[0].reviews),1,'Scheduled review survives reload');
@@ -473,8 +506,8 @@ jobs:
                 if(viewport.width===390)await draftPreview(page,'library-390');
                 assert.equal(dictRequests.length,0,'Dictionary data must not load before opening it');
                 await island.locator('[data-library-go="dictionary"]').click();
-                await page.waitForFunction(()=>document.querySelector('#pwDictionaryCount')?.textContent.includes('1045 total'));
-                assert.ok(dictRequests.some(url=>url.endsWith('dictionary-index.json'))&&dictRequests.some(url=>url.endsWith('dictionary-batch-001.json'))&&dictRequests.some(url=>url.endsWith('dictionary-batch-002.json')));
+                await page.waitForFunction(()=>document.querySelector('#pwDictionaryCount')?.textContent.includes('1642 total'));
+                assert.ok(dictRequests.some(url=>url.endsWith('dictionary-index.json'))&&dictRequests.some(url=>url.endsWith('dictionary-batch-001.json'))&&dictRequests.some(url=>url.endsWith('dictionary-batch-002.json'))&&dictRequests.some(url=>url.endsWith('dictionary-batch-003.json')));
                 assert.equal(await page.locator('#pwDictionaryList article').count(),30,'Bounded dictionary rendering');
                 await page.locator('#pwDictionaryMore').click();
                 assert.equal(await page.locator('#pwDictionaryList article').count(),60);
@@ -487,6 +520,17 @@ jobs:
                 await page.locator('#pwDictionaryCategory').selectOption('');
                 await page.locator('#pwDictionarySearch').fill('federalism');
                 await page.locator('#pwDictionaryList').getByRole('heading',{name:'Federalism',exact:true}).waitFor();
+                await page.locator('#pwDictionarySearch').fill('Governmentality');
+                await page.locator('#pwDictionaryList').getByRole('heading',{name:'Governmentality',exact:true}).waitFor();
+                await page.locator('#pwDictionaryCategory').selectOption('Indian political thought and political history');
+                await page.locator('#pwDictionarySearch').fill('Satyagraha');
+                await page.locator('#pwDictionaryList').getByRole('heading',{name:'Satyagraha',exact:true}).waitFor();
+                await page.locator('#pwDictionarySearch').fill('zz-no-matching-dictionary-term');
+                assert.equal(await page.locator('#pwDictionaryList article').count(),0);
+                await page.locator('#pwDictionaryList').getByText('No matching terms.',{exact:false}).waitFor();
+                await page.locator('#pwDictionarySearch').fill('');
+                await page.locator('#pwDictionaryCategory').selectOption('');
+                assert.equal(await page.locator('#pwDictionaryList article').count(),30,'Reset retains bounded rendering after filters');
                 assert.equal(await island.isVisible(),false);
                 await page.screenshot({path:'pw-draft/dictionary-'+viewport.width+'.png'});
                 if(viewport.width===390)await draftPreview(page,'dictionary-390');
@@ -686,6 +730,23 @@ jobs:
                   await primaryTopics.last().click();
                   await page.locator('.unit-note-reading a[href*="du.ac.in/uploads/new-web/29122022_Appendix-27.pdf"]').waitFor();
                   if(u===3&&viewport.width===390)await draftPreview(page,'du-dsc4-390');
+                  await page.locator('[data-topic-back]').first().click();
+                }
+                await nav('syllabus').click();
+                await page.locator('#pwNotesUniversity').click();
+                await page.locator('#univModalGrid [data-picku="du"]').click();
+                await page.locator('[data-op="DU::DSC-5"]').click();
+                assert.equal(await page.locator('[data-ui]').count(),6,'DU DSC-5 official six units');
+                const dsc5Last = ['Going beyond Eurocentrism','Political system and structural-functional analysis','Sociological Institutionalism','Social capital (Robert Putnam)','World Systems Theory','Political Representation: Women in Government and Politics'];
+                for(const [u,count] of [4,1,3,5,4,2].entries()){
+                  await page.locator('[data-ui="'+u+'"]').click();
+                  const primaryTopics=page.locator('nav[aria-label="Topics in this unit"] [data-open-topic]');
+                  await primaryTopics.last().getByText(dsc5Last[u],{exact:true}).waitFor();
+                  assert.equal(await primaryTopics.count(),count,'DSC-5 primary unit '+(u+1));
+                  if(u===5){ const extra=page.locator('.pw-topic-extra'); await extra.locator('summary').click(); await extra.getByText('Gender quotas: from seats to agenda-setting',{exact:true}).waitFor({state:'visible'}); }
+                  await primaryTopics.last().click();
+                  await page.locator('.unit-note-reading a[href*="29122022_Appendix-27.pdf#page=6"]').waitFor();
+                  if(u===5&&viewport.width===390)await draftPreview(page,'du-dsc5-390');
                   await page.locator('[data-topic-back]').first().click();
                 }
                 await nav('syllabus').click();

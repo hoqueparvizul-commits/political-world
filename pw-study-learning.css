@@ -30,3 +30,10 @@
 .pw-learning-status:empty{display:none}
 .pw-learning-revision,.pw-learning-planner{min-width:0;overflow-wrap:anywhere}
 @media(max-width:380px){.pw-learning-deck li{align-items:flex-start;flex-direction:column}.pw-learning-ratings .pw-button{min-width:calc(50% - .45rem)}}
+
+/* Learning workspace is deliberately accessible from Settings, not Home. */
+.pw-learning-workspace{min-width:0}
+.pw-learning-select{display:flex;align-items:center;justify-content:space-between;gap:.75rem;flex-wrap:wrap}
+.pw-learning-select select{min-width:0;max-width:100%}
+.pw-learning-workspace-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:1rem;align-items:start}
+@media(min-width:1100px){.pw-learning-workspace-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
