@@ -107,8 +107,12 @@ jobs:
                 await page.getByRole('heading',{name:'Settings',exact:true}).waitFor();
                 await page.locator('[data-theme-mode="light"]').click();
                 assert.equal(await page.locator('html').evaluate(e=>e.classList.contains('dark')),false);
+                assert.equal(await page.evaluate(()=>getComputedStyle(document.documentElement).getPropertyValue('--brand-action').trim()),'#1768ce');
+                assert.equal(await page.evaluate(()=>getComputedStyle(document.documentElement).getPropertyValue('--pw-accent').trim()),'#1768ce');
                 await page.locator('[data-theme-mode="dark"]').click();
                 assert.equal(await page.locator('html').evaluate(e=>e.classList.contains('dark')),true);
+                assert.equal(await page.evaluate(()=>getComputedStyle(document.documentElement).getPropertyValue('--brand-action').trim()),'#1768ce');
+                assert.equal(await page.evaluate(()=>getComputedStyle(document.documentElement).getPropertyValue('--pw-accent').trim()),'#63a2ff');
                 await page.locator('#pwReaderAutoHide').uncheck();
                 assert.equal(await page.evaluate(()=>localStorage.getItem('pw_reader_auto_hide')),'off');
                 await page.locator('#pwReaderAutoHide').check();
@@ -282,6 +286,7 @@ jobs:
                 assert.ok(await page.locator('[data-pyq-paper]:not([hidden])').filter({hasText:'POL0100104'}).count());
                 await nav('upsc').click();
                 await page.locator('.pw-psir-polish').first().waitFor();
+                assert.equal(await page.locator('.pw-psir-polish .bg-brand-500').first().evaluate(e=>getComputedStyle(e).backgroundColor),'rgb(23, 104, 206)');
                 await nav('library').click();
                 await page.locator('[data-ls="thinkers"]').click();
                 await page.locator('#pwThinkerSearch').fill('Amartya Sen');
@@ -312,6 +317,7 @@ jobs:
                 await page.locator('#pwDashboardQuiz').click();
                 await page.locator('#mqStart').click();
                 await page.locator('.mq-q').waitFor();
+                assert.equal(await page.locator('.pw-mcq').first().evaluate(e=>getComputedStyle(e).getPropertyValue('--mq-primary').trim()),'#1768ce');
                 assert.ok((await page.locator('.mq-q').innerText()).trim().length>5);
                 await page.locator('.mq-opt').first().click();
                 assert.ok(await page.locator('.mq-opt.correct').count()===1);

@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="pw-release" content="96">
+  <meta name="pw-release" content="97">
   <title>Political World — Smart Political Science Learning App</title>
-  <link rel="stylesheet" href="./app-shell-v65.css">
+  <link rel="stylesheet" href="./app-shell-v65.css?v=97">
   <script defer src="./study-desk-animation.js?v=81"></script>
   <script defer src="./documentaries.js?v=81"></script>
-  <script defer src="./app-core-v65.js?v=96"></script>
+  <script defer src="./app-core-v65.js?v=97"></script>
   <script async src="./lucide-0.460.0.min.js" onload="window.lucide&&lucide.createIcons()"></script>
   <script>
     try { const saved=JSON.parse(localStorage.getItem('political_world_pw_v6') || '{}'); if (saved.darkMode !== false) document.documentElement.classList.add('dark'); } catch (_) {}
@@ -16,8 +16,8 @@
   <style>
 
     /* Study workspace system: shared spacing, type, colour and motion. */
-    :root { --pw-canvas:#f5f5fa;--pw-panel:#fff;--pw-stroke:#e3e3ef;--pw-ink:#171727;--pw-secondary:#53566c;--pw-accent:#5040bb;--pw-accent-soft:#eeebff;--pw-paper:#eeedf6;--pw-radius:1.15rem; }
-    .dark { --pw-canvas:#101119;--pw-panel:#181a25;--pw-stroke:#2f3143;--pw-ink:#f1eff9;--pw-secondary:#b1b5c9;--pw-accent:#c1b5ff;--pw-accent-soft:#282342;--pw-paper:#292b3c; }
+    :root { --pw-canvas:#f6f7f9;--pw-panel:#fff;--pw-stroke:#e4e7eb;--pw-ink:#191b20;--pw-secondary:#64707d;--pw-accent:#1768ce;--pw-accent-soft:#e6f0ff;--pw-paper:#edf1f6;--pw-radius:1.15rem;--brand-action:#1768ce;--pw-primary-deep:#1153a7; }
+    .dark { --pw-canvas:#171717;--pw-panel:#191919;--pw-stroke:#2b2b2b;--pw-ink:#f4f4f5;--pw-secondary:#a5a7ad;--pw-accent:#63a2ff;--pw-accent-soft:#102c53;--pw-paper:#262628; }
     #mainScroll { background:var(--pw-canvas); }
     .pw-workspace { color:var(--pw-ink); max-width:81rem; margin-inline:auto; padding-bottom:1.25rem; }
     .pw-stack { display:grid; gap:clamp(1.15rem,2.6vw,2rem); }
@@ -134,10 +134,10 @@
     #pwWelcome::backdrop { background:#141027a8; backdrop-filter:blur(3px); }
     #pwWelcome[open] { animation:pw-appear .2s ease-out; }
     #pwWelcomeDismiss { z-index:1; position:absolute; top:.55rem; right:.55rem; width:44px; height:44px; border-radius:.65rem; color:white; background:#ffffff24; font-size:1.5rem; line-height:1; }
-    .pw-welcome-hero { padding:1.4rem 3.35rem 1.25rem 1.15rem; display:grid; grid-template-columns:minmax(0,1fr) 96px; gap:.75rem; align-items:center; color:#fff; background:linear-gradient(135deg,#251844,#473484); }
+    .pw-welcome-hero { padding:1.4rem 3.35rem 1.25rem 1.15rem; display:grid; grid-template-columns:minmax(0,1fr) 96px; gap:.75rem; align-items:center; color:#fff; background:linear-gradient(135deg,#102c53,#1768ce); }
     .pw-welcome-hero h2 { font-size:clamp(1.45rem,6vw,2.12rem); font-weight:760; letter-spacing:-.028em; line-height:1.1; margin:.25rem 0 .5rem; }
-    .pw-welcome-hero p { color:#f1ebff; line-height:1.45; font-size:.93rem; }
-    .pw-welcome-hero .pw-welcome-kicker { font-size:.72rem; font-weight:700; letter-spacing:.055em; text-transform:uppercase; color:#e0d4ff; }
+    .pw-welcome-hero p { color:#e6f0ff; line-height:1.45; font-size:.93rem; }
+    .pw-welcome-hero .pw-welcome-kicker { font-size:.72rem; font-weight:700; letter-spacing:.055em; text-transform:uppercase; color:#dceaff; }
     .pw-poster-device { display:grid; justify-items:center; align-content:center; gap:.35rem; padding:.45rem; aspect-ratio:3/4; border:2px solid #c6aff7; border-radius:1.05rem; color:white; background:#32245d; box-shadow:.27rem .32rem 0 #2118499a; transform:rotate(5deg); }
     .pw-poster-device[data-device="desktop"] { aspect-ratio:5/4; border-radius:.62rem; }
     .pw-poster-device img { border-radius:.8rem; display:block; max-width:100%; height:auto; }
@@ -594,17 +594,17 @@
     .semester-summary span,.semester-summary p { font-size:.79rem; }
     .semester-summary p { color:#5e6475; margin-top:.45rem; }
     .dark .semester-summary p { color:#adb3c5; }
-    .semester-progress { height:4px; border-radius:1rem; background:#ecebf6; margin:.4rem 0; overflow:hidden; }
-    .dark .semester-progress { background:#323549; }
-    .semester-progress span { display:block; height:100%; background:#6654d9; }
+    .semester-progress { height:4px; border-radius:1rem; background:var(--pw-paper); margin:.4rem 0; overflow:hidden; }
+    .dark .semester-progress { background:var(--pw-paper); }
+    .semester-progress span { display:block; height:100%; background:var(--brand-action); }
     .semester-links { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.24rem; }
-    .semester-links button { border:1px solid #e2e4ef; border-radius:.65rem; min-height:44px; color:#5140b3; font-size:.82rem; font-weight:650; }
-    .semester-links button:hover,.semester-links button:focus-visible { border-color:currentColor; background:#f1edff; }
-    .dark .semester-links button { border-color:#36394e; color:#c3b7ff; }
-    .dark .semester-links button:hover { background:#28223c; }
+    .semester-links button { border:1px solid var(--pw-stroke); border-radius:.65rem; min-height:44px; color:var(--pw-accent); font-size:.82rem; font-weight:650; }
+    .semester-links button:hover,.semester-links button:focus-visible { border-color:currentColor; background:var(--pw-accent-soft); }
+    .dark .semester-links button { border-color:var(--pw-stroke); color:var(--pw-accent); }
+    .dark .semester-links button:hover { background:var(--pw-accent-soft); }
     @media(max-width:500px) { .semester-links { grid-template-columns:1fr 1fr; } .semester-links .gu-dashboard-syl { grid-column:1/-1; } }
-    .ed-key-point { margin:.25rem 0 1.1rem; padding:.8rem .95rem; border-left:3px solid #6b58d1; border-radius:.5rem; background:#f0edff; color:#261d58; }
-    .dark .ed-key-point,.ed-theme-night .ed-key-point { background:#28223e; color:#eee8ff; }
+    .ed-key-point { margin:.25rem 0 1.1rem; padding:.8rem .95rem; border-left:3px solid var(--pw-accent); border-radius:.5rem; background:var(--pw-accent-soft); color:var(--pw-ink); }
+    .dark .ed-key-point,.ed-theme-night .ed-key-point { background:#102c53; color:#e6f0ff; }
     .ed-theme-sepia .ed-key-point { background:#efe3cc; color:#493425; border-color:#8c6739; }
     .ed-key-point>strong { display:block; font-size:.82em; margin-bottom:.18em; }
     .ed-key-point p { margin:0!important; }
@@ -624,8 +624,8 @@
     .pyq-question-list,.pyq-source-list { display:grid; gap:.65rem; margin:.6rem 0; list-style:none; }
     .pyq-answer { margin:1rem 0 0; max-width:68ch; }
 
-    .uni-catalog { max-width:62rem; margin:0 auto; --u-border:#e2e3ee; --u-surface:#fff; --u-muted:#576074; --u-color:#5140b3; --u-hover:#f0edff; }
-    .dark .uni-catalog { --u-border:#32354a; --u-surface:#191b25; --u-muted:#a9b1c5; --u-color:#c3b7ff; --u-hover:#28223c; }
+    .uni-catalog { max-width:62rem; margin:0 auto; --u-border:var(--pw-stroke); --u-surface:var(--pw-panel); --u-muted:var(--pw-secondary); --u-color:var(--pw-accent); --u-hover:var(--pw-accent-soft); }
+    .dark .uni-catalog { --u-border:var(--pw-stroke); --u-surface:var(--pw-panel); --u-muted:var(--pw-secondary); --u-color:var(--pw-accent); --u-hover:var(--pw-accent-soft); }
     .uni-panel { background:var(--u-surface); border:1px solid var(--u-border); border-radius:1rem; padding:clamp(.9rem,3vw,1.5rem); }
     .uni-panel h1 { font-size:clamp(1.45rem,3vw,2rem); font-weight:780; line-height:1.2; margin:.2rem 0; }
     .uni-panel h2 { font-size:1.3rem; font-weight:750; margin:.3rem 0; }
@@ -643,8 +643,8 @@
     .uni-courses p { font-weight:650; font-size:1rem; overflow-wrap:anywhere; margin:.15rem 0; }
     .uni-courses .uni-source { margin-top:.35rem; }
 
-    .gu-unit-index { --un-line:#e4e4ef; --un-card:#fff; --un-hover:#f4f2ff; --un-brand:#5743c0; --un-ink:#1b2030; --un-muted:#5d6476; color:var(--un-ink); }
-    .dark .gu-unit-index { --un-line:#303349; --un-card:#191b25; --un-hover:#28233d; --un-brand:#c3b7ff; --un-ink:#edf0fa; --un-muted:#a8afc1; }
+    .gu-unit-index { --un-line:var(--pw-stroke); --un-card:var(--pw-panel); --un-hover:var(--pw-accent-soft); --un-brand:var(--pw-accent); --un-ink:var(--pw-ink); --un-muted:var(--pw-secondary); color:var(--un-ink); }
+    .dark .gu-unit-index { --un-line:var(--pw-stroke); --un-card:var(--pw-panel); --un-hover:var(--pw-accent-soft); --un-brand:var(--pw-accent); --un-ink:var(--pw-ink); --un-muted:var(--pw-secondary); }
     .unit-index-head { display:flex; align-items:flex-start; justify-content:space-between; gap:.65rem; margin-bottom:.75rem; }
     .unit-index-head h3,.unit-notes-label { font-weight:750; font-size:1.16rem; line-height:1.35; margin:0; }
     .unit-index-head p { font-size:.9rem; color:var(--un-muted); margin:.2rem 0 0; }
@@ -733,7 +733,7 @@
     @media print { .unit-note-item:not([open])>.unit-note-body { display:none; } }
 
     .toc-pill { transition: all 0.15s ease; }
-    .toc-pill:hover { background: #5A4BDA; color: #fff; border-color: #5A4BDA; }
+    .toc-pill:hover { background: var(--brand-action); color: #fff; border-color: var(--brand-action); }
     .flashcard-box { perspective: 1000px; }
     .flashcard-inner { transition: transform 0.45s cubic-bezier(.2,.8,.2,1); transform-style: preserve-3d; }
     .flashcard-box.flipped .flashcard-inner { transform: rotateY(180deg); }
@@ -793,14 +793,14 @@
       padding-left: 0.2em;
     }
     .ed-quote {
-      border-left: 3px solid #5A4BDA;
+      border-left: 3px solid var(--brand-action);
       padding: 0.55em 0.95em;
       margin: 1.1em 0;
       border-radius: 0 0.65rem 0.65rem 0;
-      background: rgba(90, 75, 218, 0.055);
+      background: var(--pw-accent-soft);
       font-style: italic;
     }
-    .dark .ed-quote { background: rgba(168, 158, 255, 0.08); }
+    .dark .ed-quote { background: var(--pw-accent-soft); }
     .ed-theme-sepia .ed-h2 { border-bottom-color: rgba(110, 93, 75, 0.22); color: #241B12; }
     .ed-theme-sepia .ed-h3 { color: #36281A; }
     .ed-theme-sepia .ed-quote { border-left-color: #9A6B2F; background: rgba(154, 107, 47, 0.08); }
@@ -834,9 +834,9 @@
       .ed-article .ed-h2 { font-size:1.28em; }
     }
 
-    .ed-theme-night .ed-h2 { border-bottom-color: rgba(165, 155, 255, 0.2); color: #F2F4FA; }
+    .ed-theme-night .ed-h2 { border-bottom-color: rgba(99,162,255,.2); color: #F2F4FA; }
     .ed-theme-night .ed-h3 { color: #D9DDF0; }
-    .ed-theme-night .ed-quote { border-left-color: #8B7CFF; background: rgba(139, 124, 255, 0.1); }
+    .ed-theme-night .ed-quote { border-left-color: #63a2ff; background: rgba(99,162,255,.1); }
 
 </style>
   <meta name="theme-color" content="#0f172a" />
@@ -1154,7 +1154,7 @@ img{max-width:100%}img.pw-img-broken{visibility:hidden}
 }
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 </style><style>.pw-opening{min-height:7rem;border:1px solid var(--pw-stroke);border-radius:1rem;padding:1.2rem;background:var(--pw-panel);color:var(--pw-ink)}.pw-opening>span{font-size:.8rem;color:var(--pw-accent);font-weight:700}.pw-opening h1{font-size:1.35rem;margin-top:.25rem;font-weight:730}</style>
-  <link rel="stylesheet" href="./pw-dashboard-v81.css?v=96">
+  <link rel="stylesheet" href="./pw-dashboard-v81.css?v=97">
   <style id="pw-home-no-banner">
     .pw-home .pw-study-banner-block,.pw-home .pw-desk-mast{display:none!important}
   </style>
@@ -1407,9 +1407,9 @@ img{max-width:100%}img.pw-img-broken{visibility:hidden}
 </style>
 
 <style id="pw-mcq-style">
-/* Political World MCQ engine — simple, matches original app accent #5A4BDA, light + dark */
-.pw-mcq{--mq-bg:#ffffff;--mq-panel:#f2f0ff;--mq-ink:#171727;--mq-sub:#53566c;--mq-line:#e5e1ff;--mq-primary:#5a4bda;--mq-primary-deep:#493ac4;--mq-on-primary:#ffffff;--mq-hover:#eeebff;--mq-wrong-bg:#fff1f2;--mq-wrong-line:#fda4af}
-.dark .pw-mcq{--mq-bg:#181a25;--mq-panel:#221e3d;--mq-ink:#f1eff9;--mq-sub:#b1b5c9;--mq-line:#37315e;--mq-primary:#6d5df0;--mq-primary-deep:#5a4bda;--mq-on-primary:#ffffff;--mq-hover:#282342;--mq-wrong-bg:rgba(244,63,94,.12);--mq-wrong-line:rgba(251,113,133,.55)}
+/* Political World MCQ engine — simple, matches original app accent var(--brand-action), light + dark */
+.pw-mcq{--mq-bg:var(--pw-panel);--mq-panel:var(--pw-paper);--mq-ink:var(--pw-ink);--mq-sub:var(--pw-secondary);--mq-line:var(--pw-stroke);--mq-primary:var(--brand-action);--mq-primary-deep:var(--pw-primary-deep);--mq-on-primary:#ffffff;--mq-hover:var(--pw-accent-soft);--mq-wrong-bg:#fff1f2;--mq-wrong-line:#fda4af}
+.dark .pw-mcq{--mq-bg:var(--pw-panel);--mq-panel:var(--pw-paper);--mq-ink:var(--pw-ink);--mq-sub:var(--pw-secondary);--mq-line:var(--pw-stroke);--mq-primary:var(--brand-action);--mq-primary-deep:var(--pw-primary-deep);--mq-on-primary:#ffffff;--mq-hover:var(--pw-accent-soft);--mq-wrong-bg:rgba(244,63,94,.12);--mq-wrong-line:rgba(251,113,133,.55)}
 .pw-mcq{color:var(--mq-ink);animation:pwMqIn .38s ease both}
 @keyframes pwMqIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.pw-mcq{animation:none}.pw-mcq *{transition:none!important}}
@@ -1454,14 +1454,14 @@ img{max-width:100%}img.pw-img-broken{visibility:hidden}
 
 <style id="pw-fix-v61">
 /* v61 fixes — original interface preserved */
-.pw-paper-shortcut small{display:block;font-size:11px;font-weight:650;color:#5A4BDA;margin-top:2px}
+.pw-paper-shortcut small{display:block;font-size:11px;font-weight:650;color:var(--brand-action);margin-top:2px}
 .pw-fix-reader-tools{display:inline-flex;gap:.45rem;flex-wrap:wrap;margin-left:auto}
-.pw-fix-reader-tools .pw-button[aria-pressed="true"]{background:#5A4BDA!important;color:#fff!important;border-color:#5A4BDA!important}
+.pw-fix-reader-tools .pw-button[aria-pressed="true"]{background:var(--brand-action)!important;color:#fff!important;border-color:var(--brand-action)!important}
 .pw-notebook-list{display:grid;gap:.8rem}
 .pw-notebook-item{border:1px solid #E8EAF0;border-radius:16px;padding:1rem;background:#fff}
 .dark .pw-notebook-item{background:#26241f;border-color:#3a372f}
 .pw-notebook-item p{white-space:pre-wrap;line-height:1.6;margin:.45rem 0}
-.pw-notebook-meta{font-size:.78rem;font-weight:700;color:#5A4BDA}
+.pw-notebook-meta{font-size:.78rem;font-weight:700;color:var(--pw-accent)}
 .pw-fix-actions{display:flex;gap:.55rem;flex-wrap:wrap;margin-top:.7rem}
 
 </style>

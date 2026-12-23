@@ -3,13 +3,13 @@
  --pw-canvas:#f6f7f9;--pw-panel:#fff;--pw-stroke:#e4e7eb;
  --pw-ink:#191b20;--pw-secondary:#64707d;--pw-accent:#1768ce;--pw-accent-soft:#e6f0ff;
  --pw-paper:#edf1f6;--pw-radius:1.02rem;
- --brand-action:#2477e8;--pw-rail:#f9fafb;--pw-target:#e7f4ff;--pw-target-ink:#145081;
+ --brand-action:#1768ce;--pw-primary-deep:#1153a7;--pw-rail:#f9fafb;--pw-target:var(--pw-accent-soft);--pw-target-ink:var(--pw-ink);
 }
 .dark{
  --pw-canvas:#181818;--pw-panel:#1b1b1b;--pw-stroke:#2b2c30;
  --pw-ink:#f4f4f5;--pw-secondary:#a5a7ad;--pw-accent:#63a2ff;--pw-accent-soft:#102c53;
- --pw-paper:#26272b;--pw-rail:#181818;--pw-target:#0e3e56;--pw-target-ink:#e4f5ff;
- --brand-action:#2477ed;
+ --pw-paper:#26272b;--pw-rail:#181818;--pw-target:var(--pw-accent-soft);--pw-target-ink:var(--pw-ink);
+ --brand-action:#1768ce;
  color-scheme:dark;
 }
 html,body,#appRoot,#mainWorkspace{background:var(--pw-canvas);color:var(--pw-ink)}
@@ -44,10 +44,10 @@ html,body,#appRoot,#mainWorkspace{background:var(--pw-canvas);color:var(--pw-ink
 .pw-action-row small{font-size:.825rem;line-height:1.35;color:var(--pw-secondary);margin-top:.24rem}
 .pw-action-icon,.pw-action-arrow{display:flex;align-items:center;justify-content:center;border-radius:.9rem;width:2.8rem;height:2.8rem}
 .pw-action-icon{background:var(--pw-paper);color:var(--pw-accent)}
-.pw-action-red{color:#ed6c8a}.pw-action-gold{color:#d9a044}.pw-action-arrow{background:var(--brand-action);color:white}
+.pw-action-red,.pw-action-gold{color:var(--pw-accent)}.pw-action-arrow{background:var(--brand-action);color:white}
 .pw-action-arrow.subdued{background:var(--pw-accent-soft);color:var(--pw-accent)}
 .pw-action-icon svg,.pw-action-arrow svg{height:1.32rem;width:1.32rem}
-.pw-psir-action{background:linear-gradient(110deg,var(--pw-panel),color-mix(in srgb,var(--pw-panel) 92%,#b67d3f))}
+.pw-psir-action{background:var(--pw-panel)}
 .pw-home .pw-desk-papers{padding:1rem!important}
 .pw-home .pw-paper-shortcuts{display:grid;gap:.5rem}
 .pw-home .pw-paper-shortcut{padding:.7rem .75rem;min-height:60px;border:1px solid var(--pw-stroke);border-radius:.9rem;color:var(--pw-ink)}
@@ -164,7 +164,7 @@ html,body,#appRoot,#mainWorkspace{background:var(--pw-canvas);color:var(--pw-ink
 /* Final visual refinement — one set of neutral surfaces, blue action colour,
    warm PSIR feature, and the original Political World branding. */
 :root{--pw-radius:1.15rem}
-.dark{--pw-canvas:#171717;--pw-panel:#191919;--pw-stroke:#2b2b2b;--pw-paper:#262628;--pw-rail:#171717;--pw-secondary:#a2a4aa;--pw-accent:#2f82ff;--pw-accent-soft:#0d2a53;--pw-target:#0b3d54}
+.dark{--pw-canvas:#171717;--pw-panel:#191919;--pw-stroke:#2b2b2b;--pw-paper:#262628;--pw-rail:#171717;--pw-secondary:#a2a4aa;--pw-accent:#63a2ff;--pw-accent-soft:#102c53;--pw-target:var(--pw-accent-soft)}
 #appRoot{font-family:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Roboto,Arial,sans-serif}
 #mainWorkspace>header{box-shadow:none}
 #brandMobile .pw-header-mark{width:40px;height:40px;border-radius:50%;overflow:hidden;background:#e9e9e9;box-shadow:none}
@@ -186,9 +186,9 @@ html,body,#appRoot,#mainWorkspace{background:var(--pw-canvas);color:var(--pw-ink
 .pw-action-row strong{font-size:1.04rem;font-weight:700;letter-spacing:-.012em}
 .pw-action-icon{width:3rem;height:3rem;border-radius:1rem}
 .pw-action-arrow{width:2.9rem;height:2.9rem;border-radius:.95rem}
-.pw-psir-action{min-height:107px;background:linear-gradient(105deg,#35271c,#493320);border-color:#68462b;color:#fff}
-.pw-psir-action .pw-action-icon{background:#573d28;color:#e8af65}
-.pw-psir-action .pw-action-arrow{background:#5e432c;color:#f1bc79}
+.pw-psir-action{min-height:107px;background:var(--pw-panel);border-color:var(--pw-stroke);color:var(--pw-ink)}
+.pw-psir-action .pw-action-icon{background:var(--pw-accent-soft);color:var(--pw-accent)}
+.pw-psir-action .pw-action-arrow{background:var(--brand-action);color:#fff}
 .pw-home .pw-desk-papers{background:transparent!important;border:none!important;padding:0!important;margin:0}
 .pw-home .pw-desk-papers .pw-desk-section{margin:.3rem 0 .75rem}
 .pw-home .pw-desk-papers .pw-desk-section h2{font-weight:730;letter-spacing:-.015em;font-size:1.18rem}
@@ -438,3 +438,67 @@ html,body,#appRoot,#mainWorkspace{background:var(--pw-canvas);color:var(--pw-ink
 #mainWorkspace.pw-focus-reader:has(#pwScreenHistory:not([hidden])) #pageContainer{padding-top:calc(1.5rem + var(--pw-reader-head-height) + 49px)}
 #mainWorkspace.pw-focus-reader:has(#pwScreenHistory:not([hidden])) #mainScroll{scroll-padding-top:calc(1rem + var(--pw-reader-head-height) + 46px)}
 #mainWorkspace.pw-focus-chrome-away #pwScreenHistory button{pointer-events:none}
+
+/* Shared theme for older utility-based screens (PSIR, library, PYQ, dialogs).
+   Explicit sepia reading, highlights, media and answer/status colours remain distinct. */
+html:not(.dark) [class~="bg-[#F6F7FB]"],
+html:not(.dark) [class~="bg-[#F8F9FC]"],
+html:not(.dark) [class~="bg-[#F5F6FA]"]{background-color:var(--pw-paper)!important}
+.dark [class~="dark:bg-[#16181E]"],
+.dark [class~="dark:bg-[#1C1F28]"],
+.dark [class~="dark:bg-[#181B24]"],
+.dark [class~="dark:bg-[#141720]"],
+.dark [class~="dark:bg-[#11131A]"],
+.dark [class~="dark:bg-[#0F1014]"],
+.dark [class~="dark:bg-[#0F1117]"]{background-color:var(--pw-panel)!important}
+.dark [class~="dark:bg-[#1E212A]"],
+.dark [class~="dark:bg-[#242731]"],
+.dark [class~="dark:bg-[#1A1E29]"],
+.dark [class~="dark:bg-[#222634]"]{background-color:var(--pw-paper)!important}
+html:not(.dark) [class~="border-[#E8EAF0]"],
+html:not(.dark) [class~="border-[#E2E5EE]"],
+html:not(.dark) [class~="border-[#ECEEF4]"],
+html:not(.dark) [class~="border-[#E5E8F0]"],
+html:not(.dark) [class~="border-[#E3E5EB]"]{border-color:var(--pw-stroke)!important}
+.dark [class~="dark:border-[#242731]"],
+.dark [class~="dark:border-[#2D313F]"],
+.dark [class~="dark:border-[#303444]"],
+.dark [class~="dark:border-[#232836]"],
+.dark [class~="dark:border-[#202430]"],
+.dark [class~="dark:border-[#292E3D]"],
+.dark [class~="dark:border-[#2A3042]"],
+.dark [class~="dark:border-[#2A2E3B]"],
+.dark [class~="dark:border-[#262A36]"]{border-color:var(--pw-stroke)!important}
+html:not(.dark) [class~="text-[#1B2124]"],
+html:not(.dark) [class~="text-[#3D434F]"],
+html:not(.dark) [class~="text-[#2D333B]"],
+html:not(.dark) [class~="text-[#141820]"],
+html:not(.dark) [class~="text-[#1E242B]"],
+html:not(.dark) [class~="text-[#11151C]"],
+html:not(.dark) [class~="text-[#323846]"]{color:var(--pw-ink)!important}
+html:not(.dark) [class~="text-[#757B8A]"],
+html:not(.dark) [class~="text-[#545A68]"],
+html:not(.dark) [class~="text-[#717889]"],
+html:not(.dark) [class~="text-[#606778]"]{color:var(--pw-secondary)!important}
+.dark [class~="dark:text-[#CFD3DF]"],
+.dark [class~="dark:text-[#D8DCE8]"],
+.dark [class~="dark:text-[#DCE0EC]"],
+.dark [class~="dark:text-[#F0F2F8]"],
+.dark [class~="dark:text-[#E6E9F2]"],
+.dark [class~="dark:text-[#D5D9E4]"],
+.dark [class~="dark:text-[#D5DAE8]"]{color:var(--pw-ink)!important}
+.dark [class~="dark:text-[#8E94A5]"],
+.dark [class~="dark:text-[#9CA3B5]"],
+.dark [class~="dark:text-[#AEB4C4]"],
+.dark [class~="dark:text-[#B7BDCD]"],
+.dark [class~="dark:text-[#8E95A8]"]{color:var(--pw-secondary)!important}
+.dark [class~="dark:text-[#A59BFF]"],
+.dark [class~="dark:text-[#BDB5FF]"],
+.dark [class~="dark:text-[#E8EAFF]"]{color:var(--pw-accent)!important}
+.dark :is(.text-brand-500,.text-brand-600,.text-brand-700){color:var(--pw-accent)}
+/* Keep night reading independent of the application setting. */
+.ed-theme-night[class]{background:#171717;color:#f4f4f5}
+.ed-theme-night [class~="bg-[#0F1117]/95"],.ed-theme-night [class~="bg-[#131620]"]{background-color:#191919}
+.ed-theme-night [class~="bg-[#191D28]"],.ed-theme-night [class~="bg-[#1B1F2C]/95"]{background-color:#262628}
+.ed-theme-night [class~="text-[#8991A6]"]{color:#a5a7ad}
+.ed-theme-night :is([class~="border-[#202432]"],[class~="border-[#282E3E]"],[class~="border-[#232838]"],[class~="border-[#2F3548]"]){border-color:#2b2b2b}

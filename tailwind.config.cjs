@@ -3,6 +3,6 @@ module.exports = {
   darkMode: 'class',
   theme: { extend: {
     fontFamily: { sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'sans-serif'] },
-    colors: { brand: { 50: '#F2F0FF', 100: '#E5E1FF', 500: '#5A4BDA', 600: '#493AC4', 700: '#3B2EA8' } }
+    colors: { brand: { 50: '#E6F0FF', 100: '#D5E6FF', 500: '#1768CE', 600: '#1153A7', 700: '#10478F' } }
   } }
 };
