@@ -4,7 +4,7 @@ Audit started 23 December 2026 (IST). Scope is the universities actually listed 
 
 | University | Papers currently indexed | Baseline dedicated-note papers | Baseline missing full notes |
 |---|---:|---:|---:|
-| Delhi University | 20 | 0 | 20 (overview-only) |
+| Delhi University | 20 | 2 | 18 (overview-only; DSC-2 pending release validation) |
 | Jawaharlal Nehru University | 12 | 0 | 12 (overview-only; M.A.) |
 | Banaras Hindu University | 20 | 0 | 20 (overview-only) |
 | University of Hyderabad | 12 | 0 | 12 (overview-only; M.A.) |
@@ -20,6 +20,7 @@ The counts above measure **existing app entries**, not the official full course 
 
 ## Paper-by-paper progress
 
-- DU, B.A. (Hons.) Political Science, Semester I, DSC-1: Understanding Political Theory — official [UGCF 2022 notification](https://www.du.ac.in/uploads/06-10-2022-46_Notification_SocialScience.pdf) confirms 5 units, not the app's earlier 4. v99 draft aligns five units and adds 15 indexed original study topics. Depth expansion remains pending after baseline coverage. Confirm CI and Pages deployment before marking published.
-- Next: DU DSC-2 and DSC-3, each independently verify unit structure before writing. Then continue DU in semester/paper order. Distinguish official courses not yet indexed from existing shortened notes. Preserve original PYQs and all prior notes.
+- DU, B.A. (Hons.) Political Science, Semester I, DSC-1: Understanding Political Theory — official [UGCF 2022 notification](https://www.du.ac.in/uploads/06-10-2022-46_Notification_SocialScience.pdf) confirms 5 units, not the app's earlier 4. v99 published and verified on 23 December 2026; 5 units and 15 indexed topic lessons (~2,065 words). Depth expansion remains pending.
+- DU, Semester I, DSC-2 (UPC 2322101102), Ideas and Institutions in Indian Political Thought — six independently verified units, 12 indexed topic lessons (approximately 3,251 words, including references). Branch candidate; validate CI and Pages before marking published. Earlier combined 4-unit structure corrected; depth enhancement remains pending.
+- Next: DU DSC-3, independently verify official unit structure before writing. Then continue DU in semester/paper order. Distinguish official courses not yet indexed from existing shortened notes. Preserve original PYQs and all prior notes.
 
