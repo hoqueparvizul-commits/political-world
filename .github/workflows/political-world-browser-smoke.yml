@@ -594,7 +594,8 @@ jobs:
                 assert.equal(await notices.locator('.pw-notice-card').count(),1);
                 assert.ok(await notices.locator('a[href*="dibru.ac.in/posts/result-of-b-a-b-com"]').count());
                 await notices.locator('#pwNoticeClose').click();
-                await page.locator('#pwNotesUniversity').click();
+                await nav('library').click();
+                await island.locator('[data-library-go="universities"]').click();
                 await page.locator('#univModalGrid [data-picku="rtu"]').click();
                 await bell.click();
                 await notices.getByRole('heading',{name:'December 2026 UG semester 7 and PG examination timetable',exact:true}).waitFor();
@@ -612,7 +613,8 @@ jobs:
                     ['uoh','Monsoon semester 2026 examination notification'],
                     ['jmi','National Scholarship Portal application circular'],
                     ['amu','University winter vacation memorandum for 2026–27']]){
-                    await page.locator('#pwNotesUniversity').click();
+                    await nav('library').click();
+                    await island.locator('[data-library-go="universities"]').click();
                     await page.locator('#univModalGrid [data-picku="'+univ+'"]').click();
                     await bell.click();
                     await notices.getByRole('heading',{name:title,exact:true}).waitFor();
