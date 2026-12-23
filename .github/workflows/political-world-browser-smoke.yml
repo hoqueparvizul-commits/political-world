@@ -21,6 +21,7 @@ jobs:
           node --check study-desk-animation.js
           node --check documentaries.js
           node --check sw.js
+          node --check pw-study-learning.js
           npm install --no-save --no-package-lock playwright@1.51.1
           npx playwright install --with-deps chromium
       - name: Test actual app entry at phone and desktop widths
@@ -161,6 +162,36 @@ jobs:
                   assert.ok(Math.max(...heights)-Math.min(...heights)<=1,'Desktop paper cards align');
                 }
                 await page.locator('[data-select-sem="1"]').click();
+                const planner=page.locator('#pwSmartPlanner'),revision=page.locator('#pwSmartRevision');
+                await planner.getByRole('heading',{name:'Study planner',exact:true}).waitFor();
+                await revision.getByRole('heading',{name:'Smart revision',exact:true}).waitFor();
+                assert.equal(await planner.locator('[data-lp-done]').count(),3,'Three daily semester topic targets by default');
+                const targetTitle=await planner.locator('.pw-learning-targets strong').first().innerText();
+                assert.ok(targetTitle.trim().length>0);
+                await planner.locator('[data-lp-done]').first().check();
+                assert.equal(await planner.locator('[data-lp-done]').first().isChecked(),true,'Topic completion persists on redraw');
+                assert.ok((await planner.innerText()).includes('1/3 today'));
+                await revision.locator('[data-lc-add]').click();
+                const cardEditor=page.locator('.pw-learning-dialog');
+                await cardEditor.locator('[data-lc-question]').fill('Smoke: political authority');
+                await cardEditor.locator('[data-lc-answer]').fill('Legitimate exercise of power.');
+                await cardEditor.getByRole('button',{name:'Save flashcard'}).click();
+                await cardEditor.waitFor({state:'hidden'});
+                await revision.getByRole('heading',{name:'Smoke: political authority',exact:true}).waitFor();
+                assert.equal(await revision.getByText('Legitimate exercise of power.',{exact:true}).count(),0,'Answer hidden until recall');
+                await revision.locator('[data-lc-reveal]').click();
+                await revision.getByText('Legitimate exercise of power.',{exact:true}).waitFor();
+                await revision.locator('[data-lc-rating="good"]').click();
+                await revision.getByText('You’re caught up for today.',{exact:false}).waitFor();
+                const reviewed=await page.evaluate(()=>window.PWStudyLearning.load().cards.find(c=>c.question==='Smoke: political authority'));
+                assert.equal(reviewed.interval,3);assert.equal(reviewed.reviews,1);
+                await revision.locator('[data-lc-mode="deck"]').click();
+                await revision.getByText('Smoke: political authority',{exact:true}).waitFor();
+                await revision.locator('[data-lc-edit]').first().click();
+                await cardEditor.locator('[data-lc-answer]').fill('Legitimate and accepted exercise of power.');
+                await cardEditor.getByRole('button',{name:'Save flashcard'}).click();
+                await cardEditor.waitFor({state:'hidden'});
+                assert.equal(await page.evaluate(()=>window.PWStudyLearning.load().cards[0].answer),'Legitimate and accepted exercise of power.');
                 const cal=page.locator('#pwHomeCalendar');
                 const month=await cal.locator('h2').innerText();
                 await cal.locator('[data-cal-move="1"]').click();
@@ -177,6 +208,13 @@ jobs:
                 await cal.locator('form button').click();
                 const nextDate=await cal.locator('[data-cal-day][aria-pressed="true"]').getAttribute('data-cal-day');
                 assert.notEqual(firstDate,nextDate);
+                const targetOption=await planner.locator('[data-lp-pin] option').evaluateAll(options=>options.find(o=>o.textContent.includes('Next month exam; Paper 2'))?.value);
+                assert.ok(targetOption!==undefined&&targetOption!=='','Planner uses real calendar pin');
+                await planner.locator('[data-lp-pin]').selectOption(targetOption);
+                assert.ok((await planner.innerText()).includes('per day to complete the syllabus.'));
+                assert.equal(await page.evaluate(()=>window.PWStudyLearning.load().plans.find(p=>p.id==='gu|1').pin.text),'Next month exam; Paper 2');
+                if(viewport.width===390){await revision.scrollIntoViewIfNeeded();await draftPreview(page,'smart-revision-390');await planner.scrollIntoViewIfNeeded();await draftPreview(page,'study-planner-390');}
+                assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Learning workspace must not widen the app');
                 const agenda=cal.locator('.pw-pin-list');
                 await agenda.getByText('Smoke test pin',{exact:true}).waitFor();
                 await agenda.getByText('Next month exam; Paper 2',{exact:true}).waitFor();
@@ -205,6 +243,8 @@ jobs:
                 await page.reload();
                 await agenda.getByText('Smoke test pin',{exact:true}).waitFor();
                 await agenda.getByText('Next month exam; Paper 2',{exact:true}).waitFor();
+                assert.equal(await page.evaluate(()=>window.PWStudyLearning.load().cards[0].reviews),1,'Scheduled review survives reload');
+                assert.equal(await page.evaluate(()=>window.PWStudyLearning.load().plans.find(p=>p.id==='gu|1').pin.text),'Next month exam; Paper 2','Planner target survives reload');
                 await agenda.locator('[data-cal-day-key="'+firstDate+'"][data-cal-remove="0"]').click();
                 assert.equal(await agenda.getByText('Smoke test pin',{exact:true}).count(),0);
                 assert.equal(await agenda.getByText('Next month exam; Paper 2',{exact:true}).count(),1);
@@ -361,6 +401,13 @@ jobs:
                 await page.locator('#single-topic-title').filter({hasText:'Capability Approach to Equality: Amartya Sen'}).waitFor();
                 await page.locator('.pw-topic-tools summary').first().waitFor();
                 assert.ok(await page.locator('.unit-note-reading').innerText().then(t=>t.length>100));
+                await page.locator('[data-pw-create-flashcard]').click();
+                await page.locator('.pw-learning-dialog [data-lc-question]').waitFor();
+                assert.ok((await page.locator('.pw-learning-dialog [data-lc-question]').inputValue()).includes('Amartya Sen'),'Flashcard is linked to real note');
+                assert.ok((await page.locator('.pw-learning-dialog [data-lc-answer]').inputValue()).trim().length>20,'Answer seeded from actual reader text');
+                await page.locator('.pw-learning-dialog').getByRole('button',{name:'Save flashcard'}).click();
+                await page.locator('.pw-learning-dialog').waitFor({state:'hidden'});
+                assert.ok(await page.evaluate(()=>window.PWStudyLearning.load().cards.some(c=>c.source?.topic.includes('Amartya Sen')&&c.source.code)));
                 await nav('study').click();
                 await page.locator('.pw-resume-topic').filter({hasText:'Capability Approach to Equality: Amartya Sen'}).waitFor();
                 await page.locator('#resumeNowBtn').click();
@@ -521,6 +568,45 @@ jobs:
                 await page.locator('#pwDashboardQuiz').filter({hasText:'Resume MCQ practice'}).waitFor();
                 await page.locator('#pwDashboardQuiz').click();
                 await page.locator('.mq-opt.correct').waitFor();
+                // Answer writing and practice insights use real disposable test session/draft data.
+                const measured=await page.evaluate(()=>PWMCQ.summary());
+                assert.equal(measured.answered,1);
+                // Advance to the last item (unanswered items remain skipped), then use the real Finish control.
+                await page.evaluate(()=>{const key='pwMcqSessionV1';const s=JSON.parse(localStorage.getItem(key));s.idx=s.items.length-1;localStorage.setItem(key,JSON.stringify(s));PWMCQ.resume();});
+                await page.locator('#mqFinish').click();
+                await page.locator('#mqInsights').click();
+                await page.getByRole('heading',{name:'Practice insights',exact:true}).waitFor();
+                assert.equal(await page.evaluate(()=>PWMCQ.analytics().attempted),1,'Skipped questions are not counted as answered');
+                assert.equal(await page.evaluate(()=>PWMCQ.analytics().correct),measured.correct);
+                assert.equal(await page.evaluate(()=>PWMCQ.analytics().topics.length),1);
+                assert.equal(await page.evaluate(()=>Object.keys(PWMCQ.exportState().analytics).length),1,'Real question history is backed up');
+                assert.ok(await page.locator('[data-insight-cat]').count()>0);
+                if(viewport.width===390)await draftPreview(page,'practice-insights-390');
+                await page.locator('[data-ts="writing"]').click();
+                await page.locator('#pwWriteSemester').selectOption('7');
+                await page.locator('#pwWritePaper').selectOption('POL070104');
+                await page.locator('#pwWriteMarks').selectOption('5');
+                await page.locator('#pwWriteQuestion').selectOption('curated-2');
+                await page.getByRole('heading',{name:'Explain Isaiah Berlin’s distinction between negative and positive liberty.',exact:true}).waitFor();
+                const written=page.locator('#pwWrittenAnswer');
+                await written.fill('Liberty involves meaningful democratic choice.');
+                assert.equal(await page.locator('#pwWriteWords').innerText(),'5 words');
+                assert.equal(await page.locator('#pwWriteModel').isVisible(),false);
+                await page.locator('#pwWriteShowModel').click();
+                await page.getByRole('heading',{name:'Model answer · original practice',exact:true}).waitFor();
+                assert.ok((await page.locator('.pw-answer-reference').innerText()).includes('Two Concepts of Liberty'));
+                assert.ok(await page.locator('#pwWriteOpenNotes').isVisible());
+                assert.ok(await page.locator('.pw-answer-workshop').evaluate(e=>e.scrollWidth<=e.clientWidth+2),'Writing screen has no horizontal content overflow');
+                if(viewport.width===390)await draftPreview(page,'answer-writing-390');
+                await page.locator('[data-ts="analytics"]').click();
+                await page.locator('[data-ts="writing"]').click();
+                assert.equal(await page.locator('#pwWrittenAnswer').inputValue(),'Liberty involves meaningful democratic choice.');
+                assert.ok(Object.values(await page.evaluate(()=>PWMCQ.exportState().writingDrafts)).includes('Liberty involves meaningful democratic choice.'));
+                await page.locator('#pwWriteMarks').selectOption('10');
+                await page.locator('#pwWriteQuestion').selectOption('curated-3');
+                await page.getByRole('heading',{name:'Critically assess Amartya Sen’s capability approach to equality.',exact:true}).waitFor();
+                await page.locator('#pwWriteShowModel').click();
+                assert.ok((await page.locator('.pw-answer-reference').innerText()).includes('Functionings'));
                 await nav('syllabus').click();
                 await page.locator('#pwNotesUniversity').click();
                 await page.locator('#univModalGrid [data-picku="du"]').click();
@@ -670,6 +756,38 @@ jobs:
               assert.equal(fresh.status,200);
               assert.equal(fresh.stale,false);
               assert.ok(fresh.total>0);
+              // Select one paper, explicitly save its real note data, then revisit a saved topic.
+              await offlinePage.evaluate(()=>{activateCampusFromPicker('du');openPaper('DU::DSC-3',0);});
+              await offlinePage.locator('[data-open-topic]').first().waitFor();
+              const paperDownload=offlinePage.locator('[data-pw-download-paper]');
+              await paperDownload.click();
+              await offlinePage.waitForFunction(()=>document.querySelector('[data-pw-download-paper]')?.textContent.includes('Offline ready'),null,{timeout:45000});
+              assert.ok(await offlinePage.evaluate(async()=>pwOfflinePaperReady('DU::DSC-3')));
+              const savedPaths=await offlinePage.evaluate(()=>pwPaperOfflinePaths('DU::DSC-3'));
+              assert.ok(savedPaths.length>0&&savedPaths.every(p=>p.startsWith('data/notes/')));
+              await offlinePage.locator('[data-open-topic]').first().click();
+              const topicTitle=await offlinePage.locator('#single-topic-title').innerText();
+              await offlinePage.locator('.pw-topic-tools summary').first().click();
+              await offlinePage.locator('[data-pw-save-topic]').click();
+              assert.equal(await offlinePage.locator('[data-pw-save-topic]').getAttribute('aria-pressed'),'true');
+              await offlinePage.locator('[data-note-highlight]').click();
+              await offlinePage.locator('.unit-note-reading p').first().evaluate(p=>{
+                const selection=window.getSelection(),range=document.createRange();
+                range.selectNodeContents(p);selection.removeAllRanges();selection.addRange(range);
+              });
+              await offlinePage.locator('[data-note-color="yellow"]').click();
+              await offlinePage.waitForFunction(()=>Object.values(loadEdStore(ED_HL_STORE_KEY,{})).flat().some(x=>x.location?.code==='DU::DSC-3'));
+              await offlinePage.evaluate(()=>PWFix.openNotebook());
+              const archive=offlinePage.locator('#pwNotebookArchive');
+              await archive.getByText(topicTitle,{exact:true}).first().waitFor();
+              await archive.locator('[data-kind="Highlight"]').click();
+              assert.ok(await archive.locator('.pw-notebook-item').count()>=1);
+              await archive.locator('[data-kind="Topic"]').click();
+              await archive.getByRole('button',{name:'Open reading'}).click();
+              await offlinePage.getByRole('heading',{name:topicTitle,exact:true}).waitFor();
+              assert.equal(await offlinePage.evaluate(()=>state.lastReadByPaper['DU::DSC-3'].title),topicTitle);
+              await offlinePage.evaluate(()=>PWFix.openNotebook());
+              if(typeof draftPreview==='function')await draftPreview(offlinePage,'saved-reading-390');
               // The browser network-offline flag may not affect fetches initiated by a
               // service worker in Chromium. Stop the disposable origin for a real failure.
               process.kill(Number(process.env.PW_SERVER_PID),'SIGTERM');
@@ -691,6 +809,17 @@ jobs:
               await offlinePage.reload();
               await offlinePage.locator('#pwHomeCalendar').waitFor();
               assert.equal(await offlinePage.locator('meta[name="pw-release"]').getAttribute('content'),onlineRelease);
+              // This origin is now actually stopped; return to the exact saved paper/topic
+              // after a cold reload, not merely from an in-memory reader.
+              await offlinePage.waitForFunction(()=>!!window.PWFix);
+              await offlinePage.evaluate(()=>PWFix.openNotebook());
+              await offlinePage.locator('#pwNotebookOffline').getByText('Available offline on this device',{exact:true}).waitFor();
+              await offlinePage.locator('#pwNotebookOffline').getByRole('button',{name:'Resume paper'}).click();
+              await offlinePage.getByRole('heading',{name:topicTitle,exact:true}).waitFor();
+              await offlinePage.locator('.unit-note-reading [data-ed-block]').first().waitFor();
+              assert.ok(!(await offlinePage.locator('.unit-note-reading').innerText()).includes('could not be loaded'));
+              assert.ok(await offlinePage.evaluate(()=>pwReadSavedTopics()&&Object.values(pwReadSavedTopics()).some(x=>x.code==='DU::DSC-3')));
+              console.log('PASS saved topic, highlight archive and explicit paper offline download/restart');
               await offlineContext.close();
               console.log('PASS service worker stale-cache refresh, offline fallback and shell reload');
             } finally {await browser.close();}
