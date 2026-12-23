@@ -367,3 +367,16 @@ html,body,#appRoot,#mainWorkspace{background:var(--pw-canvas);color:var(--pw-ink
  .pw-action-row .pw-action-arrow{transition:transform .18s ease-out}
  .pw-action-row:hover .pw-action-arrow{transform:translateX(3px)}
 }
+
+/* Semester paper shortcuts: equal-height rows, readable titles, quiet metadata. */
+.pw-home .pw-paper-shortcuts{gap:.65rem;align-items:stretch}
+.pw-home .pw-paper-shortcuts>li{display:flex;min-width:0}
+.pw-home .pw-paper-shortcut{height:100%;min-height:82px;grid-template-columns:2.3rem minmax(0,1fr) 1rem;gap:.72rem;padding:.75rem .85rem;align-items:center}
+.pw-home .pw-paper-icon{width:2.25rem;height:2.25rem;border-radius:.7rem}
+.pw-home .pw-paper-details{min-width:0;display:grid;gap:.15rem;overflow-wrap:anywhere}
+.pw-home .pw-paper-details strong{font-size:.94rem;font-weight:720;line-height:1.3;color:var(--pw-ink)}
+.pw-home .pw-paper-details small{font-size:.72rem;font-weight:550;margin:0;line-height:1.3;color:var(--pw-secondary)}
+.pw-home .pw-paper-details .pw-paper-track{font-size:.71rem;font-weight:500}
+.pw-home .pw-desk-papers #pwHomeAllPapers{min-height:44px;display:inline-flex;align-items:center;gap:.35rem}
+@media(min-width:1024px){.pw-home .pw-paper-shortcuts{grid-auto-rows:1fr}}
+@media(max-width:699px){.pw-home .pw-paper-shortcut{min-height:78px;padding:.6rem .75rem}}
