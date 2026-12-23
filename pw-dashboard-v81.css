@@ -787,3 +787,10 @@ html:not(.dark) [class~="text-[#606778]"]{color:var(--pw-secondary)!important}
  .pw-topic-topbar [data-pw-create-flashcard]{margin-inline-start:auto;min-width:0}
  .pw-unit-action-label{width:100%;margin-inline-end:0}
 }
+/* Topic mode reserves only the independent arrow row; hidden paper-index siblings cannot leave phantom margins. */
+@media(max-width:767px){
+ #mainWorkspace.pw-focus-reader:has(.pw-topic-open) #pageContainer{padding-top:calc(var(--pw-reader-head-height) + 8px)}
+ #mainWorkspace.pw-focus-reader:has(#pwScreenHistory:not([hidden])):has(.pw-topic-open) #pageContainer{padding-top:calc(var(--pw-reader-head-height) + 46px + 8px)}
+ #mainWorkspace.pw-focus-reader .pw-topic-open>.pw-paper-article{margin-block-start:0!important;padding-block-start:8px!important}
+ #mainWorkspace.pw-focus-reader .pw-topic-open>.pw-paper-article>#gu-unit-index{margin-block-start:0!important}
+}
