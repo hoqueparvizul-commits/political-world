@@ -163,7 +163,7 @@ jobs:
                 }
                 await page.locator('[data-select-sem="1"]').click();
                 assert.equal(await page.locator('#pwSmartPlanner, #pwSmartRevision').count(),0,'Smart planner and revision are absent from Home');
-                const goLearningHome=()=>page.locator((viewport.width<768?'#sidebarMobileNav ':'#leftRail ')+'[data-nav="study"]').click();
+                const goLearningHome=async()=>{await page.locator((viewport.width<768?'#sidebarMobileNav ':'#leftRail ')+'[data-nav="study"]').click();await page.waitForFunction(()=>location.hash==='#/home');};
                 const openLearning=async()=>{await page.locator('#pwToolsShortcut').click();await page.locator('#pwSettingsLearning').click();await page.locator('#pwLearningTitle').waitFor();await page.waitForFunction(()=>location.hash==='#/tools/learning');};
                 await openLearning();
                 assert.equal(await page.locator('#pwLearningSemester').inputValue(),'1','Workspace uses selected Home semester');
@@ -267,7 +267,13 @@ jobs:
                   const chunks=bytes.toString('base64').match(/.{1,800}/g)||[];
                   chunks.forEach((part,i)=>console.log('PWIMAGE calendar-'+viewport.width+' '+i+'/'+chunks.length+' '+part));
                 }
+                await page.waitForFunction(()=>location.hash==='#/home');
+                assert.equal(await page.evaluate(()=>location.hash),'#/home','Visible Home must have its own URL before a reload');
+                const storedPins=await page.evaluate(()=>JSON.parse(localStorage.getItem('pw_study_calendar_pins_v1')||'{}'));
+                assert.ok(storedPins[firstDate]?.includes('Smoke test pin')&&storedPins[nextDate]?.includes('Next month exam; Paper 2'),'Both calendar pins actually persisted before reload');
                 await page.reload();
+                await page.locator('#pwHomeCalendar').waitFor();
+                assert.equal(await page.evaluate(()=>location.hash),'#/home','Reload remains on Home rather than learning workspace');
                 await agenda.getByText('Smoke test pin',{exact:true}).waitFor();
                 await agenda.getByText('Next month exam; Paper 2',{exact:true}).waitFor();
                 assert.equal(await page.evaluate(()=>window.PWStudyLearning.load().cards[0].reviews),1,'Scheduled review survives reload');
