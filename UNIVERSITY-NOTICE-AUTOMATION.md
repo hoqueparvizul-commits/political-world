@@ -1,6 +1,6 @@
 # Political World: official notice refresh
 
-This updater runs on GitHub Actions independently of ChatGPT and a reader’s device. It is intended for the public Political World repository’s `main` branch. It checks selected official indexes at minutes 07, 22, 37 and 52 UTC, and has a manual dry run that does not commit. It verifies and commits only new public notice metadata to the existing `data/university-notices.json`. It requires no personal access token, external service secret, notification permission, or Pages setting change.
+This updater is configured to run on GitHub Actions independently of ChatGPT and a reader’s device. It is intended for the public Political World repository’s `main` branch. It checks selected official indexes at minutes 11, 26, 41 and 56 UTC, and has a manual dry run that does not commit. It verifies and commits only new public notice metadata to the existing `data/university-notices.json`. It requires no personal access token, external service secret, notification permission, or Pages setting change.
 
 ## What it can see
 
@@ -32,3 +32,5 @@ Timestamps named `published` come from explicit posted/publication fields; recog
 Run the tests from the repo root: `python .github/scripts/test_refresh_notices.py`. Read-only live run: `python .github/scripts/refresh_notices.py`. The optional fixture and as-of inputs are dry-run only. Source errors and schema drift do not create new items. Fix selectors using snapshots and negative as well as positive fixture tests. Do not publish examples as real notices.
 
 GitHub scheduling is best-effort: runs can be delayed or dropped, and public repository schedules may be automatically disabled after 60 days without repository activity. GitHub's raw endpoint advertised a browser/CDN max-age of 300 seconds in validation, so do not promise real-time delivery. This is a continuously recurring checker, not a device push notification service. See [Actions schedule behavior](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule) and [GitHub token behavior](https://docs.github.com/en/actions/concepts/security/github_token).
+
+2026-12-24 IST: The workflow is active, validated workflow dispatch succeeds, but native scheduled events had not yet appeared in history. Following GitHub’s [troubleshooting guidance](https://docs.github.com/en/actions/how-tos/troubleshoot-workflows), the cron offset was refreshed while preserving the 15-minute frequency. A separate scheduled health check serves as a backup only when the last successful refresh is overdue. Actual native execution must still be verified.

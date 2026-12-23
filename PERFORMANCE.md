@@ -110,3 +110,9 @@ Required shell: **3,670,840 bytes raw** and **838,673 bytes estimated gzip**; v1
 Ten additional papers across BHU, JMI and JNU add 61,816 original words in lazy-loaded note chunks. 442 original dictionary terms added. Paper index syllabus links now identify the correct university, distinguish archived JNU syllabi from current course listings, and avoid a misleading GU label. GU7 notes unchanged. No new startup dependencies or media.
 
 Required shell: **3,687,347 bytes raw** and **841,016 bytes estimated gzip**; v130: 3,670,840 raw / 838,673 estimated gzip.
+
+## v132 follow-up
+
+Twelve additional papers across BHU, JMI and UoH add 68,031 original words into on-demand note chunks; UoH current course identity and archived detailed syllabi are distinguished. Added 424 dictionary terms and 292 original practice questions (196 recovered, 96 freshly completed) in lazy chunks. No new startup dependencies/media. GU7 and all existing notes preserved. Native university notice schedule offset refreshed while preserving the 15-minute frequency.
+
+Required shell: **3,714,100 bytes raw** and **844,344 bytes estimated gzip**; v131: 3,687,347 raw / 841,016 estimated gzip.
