@@ -1121,14 +1121,17 @@
       const readPlan = ()=>{try {return JSON.parse(localStorage.getItem(dailyKey())||'{}')||{};} catch(_) {return {};}};
       let plan=readPlan();
       const topic = lastU?.title.replace(/^Unit\s+(?:\d+|[IVXLCDM]+)\s*[:.–—-]\s*/i,'');
-      const shortPapers = () => activePs.filter(p => p.sem===selected).slice(0,4);
+      const shortPapers = () => {
+        const papers=activePs.filter(p=>p.sem===selected);
+        return (u.id==='gu'?orderGuStudyPapers(papers):papers).slice(0,4);
+      };
       const semesterProgress=()=>{const papers=activePs.filter(p=>p.sem===selected);let total=0,done=0;for(const p of papers)p.units.forEach((_,i)=>{total++;if(getUnitProgress(p.code,i)==='read')done++;});return total?Math.round(done/total*100):0;};
       const practiceStatus=window.PWMCQ?.summary?.()||null;
       const progressMarkup=()=>{const pc=semesterProgress();return pc>0?'<div class="pw-sem-progress"><span>Study progress</span><strong>'+pc+'%</strong><progress value="'+pc+'" max="100" aria-label="Selected semester unit completion">'+pc+'%</progress></div>':'';};
 
       const paperShortcuts = () => {
         const list=shortPapers();
-        return list.length?list.map(p=>`<li><button type="button" class="pw-paper-shortcut" data-home-paper="${esc(p.code)}" aria-label="Open notes: ${esc(p.title)}, ${esc(p.displayCode || p.code)}, ${esc(p.track)}"><span class="pw-paper-icon"><i data-lucide="book-open" aria-hidden="true"></i></span><span>${esc(p.title)}<small>${esc(p.displayCode || p.code)} · ${esc(p.track)}</small></span><i data-lucide="chevron-right" aria-hidden="true"></i></button></li>`).join(''):'<li class="pw-muted">No papers are listed for this semester yet.</li>';
+        return list.length?list.map(p=>`<li><button type="button" class="pw-paper-shortcut" data-home-paper="${esc(p.code)}" aria-label="Open notes: ${esc(p.title)}, ${esc(p.displayCode || p.code)}, ${esc(p.track)}"><span class="pw-paper-icon"><i data-lucide="book-open" aria-hidden="true"></i></span><span class="pw-paper-details"><strong>${esc(p.title)}</strong><small>${esc(p.displayCode || p.code)}</small><small class="pw-paper-track">${esc(p.track)}</small></span><i data-lucide="chevron-right" aria-hidden="true"></i></button></li>`).join(''):'<li class="pw-muted">No papers are listed for this semester yet.</li>';
       };
       el.innerHTML = `
         <div class="pw-workspace pw-home">
@@ -1431,6 +1434,11 @@
         paper.subtitle='Earlier study edition · compare current syllabus';
       }
     }
+    // Current syllabus papers first; keep earlier editions accessible below them.
+    function orderGuStudyPapers(papers){
+      const order=new Map(GU_PUBLIC_COURSES.flat().filter(r=>r[5]&&r[7]!=='shared').map((r,i)=>[r[5],i]));
+      return papers.slice().sort((a,b)=>a.sem-b.sem||(order.get(a.code)??Infinity)-(order.get(b.code)??Infinity));
+    }
     let guSyllabusMode = false;
 
     function isGuSelected() { return state.selectedUnivId === 'gu'; }
@@ -1557,7 +1565,7 @@
       const uniqSems = state.selectedUnivId === 'dibrugarh' ? [1,2,3,4,5,6,7,8] : Array.from(new Set(activeAllPapers.map(p => p.sem))).sort((a, b) => a - b);
       const sems = ['all', ...uniqSems];
       if (state.selectedSem !== 'all' && !uniqSems.includes(Number(state.selectedSem))) state.selectedSem = 'all';
-      const papers = activeAllPapers.filter(p => {
+      const papers = (isGuSelected()?orderGuStudyPapers(activeAllPapers):activeAllPapers).filter(p => {
         if (state.selectedSem !== 'all' && String(p.sem) !== String(state.selectedSem)) return false;
         if (q && !((p.displayCode || p.code) + ' ' + p.title + ' ' + p.units.map(u => u.title).join(' ')).toLowerCase().includes(q)) return false;
         return true;
