@@ -80,7 +80,20 @@ jobs:
                 await page.locator('#pwReaderAutoHide').check();
                 assert.equal(await page.evaluate(()=>localStorage.getItem('pw_reader_auto_hide')),'on');
                 await page.locator('#openAddModalBtn').click();
-                await page.getByRole('dialog',{name:'Save Personal Note or PYQ'}).waitFor();
+                const noteDialog=page.getByRole('dialog',{name:'Save Personal Note or PYQ'});
+                await noteDialog.waitFor();
+                assert.ok(await page.locator('#appRoot').evaluate(e=>e.inert),'Background inert while note editor open');
+                assert.equal(await page.evaluate(()=>document.activeElement.id),'entryContentInput');
+                await page.locator('#closeAddModalBtn').focus();
+                await page.keyboard.press('Shift+Tab');
+                assert.ok(await noteDialog.evaluate(e=>e.contains(document.activeElement)),'Shift+Tab wraps inside the note editor');
+                await page.keyboard.press('Tab');
+                assert.equal(await page.evaluate(()=>document.activeElement.id),'closeAddModalBtn');
+                await page.keyboard.press('Escape');
+                await noteDialog.waitFor({state:'hidden'});
+                assert.ok(await page.locator('#appRoot').evaluate(e=>!e.inert));
+                assert.equal(await page.evaluate(()=>document.activeElement.id),'openAddModalBtn');
+                await page.locator('#openAddModalBtn').click();
                 await page.locator('#entryContentInput').fill('Audit-only test note');
                 await page.getByRole('button',{name:'Save to Notebook'}).click();
                 await page.locator('#pwOpenNotebook').click();
@@ -161,6 +174,16 @@ jobs:
                 await nav('library').click();
                 await page.locator('[data-ls="theories"]').click();
                 assert.ok(await page.locator('#pageContainer button:not(.lib-tab)').count()>0);
+                const theory=page.locator('#pageContainer .open-ty').first();
+                {
+                  await theory.click();
+                  await page.locator('#detailModal[role="dialog"]').waitFor();
+                  assert.equal(await page.evaluate(()=>document.activeElement.id),'detailModalTitle');
+                  assert.ok(await page.locator('#appRoot').evaluate(e=>e.inert));
+                  await page.keyboard.press('Escape');
+                  await page.locator('#detailModal').waitFor({state:'hidden'});
+                  assert.ok(await page.locator('#appRoot').evaluate(e=>!e.inert));
+                }
                 await page.locator('[data-ls="ideologies"]').click();
                 assert.ok(await page.locator('#pageContainer button:not(.lib-tab)').count()>0);
                 await page.locator('[data-ls="videos"]').click();
@@ -219,6 +242,8 @@ jobs:
               });
               await offlinePage.goto('http://localhost:8765/');
               await offlinePage.locator('#pwHomeCalendar').waitFor();
+              const onlineRelease=await offlinePage.locator('meta[name="pw-release"]').getAttribute('content');
+              assert.match(onlineRelease,/^\d+$/);
               await offlinePage.waitForFunction(()=>!!navigator.serviceWorker.controller,null,{timeout:45000});
               const fresh=await offlinePage.evaluate(async()=>{
                 const url=new URL('data/mcq/manifest.json',location.href).href;
@@ -251,7 +276,7 @@ jobs:
               assert.equal(cached.missing,503);
               await offlinePage.reload();
               await offlinePage.locator('#pwHomeCalendar').waitFor();
-              assert.equal(await offlinePage.locator('meta[name="pw-release"]').getAttribute('content'),'87');
+              assert.equal(await offlinePage.locator('meta[name="pw-release"]').getAttribute('content'),onlineRelease);
               await offlineContext.close();
               console.log('PASS service worker stale-cache refresh, offline fallback and shell reload');
             } finally {await browser.close();}

@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="pw-release" content="87">
+  <meta name="pw-release" content="88">
   <title>Political World — Smart Political Science Learning App</title>
   <link rel="stylesheet" href="./app-shell-v65.css">
   <script defer src="./study-desk-animation.js?v=81"></script>
   <script defer src="./documentaries.js?v=81"></script>
-  <script defer src="./app-core-v65.js?v=87"></script>
+  <script defer src="./app-core-v65.js?v=88"></script>
   <script async src="./lucide-0.460.0.min.js" onload="window.lucide&&lucide.createIcons()"></script>
   <script>
     try { const saved=JSON.parse(localStorage.getItem('political_world_pw_v6') || '{}'); if (saved.darkMode !== false) document.documentElement.classList.add('dark'); } catch (_) {}
@@ -931,6 +931,8 @@
       .pw-pyq-fields:not(.pw-pyq-refine) {grid-template-columns:minmax(0,1fr);}
       .pw-pyq-paper>summary {padding:.68rem .55rem;gap:.45rem;}
     }
+    #addEntryModal > div { max-height: min(90dvh, 44rem); display:flex; flex-direction:column; }
+    #addEntryForm { min-height:0; overflow:auto; }
   </style>
 <style>.pw-reading-jump{margin-block:.25rem 1rem}.pw-reading-groups{display:grid;gap:.45rem;margin:.7rem}.pw-reading-groups>details{padding:.4rem .65rem}.pw-reading-groups ol{display:grid;gap:.35rem;margin:.55rem 0 .2rem 1.35rem;list-style:decimal}.pw-reading-groups button{white-space:normal;text-align:left;min-height:2.5rem}.pw-reading-jump+.unit-note-reading :is(h2,h3,h4){scroll-margin-block-start:5rem}</style>
 <style>.pw-topic-source-archive{margin-top:.65rem}.pw-topic-source-archive summary{cursor:pointer;font-weight:650}.pw-topic-source-archive button{display:block;margin-top:.48rem}</style>
@@ -1152,7 +1154,7 @@ img{max-width:100%}img.pw-img-broken{visibility:hidden}
 }
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 </style><style>.pw-opening{min-height:7rem;border:1px solid var(--pw-stroke);border-radius:1rem;padding:1.2rem;background:var(--pw-panel);color:var(--pw-ink)}.pw-opening>span{font-size:.8rem;color:var(--pw-accent);font-weight:700}.pw-opening h1{font-size:1.35rem;margin-top:.25rem;font-weight:730}</style>
-  <link rel="stylesheet" href="./pw-dashboard-v81.css?v=87">
+  <link rel="stylesheet" href="./pw-dashboard-v81.css?v=88">
   <style id="pw-home-no-banner">
     .pw-home .pw-study-banner-block,.pw-home .pw-desk-mast{display:none!important}
   </style>
@@ -1322,11 +1324,11 @@ img{max-width:100%}img.pw-img-broken{visibility:hidden}
   </div>
 
   <!-- DETAIL MODAL (Thinker / Theory / Ideology) -->
-  <div id="detailModal" class="no-print hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-[2px] flex items-center justify-center p-4">
+  <div id="detailModal" role="dialog" aria-modal="true" aria-labelledby="detailModalTitle" class="no-print hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-[2px] flex items-center justify-center p-4">
     <div class="bg-white dark:bg-[#16181E] border border-[#E8EAF0] dark:border-[#242731] rounded-2xl max-w-2xl w-full max-h-[85vh] flex flex-col shadow-2xl overflow-hidden anim-in">
       <div class="px-6 py-4 border-b border-[#E8EAF0] dark:border-[#242731] flex items-center justify-between gap-3">
-        <h3 id="detailModalTitle" class="text-base font-bold text-[#1B2124] dark:text-white truncate"></h3>
-        <button id="closeDetailModalBtn" class="p-1.5 rounded-lg hover:bg-[#F6F7FB] dark:hover:bg-[#242731] text-[#757B8A]">
+        <h3 id="detailModalTitle" tabindex="-1" class="text-base font-bold text-[#1B2124] dark:text-white truncate"></h3>
+        <button id="closeDetailModalBtn" type="button" aria-label="Close reference details" class="p-1.5 rounded-lg hover:bg-[#F6F7FB] dark:hover:bg-[#242731] text-[#757B8A]">
           <i data-lucide="x" class="w-4 h-4"></i>
         </button>
       </div>

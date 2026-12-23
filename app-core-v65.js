@@ -1005,10 +1005,46 @@
        NAVIGATION HIGHLIGHTING
        ========================================================================= */
 
-    let universityDialogOpener = null;
-    function closeUniversityDialog() {
-      document.getElementById('univModal').classList.add('hidden');
-      universityDialogOpener?.focus({preventScroll:true});
+    // Keep keyboard and assistive technology navigation inside the active overlay.
+    let pwActiveOverlay = null, pwOverlayOpener = null, pwBackgroundWasInert = false;
+    function openStudyOverlay(id, initial) {
+      const overlay=document.getElementById(id), root=document.getElementById('appRoot');
+      if(pwActiveOverlay===overlay)return;
+      if(pwActiveOverlay)closeStudyOverlay(pwActiveOverlay.id,false);
+      pwOverlayOpener=document.activeElement;
+      pwBackgroundWasInert=root.inert;
+      pwActiveOverlay=overlay;
+      overlay.classList.remove('hidden');
+      root.inert=true;
+      (initial||overlay.querySelector('button'))?.focus({preventScroll:true});
+    }
+    function closeStudyOverlay(id, restore=true) {
+      const overlay=document.getElementById(id);
+      overlay.classList.add('hidden');
+      if(pwActiveOverlay!==overlay)return;
+      document.getElementById('appRoot').inert=pwBackgroundWasInert;
+      const opener=pwOverlayOpener;
+      pwActiveOverlay=null;pwOverlayOpener=null;
+      if(restore){
+        if(opener?.isConnected && opener.getClientRects().length && !opener.closest('[inert]'))opener.focus({preventScroll:true});
+        else document.getElementById('pwSearchFocus')?.focus({preventScroll:true});
+      }
+    }
+    function closeUniversityDialog() { closeStudyOverlay('univModal'); }
+    function handleStudyOverlayKeys(event) {
+      if(!pwActiveOverlay)return;
+      if((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==='k'){event.preventDefault();event.stopImmediatePropagation();return;}
+      if(event.key==='Escape'){
+        event.preventDefault();event.stopImmediatePropagation();
+        closeStudyOverlay(pwActiveOverlay.id);return;
+      }
+      if(event.key!=='Tab')return;
+      const stops=[...pwActiveOverlay.querySelectorAll('a[href],button,input,select,textarea,summary,[tabindex]')].filter(el=>!el.disabled&&el.tabIndex>=0&&el.getClientRects().length&&!el.closest('[hidden],[inert]'));
+      const first=stops[0],last=stops[stops.length-1],current=document.activeElement;
+      if(!first){event.preventDefault();return;}
+      if(!stops.includes(current)||(event.shiftKey&&current===first)||(!event.shiftKey&&current===last)){
+        event.preventDefault();(event.shiftKey?last:first).focus({preventScroll:true});
+      }
     }
     function navigateWorkspace(nav, showPyqs = false) {
       pendingNamedTopic=null;
@@ -4014,6 +4050,7 @@
         if(!n.blocks || (!n.blocks.length && n.load)) {
           rendering('<p role="status">Opening note…</p>',false);
           mainScroll.scrollTop=0;
+          container.querySelector('#single-topic-title').focus({preventScroll:true});
           try {n.blocks=await n.load();} catch (_) {n.blocks=[];}
         }
         if(request!==loadNumber || active!==i || !container.isConnected)return;
@@ -4517,7 +4554,6 @@
     }
 
     function openUnivModal() {
-      universityDialogOpener = document.activeElement;
       const grid = document.getElementById('univModalGrid');
       grid.innerHTML = campusPickerOrder().map(u => `
         <button type="button" data-picku="${u.id}" aria-pressed="${u.id === state.selectedUnivId}" class="pick-u text-left p-4 rounded-xl border transition-all ${
@@ -4534,12 +4570,11 @@
         </button>
       `).join('');
       grid.querySelectorAll('.pick-u').forEach(b => b.addEventListener('click', () => {
-        document.getElementById('univModal').classList.add('hidden');
+        closeStudyOverlay('univModal');
         activateCampusFromPicker(b.dataset.picku);
         showToast('Switched to ' + (UNIVERSITIES.find(x => x.id === state.selectedUnivId)?.short || 'University') + ' syllabus!');
       }));
-      document.getElementById('univModal').classList.remove('hidden');
-      (grid.querySelector('[aria-pressed=true]') || grid.querySelector('button'))?.focus({preventScroll:true});
+      openStudyOverlay('univModal',grid.querySelector('[aria-pressed=true]') || grid.querySelector('button'));
     }
 
     function visibleThinkers(query) {
@@ -4621,7 +4656,7 @@
         ${t.scholars?`<p class="pw-muted"><strong>Related thinkers:</strong> ${esc(Array.isArray(t.scholars)?t.scholars.map(x=>typeof x==='string'?x:x.n||x.name||'').filter(Boolean).join(', '):t.scholars)}</p>`:''}
         ${renderConceptStudy('theory',t.id)}
       `;
-      document.getElementById('detailModal').classList.remove('hidden');
+      openStudyOverlay('detailModal',document.getElementById('detailModalTitle'));
     }
 
     function openIdeoModal(id) {
@@ -4640,7 +4675,7 @@
         ${i.critique?`<p><strong>Critique:</strong> ${esc(i.critique)}</p>`:''}
         ${renderConceptStudy('ideology',i.id)}
       `;
-      document.getElementById('detailModal').classList.remove('hidden');
+      openStudyOverlay('detailModal',document.getElementById('detailModalTitle'));
     }
 
     /* =========================================================================
@@ -5083,9 +5118,7 @@
       restoreFocusSession();
       window.addEventListener('storage', event => { if (event.key === FOCUS_SESSION_KEY) restoreFocusSession(); });
       document.addEventListener('visibilitychange', () => { if (!document.hidden) updateFocusSession(); });
-      document.addEventListener('keydown', event => {
-        if (event.key === 'Escape' && !document.getElementById('univModal').classList.contains('hidden')) closeUniversityDialog();
-      });
+      document.addEventListener('keydown',handleStudyOverlayKeys,true);
 
       document.getElementById('openUnivModalBtn').addEventListener('click', openUnivModal);
       document.getElementById('mobileUnivBtn').addEventListener('click', openUnivModal);
@@ -5233,9 +5266,7 @@
         } else if (e.key === 'Escape') {
           if (headerSearch.dataset.expanded==='true') {setHeaderSearch(false,searchToggle.getClientRects().length>0);return;}
           const dd = document.getElementById('cmdDropdown'); if (dd) dd.classList.add('hidden');
-          document.getElementById('univModal').classList.add('hidden');
-          document.getElementById('detailModal').classList.add('hidden');
-          document.getElementById('addEntryModal').classList.add('hidden');
+
         }
       });
       document.getElementById('mainScroll').addEventListener('scroll', e => {
@@ -5254,8 +5285,8 @@
         showToast('Backup downloaded');
       });
 
-      document.getElementById('closeDetailModalBtn').addEventListener('click', () => document.getElementById('detailModal').classList.add('hidden'));
-      document.getElementById('detailModal').addEventListener('click', e => { if (e.target.id === 'detailModal') e.currentTarget.classList.add('hidden'); });
+      document.getElementById('closeDetailModalBtn').addEventListener('click', () => closeStudyOverlay('detailModal'));
+      document.getElementById('detailModal').addEventListener('click', e => { if (e.target.id === 'detailModal') closeStudyOverlay('detailModal'); });
 
       document.getElementById('openAddModalBtn').addEventListener('click', () => {
         populateEntryModal();
@@ -5266,10 +5297,9 @@
           updateEntryUnits();
           document.getElementById('entryUnitSelect').value = String(Math.min(state.activeUnitIdx, paper.units.length - 1));
         }
-        document.getElementById('addEntryModal').classList.remove('hidden');
-        document.getElementById('entryContentInput').focus({preventScroll:true});
+        openStudyOverlay('addEntryModal',document.getElementById('entryContentInput'));
       });
-      document.getElementById('closeAddModalBtn').addEventListener('click', () => document.getElementById('addEntryModal').classList.add('hidden'));
+      document.getElementById('closeAddModalBtn').addEventListener('click', () => closeStudyOverlay('addEntryModal'));
       document.getElementById('modeNoteBtn').addEventListener('click', () => setAddMode('note'));
       document.getElementById('modePyqBtn').addEventListener('click', () => setAddMode('pyq'));
       document.getElementById('entryPaperSelect').addEventListener('change', updateEntryUnits);
@@ -5292,7 +5322,7 @@
         }
         saveState();
         document.getElementById('entryContentInput').value = '';
-        document.getElementById('addEntryModal').classList.add('hidden');
+        closeStudyOverlay('addEntryModal');
         renderAll();
       });
 
