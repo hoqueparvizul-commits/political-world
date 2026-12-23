@@ -116,3 +116,9 @@ Required shell: **3,687,347 bytes raw** and **841,016 bytes estimated gzip**; v1
 Twelve additional papers across BHU, JMI and UoH add 68,031 original words into on-demand note chunks; UoH current course identity and archived detailed syllabi are distinguished. Added 424 dictionary terms and 292 original practice questions (196 recovered, 96 freshly completed) in lazy chunks. No new startup dependencies/media. GU7 and all existing notes preserved. Native university notice schedule offset refreshed while preserving the 15-minute frequency.
 
 Required shell: **3,714,100 bytes raw** and **844,344 bytes estimated gzip**; v131: 3,687,347 raw / 841,016 estimated gzip.
+
+## v133 follow-up
+
+Eight new paper note sets add 44,914 original words in 32 indexed reader documents. The two BHU papers with retained legacy study extensions now open their actual syllabus groups first and label earlier units separately, without changing saved routes. Batch 017 adds 321 distinct dictionary terms, batch009 adds 149 original MCQs, and Dibrugarh adds 13 authentic source-linked PYQ scans (23 total). All earlier reader documents and GU7 preserved; no extra startup dependency or video downloads.
+
+Required shell: **3,745,593 bytes raw** and **848,790 bytes estimated gzip**; v132: 3,714,100 raw / 844,344 estimated gzip.
