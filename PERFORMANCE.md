@@ -56,3 +56,9 @@ Required shell: **3,645,696 bytes raw** and **832,587 bytes estimated gzip**; v1
 Independent back and forward controls are now bare arrow icons, no background, border, circle, shadow or separate in-flow row. Only a 28px collision-free gap appears when actionable; reader chrome and automatic hide continue. Adds 12 DSC-15 indexed lessons in one lazy content chunk.
 
 Required shell: **3,644,295 bytes raw** and **832,570 bytes estimated gzip**; v121: 3,645,696 raw / 832,587 estimated gzip.
+
+## v123 follow-up
+
+Adds DU DSC-16 Public Policy: four official units, eleven indexed lessons in one lazy-loaded chunk. No new media or libraries.
+
+Required shell: **3,642,558 bytes raw** and **832,480 bytes estimated gzip**; v122: 3,644,295 raw / 832,570 estimated gzip.
