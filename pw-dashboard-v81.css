@@ -591,3 +591,21 @@ html:not(.dark) [class~="text-[#606778]"]{color:var(--pw-secondary)!important}
 #pwEnablePinAlerts{margin-top:.35rem;min-height:44px}
 .pw-pin-date-select{min-height:44px}
 .pw-pin-list .pw-cal-pins svg{color:var(--pw-accent)}
+
+/* Quiet, line-free app chrome: spacing and surface colour separate sections. */
+#mainWorkspace>.pw-app-header{border:0!important;box-shadow:none!important}
+@media(min-width:768px){
+ #leftRail,#leftRail>.pw-rail-top,#leftRail>div:nth-of-type(2),#leftRail>#pwRailProgress{border:0!important;box-shadow:none}
+ #leftRail .pw-primary-rail{gap:.28rem;padding-top:.5rem}
+ #leftRail .pw-primary-rail [role=group]{gap:.25rem}
+ #leftRail .pw-primary-rail [role=group]+[role=group]{margin-top:.24rem; padding-top:.24rem}
+}
+.pw-home .pw-home-personal{border-left:0!important;padding-left:0!important}
+.pw-home .pw-desk-full-index,.pw-home .pw-cal-detail,.pw-home .pw-pin-form-date{border-top:0!important}
+
+/* Center the mobile island on its full layout width, not its animated scale. */
+#pwLibraryIsland{box-sizing:border-box;gap:.38rem;padding:.42rem;box-shadow:0 10px 28px #0004}
+@media(max-width:767px){
+ #pwLibraryIsland{width:min(22rem,calc(100vw - 24px));border-radius:1.6rem}
+ #pwLibraryIsland button{border-radius:1rem}
+}
