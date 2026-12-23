@@ -298,3 +298,69 @@ The focus is political thought and ideologies, historically significant agreemen
 - Governor-General of New Zealand, constitutional sources and free association https://gg.govt.nz/office-governor-general/roles-and-functions-governor-general/constitutional-role/constitution/constitution .
 - Waitangi Tribunal, jurisdiction and claims process https://waitangitribunal.govt.nz/en/about/about-the-waitangi-tribunal/about-the-tribunal ; https://waitangitribunal.govt.nz/en/claims-process/about-the-claims-process/the-claims-process .
 - New Zealand Ministry of Foreign Affairs and Trade, constitutional relationships with the Cook Islands https://www.mfat.govt.nz/en/countries-and-regions/australia-and-pacific/cook-islands and Niue https://www.mfat.govt.nz/en/countries-and-regions/australia-and-pacific/niue ; NZ government historical encyclopedia, Pacific political transitions https://teara.govt.nz/en/pacific-islands-and-new-zealand/print .
+
+---
+
+# Political World dictionary expansion batch 007
+
+**501 original new entries**, 8,072 definition words, 115,743 UTF-8 bytes. SHA-256 42dc89b6b2e5b11bad7032cd09a7d1ecb69197782cbaa118631d54820cea3396. Combined total after integration: **3,601**.
+
+## Coverage
+- Public finance and political economy: 134
+- Indian political history and constitutional development: 127
+- Gender politics and social policy: 62
+- West Asian comparative politics and constitutional development: 61
+- Eastern European and post-Soviet comparative politics: 57
+- Central Asian and Caucasian political institutions and historical development: 27
+- Indian social policy and statutory governance: 21
+- West Asian, Central Asian and Eastern European regional cooperation: 12
+
+The validator read the actual six previously indexed batches plus 38 starter terms (3,100 total), and excluded 66 of 567 new candidate terms for overlap, weak labels or less central coverage. Every retained entry is independently worded and satisfies schema, punctuation and exact normalized and parenthetical alias uniqueness checks. Tax and legal concepts are educational; historical acts are described as enacted, not assertions of current eligibility, law or implementation. Political history is described in political and institutional terms. Grouped references below were consulted for topical and selected specific facts, not per-entry independent external verification.
+
+## References consulted
+### Fiscal governance, development and political economy
+- IMF, fiscal transparency framework and evaluation: https://www.imf.org/en/topics/fiscal-policies/fiscal-transparency ; https://www.imf.org/en/about/factsheets/sheets/2023/how-does-the-imf-encourage-greater-fiscal-transparency
+- IMF, Fiscal Transparency Handbook, terminology: https://www.elibrary.imf.org/view/book/9781484331859/back-1.xml
+- IMF, public finance governance and inclusive growth: https://www.elibrary.imf.org/abstract/journals/001/2021/098/article-A001-en.xml
+- IMF, public financial management architecture: https://www.elibrary.imf.org/abstract/book/9781475531091/int001.xml
+- UN primary 2030 Agenda resolution and development goals: https://mandates.un.org/mandate/A/RES/70/1 ; https://sdgs.un.org/2030agenda
+### India
+- Legislative Department, official constitutional and amendment acts archive: https://www.legislative.gov.in/documents
+- NCERT, Nationalism in India, political movements and late colonial constitutional debates: https://www.ncert.nic.in/textbook/pdf/jess302.pdf
+- UK Parliament historical constitutional briefing on Government of India Act 1919: https://lordslibrary.parliament.uk/research-briefings/lln-2019-0153/
+- Government of Assam, Punchhi Commission: https://art.assam.gov.in/frontimpotentdata/punchhi-committee ; Government of India PIB, Sarkaria Commission and Interstate Council: https://www.pib.gov.in/newsite/erelcontent.aspx?lang=2&reg=48&relid=5667
+- Indian Economic Service, Panchayati Raj institutions and historical reform committees: https://ies.gov.in/arthapedia/concept/local-governance-system-rural-india-panchayati-raj-and-73rd-amendment
+- India Code, original MGNREGA legislation: https://www.indiacode.nic.in/bitstream/123456789/2014/5/a2005-42.pdf
+- India Code, National Food Security Act: https://www.indiacode.nic.in/indiacode/handle/123456789/2113
+- Ministry of Education, Right of Children to Free and Compulsory Education Act 2009 appended to education framework: https://www.education.gov.in/sites/upload_files/mhrd/files/upload_document/SSA-Frame-work.pdf
+- India Code, Rights of Persons with Disabilities Act: https://www.indiacode.nic.in/handle/123456789/13684
+- India Code, Prevention of Atrocities Act 1989: https://www.indiacode.nic.in/indiacode/handle/123456789/1920
+- India Code, social welfare statute listings including manual scavenging prohibition, domestic violence and workplace sexual harassment legislation: https://www.indiacode.nic.in/handle/123456789/2180/simple-search?etal=0&filter_field_1=actyear&filter_field_2=department&filter_type_1=equals&filter_type_2=equals&filter_value_1=%5B2000+TO+2024%5D&filter_value_2=Social+Welfare&order=desc&query=&rpp=10&sort_by=score&start=0
+### Feminist political theory and social policy
+- Stanford Encyclopedia of Philosophy, Feminist Political Philosophy: https://plato.stanford.edu/entries/feminism-political/
+- SEP, feminist ethics and intersectionality: https://plato.stanford.edu/entries/feminism-ethics/
+- SEP, feminist epistemology: https://plato.stanford.edu/entries/feminism-epistemology/
+- SEP, feminist philosophy of law: https://plato.stanford.edu/archives/spr2026/entries/feminism-law/
+- SEP, feminist perspectives on globalization: https://plato.stanford.edu/entries/feminism-globalization/
+- SEP, feminist perspectives on objectification: https://plato.stanford.edu/entries/feminism-objectification/
+
+# West Asia, Central Asia, Caucasus and Eastern European reference block for batch 007
+
+157 original concise glossary definitions on named regional institutions, constitutional and political histories, national and autonomy movements, regional legal agreements, and political transitions. Historical instruments are labelled by date or period; an entry about an older constitutional text does not assert that text remains in force. Contested territorial statuses are described as claims, arrangements or disputes rather than settled sovereign outcomes. The following primary and academic constitutional references were consulted for thematic and selected institutional verification; not every definition was independently source-checked.
+
+## West Asia
+- Comparative Constitutions Project archived primary constitution texts: Iraq 2005 https://constituteproject.org/constitution/Iraq_2005?lang=en ; Iran 1979 text, revised 1989 https://www.constituteproject.org/constitution/Iran_1989 ; Turkey 1982 text, revised 2002 https://www.constituteproject.org/constitution/Turkey_2002?lang=en .
+- Israeli Knesset, Basic Laws and constitutional authority: https://main.knesset.gov.il/EN/activity/Pages/BasicLaws.aspx ; https://main.knesset.gov.il/EN/activity/Pages/BasicLawsAndConstitution.aspx ; Human Dignity and Liberty text https://m.knesset.gov.il/EN/activity/documents/BasicLawsPDF/BasicLawLiberty.pdf .
+- United Nations, historical Palestine question and diplomatic agreements: https://www.un.org/unispal/en/history ; https://www.un.org/unispal/en/timeline ; https://www.un.org/unispal/en/history2/origins-and-evolution-of-the-palestine-problem/part-v-1989-2000 .
+- Gulf Cooperation Council founding Charter: https://www.gcc-sg.org/en/AboutUs/Pages/Primarylaw.aspx .
+
+## Central Asia and Caucasus
+- Comparative Constitutions Project archived national constitutional texts: Kyrgyzstan 2021 https://www.constituteproject.org/constitution/Kyrgyz_Republic_2021 ; Uzbekistan 2023 https://www.constituteproject.org/constitution/Uzbekistan_2023?lang=en ; Kazakhstan 2026 https://www.constituteproject.org/constitution/Kazakhstan_2026?lang=en ; Georgia 1995 text revised 2018 https://www.constituteproject.org/constitution/Georgia_2018?lang=en .
+- UN Peacemaker, 1997 Tajikistan peace agreement https://peacemaker.un.org/en/node/9402 ; UN General Assembly recognition of permanent neutrality of Turkmenistan https://digitallibrary.un.org/record/284240?ln=en .
+- UN International Law Commission materials, Caspian Sea legal status agreement background and treaty reference https://legal.un.org/ilc/sessions/72/pdfs/english/slr_russia.pdf .
+
+## Eastern Europe and regional governance
+- Comparative Constitutions Project archived national constitutional texts: Poland 1997 https://www.constituteproject.org/constitution/Poland_1997?lang=en ; Czech Republic 1993 revised 2013 https://constituteproject.org/constitution/Czech_Republic_2013?lang=en ; Hungary 2011 https://www.constituteproject.org/constitution/Hungary_2011?lang=en ; Romania 1991 revised 2003 https://constituteproject.org/constitution/Romania_2003?lang=en ; Ukraine 1996 revised 2004 https://www.constituteproject.org/constitution/Ukraine_2004?lang=en .
+- OSCE, Dayton Peace Agreement and Bosnia constitutional framework https://bih.osce.org/bih/126173 ; https://bih.osce.org/news/mission-bosnia-and-herzegovina/667476 .
+- UN Peacemaker, Ohrid Framework Agreement https://peacemaker.un.org/en/node/9364 ; UN peace operations on Kosovo's future status proposal https://digitallibrary.un.org/record/624988/files/UN_peace_operations_2007.pdf ; UN Secretary-General statement on Kosovo independence declaration https://www.un.org/sg/en/content/former-secretary-general/statements/2008-02-18/secretary-generals-statement-the-security-council-kosovo .
+- Council of the EU and European Commission, Eastern Partnership https://www.consilium.europa.eu/en/policies/eastern-partnership/ ; https://enlargement.ec.europa.eu/european-neighbourhood-policy/eastern-partnership_en .
