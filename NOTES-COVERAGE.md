@@ -4,9 +4,9 @@ Audit started 23 December 2026 (IST). Scope is the universities actually listed 
 
 | University | Papers currently indexed | Baseline dedicated-note papers | Baseline missing full notes |
 |---|---:|---:|---:|
-| Delhi University | 20 | 19 | 1 (overview-only) |
-| Jawaharlal Nehru University | 12 | 0 | 12 (overview-only; M.A.) |
-| Banaras Hindu University | 20 | 0 | 20 (overview-only) |
+| Delhi University | 20 | 20 | depth expansion pending |
+| Jawaharlal Nehru University | 12 | 1 | 11 (overview-only; M.A.; current detailed syllabus pending) |
+| Banaras Hindu University | 20 | 1 | 19 (overview-only) |
 | University of Hyderabad | 12 | 0 | 12 (overview-only; M.A.) |
 | Jamia Millia Islamia | 18 | 0 | 18 (overview-only) |
 | Aligarh Muslim University | 20 | 0 | 20 (overview-only) |
@@ -39,5 +39,8 @@ The counts above measure **existing app entries**, not the official full course 
 - DU, Semester VI, DSC-17 (UPC 2322103602), Comparative Political Systems — [official Semester VI syllabus](https://academicaffairs.du.ac.in/syllabus/ug/B.A.%20%28Hons.%29%20Political%20Science/DSC/SEM6.pdf#page=4); seven country units in official sequence, seven original indexed lessons (35 sections, expanded to ~6,130 words), including all four repeated comparative themes. Foundational depth; further expansion pending.
 - DU, Semester VI, DSC-18 (UPC 2322103603), India's Foreign Policy: Challenges and Strategies — [official Semester VI syllabus](https://academicaffairs.du.ac.in/syllabus/ug/B.A.%20%28Hons.%29%20Political%20Science/DSC/SEM6.pdf#page=7); all five official units, 13 original indexed lessons and 78 numbered sections (~4,686 words); source-linked arguments, examples and exam synthesis.
 - DU, Semester VII, DSC-19, Themes in Western Political Philosophy — [official Semester VII core syllabus](https://academicaffairs.du.ac.in/syllabus/ug/B.A.%20%28Hons.%29%20Political%20Science/DSC/SEM7.pdf#page=1), four units, 15 original lessons/78 headings (~4,906 words). The current central register code is listed as TBA; UPC 2322104701 is corroborated by [DU college teaching report](https://jdm.du.ac.in/pdf/cetatr/2025-26/Political-Science2025-26.pdf#page=99), not asserted as final central code. Fourth-year track verification remains important.
-- Next: DU DSC-20. Continue DU in semester/paper order. Distinguish official courses not yet indexed from existing shortened notes. Preserve original PYQs and all prior notes.
+- DU, Semester VIII, DSC-20, Development Process and Social Movements in Contemporary India — [official core syllabus](https://academicaffairs.du.ac.in/syllabus/ug/B.A.%20%28Hons.%29%20Political%20Science/DSC/SEM8.pdf#page=1), four units, 15 lessons and 79 headings (~4,675 words). UPC 2322104801 corroborated by [DU college examination date sheet](https://ihe.du.ac.in/wp-content/uploads/2026/05/B.A.Hons-May-June-2026-Datesheet.pdf#page=2); central register lists DSE/TBA while linked syllabus confirms DSC. Prior incorrectly titled paper corrected; Habermas/Mouffe supplement preserved.
+- BHU, Semester I, POLMJ11, Principles of Political Science-I — [BHU-authored NEP syllabus archived by affiliated college](https://www.vkm.ac.in/uploads/college-syllabus/UG-Syllabus/NEP%20UG%20Course%20Political%20Science%20Syllabus.pdf#page=4), four official units and nine original lessons (~4,493 words).
+- JNU, M.A. Semester I, PO414, Political Philosophy: Key Concepts I — [current timetable](https://www.jnu.ac.in/sites/default/files/cps/TT_MS2026.pdf) verifies code/title and 4 credits; [2021 archive](https://www.jnu.ac.in/sites/default/files/cps/PO414N.pdf) provides five concept pairs, 10 original lessons (~4,778 words). Current detailed syllabus not independently verified, so this is archive-based study coverage rather than a claim of current syllabus completion.
+- Next: verified JNU and BHU papers. All 20 previously indexed DU core papers now have primary notes; further depth, additional electives and current track-specific inventory remain separate tasks. Preserve original PYQs and all prior notes.
 

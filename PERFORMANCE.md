@@ -74,3 +74,9 @@ Required shell: **3,647,879 bytes raw** and **833,738 bytes estimated gzip**; v1
 Floating history arrows are layout-independent; equal Notes controls, full-width Practice tabs, equal PYQ filter controls and PSIR core cards. Disabled PSIR chapter arrows are hidden. Minute-keyed canonical notice feed refresh avoids stale CDN views. Adds 453 dictionary entries, 104 source-aligned MCQs, seven verified original DU paper links, deepens DSC-17 (6,130 words), adds DSC-18 (4,686 words) and DSC-19 (4,906 words) through lazy chunks. No new media or dependencies.
 
 Required shell: **3,649,807 bytes raw** and **834,413 bytes estimated gzip**; v124: 3,647,879 raw / 833,738 estimated gzip.
+
+## v126 follow-up
+
+Adds three lazy reader chunks: DU DSC-20 (4,675 words), BHU POLMJ11 (4,493 words), and JNU PO414 (4,778 words with archive provenance). Adds 479 original dictionary terms and 156 original practice MCQs, two verified original DU paper covers, with no new initial dependencies or media.
+
+Required shell: **3,649,339 bytes raw** and **834,452 bytes estimated gzip**; v125: 3,649,807 raw / 834,413 estimated gzip.
