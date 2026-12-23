@@ -46,6 +46,26 @@ jobs:
                 await page.goto('http://127.0.0.1:8765/');
                 await page.locator('#pwHomeCalendar').waitFor();
                 assert.equal(await page.locator('.pw-home .pw-study-banner-block').count(),0);
+                const toggle=page.locator('#sidebarDisplayBtn'),rail=page.locator('#leftRail');
+                assert.equal(await page.locator('.pw-app-header #openAddModalBtn').count(),0);
+                assert.equal(await toggle.isVisible(),viewport.width>=768,'Only tablets and computers retain sidebar toggle');
+                if(viewport.width<768)assert.equal(await rail.isVisible(),false);
+                else {
+                  const initial=await rail.isVisible();
+                  await toggle.click();assert.equal(await rail.isVisible(),!initial);
+                  if(viewport.width>=1024) {
+                    assert.ok(await page.locator('#sidebarMobileNav').isVisible(),'Collapsed desktop still has navigation');
+                    await toggle.click();assert.equal(await rail.isVisible(),initial);
+                  } else {
+                    await page.locator('#sidebarMobileClose').click();assert.equal(await rail.isVisible(),false);
+                  }
+                }
+                const positions=await page.evaluate(()=>['#brandMobile','#pwSearchToggle','#pwToolsShortcut'].map(s=>document.querySelector(s).getBoundingClientRect().left));
+                assert.ok(positions[0]<positions[1]&&positions[1]<positions[2]);
+                await page.locator('#pwSearchToggle').click();
+                await page.locator('#globalSearch').waitFor();
+                await page.keyboard.press('Escape');
+                assert.equal(await page.locator('#globalSearch').isVisible(),false);
                 const logo=page.locator('#brandMobile .pw-header-mark');
                 assert.ok(await logo.isVisible());
                 assert.equal(await logo.locator('img').getAttribute('src'),'pencil-figure-192.png');
@@ -93,6 +113,15 @@ jobs:
                 assert.equal(await page.evaluate(()=>localStorage.getItem('pw_reader_auto_hide')),'off');
                 await page.locator('#pwReaderAutoHide').check();
                 assert.equal(await page.evaluate(()=>localStorage.getItem('pw_reader_auto_hide')),'on');
+                await page.locator('#pwSettingsUniversity').click();
+                await page.locator('#univModal').waitFor();
+                const cards=await page.locator('#univModalGrid .pick-u').evaluateAll(items=>items.map(e=>{
+                  const r=e.getBoundingClientRect(), children=[...e.children].map(c=>c.getBoundingClientRect());
+                  return {contained:children.every(c=>c.top>=r.top-1&&c.bottom<=r.bottom+1&&c.left>=r.left-1&&c.right<=r.right+1),height:r.height};
+                }));
+                assert.ok(cards.length>=9&&cards.every(c=>c.contained&&c.height>=90),'All university card labels fit inside the card');
+                await page.keyboard.press('Escape');
+                await page.locator('#univModal').waitFor({state:'hidden'});
                 await page.locator('#openAddModalBtn').click();
                 const noteDialog=page.getByRole('dialog',{name:'Save Personal Note or PYQ'});
                 await noteDialog.waitFor();
@@ -129,6 +158,7 @@ jobs:
                 await page.evaluate(()=>PWFix.restoreBackup({calendarPins:{}}));
 
                 await page.locator('#pwScreenBack').waitFor();
+                assert.ok(await page.evaluate(()=>document.querySelector('#pwScreenBack').getBoundingClientRect().bottom<=document.querySelector('#mainScroll').getBoundingClientRect().top+1 || document.querySelector('#mainWorkspace').classList.contains('pw-focus-reader')),'Arrow must not overlap content');
                 await page.locator('#pwScreenBack').click();
                 await page.getByRole('heading',{name:'My Targets'}).waitFor();
                 await page.locator('#pwScreenForward').waitFor();

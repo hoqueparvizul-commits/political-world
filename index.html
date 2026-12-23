@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="pw-release" content="95">
+  <meta name="pw-release" content="96">
   <title>Political World — Smart Political Science Learning App</title>
   <link rel="stylesheet" href="./app-shell-v65.css">
   <script defer src="./study-desk-animation.js?v=81"></script>
   <script defer src="./documentaries.js?v=81"></script>
-  <script defer src="./app-core-v65.js?v=95"></script>
+  <script defer src="./app-core-v65.js?v=96"></script>
   <script async src="./lucide-0.460.0.min.js" onload="window.lucide&&lucide.createIcons()"></script>
   <script>
     try { const saved=JSON.parse(localStorage.getItem('political_world_pw_v6') || '{}'); if (saved.darkMode !== false) document.documentElement.classList.add('dark'); } catch (_) {}
@@ -1154,7 +1154,7 @@ img{max-width:100%}img.pw-img-broken{visibility:hidden}
 }
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 </style><style>.pw-opening{min-height:7rem;border:1px solid var(--pw-stroke);border-radius:1rem;padding:1.2rem;background:var(--pw-panel);color:var(--pw-ink)}.pw-opening>span{font-size:.8rem;color:var(--pw-accent);font-weight:700}.pw-opening h1{font-size:1.35rem;margin-top:.25rem;font-weight:730}</style>
-  <link rel="stylesheet" href="./pw-dashboard-v81.css?v=95">
+  <link rel="stylesheet" href="./pw-dashboard-v81.css?v=96">
   <style id="pw-home-no-banner">
     .pw-home .pw-study-banner-block,.pw-home .pw-desk-mast{display:none!important}
   </style>
@@ -1171,7 +1171,7 @@ img{max-width:100%}img.pw-img-broken{visibility:hidden}
         <span class="pw-header-mark pw-header-mark--rail ring-1 ring-black/10 dark:ring-white/15" aria-hidden="true"><img src="pencil-figure-192.png" alt="" width="42" height="42" /></span>
         <div class="min-w-0">
           <div class="font-bold text-[15px] tracking-tight text-[#1B2124] dark:text-white leading-tight">Political World</div>
-          <div class="text-[11px] font-medium text-[#757B8A] dark:text-[#8E94A5]">run by Parvizul</div>
+          <div class="text-[11px] font-medium text-[#757B8A] dark:text-[#8E94A5]">run by Parvizul Hoque</div>
         </div>
       </div>
 
@@ -1242,12 +1242,9 @@ img{max-width:100%}img.pw-img-broken{visibility:hidden}
           <span class="pw-header-mark pw-header-mark--mobile ring-1 ring-black/10 dark:ring-white/15" aria-hidden="true"><img src="pencil-figure-192.png" alt="" width="34" height="34" /></span>
           <div class="shrink-0 whitespace-nowrap">
             <div class="font-bold text-[13px] tracking-tight text-[#1B2124] dark:text-white leading-tight">Political World</div>
-            <div class="text-[10px] font-medium text-[#757B8A] dark:text-[#8E94A5] leading-tight">run by Parvizul</div>
+            <div class="text-[10px] font-medium text-[#757B8A] dark:text-[#8E94A5] leading-tight">run by Parvizul Hoque</div>
           </div>
-          <button id="mobileUnivBtn" aria-label="Change university" class="inline-flex items-center gap-0.5 sm:gap-1.5 px-1.5 sm:px-2.5 py-1.5 rounded-lg bg-[#F6F7FB] dark:bg-[#1E212A] border border-[#E2E5EE] dark:border-[#2D313F] text-xs font-semibold">
-            <span id="mobileUnivLabel" class="truncate max-w-[56px]">GU</span>
-            <i data-lucide="chevron-down" class="w-3.5 h-3.5 shrink-0"></i>
-          </button>
+          <button id="mobileUnivBtn" hidden tabindex="-1" aria-label="Change university"><span id="mobileUnivLabel">GU</span></button>
         </div>
 
         </div>
@@ -1267,11 +1264,8 @@ img{max-width:100%}img.pw-img-broken{visibility:hidden}
         <div class="flex items-center gap-1 sm:gap-2 shrink-0">
           <button type="button" id="pwSearchToggle" class="pw-search-toggle" aria-label="Open search" aria-expanded="false" aria-controls="pwHeaderSearch"><i data-lucide="search" class="w-5 h-5" aria-hidden="true"></i></button>
           
-          <button id="pwToolsShortcut" type="button" data-nav="tools" aria-label="Study tools and settings" title="Study tools and settings"><i data-lucide="settings" aria-hidden="true"></i></button>
-          <button id="openAddModalBtn" type="button" aria-label="Add note" title="Add note" class="inline-flex items-center gap-1.5 min-h-[44px] min-w-[44px] justify-center px-3 rounded-xl text-xs font-semibold bg-brand-500 hover:bg-brand-600 text-white shadow-sm shadow-brand-500/20 transition-colors">
-            <i data-lucide="plus" class="w-5 h-5" aria-hidden="true"></i>
-            <span class="hidden sm:inline">Add Note</span>
-          </button>
+          <button id="pwToolsShortcut" type="button" data-nav="tools" aria-label="Study tools and settings" title="Study tools and settings"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></svg></button>
+
         </div>
       </header>
 
