@@ -743,7 +743,7 @@ jobs:
                   const primaryTopics=page.locator('nav[aria-label="Topics in this unit"] [data-open-topic]');
                   await primaryTopics.last().getByText(dsc5Last[u],{exact:true}).waitFor();
                   assert.equal(await primaryTopics.count(),count,'DSC-5 primary unit '+(u+1));
-                  if(u===5) await page.locator('.pw-topic-extra').getByText('Gender quotas: from seats to agenda-setting',{exact:true}).waitFor();
+                  if(u===5){ const extra=page.locator('.pw-topic-extra'); await extra.locator('summary').click(); await extra.getByText('Gender quotas: from seats to agenda-setting',{exact:true}).waitFor({state:'visible'}); }
                   await primaryTopics.last().click();
                   await page.locator('.unit-note-reading a[href*="29122022_Appendix-27.pdf#page=6"]').waitFor();
                   if(u===5&&viewport.width===390)await draftPreview(page,'du-dsc5-390');
