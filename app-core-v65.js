@@ -1328,44 +1328,87 @@
        VIEW 2: MY SYLLABUS & ELABORATE NOTES (SEM 1–8 BATCH CARDS + UNIT READER)
        ========================================================================= */
 
-    // A private browser-local planner. Pins are never synchronized or published.
+    // Private browser-local planner: all dates, at-a-glance due items and optional reminders.
+    const PW_CALENDAR_KEY='pw_study_calendar_pins_v1';
+    const pwCalKey=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
+    const pwCalValid=k=>/^\d{4}-\d{2}-\d{2}$/.test(k)&&pwCalKey(new Date(k+'T12:00:00'))===k;
+    function readCalendarPins(){
+      try{const raw=JSON.parse(localStorage.getItem(PW_CALENDAR_KEY)||'{}');return Object.fromEntries(Object.entries(raw||{}).filter(([k,v])=>pwCalValid(k)&&Array.isArray(v)).map(([k,v])=>[k,v.filter(x=>typeof x==='string'&&x.trim())]).filter(([k,v])=>v.length));}catch(_){return {};}
+    }
+    function pwCalendarAlert(force=false){
+      const today=pwCalKey(new Date()),items=readCalendarPins()[today]||[];
+      if(!items.length||document.hidden)return;
+      const key='pw_calendar_alerted_v1',stamp=today+'|'+items.join('|');
+      try{if(!force&&localStorage.getItem(key)===stamp)return;localStorage.setItem(key,stamp);}catch(_){}
+      showToast('Today: '+items[0]+(items.length>1?' + '+(items.length-1)+' more pinned task(s)':''));
+      if(typeof Notification==='undefined'||Notification.permission!=='granted')return;
+      const options={body:items.join(' · ').slice(0,200),tag:'pw-pins-'+today,icon:'pencil-figure-192.png'};
+      if(navigator.serviceWorker?.getRegistration){
+        navigator.serviceWorker.getRegistration().then(reg=>{
+          if(reg?.showNotification)return reg.showNotification('Political World: today’s pins',options);
+          try{new Notification('Political World: today’s pins',options);}catch(_){}
+        }).catch(()=>{});
+      }else{try{new Notification('Political World: today’s pins',options);}catch(_){}}
+    }
+    function installCalendarReminders(){
+      setTimeout(()=>pwCalendarAlert(),1000);
+      document.addEventListener('visibilitychange',()=>{if(!document.hidden)pwCalendarAlert();});
+      window.addEventListener('focus',()=>pwCalendarAlert());
+      setInterval(()=>pwCalendarAlert(),60000);
+    }
+    function exportPinReminders(date,tasks){
+      if(!pwCalValid(date)||!tasks.length)return;
+      const clean=v=>String(v).replace(/\\/g,'\\\\').replace(/\r?\n/g,'\\n').replace(/,/g,'\\,').replace(/;/g,'\\;');
+      const stamp=new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d+Z$/,'Z');
+      const day=date.replace(/-/g,'');
+      const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Political World//Study Pin Reminders//EN','CALSCALE:GREGORIAN'];
+      for(const task of tasks){
+        let h=2166136261;for(const c of date+'|'+task){h=Math.imul(h^c.charCodeAt(0),16777619)>>>0;}
+        lines.push('BEGIN:VEVENT','UID:pw-'+day+'-'+h.toString(16)+'@political-world.local','DTSTAMP:'+stamp,'DTSTART:'+day+'T090000','DURATION:PT15M','SUMMARY:'+clean(task),'DESCRIPTION:Political World study pin','BEGIN:VALARM','ACTION:DISPLAY','TRIGGER:-P1D','DESCRIPTION:'+clean('Tomorrow: '+task),'END:VALARM','BEGIN:VALARM','ACTION:DISPLAY','TRIGGER:PT0S','DESCRIPTION:'+clean(task),'END:VALARM','END:VEVENT');
+      }
+      lines.push('END:VCALENDAR');
+      const fold=line=>{let out='',part='',bytes=0;for(const c of line){const n=new TextEncoder().encode(c).length;if(bytes+n>73){out+=part+'\r\n ';part='';bytes=1;}part+=c;bytes+=n;}return out+part;};
+      const blob=new Blob([lines.map(fold).join('\r\n')+'\r\n'],{type:'text/calendar;charset=utf-8'}),url=URL.createObjectURL(blob);
+      const link=document.createElement('a');link.href=url;link.download='political-world-reminder-'+date+'.ics';link.click();setTimeout(()=>URL.revokeObjectURL(url),1500);
+    }
     function mountStudyCalendar(root) {
       if(!root)return;
-      const storageKey='pw_study_calendar_pins_v1';
-      let pins={};
-      try{const saved=JSON.parse(localStorage.getItem(storageKey)||'{}'); if(saved && typeof saved==='object' && !Array.isArray(saved))pins=saved;}catch(_){}
+      let pins=readCalendarPins();
       const now=new Date();
-      const keyOf=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
-      let selected=keyOf(now), month=new Date(now.getFullYear(),now.getMonth(),1);
-      const records=()=>Array.isArray(pins[selected])?pins[selected].filter(x=>typeof x==='string'):[];
-      const save=()=>{try{localStorage.setItem(storageKey,JSON.stringify(pins));return true;}catch(_){return false;}};
-      const dayLabel=key=>new Date(key+'T12:00:00').toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'});
+      let selected=pwCalKey(now), month=new Date(now.getFullYear(),now.getMonth(),1);
+      const records=key=>Array.isArray(pins[key])?pins[key].filter(x=>typeof x==='string'):[];
+      const save=()=>{try{localStorage.setItem(PW_CALENDAR_KEY,JSON.stringify(pins));return true;}catch(_){return false;}};
+      const dayLabel=key=>new Date(key+'T12:00:00').toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric',year:'numeric'});
+      const selectDay=key=>{selected=key;const d=new Date(key+'T12:00:00');month=new Date(d.getFullYear(),d.getMonth(),1);render();};
       function render(){
         const year=month.getFullYear(), m=month.getMonth(), start=(month.getDay()+6)%7;
-        const count=new Date(year,m+1,0).getDate();
-        const cellCount=Math.ceil((start+count)/7)*7;
+        const count=new Date(year,m+1,0).getDate(),cellCount=Math.ceil((start+count)/7)*7,today=pwCalKey(new Date());
         const cells=Array.from({length:cellCount},(_,i)=>{
-          const day=new Date(year,m,i-start+1), key=keyOf(day);
-          const current=day.getMonth()===m, isToday=key===keyOf(new Date()), pinned=Array.isArray(pins[key])&&pins[key].length;
-          return '<button type="button" class="pw-cal-day'+(current?'':' inactive')+(i%7===6?' sunday':'')+(isToday?' today':'')+(pinned?' pinned':'')+'" aria-pressed="'+(selected===key)+'" '+(isToday?'aria-current="date"':'')+' data-cal-day="'+key+'" aria-label="'+esc(dayLabel(key)+(pinned?', '+pins[key].length+' pinned task(s)':''))+'"><span>'+day.getDate()+'</span>'+(pinned?'<span class="pw-cal-pin" aria-hidden="true"></span>':'')+'</button>';
+          const day=new Date(year,m,i-start+1),key=pwCalKey(day);
+          const current=day.getMonth()===m,isToday=key===today,pinned=records(key).length;
+          return '<button type="button" class="pw-cal-day'+(current?'':' inactive')+(i%7===6?' sunday':'')+(isToday?' today':'')+(pinned?' pinned':'')+'" aria-pressed="'+(selected===key)+'" '+(isToday?'aria-current="date"':'')+' data-cal-day="'+key+'" aria-label="'+esc(dayLabel(key)+(pinned?', '+pinned+' pinned task(s)':''))+'"><span>'+day.getDate()+'</span>'+(pinned?'<span class="pw-cal-pin" aria-hidden="true"></span>':'')+'</button>';
         }).join('');
-        root.innerHTML='<div class="pw-cal-head"><div><h2 aria-live="polite">'+esc(month.toLocaleDateString(undefined,{month:'long',year:'numeric'}))+'</h2></div><div class="pw-cal-controls"><button type="button" data-cal-move="-1" aria-label="Previous month">‹</button><button type="button" data-cal-today aria-label="Go to today"><i data-lucide="calendar-days" aria-hidden="true"></i></button><button type="button" data-cal-move="1" aria-label="Next month">›</button></div></div><div class="pw-cal-grid">'+['M','T','W','T','F','S','S'].map((x,i)=>'<span class="pw-cal-week '+(i===6?'sunday':'')+'">'+x+'</span>').join('')+cells+'</div><div class="pw-cal-detail"><div class="pw-cal-date"><strong>'+esc(dayLabel(selected))+'</strong><span>'+records().length+' '+(records().length===1?'pin':'pins')+'</span></div><ul class="pw-cal-pins">'+records().map((x,i)=>'<li><i data-lucide="pin" aria-hidden="true"></i><span>'+esc(x)+'</span><button type="button" data-cal-remove="'+i+'" aria-label="Remove pin: '+esc(x)+'">×</button></li>').join('')+'</ul><form class="pw-cal-form"><input type="text" maxlength="100" placeholder="Add a pin" aria-label="Study task or exam" required><button type="submit" aria-label="Pin task"><i data-lucide="pin" aria-hidden="true"></i></button></form><span class="pw-history-sr">Pins are saved on this device.</span><p class="pw-cal-status" role="status"></p></div>';
-        root.querySelectorAll('[data-cal-day]').forEach(btn=>btn.onclick=()=>{
-          selected=btn.dataset.calDay;const date=new Date(selected+'T12:00:00');
-          month=new Date(date.getFullYear(),date.getMonth(),1);render();
-        });
-        root.querySelectorAll('[data-cal-move]').forEach(btn=>btn.onclick=()=>{
-          month=new Date(year,m+Number(btn.dataset.calMove),1);selected=keyOf(month);render();
-        });
-        root.querySelector('[data-cal-today]').onclick=()=>{const d=new Date();selected=keyOf(d);month=new Date(d.getFullYear(),d.getMonth(),1);render();};
+        const dates=Object.keys(pins).filter(k=>pwCalValid(k)&&records(k).length).sort((a,b)=>(a<today)-(b<today)||a.localeCompare(b));
+        const taskCount=dates.reduce((n,k)=>n+records(k).length,0);
+        const groups=dates.map(key=>'<section class="pw-pin-date-group'+(key===selected?' is-selected':'')+'" aria-label="'+esc(dayLabel(key))+'"><div class="pw-pin-date-head"><button type="button" data-cal-select-date="'+key+'" class="pw-pin-date-select" aria-pressed="'+(selected===key)+'">'+esc(dayLabel(key))+(key===today?' <span class="pw-pin-due">Today</span>':key<today?' <span class="pw-muted">Past</span>':'')+'</button><button type="button" class="pw-pin-reminder" data-cal-export="'+key+'" aria-label="Add '+esc(dayLabel(key))+' reminders to device calendar" title="Add to device calendar"><i data-lucide="bell" aria-hidden="true"></i></button></div><ul class="pw-cal-pins">'+records(key).map((x,i)=>'<li><i data-lucide="pin" aria-hidden="true"></i><span>'+esc(x)+'</span><button type="button" data-cal-day-key="'+key+'" data-cal-remove="'+i+'" aria-label="Remove pin: '+esc(x)+'">×</button></li>').join('')+'</ul></section>').join('');
+        const canPrompt=typeof Notification!=='undefined'&&Notification.permission==='default';
+        root.innerHTML='<div class="pw-cal-head"><div><h2 aria-live="polite">'+esc(month.toLocaleDateString(undefined,{month:'long',year:'numeric'}))+'</h2></div><div class="pw-cal-controls"><button type="button" data-cal-move="-1" aria-label="Previous month">‹</button><button type="button" data-cal-today aria-label="Go to today"><i data-lucide="calendar-days" aria-hidden="true"></i></button><button type="button" data-cal-move="1" aria-label="Next month">›</button></div></div><div class="pw-cal-grid">'+['M','T','W','T','F','S','S'].map((x,i)=>'<span class="pw-cal-week '+(i===6?'sunday':'')+'">'+x+'</span>').join('')+cells+'</div><div class="pw-cal-detail"><div class="pw-pin-list-head"><h3>All pinned dates</h3><span>'+taskCount+' '+(taskCount===1?'task':'tasks')+'</span></div><div class="pw-pin-list" aria-label="All pinned dates">'+(groups||'<p class="pw-muted pw-pin-empty">No pinned dates yet.</p>')+'</div>'+(dates.length?'<p class="pw-cal-help">Bell: add to your device calendar for reminders the day before and at 9 AM on the date.'+(canPrompt?' <button type="button" id="pwEnablePinAlerts" class="pw-button">Enable app alerts</button>':'')+'</p>':'')+'<div class="pw-cal-date pw-pin-form-date"><strong>'+esc(dayLabel(selected))+'</strong><span>'+records(selected).length+' '+(records(selected).length===1?'pin':'pins')+'</span></div><form class="pw-cal-form"><input type="text" maxlength="100" placeholder="Add a pin" aria-label="Study task or exam" required><button type="submit" aria-label="Pin task"><i data-lucide="pin" aria-hidden="true"></i></button></form><span class="pw-history-sr">Pins are saved on this device.</span><p class="pw-cal-status" role="status"></p></div>';
+        root.querySelectorAll('[data-cal-day]').forEach(btn=>btn.onclick=()=>selectDay(btn.dataset.calDay));
+        root.querySelectorAll('[data-cal-select-date]').forEach(btn=>btn.onclick=()=>selectDay(btn.dataset.calSelectDate));
+        root.querySelectorAll('[data-cal-move]').forEach(btn=>btn.onclick=()=>{month=new Date(year,m+Number(btn.dataset.calMove),1);selected=pwCalKey(month);render();});
+        root.querySelector('[data-cal-today]').onclick=()=>selectDay(pwCalKey(new Date()));
         root.querySelectorAll('[data-cal-remove]').forEach(btn=>btn.onclick=()=>{
-          const items=records();items.splice(Number(btn.dataset.calRemove),1);
-          if(items.length)pins[selected]=items;else delete pins[selected];
+          const key=btn.dataset.calDayKey,items=records(key);items.splice(Number(btn.dataset.calRemove),1);
+          if(items.length)pins[key]=items;else delete pins[key];
           const ok=save();render();root.querySelector('.pw-cal-status').textContent=ok?'Pin removed.':'Pin removed for this session only.';
         });
+        root.querySelectorAll('[data-cal-export]').forEach(btn=>btn.onclick=()=>{exportPinReminders(btn.dataset.calExport,records(btn.dataset.calExport));root.querySelector('.pw-cal-status').textContent='Open the calendar file and add the reminders to your device calendar.';});
+        root.querySelector('#pwEnablePinAlerts')?.addEventListener('click',async()=>{
+          try{const result=await Notification.requestPermission();render();root.querySelector('.pw-cal-status').textContent=result==='granted'?'App alerts enabled while the app is running. Use the calendar bell for closed-app reminders.':'App alerts not available; use your device calendar.';if(result==='granted')pwCalendarAlert(true);}catch(_){root.querySelector('.pw-cal-status').textContent='Use the device calendar bell for reminders.';}
+        });
         root.querySelector('form').onsubmit=e=>{
-          e.preventDefault();const input=root.querySelector('input');const task=input.value.trim();if(!task)return;
-          const items=records();if(items.includes(task)){root.querySelector('.pw-cal-status').textContent='This task is already pinned.';return;}
+          e.preventDefault();const input=root.querySelector('input'),task=input.value.trim();if(!task)return;
+          const items=records(selected);if(items.includes(task)){root.querySelector('.pw-cal-status').textContent='This task is already pinned.';return;}
           pins[selected]=[...items,task];const ok=save();render();root.querySelector('.pw-cal-status').textContent=ok?'Task pinned.':'Task pinned for this session only.';
         };
         if(window.lucide)window.lucide.createIcons();
@@ -5230,6 +5273,7 @@
 
       document.querySelectorAll('.rail-btn, .mob-nav-btn, #pwToolsShortcut').forEach(b => {if(!b.hasAttribute('data-library-launch'))b.addEventListener('click', () => navigateWorkspace(b.dataset.nav,b.dataset.defaultPyqs === 'true'));});
       setupLibraryIsland();
+      installCalendarReminders();
       restoreFocusSession();
       window.addEventListener('storage', event => { if (event.key === FOCUS_SESSION_KEY) restoreFocusSession(); });
       document.addEventListener('visibilitychange', () => { if (!document.hidden) updateFocusSession(); });

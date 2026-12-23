@@ -568,3 +568,26 @@ html:not(.dark) [class~="text-[#606778]"]{color:var(--pw-secondary)!important}
 @media(min-width:768px){#leftRail>div.pw-rail-top:first-of-type{display:flex!important}}
 /* Backup stays available in Settings; remove the sidebar shortcut. */
 #pwRailProgress #exportJsonBtn{display:none!important}
+
+/* All dates remain visible in a single compact chronological agenda. */
+.pw-pin-list-head{display:flex;align-items:center;justify-content:space-between;gap:.4rem;margin-bottom:.5rem}
+.pw-pin-list-head h3{font-weight:740;font-size:.93rem}
+.pw-pin-list-head>span{font-size:.75rem;color:var(--pw-secondary)}
+.pw-pin-list{display:grid;gap:.55rem;max-height:19rem;overflow:auto;overscroll-behavior:contain;padding:.12rem .2rem .2rem 0}
+.pw-pin-date-group{border:1px solid var(--pw-stroke);border-radius:.75rem;padding:.45rem .5rem;background:var(--pw-panel)}
+.pw-pin-date-group.is-selected{border-color:var(--pw-accent)}
+.pw-pin-date-head{display:flex;align-items:center;justify-content:space-between;gap:.3rem}
+.pw-pin-date-select{flex:1;min-width:0;text-align:left;min-height:38px;font-size:.79rem;font-weight:680;color:var(--pw-ink)}
+.pw-pin-date-select:hover{color:var(--pw-accent)}
+.pw-pin-date-select span{font-size:.69rem;margin-left:.35rem}
+.pw-pin-due{color:var(--pw-accent);font-weight:760}
+.pw-pin-reminder{display:grid;place-items:center;min-width:44px;min-height:44px;color:var(--pw-accent);background:var(--pw-accent-soft);border-radius:.65rem}
+.pw-pin-reminder svg{height:1rem;width:1rem}
+.pw-pin-list .pw-cal-pins{margin:0;gap:.24rem}
+.pw-pin-list .pw-cal-pins li{grid-template-columns:.95rem minmax(0,1fr) 44px;font-size:.82rem}
+.pw-pin-list .pw-cal-pins button{min-height:44px;min-width:44px}
+.pw-pin-empty{padding:.6rem 0;font-size:.82rem}
+.pw-pin-form-date{margin:.65rem 0 .4rem;padding-top:.6rem;border-top:1px solid var(--pw-stroke)}
+#pwEnablePinAlerts{margin-top:.35rem;min-height:44px}
+.pw-pin-date-select{min-height:44px}
+.pw-pin-list .pw-cal-pins svg{color:var(--pw-accent)}
