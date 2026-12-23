@@ -1042,7 +1042,7 @@ div:has(>.ts-tab),div:has(>.lib-tab){display:flex;gap:.25rem;flex-wrap:nowrap;wi
 #mainWorkspace{position:relative;--pw-reader-head-height:65px;--pw-history-clearance:28px}
 .pw-history-nav{display:contents;color:var(--pw-ink)}
 .pw-history-nav[hidden],.pw-history-nav button[hidden]{display:none}
- .pw-history-nav button{position:absolute;top:calc(var(--pw-reader-head-height) + 1px);z-index:23;display:inline-grid;place-items:center;width:44px;height:26px;padding:0;border:0;border-radius:0;appearance:none;background:transparent;box-shadow:none;color:var(--pw-ink);transition:opacity .17s ease,transform .17s ease}
+ .pw-history-nav button{position:absolute;top:calc(var(--pw-reader-head-height) + 1px);z-index:23;display:inline-grid;place-items:center;width:44px;height:26px;min-height:26px;max-height:26px;padding:0;border:0;border-radius:0;appearance:none;background:transparent;box-shadow:none;color:var(--pw-ink);transition:opacity .17s ease,transform .17s ease}
 #pwScreenBack{left:clamp(3px,1vw,12px)}
 #pwScreenForward{right:clamp(3px,1vw,12px)}
 .pw-history-nav svg{width:1.22rem;height:1.22rem}

@@ -55,4 +55,4 @@ Required shell: **3,645,696 bytes raw** and **832,587 bytes estimated gzip**; v1
 
 Independent back and forward controls are now bare arrow icons, no background, border, circle, shadow or separate in-flow row. Only a 28px collision-free gap appears when actionable; reader chrome and automatic hide continue. Adds 12 DSC-15 indexed lessons in one lazy content chunk.
 
-Required shell: **3,644,263 bytes raw** and **832,562 bytes estimated gzip**; v121: 3,645,696 raw / 832,587 estimated gzip.
+Required shell: **3,644,295 bytes raw** and **832,570 bytes estimated gzip**; v121: 3,645,696 raw / 832,587 estimated gzip.
