@@ -62,3 +62,9 @@ Required shell: **3,644,295 bytes raw** and **832,570 bytes estimated gzip**; v1
 Adds DU DSC-16 Public Policy: four official units, eleven indexed lessons in one lazy-loaded chunk. No new media or libraries. The four reported workspaces now reuse the first content row for bare arrows; no vertical history strip. Only the corresponding row receives inline clearance, and arrows hide while its content scrolls. Notes starts with one compact semester selection and search row; the campus and official syllabus controls remain in existing Home/Settings.
 
 Required shell: **3,646,139 bytes raw** and **833,260 bytes estimated gzip**; v122: 3,644,295 raw / 832,570 estimated gzip.
+
+## v124 follow-up
+
+Adds DU DSC-17 Comparative Political Systems in one lazy reader chunk. Scheduled official-notice checking publishes validated public records to the canonical repository feed; the app refreshes the raw data when visible, retains an offline saved copy, and falls back to the bundled feed. No media, account, Pages hosting or user-storage changes beyond bounded public notice cache.
+
+Required shell: **3,647,879 bytes raw** and **833,738 bytes estimated gzip**; v123: 3,646,139 raw / 833,260 estimated gzip.

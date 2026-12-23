@@ -4,7 +4,7 @@ Audit started 23 December 2026 (IST). Scope is the universities actually listed 
 
 | University | Papers currently indexed | Baseline dedicated-note papers | Baseline missing full notes |
 |---|---:|---:|---:|
-| Delhi University | 20 | 16 | 4 (overview-only) |
+| Delhi University | 20 | 17 | 3 (overview-only) |
 | Jawaharlal Nehru University | 12 | 0 | 12 (overview-only; M.A.) |
 | Banaras Hindu University | 20 | 0 | 20 (overview-only) |
 | University of Hyderabad | 12 | 0 | 12 (overview-only; M.A.) |
@@ -36,5 +36,6 @@ The counts above measure **existing app entries**, not the official full course 
 - DU, Semester V, DSC-14 (UPC 2322103502), Modern Indian Political Thought — [official Semester V syllabus](https://academicaffairs.du.ac.in/syllabus/ug/B.A.%20%28Hons.%29%20Political%20Science/DSC/SEM5.pdf#page=4); six official units (13 indexed lessons and 52 numbered sections, ~2,230 original words). Earlier four-unit outline corrected while preserving internal ID. Foundational depth; expansion pending.
 - DU, Semester V, DSC-15 (UPC 2322103503), Political Process in India — [official Semester V syllabus](https://academicaffairs.du.ac.in/syllabus/ug/B.A.%20%28Hons.%29%20Political%20Science/DSC/SEM5.pdf#page=8); six official units and 12 indexed lessons (48 numbered sections, ~2,135 original words). Existing tribal-governance study bridge moved intact into its official Unit V. Foundational depth; expansion pending.
 - DU, Semester VI, DSC-16 (UPC 2322103601), Public Policy — [official Semester VI syllabus](https://academicaffairs.du.ac.in/syllabus/ug/B.A.%20%28Hons.%29%20Political%20Science/DSC/SEM6.pdf#page=1); four units and 11 indexed original lessons (44 sections, approximately 2,012 words), including the policy process, monitoring and implementation, evaluation and civic/business actors. Foundational depth; expansion pending.
-- Next: DU DSC-17. Continue DU in semester/paper order. Distinguish official courses not yet indexed from existing shortened notes. Preserve original PYQs and all prior notes.
+- DU, Semester VI, DSC-17 (UPC 2322103602), Comparative Political Systems — [official Semester VI syllabus](https://academicaffairs.du.ac.in/syllabus/ug/B.A.%20%28Hons.%29%20Political%20Science/DSC/SEM6.pdf#page=4); seven country units in official sequence, seven original indexed lessons (35 sections, ~1,807 words), including all four repeated comparative themes. Foundational depth; further expansion pending.
+- Next: DU DSC-18. Continue DU in semester/paper order. Distinguish official courses not yet indexed from existing shortened notes. Preserve original PYQs and all prior notes.
 
