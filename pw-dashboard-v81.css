@@ -809,6 +809,7 @@ html:not(.dark) [class~="text-[#606778]"]{color:var(--pw-secondary)!important}
 .pw-reference-search svg{width:1rem;height:1rem;flex:none}
 .pw-reference-search input{width:100%;min-width:0;min-height:44px;outline:none;background:transparent;color:var(--pw-ink);font-size:1rem}
 .pw-reference-search:focus-within{outline:2px solid var(--pw-accent);outline-offset:1px}
+#pwReferenceSearch:focus-visible{outline:none}
 #pwReferenceCategory{width:100%;min-width:0;min-height:44px;border:1px solid var(--pw-stroke);border-radius:.72rem;padding:.45rem .6rem;background:var(--pw-canvas);color:var(--pw-ink);font-size:.95rem}
 #pwReferenceClear{min-height:44px}
 #pwReferenceClear:disabled{opacity:.5;cursor:default}

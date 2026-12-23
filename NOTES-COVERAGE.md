@@ -4,7 +4,7 @@ Audit started 23 December 2026 (IST). Scope is the universities actually listed 
 
 | University | Papers currently indexed | Baseline dedicated-note papers | Baseline missing full notes |
 |---|---:|---:|---:|
-| Delhi University | 20 | 7 | 13 (overview-only) |
+| Delhi University | 20 | 8 | 12 (overview-only) |
 | Jawaharlal Nehru University | 12 | 0 | 12 (overview-only; M.A.) |
 | Banaras Hindu University | 20 | 0 | 20 (overview-only) |
 | University of Hyderabad | 12 | 0 | 12 (overview-only; M.A.) |
@@ -27,5 +27,6 @@ The counts above measure **existing app entries**, not the official full course 
 - DU, Semester II, DSC-5 (UPC 2322101202), [official DU Appendix 27](https://www.du.ac.in/uploads/new-web/29122022_Appendix-27.pdf#page=6) — six units / 19 original topic lessons, 3,193 body words; gender quota bridge migrated from earlier Unit IV to official Unit VI without deleting content. Foundational depth; further expansion remains pending.
 - DU, Semester II, DSC-6 (UPC 2322101203), Introduction to International Relations: Theories, Concepts and Debates — [official DU Appendix 27](https://www.du.ac.in/uploads/new-web/29122022_Appendix-27.pdf#page=10), four official units / 16 indexed lessons, 2,727 original body words. Prior 1648/1919 study bridge preserved; foundational depth and further expansion pending.
 - DU, Semester III, current DSC-7 (UPC 2322102301), Ancient and Medieval Indian Political Thought — [current programme register](https://academicaffairs.du.ac.in/syllabi/department-of-political-science/) and [official detailed Appendix 29](https://www.du.ac.in/uploads/new-web/17022023_Appendix-29.pdf#page=6); 11 official units and 15 original indexed lessons (2,721 words). The earlier appendix numbering differs; existing internal paper IDs and saved progress are preserved while displayed DSC-7/8 codes match the current register. The prior Aggañña/Kautilya bridge remains intact in Unit VI. Further depth remains pending.
-- Next: DU DSC-8. Continue DU in semester/paper order. Distinguish official courses not yet indexed from existing shortened notes. Preserve original PYQs and all prior notes.
+- DU, Semester III, current DSC-8 (UPC 2322102302), Political Theory: Concepts and Debates — [current programme register](https://academicaffairs.du.ac.in/syllabi/department-of-political-science/) and [official Appendix 29](https://www.du.ac.in/uploads/new-web/17022023_Appendix-29.pdf#page=2); five official units and 16 original indexed lessons (approximately 2479 words). All five debates are included. Legacy internal ID and saved progress preserved. Foundational depth; further expansion pending.
+- Next: DU DSC-9. Continue DU in semester/paper order. Distinguish official courses not yet indexed from existing shortened notes. Preserve original PYQs and all prior notes.
 
