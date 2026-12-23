@@ -1,10 +1,10 @@
 /* Versioned app shell, responsive repeat opens, and offline notes. */
-const SHELL = 'political-world-shell-v106';
+const SHELL = 'political-world-shell-v107';
 const DATA = 'political-world-readings-v1';
 const OLD = 'political-world-shell-v66';
-const SHELL_FILES = ['./', './app-shell-v65.css?v=97', './pw-dashboard-v81.css?v=106', './app-core-v65.js?v=106',
+const SHELL_FILES = ['./', './app-shell-v65.css?v=97', './pw-dashboard-v81.css?v=107', './app-core-v65.js?v=107',
   './study-desk-animation.js?v=81', './study-desk-poster.webp', './study-desk-frame-v74.webp', './documentaries.js?v=81', './lucide-0.460.0.min.js', './manifest.json',
-  './political-world-header-logo.webp', './pencil-figure-192.png'];
+  './political-world-header-logo.webp', './pencil-figure-192.png', './pw-study-learning.js?v=1', './pw-study-learning.css?v=1'];
 const versioned = /\/(app-shell-v65\.css|app-core-v65\.js|lucide-0\.460\.0\.min\.js)$/;
 const reading = /\/data\/(notes|psir|mcq)\/|\/fallback-psir-|\/data\/(documentaries|university-notices|dictionary-index|dictionary-batch-\d+)\.json$/;
 const offline = () => new Response('This resource is not available offline.', {
@@ -45,7 +45,7 @@ self.addEventListener('fetch', event => {
     return;
   }
   const isReading=reading.test(url.pathname);
-  const isVersioned=(versioned.test(url.pathname)||/\/(study-desk-animation\.js|documentaries\.js|pw-dashboard-v81\.css)$/.test(url.pathname))&&url.searchParams.has('v');
+  const isVersioned=(versioned.test(url.pathname)||/\/(study-desk-animation\.js|documentaries\.js|pw-dashboard-v81\.css|pw-study-learning\.(?:js|css))$/.test(url.pathname))&&url.searchParams.has('v');
   if(isReading){
     // The previous cache-first strategy could serve old notes forever after updates.
     // Revalidate online, with bounded waiting when a previously read copy exists.

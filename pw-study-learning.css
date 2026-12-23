@@ -1,0 +1,32 @@
+/* Learning widgets use the existing Political World design tokens. */
+.pw-learning-head{display:flex;align-items:flex-start;gap:.7rem;justify-content:space-between;flex-wrap:wrap}
+.pw-learning-head h2{font-size:1rem;line-height:1.35;margin:0;color:var(--pw-ink);font-weight:750}
+.pw-learning-head p{font-size:.78rem;margin:.18rem 0 0}
+.pw-learning-dialog{box-sizing:border-box;width:min(520px,calc(100% - 24px));max-height:calc(100dvh - 24px);overflow:auto;padding:1.15rem;border:1px solid var(--pw-stroke);border-radius:20px;background:var(--pw-panel);color:var(--pw-ink)}
+.pw-learning-dialog::backdrop{background:rgba(10,14,26,.55)}
+.pw-learning-dialog label,.pw-learning-label{display:grid;gap:.35rem;font-size:.8rem;font-weight:650;margin:.8rem 0}
+.pw-learning-dialog textarea,.pw-learning-label input,.pw-learning-label select{box-sizing:border-box;width:100%;max-width:100%;min-width:0;padding:.65rem;border:1px solid var(--pw-stroke);border-radius:12px;color:var(--pw-ink);background:var(--pw-paper);font:inherit}
+.pw-learning-dialog textarea{resize:vertical;min-height:70px}
+.pw-learning-tabs,.pw-learning-actions,.pw-learning-ratings{display:flex;align-items:center;flex-wrap:wrap;gap:.45rem;margin:.6rem 0}
+.pw-learning-tabs .pw-button[aria-pressed=true]{background:var(--brand-action);border-color:var(--brand-action);color:white}
+.pw-learning-card{display:grid;gap:.65rem;border:1px solid var(--pw-stroke);border-radius:14px;background:var(--pw-paper);padding:.85rem;margin:.7rem 0;overflow-wrap:anywhere}
+.pw-learning-card h3{font-size:1rem;line-height:1.45;margin:0}
+.pw-learning-eyebrow{color:var(--pw-secondary);font-size:.75rem;font-weight:700;margin:0}
+.pw-learning-answer{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.65;margin:0;font-size:.9rem}
+.pw-learning-ratings .pw-button{flex:1;min-width:6rem}
+.pw-learning-card .pw-button{min-height:42px}
+.pw-learning-badge{font-size:.75rem;padding:.28rem .55rem;border-radius:999px;background:var(--pw-accent-soft);color:var(--pw-ink);white-space:nowrap}
+.pw-learning-targets,.pw-learning-deck{list-style:none;margin:.65rem 0;padding:0;display:grid;gap:.4rem;max-height:560px;overflow:auto}
+.pw-learning-targets li,.pw-learning-deck li{display:flex;align-items:center;justify-content:space-between;gap:.55rem;padding:.6rem;border:1px solid var(--pw-stroke);background:var(--pw-paper);border-radius:12px;min-width:0}
+.pw-learning-targets label{flex:1;display:flex;align-items:center;gap:.55rem;min-width:0;cursor:pointer}
+.pw-learning-targets label span,.pw-learning-deck li>div:first-child{min-width:0;overflow-wrap:anywhere}
+.pw-learning-targets input[type=checkbox]{width:1.12rem;height:1.12rem;accent-color:var(--brand-action);flex:none}
+.pw-learning-targets strong,.pw-learning-deck strong,.pw-learning-targets small,.pw-learning-deck small{display:block;font-size:.81rem}
+.pw-learning-targets small,.pw-learning-deck small{color:var(--pw-secondary);font-size:.73rem;line-height:1.4}
+.pw-learning-targets input:checked+span strong{text-decoration:line-through}
+.pw-learning-targets .pw-button,.pw-learning-deck .pw-button{flex:none;min-height:42px}
+.pw-learning-deck .pw-learning-actions{justify-content:flex-end;margin:0}
+.pw-learning-status{font-size:.78rem;line-height:1.4;color:var(--pw-secondary);margin-top:.5rem}
+.pw-learning-status:empty{display:none}
+.pw-learning-revision,.pw-learning-planner{min-width:0;overflow-wrap:anywhere}
+@media(max-width:380px){.pw-learning-deck li{align-items:flex-start;flex-direction:column}.pw-learning-ratings .pw-button{min-width:calc(50% - .45rem)}}
