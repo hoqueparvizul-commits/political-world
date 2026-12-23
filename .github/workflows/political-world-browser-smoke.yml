@@ -457,6 +457,12 @@ jobs:
                 await agenda.locator('[data-cal-day-key="'+nextDate+'"][data-cal-remove="0"]').click();
                 assert.equal(await agenda.getByText('Next month exam; Paper 2',{exact:true}).count(),0);
                 const nav=key=>page.locator((viewport.width<768?'#sidebarMobileNav ':'#leftRail ')+'[data-nav="'+key+'"]');
+                const pickNotesCampus=async id=>{
+                  if(await page.evaluate(id=>state.selectedUnivId===id,id)){await page.locator('#pwNotesSemester').selectOption('all');return;}
+                  if(viewport.width>=768)await page.locator('#openUnivModalBtn').click();else{await page.locator('#pwToolsShortcut').click();await page.locator('#pwSettingsUniversity').click();}
+                  await page.locator('#univModalGrid [data-picku="'+id+'"]').click();await nav('syllabus').click();await page.locator('#pwNotesSemester').selectOption('all');
+                };
+
                 await page.locator('#pwToolsShortcut').click();
                 await page.getByRole('heading',{name:'Settings',exact:true}).waitFor();
                 const currentRelease=await page.locator('meta[name="pw-release"]').getAttribute('content');
@@ -525,7 +531,7 @@ jobs:
                 await page.locator('#mainScroll').evaluate(e=>e.scrollTop=0);
                 await page.locator('#pwScreenBack').waitFor();
                 const inlineHistory=async selector=>{
-                  const geometry=await page.evaluate(sel=>{const main=document.querySelector('#mainScroll'),header=document.querySelector('.pw-app-header'),target=document.querySelector(sel),a=target?.getBoundingClientRect();const buttons=[...document.querySelectorAll('#pwScreenHistory button:not([hidden])')].filter(b=>getComputedStyle(b).visibility!=='hidden');const arrows=buttons.map(b=>b.getBoundingClientRect());return {space:main.getBoundingClientRect().top-header.getBoundingClientRect().bottom,overlap:arrows.some(r=>a&&r.left<a.right-1&&r.right>a.left+1&&r.top<a.bottom-1&&r.bottom>a.top+1),active:buttons.length,content:a?.toJSON(),arrows:arrows.map(r=>r.toJSON())};},selector);
+                  const geometry=await page.evaluate(sel=>{const main=document.querySelector('#mainScroll'),header=document.querySelector('.pw-app-header'),target=document.querySelector(sel),a=target?.getBoundingClientRect();const buttons=[...document.querySelectorAll('#pwScreenHistory button:not([hidden])')].filter(b=>getComputedStyle(b).visibility!=='hidden');const arrows=buttons.map(b=>b.getBoundingClientRect());return {space:main.getBoundingClientRect().top-header.getBoundingClientRect().bottom,overlap:arrows.some(r=>a&&r.left<a.right-1&&r.right>a.left+1&&r.top<a.bottom-1&&r.bottom>a.top+1),active:buttons.length,content:a?.toJSON(),arrows:arrows.map(r=>r.toJSON()),computed:target?{ml:getComputedStyle(target).marginLeft,mr:getComputedStyle(target).marginRight,w:getComputedStyle(target).width,arrowStart:getComputedStyle(target).getPropertyValue('--pw-arrow-start'),parent:target.parentElement.className}:null};},selector);
                   assert.ok(geometry.space<=5&&geometry.active>0&&!geometry.overlap,'No extra history strip or covering '+selector+': '+JSON.stringify(geometry));
                 };
                 await inlineHistory('.pw-settings-head');
@@ -544,8 +550,7 @@ jobs:
                 await page.getByRole('heading',{name:'Settings',exact:true}).waitFor();
                 await nav('syllabus').click();
                 // Learn grouping and exact paper lookup work at each viewport.
-                if(viewport.width<=690) await page.locator('#pwNotesSemester').selectOption('all');
-                else await page.locator('[data-sem="all"]').click();
+                await page.locator('#pwNotesSemester').selectOption('all');
                 await page.locator('#pwLearnPaperSearch').waitFor();
                 const compactStart=async selector=>{
                   const check=sel=>{const title=document.querySelector('#pageContainer>.pw-notes-library>.pw-compact-a11y-title,#pageContainer>.pw-practice-centre>.pw-compact-a11y-title,#pageContainer>.pwtl-page>.pw-compact-a11y-title,#pageContainer>.pw-library-shell>.pw-compact-a11y-title,#pageContainer>.pw-psir-polish>.pw-compact-a11y-title');const target=document.querySelector(sel),main=document.querySelector('#mainScroll'),header=document.querySelector('#mainWorkspace .pw-app-header'),history=document.querySelector('#pwScreenHistory');const inline=!!document.querySelector('#pageContainer>:is(.pw-notes-library,.pw-practice-centre,.pw-library-shell,.pw-more-polish)');const base=Math.max(main.getBoundingClientRect().top,header.getBoundingClientRect().bottom,inline||history.hidden?0:Math.max(...[...history.querySelectorAll('button:not([hidden])')].map(b=>b.getBoundingClientRect().bottom)));const gap=target?target.getBoundingClientRect().top-base:NaN;return {ok:!!title&&title.getBoundingClientRect().height<=1.1&&!!target&&gap<=18&&gap>=-2,gap,base,titleHeight:title?.getBoundingClientRect().height,scrollTop:main.scrollTop};};
@@ -557,14 +562,16 @@ jobs:
                 assert.ok(await compactStart('.pw-notes-toolbar'),'Learn starts with search and controls without a visible banner');
                 await inlineHistory('.pw-notes-toolbar');
                 assert.equal(await page.locator('.pw-notes-heading').count(),0);
-                assert.ok(await page.locator('.pw-notes-toolbar #pwNotesUniversity').isVisible(),'University chooser remains usable on every device');
+                assert.equal(await page.locator('.pw-notes-toolbar > *').count(),2,'Only semester choice and search in Learn toolbar');
+                assert.ok(await page.locator('#pwNotesSemester').isVisible()&&await page.locator('#pwLearnPaperSearch').isVisible());
+                assert.ok(await page.locator('.pw-notes-toolbar').evaluate(e=>e.scrollWidth<=e.clientWidth+1&&e.getBoundingClientRect().height<65),'Notes toolbar fits in one row');
                 assert.equal(await page.locator('[data-pw-semester-group]:visible').count(),8);
                 assert.ok(await page.locator('[data-pw-semester-group]').evaluateAll(groups=>groups.every(group=>new Set([...group.querySelectorAll('.pw-notes-meta>span:first-child')].map(e=>e.textContent.trim())).size===1)),'Each grid contains only its own semester');
                 await draftPreview(page,'learn-course-polish-'+viewport.width);
                 const paperFind=page.locator('#pwLearnPaperSearch');
                 await paperFind.fill('POL4100104MJ');
                 assert.equal(await page.locator('.pw-notes-card:visible').count(),1);
-                assert.equal(await page.locator('#pwLearnPaperCount').innerText(),'1 paper');
+                assert.equal(await page.locator('#pwLearnPaperCount').textContent(),'1 paper');
                 assert.equal(await page.locator('[data-pw-semester-group]:visible').count(),1);
                 await page.locator('.pw-notes-card:visible .pw-notes-unit-list summary').click();
                 await page.locator('.pw-notes-card:visible [data-open-learn-unit="1"]').click();
@@ -600,12 +607,11 @@ jobs:
                 await page.locator('#pwLearnNoPapers').waitFor();
                 await paperFind.fill('');
                 assert.equal(await page.locator('[data-pw-semester-group]:visible').count(),8);
-                if(viewport.width<=690) await page.locator('#pwNotesSemester').selectOption('5');
-                else await page.locator('[data-sem="5"]').click();
+                await page.locator('#pwNotesSemester').selectOption('5');
                 const earlierCards=page.locator('.pw-notes-card').filter({hasText:'Earlier study edition'});
                 assert.ok(await earlierCards.count()>0);
                 assert.ok(await earlierCards.locator('.pw-notes-meta').evaluateAll(items=>items.every(e=>e.textContent.includes('Earlier code:'))));
-                await page.locator('#guOfficialSyllabusBtn').click();
+                await nav('home').click();await page.locator('#openDashboardCatalog').click();
                 await page.locator('#gu-semester-6').click();
                 const officialPanel=page.locator('#gu-semester-panel');
                 await officialPanel.getByRole('heading',{name:'Understanding South Asia'}).waitFor();
@@ -628,7 +634,7 @@ jobs:
                 await page.locator('.unit-note-reading h3').first().waitFor();
                 assert.match(await page.locator('.unit-note-reading').innerText(),/cantons/i);
                 await nav('syllabus').click();
-                await page.locator('#guOfficialSyllabusBtn').click();
+                await nav('home').click();await page.locator('#openDashboardCatalog').click();
                 await page.locator('#gu-semester-6').click();
                 await officialPanel.locator('[data-paper="GU2026::SOUTHASIA"]').click();
                 await page.locator('[data-open-topic]').first().waitFor();
@@ -650,7 +656,7 @@ jobs:
                 await page.locator('.unit-note-reading').getByText('4.3.1 Distinctions and legal framework',{exact:true}).waitFor();
                 await page.locator('.unit-note-reading').getByText('4.3.8 Governance and critical assessment',{exact:true}).waitFor();
                 await nav('syllabus').click();
-                await page.locator('#guOfficialSyllabusBtn').click();
+                await nav('home').click();await page.locator('#openDashboardCatalog').click();
                 await page.locator('#gu-semester-7').click();
                 assert.equal(await officialPanel.getByRole('heading',{name:'Contemporary Political Theory',exact:true}).count(),2);
                 await nav('study').click();
@@ -1345,8 +1351,7 @@ jobs:
                 assert.ok(replacedIds.every(id=>!startedIds.includes(id)&&!discardedNext.includes(id)),'Confirmed replacement draws a new non-repeating set');
                 assert.equal(await page.evaluate(()=>new Set(PWMCQ.exportState().rotation['all|mixed'].seenIds).size),startedIds.length+discardedNext.length+replacedIds.length+measured.total,'Rotation backup retains all delivered question identities including previously completed set');
                 await nav('syllabus').click();
-                await page.locator('#pwNotesUniversity').click();
-                await page.locator('#univModalGrid [data-picku="du"]').click();
+                await pickNotesCampus('du');
                 await bell.click();
                 await notices.locator('#pwNoticeCampus').filter({hasText:'University of Delhi (DU)'}).waitFor();
                 await notices.locator('a[href="https://www.exam.du.ac.in/"]').first().waitFor();
@@ -1387,8 +1392,7 @@ jobs:
                 await page.locator('[data-open-topic]').last().click();
                 await page.locator('.unit-note-reading').getByText('5.2.3 Boundaries and civil disobedience',{exact:true}).waitFor();
                 await nav('syllabus').click();
-                await page.locator('#pwNotesUniversity').click();
-                await page.locator('#univModalGrid [data-picku="du"]').click();
+                await pickNotesCampus('du');
                 await page.locator('[data-op="DU::DSC-2"]').click();
                 assert.equal(await page.locator('[data-ui]').count(),6,'DU DSC-2 official six units');
                 const topicCounts=[2,3,2,1,2,2];
@@ -1404,8 +1408,7 @@ jobs:
                 }
 
                 await nav('syllabus').click();
-                await page.locator('#pwNotesUniversity').click();
-                await page.locator('#univModalGrid [data-picku="du"]').click();
+                await pickNotesCampus('du');
                 await page.locator('[data-op="DU::DSC-3"]').click();
                 assert.equal(await page.locator('[data-ui]').count(),5,'DU DSC-3 official five units');
                 for(const [u,count] of [2,3,3,5,5].entries()){
@@ -1420,8 +1423,7 @@ jobs:
                   await page.locator('[data-topic-back]').first().click();
                 }
                 await nav('syllabus').click();
-                await page.locator('#pwNotesUniversity').click();
-                await page.locator('#univModalGrid [data-picku="du"]').click();
+                await pickNotesCampus('du');
                 await page.locator('[data-op="DU::DSC-4"]').click();
                 assert.equal(await page.locator('[data-ui]').count(),4,'DU DSC-4 official four units');
                 const dsc4Last = ['Theorising Public Administration','Ecological approach (Fred Riggs)','Multiple Perspectives on Governance','Gender sensitivity and participation in administration'];
@@ -1437,8 +1439,7 @@ jobs:
                   await page.locator('[data-topic-back]').first().click();
                 }
                 await nav('syllabus').click();
-                await page.locator('#pwNotesUniversity').click();
-                await page.locator('#univModalGrid [data-picku="du"]').click();
+                await pickNotesCampus('du');
                 await page.locator('[data-op="DU::DSC-5"]').click();
                 assert.equal(await page.locator('[data-ui]').count(),6,'DU DSC-5 official six units');
                 const dsc5Last = ['Going beyond Eurocentrism','Political system and structural-functional analysis','Sociological Institutionalism','Social capital (Robert Putnam)','World Systems Theory','Political Representation: Women in Government and Politics'];
@@ -1454,8 +1455,7 @@ jobs:
                   await page.locator('[data-topic-back]').first().click();
                 }
                 await nav('syllabus').click();
-                await page.locator('#pwNotesUniversity').click();
-                await page.locator('#univModalGrid [data-picku="du"]').click();
+                await pickNotesCampus('du');
                 await page.locator('[data-op="DU::DSC-6"]').click();
                 assert.equal(await page.locator('[data-ui]').count(),4,'DU DSC-6 official four units');
                 const dsc6Last = ['Genealogy of the IR discipline in India','Constructivism','International Order','A Relational Turn?'];
@@ -1474,8 +1474,7 @@ jobs:
                   await page.locator('[data-topic-back]').first().click();
                 }
                 await nav('syllabus').click();
-                await page.locator('#pwNotesUniversity').click();
-                await page.locator('#univModalGrid [data-picku="du"]').click();
+                await pickNotesCampus('du');
                 const dsc7Codes=await page.evaluate(()=>OTHER_UNIV_PAPERS.du.filter(p=>['DU::DSC-7','DU::DSC-8'].includes(p.code)).map(p=>[p.code,p.displayCode,p.title]));
                 assert.deepEqual(dsc7Codes,[['DU::DSC-8','DSC-7','Ancient and Medieval Indian Political Thought'],['DU::DSC-7','DSC-8','Political Theory: Concepts and Debates']]);
                 await page.locator('[data-op="DU::DSC-8"]').click();
@@ -1495,8 +1494,7 @@ jobs:
                   await page.locator('[data-topic-back]').first().click();
                 }
                 await nav('syllabus').click();
-                await page.locator('#pwNotesUniversity').click();
-                await page.locator('#univModalGrid [data-picku="du"]').click();
+                await pickNotesCampus('du');
                 const dsc8Meta=await page.evaluate(()=>{const p=OTHER_UNIV_PAPERS.du.find(p=>p.code==='DU::DSC-7');return [p.displayCode,p.title,p.subtitle.includes('2322102302')];});
                 assert.deepEqual(dsc8Meta,['DSC-8','Political Theory: Concepts and Debates',true]);
                 await page.locator('[data-op="DU::DSC-7"]').click();
@@ -1511,8 +1509,7 @@ jobs:
                   await page.locator('[data-topic-back]').first().click();
                 }
                 await nav('syllabus').click();
-                await page.locator('#pwNotesUniversity').click();
-                await page.locator('#univModalGrid [data-picku="du"]').click();
+                await pickNotesCampus('du');
                 const dsc9meta=await page.evaluate(()=>{const p=OTHER_UNIV_PAPERS.du.find(p=>p.code==='DU::DSC-9');return [p.displayCode,p.title,p.subtitle.includes('2322102303')];});
                 assert.deepEqual(dsc9meta,['DSC-9','Constitutional Government and Democracy in India',true]);
                 await page.locator('[data-op="DU::DSC-9"]').click();
@@ -1527,8 +1524,7 @@ jobs:
                   await page.locator('[data-topic-back]').first().click();
                 }
                 await nav('syllabus').click();
-                await page.locator('#pwNotesUniversity').click();
-                await page.locator('#univModalGrid [data-picku="du"]').click();
+                await pickNotesCampus('du');
                 const dsc10meta=await page.evaluate(()=>{const p=OTHER_UNIV_PAPERS.du.find(p=>p.code==='DU::DSC-10');return [p.displayCode,p.title,p.subtitle.includes('2322102401')];});
                 assert.deepEqual(dsc10meta,['DSC-10','Public Administration in India',true]);
                 await page.locator('[data-op="DU::DSC-10"]').click();
@@ -1543,8 +1539,7 @@ jobs:
                   await page.locator('[data-topic-back]').first().click();
                 }
                 await nav('syllabus').click();
-                await page.locator('#pwNotesUniversity').click();
-                await page.locator('#univModalGrid [data-picku="du"]').click();
+                await pickNotesCampus('du');
                 const dsc11meta=await page.evaluate(()=>{const p=OTHER_UNIV_PAPERS.du.find(p=>p.code==='DU::DSC-11');return [p.displayCode,p.title,p.subtitle.includes('2322102402')];});
                 assert.deepEqual(dsc11meta,['DSC-11','Concepts in Comparative Political Analysis',true]);
                 await page.locator('[data-op="DU::DSC-11"]').click();
@@ -1564,8 +1559,7 @@ jobs:
                   await page.locator('[data-topic-back]').first().click();
                 }
                 await nav('syllabus').click();
-                await page.locator('#pwNotesUniversity').click();
-                await page.locator('#univModalGrid [data-picku="du"]').click();
+                await pickNotesCampus('du');
                 const dsc12meta=await page.evaluate(()=>{const p=OTHER_UNIV_PAPERS.du.find(p=>p.code==='DU::DSC-12');return [p.displayCode,p.title,p.subtitle.includes('2322102403')];});
                 assert.deepEqual(dsc12meta,['DSC-12','Global Politics',true]);
                 await page.locator('[data-op="DU::DSC-12"]').click();
@@ -1585,8 +1579,7 @@ jobs:
                   await page.locator('[data-topic-back]').first().click();
                 }
                 await nav('syllabus').click();
-                await page.locator('#pwNotesUniversity').click();
-                await page.locator('#univModalGrid [data-picku="du"]').click();
+                await pickNotesCampus('du');
                 const dsc13meta=await page.evaluate(()=>{const p=OTHER_UNIV_PAPERS.du.find(p=>p.code==='DU::DSC-13');return [p.displayCode,p.title,p.subtitle.includes('2322103501')];});
                 assert.deepEqual(dsc13meta,['DSC-13','Western Political Philosophy – I',true]);
                 await page.locator('[data-op="DU::DSC-13"]').click();
@@ -1601,8 +1594,7 @@ jobs:
                   await page.locator('[data-topic-back]').first().click();
                 }
                 await nav('syllabus').click();
-                await page.locator('#pwNotesUniversity').click();
-                await page.locator('#univModalGrid [data-picku="du"]').click();
+                await pickNotesCampus('du');
                 const dsc14meta=await page.evaluate(()=>{const p=OTHER_UNIV_PAPERS.du.find(p=>p.code==='DU::DSC-14');return [p.displayCode,p.title,p.subtitle.includes('2322103502')];});
                 assert.deepEqual(dsc14meta,['DSC-14','Modern Indian Political Thought',true]);
                 await page.locator('[data-op="DU::DSC-14"]').click();
@@ -1617,8 +1609,7 @@ jobs:
                   await page.locator('[data-topic-back]').first().click();
                 }
                 await nav('syllabus').click();
-                await page.locator('#pwNotesUniversity').click();
-                await page.locator('#univModalGrid [data-picku="du"]').click();
+                await pickNotesCampus('du');
                 const dsc15meta=await page.evaluate(()=>{const p=OTHER_UNIV_PAPERS.du.find(p=>p.code==='DU::DSC-15');return [p.displayCode,p.title,p.subtitle.includes('2322103503')];});
                 assert.deepEqual(dsc15meta,['DSC-15','Political Process in India',true]);
                 await page.locator('[data-op="DU::DSC-15"]').click();
@@ -1638,8 +1629,7 @@ jobs:
                   await page.locator('[data-topic-back]').first().click();
                 }
                 await nav('syllabus').click();
-                await page.locator('#pwNotesUniversity').click();
-                await page.locator('#univModalGrid [data-picku="du"]').click();
+                await pickNotesCampus('du');
                 const dsc16meta=await page.evaluate(()=>{const p=OTHER_UNIV_PAPERS.du.find(p=>p.code==='DU::DSC-16');return [p.displayCode,p.title,p.subtitle.includes('2322103601')];});
                 assert.deepEqual(dsc16meta,['DSC-16','Public Policy',true]);
                 await page.locator('[data-op="DU::DSC-16"]').click();
@@ -1654,8 +1644,7 @@ jobs:
                   await page.locator('[data-topic-back]').first().click();
                 }
                 await nav('syllabus').click();
-                await page.locator('#pwNotesUniversity').click();
-                await page.locator('#univModalGrid [data-picku="dibrugarh"]').click();
+                await pickNotesCampus('dibrugarh');
                 await bell.click();
                 await notices.getByRole('heading',{name:'CDOE semester 1 backlog results including Political Science',exact:true}).waitFor();
                 await notices.locator('#pwNoticeMoreCategory').selectOption('result');
