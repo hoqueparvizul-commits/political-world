@@ -5133,9 +5133,10 @@
       const preference=window.matchMedia('(prefers-reduced-motion: reduce)');
       const dialog=document.getElementById('pwWelcome');
       const marks=Array.from(document.querySelectorAll('.pw-header-mark'));
+      const visibleMarks=new Set();
       const stop=mark=>{mark.classList.remove('is-playing');mark.querySelector('.pw-walk-logo')?.remove();};
       const playVisible=mark=>{
-        if (!homeMotionEnabled() || dialog?.open || document.hidden || !mark.getClientRects().length || mark.dataset.played) return;
+        if (!homeMotionEnabled() || dialog?.open || document.hidden || !visibleMarks.has(mark) || !mark.getClientRects().length || mark.classList.contains('is-playing')) return;
         const poster=mark.querySelector('img');
         if(!poster?.complete||!poster.naturalWidth)return;
         mark.dataset.played='yes';
@@ -5151,19 +5152,23 @@
           </g>
         </svg>`);
         mark.classList.add('is-playing');
-        setTimeout(()=>stop(mark),3800);
+
       };
-      const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting)playVisible(entry.target);}),{threshold:.75});
+      const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{
+        if(entry.isIntersecting&&entry.intersectionRatio>=.75){visibleMarks.add(entry.target);playVisible(entry.target);}
+        else {visibleMarks.delete(entry.target);stop(entry.target);}
+      }),{threshold:[0,.75]});
       marks.forEach(mark=>{
-        if(!preference.matches)observer.observe(mark);
+        observer.observe(mark);
         mark.querySelector('img')?.addEventListener('load',()=>playVisible(mark));
       });
       dialog?.addEventListener('close',()=>marks.forEach(playVisible));
+      if(dialog)new MutationObserver(()=>{if(dialog.open)marks.forEach(stop);else marks.forEach(playVisible);}).observe(dialog,{attributes:true,attributeFilter:['open']});
       document.addEventListener('visibilitychange',()=>{if(document.hidden)marks.forEach(stop);else marks.forEach(playVisible);});
       document.addEventListener('pw-motion-preference',()=>marks.forEach(mark=>{if(homeMotionEnabled())playVisible(mark);else stop(mark);}));
       preference.addEventListener('change',()=>marks.forEach(mark=>{
-        if(preference.matches){observer.unobserve(mark);stop(mark);}
-        else observer.observe(mark);
+        if(preference.matches)stop(mark);
+        else playVisible(mark);
       }));
     }
 
