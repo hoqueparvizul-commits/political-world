@@ -794,3 +794,5 @@ html:not(.dark) [class~="text-[#606778]"]{color:var(--pw-secondary)!important}
  #mainWorkspace.pw-focus-reader .pw-topic-open>.pw-paper-article{margin-block-start:0!important;padding-block-start:8px!important}
  #mainWorkspace.pw-focus-reader .pw-topic-open>.pw-paper-article>#gu-unit-index{margin-block-start:0!important}
 }
+/* Keep the explicit update action hidden until a newer release is verified. */
+#pwAppUpdateSettings [data-pw-update-now][hidden]{display:none!important}

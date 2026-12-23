@@ -74,6 +74,7 @@ const server=http.createServer((req,res)=>{
     assert.equal(await page.locator('#pwToolsShortcut').getAttribute('data-pw-update-available'),null,'No indicator when app version is current');
     await page.locator('#pwToolsShortcut').click();
     await page.locator('#pwAppUpdateSettings').getByText('Version '+current,{exact:true}).waitFor();
+    assert.equal(await page.locator('[data-pw-update-now]').getAttribute('hidden'),'');
     assert.equal(await page.locator('[data-pw-update-now]').isVisible(),false);
     // A new server release while a real notes reader is open must NOT reload.
     await page.evaluate(()=>{activateCampusFromPicker('du');openPaper('DU::DSC-3',0);});
