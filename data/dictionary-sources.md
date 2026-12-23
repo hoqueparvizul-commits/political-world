@@ -765,3 +765,19 @@ Validation: canonical manifest and inline starter total 6,471. Removed 12 normal
 - SEP civil disobedience, republicanism and global justice: https://plato.stanford.edu/entries/civil-disobedience/ ; https://plato.stanford.edu/entries/republicanism/ ; https://plato.stanford.edu/entries/justice-global/
 
 The canonical previous count is 6,896, with 38 starter entries and 14 indexed files. All new terms validated for normalized and parenthetical alias uniqueness against the previous dictionary and within this batch. Excluded three exact normalized overlaps and 21 further semantic or weak candidates after cross-review; other initial regional drafting corrections were made before validation.
+
+---
+
+## Dictionary batch 016: public integrity, disaster governance, treaty oversight and comparative constitutional institutions
+
+424 new original educational definitions. Previous total 7,338; new total 7,762. Selected source checks support the thematic coverage, not individual external verification of every entry.
+
+424 original definitions retained from 429 candidates after exact term/alias and semantic review; five duplicate/weak candidates omitted. The FSTMB name and founding year were checked against the Bolivian Chamber of Deputies. Mexico's National Women's Institute was marked historical following the official 2024 transfer of functions. Sources below support selected institutional details and thematic coverage; this is not a claim that every definition was individually externally verified. Descriptions of constitutional institutions refer to formal roles rather than practical autonomy. Historical institutions are labelled accordingly.
+
+- [UN Convention Against Corruption](https://legal.un.org/avl/HA/uncc/uncc.html), [OECD Public Integrity Handbook](https://www.oecd.org/en/publications/oecd-public-integrity-handbook_ac8ed8e8-en.html)
+- [UNDRR terminology](https://www.undrr.org/drr-glossary/terminology), [risk management](https://www.undrr.org/terminology/disaster-risk-management), [risk governance](https://www.undrr.org/terminology/disaster-risk-governance)
+- [OHCHR treaty-body handbook](https://www.ohchr.org/Documents/Publications/HR_PUB_15_2_TB%20Handbook_EN.pdf)
+- [Colombia 1991 Constitution, official consolidated text](https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=4125), [Ecuador Constitution 2008](https://www.gob.ec/sites/default/files/regulations/2020-06/CONSTITUCION%202008.pdf)
+- [Mexico Constitution, government library March 2026](https://ci.inegi.org.mx/media/Normateca/CPM/CPM114_03032026.pdf), [2014 electoral reform](https://ine.mx/sobre-el-ine/reforma-constitucional-2014/), [2024 institutional transfer decree](https://sidofqa.segob.gob.mx/notas/docFuente/5744005), [official Secretariat for Women data profile](https://www.datos.gob.mx/organization/about/secretaria_mujeres)
+- [Bolivia Constitution](https://www.vicepresidencia.gob.bo/IMG/pdf/nueva_constitucion_politica_del_estado.pdf), [Chamber of Deputies FSTMB](https://diputados.gob.bo/noticias/camara-de-diputados-otorga-reconocimientos-a-la-federacion-de-trabajadores-mineros-de-bolivia-en-su-aniversario/), [Venezuela Constitution](https://incret.gob.ve/public/documentos/CONSTITUCION_DE_LA_REPUBLICA_BOLIVARIANA_DE_VENEZUELA.pdf)
+- [Morocco official Constitution 2011](https://www.sgg.gov.ma/Portals/0/constitution/constitution_2011_Fr.pdf), [Tunisia Parliament](https://www.arp.tn/blog/1/post/8473), [Algeria 2020 constitutional revision, official gazette](https://www.joradp.dz/FTP/JO-francais/2020/F2020082.pdf), [Egypt Parliament Constitution](https://www.parliament.gov.eg/Constitution.aspx), [amendment record](https://www.parliament.gov.eg/News_Show.aspx?frm=3537).
