@@ -564,3 +564,7 @@ html:not(.dark) [class~="text-[#606778]"]{color:var(--pw-secondary)!important}
  #bottomPaperBackBtn{left:auto;right:1rem;bottom:1rem}
 }
 @media(min-width:768px) and (prefers-reduced-motion:no-preference){#leftRail{transition:width .22s cubic-bezier(.2,.8,.3,1)}}
+/* Override the old desktop compact-rail rule hiding the first header block. */
+@media(min-width:768px){#leftRail>div.pw-rail-top:first-of-type{display:flex!important}}
+/* Backup stays available in Settings; remove the sidebar shortcut. */
+#pwRailProgress #exportJsonBtn{display:none!important}
