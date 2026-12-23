@@ -6576,7 +6576,7 @@ function currentRoute(){
     if(state.activeNav==='library')return state.libSub&&state.libSub!=='thinkers'?'#/library/'+state.libSub:'#/thinkers';
     if(state.activeNav==='timeline')return '#/timeline';
     if(state.activeNav==='upsc')return '#/psir/'+(state.upscTab==='syllabus'?'cards/'+(state.upscSection||'1A'):'book/'+encodeURIComponent(state.upscBookId||'psir_1a')+'/'+(state.upscChapIdx||0));
-    if(state.activeNav==='tools')return '#/tools';
+    if(state.activeNav==='tools')return document.getElementById('pwLearningTitle')?'#/tools/learning':'#/tools';
   }catch(e){}
   return '#/home';
 }
@@ -6620,7 +6620,7 @@ function applyRoute(route){
       else {state.upscTab='library';if(parts[2])state.upscBookId=parts[2];state.upscChapIdx=Number(parts[3])||0;}
       navigateWorkspace('upsc');
     }
-    else if(parts[0]==='tools')navigateWorkspace('tools');
+    else if(parts[0]==='tools'){navigateWorkspace('tools');if(parts[1]==='learning')renderLearningWorkspace(document.getElementById('pageContainer'));}
     else navigateWorkspace('study');
   }catch(e){try{showToast('That link could not be opened. Showing Home.');navigateWorkspace('study');}catch(_){}}
   /* Keep lastRoute = the restored route, not whatever the DOM still shows. */
