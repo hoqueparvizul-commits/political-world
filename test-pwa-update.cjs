@@ -5,29 +5,30 @@
 const {chromium}=require('playwright');
 const assert=require('node:assert/strict');
 const fs=require('node:fs'),path=require('node:path'),http=require('node:http'),{execFileSync}=require('node:child_process');
-const root=process.cwd(),oldCommits={108:'3a3fe1d740e0aef248ee73723f8ee8cb145511cb',109:'219d664dde398357543fce6b431e3e8d3dd1154b'};
+const root=process.cwd(),oldCommits={108:'3a3fe1d740e0aef248ee73723f8ee8cb145511cb',109:'219d664dde398357543fce6b431e3e8d3dd1154b',128:'de6849ce3df7aa3c252a7c8efd9b1e13ce30bc54'};
 const shellFiles=['index.html','sw.js','app-core-v65.js','pw-dashboard-v81.css','app-shell-v65.css','pw-study-learning.js','pw-study-learning.css'];
 const mime={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'application/javascript; charset=utf-8','.json':'application/json; charset=utf-8','.png':'image/png','.webp':'image/webp','.svg':'image/svg+xml','.ico':'image/x-icon'};
 const fixture={};
 for(const [release,commit] of Object.entries(oldCommits)){
   try{execFileSync('git',['cat-file','-e',commit+'^{commit}'],{stdio:'ignore'});}
   catch(_){execFileSync('git',['fetch','--no-tags','--depth=1','origin',commit],{stdio:'inherit'});}
-  fixture[release]=new Map(shellFiles.map(file=>[file,execFileSync('git',['show',commit+':'+file],{maxBuffer:32*1024*1024})]));
+  fixture[release]=new Map((release==='128'?[...shellFiles,'pw-app-update.js']:shellFiles).map(file=>[file,execFileSync('git',['show',commit+':'+file],{maxBuffer:32*1024*1024})]));
   assert.ok(fixture[release].get('index.html').toString().includes('name="pw-release" content="'+release+'"'));
 }
 const current=Number(fs.readFileSync(path.join(root,'index.html'),'utf8').match(/name="pw-release" content="(\d+)"/)?.[1]);
 assert.ok(current>109,'Run on v110 or later candidate.');
 const future=current+1;
-let phase=108,slowNavigation=false,thinkerNetworkRequests=0,blockThinkerNetwork=false;
+let phase=108,slowNavigation=false,thinkerNetworkRequests=0,blockThinkerNetwork=false,holdWorker=false,automaticUpdateRequests=0;
 const server=http.createServer((req,res)=>{
   const url=new URL(req.url,'http://localhost'),file=decodeURIComponent(url.pathname).replace(/^\/+|\/+$/g,'')||'index.html';
   if(file==='data/thinker-profiles.json'){thinkerNetworkRequests++;if(blockThinkerNetwork){res.writeHead(503).end('Offline test');return;}}
+  if(file==='index.html'&&url.searchParams.has('pw-update'))automaticUpdateRequests++;
   const location=path.resolve(root,file);
   if(!(location.startsWith(root+path.sep))){res.writeHead(403).end();return;}
   const reply=()=>{
     let bytes=fixture[phase]?.get(file);
     try{if(!bytes)bytes=fs.readFileSync(location);}catch(_){res.writeHead(404).end();return;}
-    if(phase===future&&(file==='index.html'||file==='sw.js')){
+    if(phase===future&&(file==='index.html'||file==='sw.js'&&(!holdWorker||url.searchParams.has('pw-version-check')))){
       let value=bytes.toString('utf8');
       if(file==='index.html')value=value.replace('name="pw-release" content="'+current+'"','name="pw-release" content="'+future+'"').replaceAll('?v='+current,'?v='+future);
       else value=value.replace('political-world-shell-v'+current,'political-world-shell-v'+future).replaceAll('?v='+current,'?v='+future);
@@ -134,7 +135,7 @@ const server=http.createServer((req,res)=>{
     const topic=await page.locator('#single-topic-title').innerText();
     await page.locator('.unit-note-reading [data-ed-block]').first().waitFor();
     const pageInstance=await page.evaluate(()=>performance.timeOrigin);
-    phase=future;
+    phase=future;holdWorker=true;
     await page.evaluate(()=>window.dispatchEvent(new Event('online')));
     await page.locator('#pwToolsShortcut[data-pw-update-available]').waitFor();
     assert.equal(await page.evaluate(()=>performance.timeOrigin),pageInstance,'Foreground/reconnect update check never reloads reader');
@@ -148,11 +149,42 @@ const server=http.createServer((req,res)=>{
     assert.ok(await reload.isDisabled(),'Update disabled when offline');
     await ctx.setOffline(false);await page.waitForFunction(()=>navigator.onLine===true);
     await page.waitForFunction(()=>!document.querySelector('[data-pw-update-now]').disabled);
-    await reload.click();await expectVersion(future);
-    assert.notEqual(await page.evaluate(()=>performance.timeOrigin),pageInstance,'Only the explicit Reload button navigates');
+    // Never click the optional Settings button. Simulate an installed-app
+    // relaunch under slow network, with a briefly stale worker from the CDN.
+    // Normal navigation falls back to the old shell; the new startup check
+    // must navigate automatically once, waiting for a fresh document.
+    const cachedRelease=await page.evaluate(async release=>{
+      const cache=await caches.open('political-world-shell-v'+release);
+      const html=await (await cache.match(new URL('./',location.href).href))?.text();
+      return html?.includes('name="pw-release" content="'+release+'"');
+    },current);
+    assert.ok(cachedRelease,'Stale shell fixture exists before cold reopen');
+    slowNavigation=true;
+    try{await page.goto(origin+'/?cold-reopen=1#/home');}catch(error){if(!/ERR_ABORTED|navigation.*interrupt/i.test(String(error)))throw error;}
+    await expectVersion(future);await page.locator('#pwHomeCalendar').waitFor();
+    assert.equal(automaticUpdateRequests,1,'Fresh launch automatically retries stale cache exactly once, with no Settings click');
+    assert.notEqual(await page.evaluate(()=>performance.timeOrigin),pageInstance,'Cold reopen loads the new release automatically');
+    assert.ok(!new URL(page.url()).searchParams.has('pw-update'),'Successful update clears retry marker');
+    holdWorker=false;slowNavigation=false;
+    await page.reload();await expectVersion(future);await page.locator('#pwHomeCalendar').waitFor();
     assert.equal(await page.evaluate(date=>JSON.parse(localStorage.getItem('pw_study_calendar_pins_v1'))[date][0],saved.date),'Migration test exam pin');
     assert.ok(await page.evaluate(async url=>!!await (await caches.open('political-world-readings-v1')).match(url),saved.url),'Real saved note survives all updates');
-    console.log('PASS exact v108 → v109 slow-cache migration, latest Settings version, newer-release badge, no forced reader reload, offline button protection, explicit update and study data preservation.');
+    console.log('PASS exact v108 → v109 slow-cache migration, latest Settings version, newer-release badge, no forced reader reload, offline button protection, automatic cold reopen from stale cache and study data preservation.');
     await ctx.close();
+    // Exact installed previous v128 has the opt-in updater. The first normal
+    // new launch against the published modern version must need no Settings
+    // click, and user data is retained across the previous-version worker.
+    phase=128;
+    const prior=await browser.newContext({viewport:{width:390,height:844},reducedMotion:'reduce',serviceWorkers:'allow'});
+    await prior.addInitScript(()=>{localStorage.setItem('political_world_welcome_seen_v1','yes');localStorage.setItem('pw-christmas-flyover-2026-fullscreen','yes');});
+    const oldPage=await prior.newPage();await oldPage.goto(origin+'/#/home');await oldPage.locator('#pwHomeCalendar').waitFor();
+    await oldPage.waitForFunction(()=>document.querySelector('meta[name="pw-release"]')?.content==='128'&&!!navigator.serviceWorker.controller,null,{timeout:45000});
+    await oldPage.evaluate(()=>localStorage.setItem('pw-upgrade-preservation-test','keep'));
+    await oldPage.close();phase=current;
+    const reopened=await prior.newPage();await reopened.goto(origin+'/#/home');await reopened.locator('#pwHomeCalendar').waitFor();
+    await reopened.waitForFunction(n=>document.querySelector('meta[name="pw-release"]')?.content===String(n),current,{timeout:45000});
+    assert.equal(await reopened.evaluate(()=>localStorage.getItem('pw-upgrade-preservation-test')),'keep','Installing current release from exact v128 preserves device storage');
+    console.log('PASS previous installed v128 → current after close/reopen, without Settings.');
+    await prior.close();
   }finally{await browser.close();server.close();}
 })().catch(error=>{console.error(error);server.close();process.exitCode=1;});

@@ -1,10 +1,25 @@
-/* Device-local, opt-in app version refresh; no automatic reload or cache clearing. */
+/* Automatic update on a fresh launch or safe Home resume. Never interrupt an engaged reader or quiz. */
 (function(root){
   'use strict';
-  const CHECK_GAP=90000,CHECK_TIMEOUT=7000;
+  const CHECK_GAP=90000,CHECK_TIMEOUT=7000,RESUME_GAP=15000,AUTO_RETRY_GAP=90000;
   const versionFromScript=text=>{const m=String(text||'').match(/^\s*const\s+SHELL\s*=\s*['"]political-world-shell-v(\d+)['"]\s*;/m);if(!m)return null;const n=Number(m[1]);return Number.isSafeInteger(n)&&n>0?n:null;};
   const currentVersion=()=>{const n=Number(document.querySelector('meta[name="pw-release"]')?.content);return Number.isSafeInteger(n)&&n>0?n:null;};
-  let started=false,registration=null,inFlight=null,lastCheck=0,newer=null,status='';
+  let started=false,registration=null,inFlight=null,lastCheck=0,newer=null,status='',startupEligible=true,engaged=false,hiddenAt=0,resumeEligible=false,autoNavigated=false;
+  const homeRoute=()=>!root.location.hash||root.location.hash==='#/home';
+  function safeToNavigate(){const focus=document.activeElement;return !document.hidden&&!document.querySelector('dialog[open]')&&!(focus?.matches('input,textarea,select,[contenteditable=true]'));}
+  function navigateToUpdate(){
+    const version=currentVersion();if(autoNavigated||!newer||newer<=version||root.navigator.onLine===false)return false;
+    const url=new URL(root.location.href);url.searchParams.set('pw-update',String(newer));url.searchParams.set('pw-update-at',String(Date.now()));autoNavigated=true;root.location.replace(url.href);return true;
+  }
+  function autoUpdate(){
+    if(!newer||newer<=currentVersion()||!safeToNavigate()||!(startupEligible&&!engaged||resumeEligible&&homeRoute()))return false;
+    const url=new URL(root.location.href),attempt=Number(url.searchParams.get('pw-update')),when=Number(url.searchParams.get('pw-update-at'));
+    // One attempt per release during a short retry window. If network is slow
+    // or the CDN is stale, keep the usable app instead of looping.
+    if(attempt===newer&&Number.isFinite(when)&&Date.now()-when<AUTO_RETRY_GAP)return false;
+    return navigateToUpdate();
+  }
+  function clearCompletedUpdate(){try{const url=new URL(root.location.href),v=Number(url.searchParams.get('pw-update'));if(v&&currentVersion()>=v){url.searchParams.delete('pw-update');url.searchParams.delete('pw-update-at');root.history.replaceState(root.history.state,'',url.href);}}catch(_){}}
   function paint(){
     const version=currentVersion(),available=version!=null&&newer!=null&&newer>version;
     const button=document.getElementById('pwToolsShortcut');
@@ -17,7 +32,7 @@
     if(!host)return;
     const label=host.querySelector('[data-pw-current-release]'),message=host.querySelector('[data-pw-update-status]'),reload=host.querySelector('[data-pw-update-now]'),checkButton=host.querySelector('[data-pw-check-update]');
     if(label)label.textContent=version?'Version '+version:'Version unavailable';
-    if(message)message.textContent=available?'Version '+newer+' is available. Reload when you are ready.':status;
+    if(message)message.textContent=available?'Version '+newer+' is available. It will install automatically when you reopen or refresh the app.':status;
     if(reload){reload.hidden=!available;reload.disabled=root.navigator.onLine===false||!!inFlight;}
     if(checkButton)checkButton.disabled=!!inFlight;
   }
@@ -40,12 +55,13 @@
         if(found==null)throw new Error('Release marker unavailable.');
         const version=currentVersion();newer=found>version?found:null;
         status=newer?'':'You are using the latest published version.';
-        // Service worker update is independent of the visible page. Never
-        // reload automatically on updatefound or controllerchange.
+        // Install assets in the background. The visible document is replaced
+        // only at the start of a fresh session or a safe Home resume.
         if(registration)registration.update().catch(()=>{});
+        autoUpdate();
         return newer;
       }catch(_){status='Could not check for updates. Try again when connected.';return null;}
-      finally{clearTimeout(timeout);inFlight=null;paint();}
+      finally{clearTimeout(timeout);inFlight=null;startupEligible=false;resumeEligible=false;paint();}
     })();paint();return inFlight;
   }
   function mount(host){
@@ -55,17 +71,22 @@
     host.querySelector('[data-pw-update-now]').onclick=()=>{
       const v=currentVersion();
       if(!newer||newer<=v||root.navigator.onLine===false||inFlight||document.querySelector('dialog[open]'))return;
-      // Explicit user choice from Settings only. Use a fresh navigation URL;
-      // the worker grants this update navigation a longer network-first wait.
-      const url=new URL(root.location.href);url.searchParams.set('pw-update',String(newer));url.searchParams.set('pw-update-at',String(Date.now()));root.location.replace(url.href);
+      // Optional manual shortcut; normal opens and refreshes do not require it.
+      navigateToUpdate();
     };
     paint();
   }
   function start(){
-    if(started)return;started=true;
+    if(started)return;started=true;clearCompletedUpdate();
+    const engagedNow=()=>{engaged=true;startupEligible=false;resumeEligible=false;};
+    ['pointerdown','keydown','wheel','touchstart'].forEach(type=>document.addEventListener(type,engagedNow,{capture:true,passive:true}));
     const foreground=()=>{if(!document.hidden)check(false);};
-    document.addEventListener('visibilitychange',foreground);
-    root.addEventListener('pageshow',foreground);
+    document.addEventListener('visibilitychange',()=>{
+      if(document.hidden){hiddenAt=Date.now();startupEligible=false;return;}
+      if(hiddenAt&&Date.now()-hiddenAt>=RESUME_GAP&&homeRoute()){resumeEligible=true;check(true);}else foreground();
+      hiddenAt=0;
+    });
+    root.addEventListener('pageshow',event=>{if(event.persisted&&homeRoute()){resumeEligible=true;check(true);}else foreground();});
     root.addEventListener('focus',foreground);
     root.addEventListener('online',()=>check(true));
     root.addEventListener('offline',()=>{status='Offline. Your saved study data remains on this device.';paint();});
@@ -75,7 +96,9 @@
         nav.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(r=>{registration=r;}).catch(()=>{});
         nav.serviceWorker.addEventListener('controllerchange',foreground);
       }
-      foreground();
+      // Every new document gets a fresh check, even if the previous app was
+      // closed while an older cached shell was on screen.
+      if(!document.hidden)check(true);
     };
     const idle=()=>{if('requestIdleCallback' in root)root.requestIdleCallback(begin,{timeout:1800});else setTimeout(begin,650);};
     if(document.readyState==='complete')idle();else root.addEventListener('load',idle,{once:true});
