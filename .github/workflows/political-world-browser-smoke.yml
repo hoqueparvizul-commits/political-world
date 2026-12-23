@@ -788,6 +788,10 @@ jobs:
               assert.equal(await offlinePage.evaluate(()=>state.lastReadByPaper['DU::DSC-3'].title),topicTitle);
               await offlinePage.evaluate(()=>PWFix.openNotebook());
               if(typeof draftPreview==='function')await draftPreview(offlinePage,'saved-reading-390');
+              // Leave the Notebook using the real Home navigation; the original shell test expects Home after reload.
+              await offlinePage.locator('[data-nav="study"]:visible').first().click();
+              await offlinePage.locator('#pwHomeCalendar').waitFor();
+              await offlinePage.waitForFunction(()=>location.hash==='#/home');
               // The browser network-offline flag may not affect fetches initiated by a
               // service worker in Chromium. Stop the disposable origin for a real failure.
               process.kill(Number(process.env.PW_SERVER_PID),'SIGTERM');
