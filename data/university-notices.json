@@ -299,6 +299,18 @@
       ],
       "notices": [
         {
+          "id": "du-2026-12-21-ge-persian-addition",
+          "kind": "notice",
+          "category": "exam",
+          "title": "Generic elective datesheet addition: Semester V Persian",
+          "published": "2026-12-21",
+          "audience": "UGCF-2022 students taking Persian GE paper 2094000004 (not a Political Science core paper)",
+          "description": "The official examination notice adds Persian Newspaper and Journal Reading for Semester V on 24 December, 9:30 am–12:30 pm. This is a specific GE addition, not a revision to all Political Science exam schedules.",
+          "url": "https://misc.exam.du.ac.in/datesheetnd26/pg/assets/Notification%20No.-16.pdf#page=1",
+          "starts": "2026-12-24",
+          "ends": "2026-12-24"
+        },
+        {
           "id": "du-scholarship-extension-2026-12-16",
           "kind": "notice",
           "category": "scholarship",
@@ -408,6 +420,18 @@
         }
       ],
       "notices": [
+        {
+          "id": "bhu-2026-12-23-cuet-pg-2027-eligibility",
+          "kind": "notice",
+          "category": "admission",
+          "title": "CUET (PG) 2027: BHU programme eligibility and test-paper codes",
+          "published": "2026-12-23",
+          "audience": "Prospective postgraduate applicants",
+          "description": "BHU requires the exact CUET (PG) test-paper code for the chosen programme, along with its programme-specific eligibility. The tentative normal application and fee deadline is 11 January 2027 at 11:50 pm; late submission with a fee is scheduled for 12–15 January. Consult the official notice and NTA information bulletin. This is not an admission offer.",
+          "url": "https://admission.bhu.ac.in/en/notice/bhu-cuet-pg-eligibility-criteria-for-the-admission/a4oqvdz6y4g99eisy5s33nna",
+          "starts": "2026-12-21",
+          "ends": "2027-01-11"
+        },
         {
           "id": "bhu-2026-christmas-holiday",
           "kind": "schedule",
