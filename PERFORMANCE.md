@@ -14,3 +14,9 @@ Decimal MB; uncompressed bytes are the sum of unique files named in the service 
 The icon library uses 43 exact original Lucide icons instead of loading unused icons; the original library remains recoverable in prior Git commits and its license stays in the repository. Video posters are fetched only when needed. No study material, saved data, or media was deleted. New notes, dictionary and practice bank files load on demand.
 
 The browser workflow enforces a 4,000,000-byte base shell and a 950,000-byte compressed estimate, verifies the icon inventory, and checks that the first Home screen does not fetch academic banks or movies. Re-measure the shell and total hosted data before future releases; reduce existing assets or defer content rather than enlarging the startup budget. Preserve explicit user offline saves when changing caches.
+
+## v116 follow-up
+
+All 176 thinker dossiers are split into an on-demand detail chunk. First launch, timeline and catalogue do not fetch dossier bodies; the existing cache keeps previously downloaded dossiers available offline. Older embedded cached dossiers are migrated without evaluating script text. GU semester 7 proofreading preserves compressed note data and its indexing, with no new initial downloads.
+
+Required shell: **3,627,289 bytes raw**; **827,711 bytes estimated gzip** (previous v115: 3,829,446 raw; 886,463 estimated gzip). The existing 4 MB / 950 KB budgets remain in CI.

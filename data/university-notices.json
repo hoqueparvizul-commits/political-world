@@ -535,6 +535,18 @@
       ],
       "notices": [
         {
+          "id": "uoh-2026-12-phd-jan-2027-interview",
+          "kind": "notice",
+          "category": "admission",
+          "title": "January 2027 PhD admission interview shortlists available",
+          "published": null,
+          "starts": "2027-01-04",
+          "ends": "2027-01-05",
+          "audience": "Applicants to the specified January 2027 PhD programmes, not regular undergraduate examination results",
+          "description": "Official interview lists are available for specified programmes. The January 2027 admission calendar schedules interviews for 4–5 January; check the individual programme’s official schedule. This is not a Political Science shortlist or a regular semester result.",
+          "url": "https://acad.uohyd.ac.in/ResInt27janphd.html"
+        },
+        {
           "id": "uoh-2026-10-13-exam-notification",
           "kind": "notice",
           "category": "exam",

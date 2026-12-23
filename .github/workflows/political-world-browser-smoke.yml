@@ -21,6 +21,43 @@ jobs:
           node --check study-desk-animation.js
           node --check documentaries.js
           node --check sw.js
+          python3 - <<'THINKERPY'
+          import json,re
+          from pathlib import Path
+          shell=Path('app-core-v65.js').read_text()
+          meta=json.loads(re.search(r'const PW_THINKER_PROFILES = (.*?);\n',shell,re.S).group(1))
+          payload=json.loads(Path('data/thinker-profiles.json').read_text())
+          assert payload['version']==1 and set(meta)==set(payload['profiles'])
+          for key,profile in payload['profiles'].items():
+              assert profile['sections'] and all(isinstance(x['title'],str) and isinstance(x['body'],str) for x in profile['sections'])
+              assert all(isinstance(x['label'],str) and x['url'].startswith(('https://','http://')) for x in profile['references'])
+              assert meta[key]['sections']==[x for x in profile['sections'] if x['title']=='Primary reading']
+          print('Validated exact metadata/detail IDs for',len(meta),'thinkers')
+          THINKERPY
+          python3 - <<'GU7PY'
+          import base64,gzip,hashlib,json
+          from pathlib import Path
+          shell=Path('app-core-v65.js').read_text()
+          docs=json.JSONDecoder().raw_decode(shell.split('const SEM7_P1_DOCS = ',1)[1])[0]
+          data=Path('data/notes'); manifest=json.loads((data/'manifest.json').read_text())['chunks']
+          j=lambda obj:json.dumps(obj,ensure_ascii=False,separators=(',',':')).encode()
+          papers=['POL070104','POL070204','POL070304','POL070504','POL4700504MN','POL4700604MN']
+          audited=0
+          for paper in papers:
+              refs={d['id']:d for d in docs if d['paperCode']==paper}
+              record=manifest[paper+'.json']; merged={}
+              for filename,bytecount in zip(record['files'],record['partBytes']):
+                  blob=(data/filename).read_bytes(); assert len(blob)==bytecount,filename
+                  for key,part in json.loads(blob).items(): merged[key]=merged.get(key,'')+part
+              assert set(merged)==set(refs) and len(refs)==record['docs'],paper
+              assert hashlib.sha256(j(merged)).hexdigest()==record['sha256'],paper
+              for key,payload in merged.items():
+                  pages=json.loads(gzip.decompress(base64.b64decode(payload)))
+                  assert len(pages)==refs[key]['pageCount'] and all(isinstance(x,str) and '\ufffd' not in x for x in pages),key
+                  assert all(1<=s['start']<=s['end']<=len(pages) for s in refs[key]['sections']),key
+                  audited+=1
+          print('Validated all GU semester 7 note chunks:',audited,'documents, six papers')
+          GU7PY
           node .github/scripts/lucide-coverage.cjs
           node --check pw-study-learning.js
           node --check pw-app-update.js
@@ -71,10 +108,10 @@ jobs:
                 const page=await ctx.newPage();
                 page.setDefaultTimeout(25000);
                 const errors=[];
-                const dictRequests=[];
+                const dictRequests=[],thinkerRequests=[];
                 const heavyStartup=[];
-                page.on('request',r=>{const path=new URL(r.url()).pathname;if(/\/data\/(notes|psir|mcq)\/|\/data\/dictionary-.*\.json|\/fallback-psir-|\.(mp4|webm|m4v)$/i.test(path))heavyStartup.push(path);});
-                page.on('request',r=>{if(/\/data\/dictionary-.*\.json/.test(r.url()))dictRequests.push(r.url());});
+                page.on('request',r=>{const path=new URL(r.url()).pathname;if(/\/data\/(notes|psir|mcq)\/|\/data\/dictionary-.*\.json|\/data\/thinker-profiles\.json|\/fallback-psir-|\.(mp4|webm|m4v)$/i.test(path))heavyStartup.push(path);});
+                page.on('request',r=>{if(/\/data\/dictionary-.*\.json/.test(r.url()))dictRequests.push(r.url());if(new URL(r.url()).pathname.endsWith('/data/thinker-profiles.json'))thinkerRequests.push(r.url());});
                 page.on('pageerror',e=>errors.push(e.message));
                 await page.addInitScript(()=>{
                   localStorage.setItem('political_world_welcome_seen_v1','yes');
@@ -525,6 +562,68 @@ jobs:
                 await page.locator('.pw-topic-tools summary').first().waitFor();
                 await page.locator('[data-topic-back]').first().click();
 
+                if(viewport.width===390){
+                  // All six official GU semester 7 papers, first real topic of every unit.
+                  for(const code of ['POL070104','POL070204','POL070304','POL070504','POL4700504MN','POL4700604MN']){
+                    await nav('syllabus').click();
+                    await page.locator('#pwNotesSemester').selectOption('7');
+                    await page.locator('#pwLearnPaperSearch').fill('');
+                    await page.locator('[data-op="'+code+'"]').click();
+                    assert.equal(await page.locator('[data-ui]').count(),4,code+' has four units');
+                    for(let u=0;u<4;u++){
+                      await page.locator('[data-ui="'+u+'"]').click();
+                      const primary=page.locator('nav[aria-label="Topics in this unit"] [data-open-topic]');
+                      await primary.first().click();
+                      await page.locator('.pw-topic-tools summary').first().waitFor();
+                      const body=await page.locator('.unit-note-reading').innerText();
+                      assert.ok(body.length>100&&!body.includes('This note could not be loaded')&&!body.includes('\ufffd'),code+' unit '+(u+1)+' opens a readable native note');
+                      await page.locator('[data-topic-back]').first().click();
+                    }
+                    if(code==='POL070104'){
+                      await page.locator('[data-ui="2"]').click();
+                      await page.getByRole('button',{name:/Feminist Critique of Citizenship: Ruth Lister/}).click();
+                      await page.locator('[data-topic-resource="1"]').click();
+                      await page.locator('.pw-topic-tools summary').first().waitFor();
+                      const reading=await page.locator('.unit-note-reading').innerText();
+                      assert.match(reading,/definition/i);
+                      assert.doesNotMatch(reading,/de!nition|in"uence|!rst/);
+                      await page.locator('[data-topic-back]').first().click();
+                    }
+                    if(code==='POL070304'){
+                      await page.locator('[data-ui="1"]').click();
+                      await page.getByRole('button',{name:/Theories of Motivation: Abraham Maslow/}).click();
+                      await page.locator('.pw-topic-tools summary').first().waitFor();
+                      const maslow=await page.locator('.unit-note-reading').innerText();
+                      assert.match(maslow,/2\.2\.2 Abraham Maslow/);
+                      await page.locator('[data-topic-back]').first().click();
+                      await page.getByRole('button',{name:/Management by Objectives: Peter Drucker/}).click();
+                      await page.locator('.pw-topic-tools summary').first().waitFor();
+                      const drucker=await page.locator('.unit-note-reading').innerText();
+                      assert.match(drucker,/2\.3\.2 Peter Drucker/);
+                      await page.locator('[data-topic-back]').first().click();
+                    }
+                    if(code==='POL070504'){
+                      for(const name of [/Are Quantitative and Qualitative Methods Dichotomous/,/Combining Quantitative and Qualitative Methods/]){
+                        await page.getByRole('button',{name}).click();
+                        await page.locator('.unit-note-reading .ed-table').first().waitFor();
+                        assert.ok(await page.locator('.unit-note-reading .ed-table').filter({hasText:'The aim is a complete, detailed description.'}).locator('tbody tr').count()===9,'Research comparison has nine proper rows');
+                        await page.locator('[data-topic-back]').first().click();
+                      }
+                    }
+                    if(code==='POL070204'){
+                      await page.getByRole('button',{name:/Judicial Review, Overreach and Contestations/}).click();
+                      await page.locator('[data-topic-resource="1"]').click();
+                      await page.locator('.pw-topic-tools summary').first().waitFor();
+                      const judiciary=await page.locator('.unit-note-reading').innerText();
+                      assert.match(judiciary,/Master of Roster issue/i);
+                      assert.doesNotMatch(judiciary,/roaster|typesreviews/);
+                      assert.match(judiciary,/Pros and cons of judicial activism/i);
+                      assert.match(judiciary,/Judicial review, judicial activism, judicial restraint and judicial overreach/i);
+                      assert.ok(await page.locator('.unit-note-reading li').count()>0,'Judicial activism pros and cons render as separate points');
+                      await page.locator('[data-topic-back]').first().click();
+                    }
+                  }
+                }
                 await page.locator('[data-open-topic]').first().waitFor();
                 await nav('study').click();
                 await page.getByRole('heading',{name:'My Targets'}).waitFor();
@@ -637,8 +736,8 @@ jobs:
                 if(viewport.width===390)await draftPreview(page,'library-390');
                 assert.equal(dictRequests.length,0,'Dictionary data must not load before opening it');
                 await island.locator('[data-library-go="dictionary"]').click();
-                await page.waitForFunction(()=>document.querySelector('#pwDictionaryCount')?.textContent.includes('3601 total'));
-                assert.ok(dictRequests.some(url=>url.endsWith('dictionary-index.json'))&&dictRequests.some(url=>url.endsWith('dictionary-batch-001.json'))&&dictRequests.some(url=>url.endsWith('dictionary-batch-002.json'))&&dictRequests.some(url=>url.endsWith('dictionary-batch-003.json'))&&dictRequests.some(url=>url.endsWith('dictionary-batch-004.json'))&&dictRequests.some(url=>url.endsWith('dictionary-batch-005.json'))&&dictRequests.some(url=>url.endsWith('dictionary-batch-006.json'))&&dictRequests.some(url=>url.endsWith('dictionary-batch-007.json')));
+                await page.waitForFunction(()=>document.querySelector('#pwDictionaryCount')?.textContent.includes('4100 total'));
+                assert.ok(dictRequests.some(url=>url.endsWith('dictionary-index.json'))&&dictRequests.some(url=>url.endsWith('dictionary-batch-001.json'))&&dictRequests.some(url=>url.endsWith('dictionary-batch-002.json'))&&dictRequests.some(url=>url.endsWith('dictionary-batch-003.json'))&&dictRequests.some(url=>url.endsWith('dictionary-batch-004.json'))&&dictRequests.some(url=>url.endsWith('dictionary-batch-005.json'))&&dictRequests.some(url=>url.endsWith('dictionary-batch-006.json'))&&dictRequests.some(url=>url.endsWith('dictionary-batch-007.json'))&&dictRequests.some(url=>url.endsWith('dictionary-batch-008.json')));
                 assert.equal(await page.locator('#pwDictionaryList article').count(),30,'Bounded dictionary rendering');
                 await page.locator('#pwDictionaryMore').click();
                 assert.equal(await page.locator('#pwDictionaryList article').count(),60);
@@ -677,6 +776,12 @@ jobs:
                 await page.locator('#pwDictionaryCategory').selectOption('Gender politics and social policy');
                 await page.locator('#pwDictionarySearch').fill('Caring democracy');
                 await page.locator('#pwDictionaryList').getByRole('heading',{name:'Caring democracy',exact:true}).waitFor();
+                await page.locator('#pwDictionaryCategory').selectOption('Trade governance and international political economy');
+                await page.locator('#pwDictionarySearch').fill('Marrakesh Agreement');
+                await page.locator('#pwDictionaryList').getByRole('heading',{name:'Marrakesh Agreement',exact:true}).waitFor();
+                await page.locator('#pwDictionaryCategory').selectOption('North American constitutional politics and political history');
+                await page.locator('#pwDictionarySearch').fill('Connecticut Compromise');
+                await page.locator('#pwDictionaryList').getByRole('heading',{name:'Connecticut Compromise',exact:true}).waitFor();
                 await page.locator('#pwDictionaryCategory').selectOption('Indian political thought and political history');
                 await page.locator('#pwDictionarySearch').fill('Satyagraha');
                 await page.locator('#pwDictionaryList').getByRole('heading',{name:'Satyagraha',exact:true}).waitFor();
@@ -706,8 +811,20 @@ jobs:
                 await nav('library').click();
                 await island.locator('[data-library-go="thinkers"]').click();
 
+                assert.equal(thinkerRequests.length,0,'Thinker details must not load on Home, Timeline or catalogue browse');
+                await page.locator('#pwThinkerSearch').fill('The City of God, Book XIX');
+                await page.locator('.open-th[data-thid="augustine-of-hippo"]').waitFor();
+                assert.equal(thinkerRequests.length,0,'Primary reading search works from compact metadata only');
+                const dossierPattern='**/data/thinker-profiles.json';
+                await page.route(dossierPattern,route=>route.fulfill({status:503,contentType:'text/plain',body:'Temporary unavailable'}));
                 await page.locator('#pwThinkerSearch').fill('Amartya Sen');
                 await page.locator('.open-th').first().click();
+                await page.locator('#pwThinkerLoadStatus').filter({hasText:'Detailed profile unavailable.'}).waitFor();
+                await page.unroute(dossierPattern);
+                await page.locator('#pwThinkerRetry').click();
+                await page.locator('.pw-thinker-prose[data-pw-dossier-ready="true"]').waitFor();
+                assert.ok(await page.locator('.pw-thinker-prose a[href*="tannerlectures.org"]').count()>0,'Actual Sen reference remains intact');
+                assert.equal(thinkerRequests.length,2,'One initial detail request and one retry');
                 await page.locator('#pwThinkerTitle').filter({hasText:'Amartya Sen'}).waitFor();
                 // The raw asterisk markup in the supplied Arendt record must be rendered safely.
                 await page.locator('#pwBackThinkers').click();
@@ -715,6 +832,8 @@ jobs:
                 await page.locator('.open-th[data-thid="arendt"]').click();
                 await page.locator('#pwThinkerTitle').filter({hasText:'Hannah Arendt'}).waitFor();
                 const arendt=page.locator('.pw-thinker-prose');
+                await arendt.locator('h2[id^="pw-thinker-section-"]').first().waitFor();
+                assert.equal(thinkerRequests.length,2,'Second dossier reuses the exact loaded chunk');
                 assert.equal(await arendt.innerText().then(t=>t.includes('**')),false,'Arendt text must not expose literal bold markup');
                 assert.ok(await arendt.locator('strong').filter({hasText:/^totalitarianism$/i}).count()>0);
                 assert.ok(await arendt.locator('strong').filter({hasText:'The Origins of Totalitarianism'}).count()>0);
@@ -899,6 +1018,17 @@ jobs:
                 const authoredDU=await page.evaluate(()=>JSON.parse(localStorage.getItem('pwMcqSessionV1')).items);
                 assert.ok(authoredDU.length>0&&authoredDU.every(q=>q.id.startsWith('mcq-du1-03-')&&q.sourceRef.startsWith('Original practice · DU DSC-3,')),'Real DU authored practice records loaded');
                 assert.equal(new Set(authoredDU.map(q=>q.id)).size,authoredDU.length);
+                await page.locator('#mqQuit').click();
+                page.once('dialog',dialog=>dialog.accept());
+                await page.locator('#mqDiscard').click();
+                await page.locator('#mqResume').waitFor({state:'hidden'});
+                assert.ok(await page.locator('#mqScope option').filter({hasText:'Digital Social Sciences (28)'}).count(),'RTU practice category exposed');
+                await page.locator('#mqScope').selectOption('cat:Digital Social Sciences');
+                await page.locator('#mqStart').click();
+                await page.locator('.mq-q').waitFor();
+                const authoredRTU=await page.evaluate(()=>JSON.parse(localStorage.getItem('pwMcqSessionV1')).items);
+                assert.ok(authoredRTU.length>0&&authoredRTU.every(q=>q.id.startsWith('mcq-rtu1-82-')&&q.sourceRef.startsWith('Original practice · RTU Major 8.2,')),'RTU authored practice records loaded');
+                assert.equal(new Set(authoredRTU.map(q=>q.id)).size,authoredRTU.length);
                 await page.locator('#mqQuit').click();
                 page.once('dialog',dialog=>dialog.accept());
                 await page.locator('#mqDiscard').click();
@@ -1221,6 +1351,27 @@ jobs:
                 }
                 await nav('syllabus').click();
                 await page.locator('#pwNotesUniversity').click();
+                await page.locator('#univModalGrid [data-picku="du"]').click();
+                const dsc12meta=await page.evaluate(()=>{const p=OTHER_UNIV_PAPERS.du.find(p=>p.code==='DU::DSC-12');return [p.displayCode,p.title,p.subtitle.includes('2322102403')];});
+                assert.deepEqual(dsc12meta,['DSC-12','Global Politics',true]);
+                await page.locator('[data-op="DU::DSC-12"]').click();
+                assert.equal(await page.locator('[data-ui]').count(),4,'DU DSC-12 official four units');
+                for(const [u,count] of [1,4,5,3].entries()){
+                  await page.locator('[data-ui="'+u+'"]').click();
+                  const p=page.locator('nav[aria-label="Topics in this unit"] [data-open-topic]');
+                  await p.last().waitFor();
+                  assert.equal(await p.count(),count,'DSC-12 primary unit '+(u+1));
+                  if(u===1){
+                    const extra=page.locator('.pw-topic-extra');
+                    await extra.locator('summary').click();
+                    await extra.getByText('Deglobalisation, reconfiguration and the return of territory',{exact:true}).waitFor();
+                  }
+                  await (u===1?p.first():p.last()).click();
+                  await page.locator('.unit-note-reading a[href*="SEM4.pdf#page=9"]').waitFor();
+                  await page.locator('[data-topic-back]').first().click();
+                }
+                await nav('syllabus').click();
+                await page.locator('#pwNotesUniversity').click();
                 await page.locator('#univModalGrid [data-picku="dibrugarh"]').click();
                 await bell.click();
                 await notices.getByRole('heading',{name:'CDOE semester 1 backlog results including Political Science',exact:true}).waitFor();
@@ -1328,6 +1479,10 @@ jobs:
               assert.equal(fresh.status,200);
               assert.equal(fresh.stale,false);
               assert.ok(fresh.total>0);
+              await offlinePage.evaluate(()=>openThinkerModal('arendt'));
+              await offlinePage.locator('.pw-thinker-prose[data-pw-dossier-ready="true"]').waitFor();
+              assert.ok(await offlinePage.locator('.pw-thinker-prose a[href*="loc.gov"]').count()>0);
+              assert.ok(await offlinePage.evaluate(async()=>!!await (await caches.open('political-world-readings-v1')).match(new URL('data/thinker-profiles.json',location.href).href)));
               // Select one paper, explicitly save its real note data, then revisit a saved topic.
               await offlinePage.evaluate(()=>{activateCampusFromPicker('du');openPaper('DU::DSC-3',0);});
               await offlinePage.locator('[data-open-topic]').first().waitFor();
@@ -1395,6 +1550,9 @@ jobs:
               await offlinePage.locator('.unit-note-reading [data-ed-block]').first().waitFor();
               assert.ok(!(await offlinePage.locator('.unit-note-reading').innerText()).includes('could not be loaded'));
               assert.ok(await offlinePage.evaluate(()=>pwReadSavedTopics()&&Object.values(pwReadSavedTopics()).some(x=>x.code==='DU::DSC-3')));
+              await offlinePage.evaluate(()=>openThinkerModal('arendt'));
+              await offlinePage.locator('.pw-thinker-prose[data-pw-dossier-ready="true"]').waitFor();
+              assert.ok(await offlinePage.locator('.pw-thinker-prose a[href*="loc.gov"]').count()>0,'Previously read thinker dossier survives cold offline restart');
               console.log('PASS saved topic, highlight archive and explicit paper offline download/restart');
               await offlineContext.close();
               console.log('PASS service worker stale-cache refresh, offline fallback and shell reload');

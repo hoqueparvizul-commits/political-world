@@ -1,13 +1,13 @@
 /* Versioned app shell, responsive repeat opens, and offline notes. */
-const SHELL = 'political-world-shell-v115';
+const SHELL = 'political-world-shell-v116';
 const DATA = 'political-world-readings-v1';
 const OLD = 'political-world-shell-v66';
-const SHELL_FILES = ['./', './app-shell-v65.css?v=97', './pw-dashboard-v81.css?v=115', './app-core-v65.js?v=115',
+const SHELL_FILES = ['./', './app-shell-v65.css?v=97', './pw-dashboard-v81.css?v=116', './app-core-v65.js?v=116',
   './study-desk-animation.js?v=115', './documentaries.js?v=81', './lucide-0.460.0.min.js?v=pw1', './manifest.json',
   './political-world-header-logo.webp', './pencil-figure-192.png', './pw-study-learning.js?v=1', './pw-study-learning.css?v=2', './pw-app-update.js?v=1'];
 // Removed Home-banner preview posters stay available on demand; they are not part of initial shell.
 const versioned = /\/(app-shell-v65\.css|app-core-v65\.js|lucide-0\.460\.0\.min\.js)$/;
-const reading = /\/data\/(notes|psir|mcq)\/|\/fallback-psir-|\/data\/(documentaries|university-notices|dictionary-index|dictionary-batch-\d+)\.json$/;
+const reading = /\/data\/(notes|psir|mcq)\/|\/fallback-psir-|\/data\/(documentaries|university-notices|dictionary-index|dictionary-batch-\d+|thinker-profiles)\.json$/;
 const offline = () => new Response('This resource is not available offline.', {
   status: 503, headers: {'Content-Type':'text/plain; charset=utf-8'}
 });
@@ -26,10 +26,50 @@ self.addEventListener('install', event => {
     await self.skipWaiting();
   }));
 });
+// Old releases embedded every dossier in their cached core. Before removing
+// the superseded shell, preserve their existing offline access by migrating
+// the exact JSON text (never evaluate the script). Fresh installs do not
+// request the detail chunk and existing reading caches are left untouched.
+async function migrateEmbeddedThinkers(keys){
+  try{
+    const data=await caches.open(DATA),target=new URL('./data/thinker-profiles.json',self.registration.scope).href;
+    if(await data.match(target))return;
+    const old=keys.filter(name=>name.startsWith('political-world-shell-')&&name!==SHELL).sort((a,b)=>(Number(b.match(/v(\d+)$/)?.[1])||0)-(Number(a.match(/v(\d+)$/)?.[1])||0));
+    for(const name of old){
+      try{
+        const shell=await caches.open(name),requests=await shell.keys();
+        const release=name.match(/v(\d+)$/)?.[1];
+        // Old workers can fetch the new core into their own old shell before
+        // activation. Prefer the core explicitly tagged for this old release,
+        // then inspect all other same-path cached copies for full dossiers.
+        const candidates=requests.filter(r=>new URL(r.url).pathname.endsWith('/app-core-v65.js'))
+          .sort((a,b)=>Number(new URL(b.url).searchParams.get('v')===release)-Number(new URL(a.url).searchParams.get('v')===release));
+        for(const request of candidates){
+          try{
+            const response=await shell.match(request);if(!response)continue;
+            const text=await response.text(),marker='const PW_THINKER_PROFILES = ',start=text.indexOf(marker);
+            if(start<0)continue;
+            const end=text.indexOf(';\n',start+marker.length);
+            if(end<0||end-start>2000000)continue;
+            const original=JSON.parse(text.slice(start+marker.length,end)),profiles=Object.create(null);
+            for(const [id,p] of Object.entries(original)){
+              if(!p||!Array.isArray(p.sections)||!p.sections.length||!p.sections.every(x=>x&&typeof x.title==='string'&&typeof x.body==='string')||!Array.isArray(p.references)||!p.references.every(r=>r&&typeof r.label==='string'&&/^https?:\/\//i.test(r.url)))continue;
+              profiles[id]={sections:p.sections,references:p.references};
+            }
+            if(!Object.keys(profiles).length)continue;
+            await data.put(target,new Response(JSON.stringify({version:1,profiles}),{headers:{'Content-Type':'application/json; charset=utf-8'}}));
+            return;
+          }catch(_){}
+        }
+      }catch(_){}
+    }
+  }catch(_){}
+}
 self.addEventListener('activate', event => {
-  event.waitUntil(caches.keys().then(keys => Promise.all(keys
-    .filter(name => name.startsWith('political-world-shell-') && name!==SHELL && name!==OLD)
-    .map(name => caches.delete(name)))).then(() => self.clients.claim()));
+  event.waitUntil(caches.keys().then(async keys=>{
+    await migrateEmbeddedThinkers(keys);
+    await Promise.all(keys.filter(name=>name.startsWith('political-world-shell-')&&name!==SHELL&&name!==OLD).map(name=>caches.delete(name)));
+  }).then(()=>self.clients.claim()));
 });
 self.addEventListener('fetch', event => {
   const request=event.request, url=new URL(request.url);

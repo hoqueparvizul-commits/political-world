@@ -364,3 +364,66 @@ The validator read the actual six previously indexed batches plus 38 starter ter
 - OSCE, Dayton Peace Agreement and Bosnia constitutional framework https://bih.osce.org/bih/126173 ; https://bih.osce.org/news/mission-bosnia-and-herzegovina/667476 .
 - UN Peacemaker, Ohrid Framework Agreement https://peacemaker.un.org/en/node/9364 ; UN peace operations on Kosovo's future status proposal https://digitallibrary.un.org/record/624988/files/UN_peace_operations_2007.pdf ; UN Secretary-General statement on Kosovo independence declaration https://www.un.org/sg/en/content/former-secretary-general/statements/2008-02-18/secretary-generals-statement-the-security-council-kosovo .
 - Council of the EU and European Commission, Eastern Partnership https://www.consilium.europa.eu/en/policies/eastern-partnership/ ; https://enlargement.ec.europa.eu/european-neighbourhood-policy/eastern-partnership_en .
+
+---
+
+# Political World dictionary expansion 008
+
+**499 original entries**, 7,997 definition words, **107,849 compact UTF-8 JSON bytes**, SHA-256 ec3bc2cb4c9bedb8f23291ac6acb903de475fc22c8a8b3bdef74a8987400af74. Projected total **4,100**.
+
+Compact JSON saves 10,480 bytes (8.9%) against the identical indented file; illustrative gzip size is 27,062 bytes (actual network compression is hosting-dependent). No app-core or startup asset is changed. The existing manifest-based loader requests dictionary data only when the dictionary is opened, with bounded display. Avoid preloading the new chunk.
+
+## Coverage
+- Global institutions and international cooperation: 127
+- Trade governance and international political economy: 109
+- Political methodology and empirical analysis: 105
+- North American constitutional politics and political history: 67
+- British and Irish constitutional development: 37
+- Western European constitutional politics: 29
+- Nordic political institutions and constitutional traditions: 25
+
+Validation read all seven actual indexed JSON chunks and the inline starter glossary (3,601 existing terms). Of 590 new candidates, 91 were excluded for similarity to existing terms, weak conceptual distinctions or lower educational priority. Every included entry passes normalized and parenthetical-alias uniqueness checks, three-string row schema, punctuation, alphabetical order and exact SHA-256 verification. Text remains concise but substantive. Historical legal instruments are described by their institutional purpose rather than as current legal advice. Disarmament and peace-operation concepts are described institutionally, without military operational details. Topical references support selected factual and conceptual checks, not a claim that every entry was independently externally verified.
+
+## References consulted
+### UN institutions and multilateral development/peace cooperation
+- United Nations, official system organization overview: https://www.un.org/en/about-us/un-system ; https://www.un.org/en/about-us/specialized-agencies
+- UN documentation guides, specialized agencies and funds/programmes: https://research.un.org/en/docs/unsystem/sa ; https://research.un.org/en/docs/unsystem/fundsprogs
+- UN System Organizations, reporting and organizational relationships: https://open.un.org/system/organizations/
+- UN International Civil Service Commission, common system: https://icsc.un.org/Home/CommonSystem
+- United Nations Peacekeeping, peace and security terminology: https://peacekeeping.un.org/en/terminology
+- United Nations, 2030 Agenda: https://sdgs.un.org/2030agenda
+- International Labour Organization, international labour standards: https://www.ilo.org/international-labour-standards/conventions-protocols-and-recommendations
+
+### Trade governance
+- WTO original legal texts, GATT: https://www.wto.org/english/docs_e/legal_e/gatt47_01_e.htm ; GATS: https://www.wto.org/english/docs_e/legal_e/26-gats_01_e.htm ; SCM: https://www.wto.org/english/docs_e/legal_e/24-scm_01_e.htm ; SPS: https://www.wto.org/english/docs_e/legal_e/15sps_01_e.htm ; TRIMs: https://www.wto.org/english/docs_e/legal_e/18-trims_e.htm ; Agriculture: https://www.wto.org/english/docs_e/legal_e/14-ag_02_e.htm ; Trade Facilitation: https://www.wto.org/english/docs_e/legal_e/tfa_e.htm
+- WTO schedules of concessions and commitments: https://www.wto.org/english/docs_e/legal_e/schedlegal_e.htm
+- WTO agriculture policy and legal framework: https://www.wto.org/english/tratop_e/agric_e/agric_e.htm
+- WTO, safeguards and trade remedies: https://www.wto.org/english/thewto_e/whatis_e/tif_e/agrm8_e.htm
+- WTO glossary and Doha historical negotiation terms: https://www.wto.org/english/thewto_e/dda_e/status_e/jargon_e.htm ; https://www.wto.org/english/thewto_e/minist_e/min99_e/english/about_e/23glos_e.htm
+- WTO tariff binding: https://www.wto.org/english/thewto_e/glossary_e/tariff_binding_e.htm
+
+### Political methodology
+- Political Analysis, The Statistics of Causal Inference: https://www.cambridge.org/core/journals/political-analysis/article/abs/statistics-of-causal-inference-a-view-from-political-methodology/314EFF877ECB1B90A1452D10D4E24BB3
+- Political Analysis, selection on observables and weighting estimators: https://www.cambridge.org/core/journals/political-analysis/article/what-to-observe-when-assuming-selection-on-observables/93F4301758EF014561A2CA7279088136
+- Political Analysis, survey experiments and causal mechanisms: https://www.cambridge.org/core/journals/political-analysis/article/analyzing-causal-mechanisms-in-survey-experiments/05B982CEB2A9E3A10BF0C36F5D12711A
+- American Political Science Review, causal mechanisms: https://www.cambridge.org/core/journals/american-political-science-review/article/abs/unpacking-the-black-box-of-causality-learning-about-causal-mechanisms-from-experimental-and-observational-studies/9D2ACE9F784B99A30216D216FBF88553
+- Political Analysis, text-as-data and manipulation checks: https://www.cambridge.org/core/journals/political-analysis/article/textasdata-approach-for-using-openended-responses-as-manipulation-checks/C0A94C4CC5D0ECC72E8A670050D76ED4
+- NIST statistical techniques handbook (prior consulted reference reused): https://itl.nist.gov/div898/handbook/quantgal.htm
+
+# North American, British, Irish, Western and Nordic reference block for dictionary batch 008
+
+158 separately drafted political science definitions covering US constitutional and political history, Canadian federalism, British and Irish institutions and reforms, Iberian and Western European constitutional development, and Nordic governance models. No current officeholders or temporary institutional counts. Historical legal instruments are identified by date or historical scope; entries do not constitute legal advice. The primary and academic constitutional sources below were consulted for thematic and selected factual verification, not a claim of separate external verification for every definition.
+
+## North America
+- US Congress, original Constitution amendments literal text https://constitution.congress.gov/static/files/Literal_Print_of_Constitution_MCT_1.9.26.pdf ; Constitution Annotated, historical interpretation and congressional authority https://constitution.congress.gov/static/files/GPO-CONAN-2024-SUPP.pdf ; https://constitution.congress.gov/static/files/constitutional-authority-statements.pdf .
+- Government of Canada, Constitution and federal/provincial authority https://justice.canada.ca/eng/rp-pr/cp-pm/just/05.html ; provinces and territories history https://www.canada.ca/en/intergovernmental-affairs/services/provinces-territories.html ; guide to Charter rights and limitations https://www.canada.ca/en/canadian-heritage/services/how-rights-protected/guide-canadian-charter-rights-freedoms.html ; Justice Canada explanation of section 33 https://justice.canada.ca/eng/csj-sjc/rfc-dlc/ccrf-ccdl/check/art33.html .
+
+## British and Irish constitutional institutions
+- UK Parliament, comparative devolution framework https://commonslibrary.parliament.uk/research-briefings/cbp-8599/ ; reserved and devolved matters https://commonslibrary.parliament.uk/research-briefings/cbp-8544/ ; parliamentary sovereignty https://commonslibrary.parliament.uk/research-briefings/cbp-10377/ ; legislative consent and Sewel convention https://commonslibrary.parliament.uk/research-briefings/cbp-8883/ ; Erskine May parliamentary procedure https://erskinemay.parliament.uk/section/15447/legislative-consent-motions-of-devolved-legislatures .
+- Ireland's archived 1937 constitution revised through 2019, full legal text https://www.constituteproject.org/constitution/Ireland_2019?lang=en ; Government of Ireland 2026 institutional overview https://assets.gov.ie/static/documents/07bf6929/National_Risk_Assessment_Ireland_2026.pdf .
+
+## Western and Nordic Europe
+- Comparative Constitutions Project archived texts: Spain (1978, revised 2011) https://www.constituteproject.org/constitution/Spain_2011 ; Belgium (1831 and revised 2025) https://www.constituteproject.org/constitution/Belgium_1831 ; https://constituteproject.org/constitution/Belgium_2025?lang=en ; Austria (1920 revised 2013) https://constituteproject.org/constitution/Austria_2013 ; Denmark (1953) https://www.constituteproject.org/constitution/Denmark_1953 ; Norway (1814 revised 2016) https://www.constituteproject.org/constitution/Norway_2016?lang=en ; Iceland (revised 2013) https://www.constituteproject.org/constitution/Iceland_2013 .
+- Netherlands government, Constitution and Kingdom Charter including judicial review limitation https://www.government.nl/themes/government-and-democracy/constitution/constitution-and-charter .
+- Austrian federal legal information system, Federal Constitutional Law https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10000138 .
+- Swedish parliament, fundamental laws and Instrument of Government https://www.riksdagen.se/en/how-the-riksdag-works/democracy/the-constitution/ ; English primary text https://www.riksdagen.se/globalassets/03.-dokument-och-lagar/bestall-och-ladda-ner/other-languages/grundlagar-2023-engelsk-web.pdf ; official documents and transparency https://www.riksdagen.se/en/documents-and-laws/official-documents/ .
