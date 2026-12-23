@@ -169,7 +169,8 @@ jobs:
                 await page.locator('#pwScreenForward').click();
                 await page.getByRole('heading',{name:'Settings',exact:true}).waitFor();
                 await nav('syllabus').click();
-                await page.locator('[data-sem="5"]').click();
+                if(viewport.width<=690) await page.locator('#pwNotesSemester').selectOption('5');
+                else await page.locator('[data-sem="5"]').click();
                 const earlierCards=page.locator('.pw-notes-card').filter({hasText:'Earlier study edition'});
                 assert.ok(await earlierCards.count()>0);
                 assert.ok(await earlierCards.locator('.pw-notes-meta').evaluateAll(items=>items.every(e=>e.textContent.includes('Earlier code:'))));
