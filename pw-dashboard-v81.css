@@ -1005,9 +1005,7 @@ html:not(.dark) [class~="text-[#606778]"]{color:var(--pw-secondary)!important}
 @media(min-width:768px){.pw-notes-toolbar.pw-notes-compact-toolbar{grid-template-columns:minmax(155px,190px) minmax(0,1fr)}}
 @media(max-width:390px){.pw-notes-toolbar.pw-notes-compact-toolbar{grid-template-columns:minmax(103px,auto) minmax(0,1fr);gap:.35rem}.pw-notes-compact-toolbar .pw-notes-sem-label select{font-size:.76rem;padding-inline-start:1.65rem;padding-inline-end:.3rem}.pw-notes-compact-toolbar .pw-sem-chevron{inset-inline-start:.35rem}.pw-notes-compact-toolbar .pw-learn-search{gap:.33rem;padding-inline:.45rem}.pw-notes-compact-toolbar .pw-learn-search input{font-size:.8rem}}
 
-/* Explicit inline width prevents the generic legacy tab width from stretching
-   the practice modes back under the arrow. Other rows keep their own widths. */
-#mainWorkspace:not(.pw-focus-reader) #pageContainer > .pw-practice-centre > .pw-practice-tabs {
- margin-left:var(--pw-arrow-start)!important;margin-right:var(--pw-arrow-end)!important;
- width:calc(100% - var(--pw-arrow-start) - var(--pw-arrow-end))!important;max-width:none!important;
-}
+/* A layout-only grid prevents older tab width rules from expanding into the
+   arrow gutter; there is no additional visible bar or vertical clearance. */
+.pw-practice-edge-grid{display:grid!important;grid-template-columns:var(--pw-arrow-start,0px) minmax(0,1fr) var(--pw-arrow-end,0px);width:100%;min-width:0}
+.pw-practice-edge-grid>.pw-practice-tabs{grid-column:2;width:100%!important;max-width:100%!important;min-width:0;margin:0!important}

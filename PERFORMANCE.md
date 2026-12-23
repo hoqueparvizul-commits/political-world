@@ -61,4 +61,4 @@ Required shell: **3,644,295 bytes raw** and **832,570 bytes estimated gzip**; v1
 
 Adds DU DSC-16 Public Policy: four official units, eleven indexed lessons in one lazy-loaded chunk. No new media or libraries. The four reported workspaces now reuse the first content row for bare arrows; no vertical history strip. Only the corresponding row receives inline clearance, and arrows hide while its content scrolls. Notes starts with one compact semester selection and search row; the campus and official syllabus controls remain in existing Home/Settings.
 
-Required shell: **3,645,719 bytes raw** and **833,136 bytes estimated gzip**; v122: 3,644,295 raw / 832,570 estimated gzip.
+Required shell: **3,645,576 bytes raw** and **833,083 bytes estimated gzip**; v122: 3,644,295 raw / 832,570 estimated gzip.
