@@ -4,7 +4,7 @@ Audit started 23 December 2026 (IST). Scope is the universities actually listed 
 
 | University | Papers currently indexed | Baseline dedicated-note papers | Baseline missing full notes |
 |---|---:|---:|---:|
-| Delhi University | 20 | 4 | 16 (overview-only) |
+| Delhi University | 20 | 5 | 15 (overview-only) |
 | Jawaharlal Nehru University | 12 | 0 | 12 (overview-only; M.A.) |
 | Banaras Hindu University | 20 | 0 | 20 (overview-only) |
 | University of Hyderabad | 12 | 0 | 12 (overview-only; M.A.) |
@@ -24,5 +24,6 @@ The counts above measure **existing app entries**, not the official full course 
 - DU, Semester I, DSC-2 (UPC 2322101102), Ideas and Institutions in Indian Political Thought — six independently verified units, 12 indexed topic lessons (approximately 3,251 words, including references). v103 published and verified 23 December 2026; all four responsive checks, clickable source references and Pages passed. Earlier combined 4-unit structure corrected; depth enhancement remains pending.
 - DU, Semester I, DSC-3, Colonialism and Nationalism in India — five syllabus units, 18 indexed topic lessons (approximately 3,348 original words plus source links and reading references). All five units completed at foundational depth; expansion pending. Earlier inaccurate template overviews replaced.
 - DU, Semester II, DSC-4 (UPC 2322101201), Perspectives on Public Administration — [official DU syllabus](https://www.du.ac.in/uploads/new-web/29122022_Appendix-27.pdf#page=3), four units / 13 official topic groupings, 2,621 original body words plus source links. Foundational notes; depth expansion remains pending.
-- Next: DU DSC-5. Continue DU in semester/paper order. Distinguish official courses not yet indexed from existing shortened notes. Preserve original PYQs and all prior notes.
+- DU, Semester II, DSC-5 (UPC 2322101202), [official DU Appendix 27](https://www.du.ac.in/uploads/new-web/29122022_Appendix-27.pdf#page=6) — six units / 19 original topic lessons, 3,193 body words; gender quota bridge migrated from earlier Unit IV to official Unit VI without deleting content. Foundational depth; further expansion remains pending.
+- Next: DU DSC-6. Continue DU in semester/paper order. Distinguish official courses not yet indexed from existing shortened notes. Preserve original PYQs and all prior notes.
 
