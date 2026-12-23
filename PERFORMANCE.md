@@ -68,3 +68,9 @@ Required shell: **3,646,139 bytes raw** and **833,260 bytes estimated gzip**; v1
 Adds DU DSC-17 Comparative Political Systems in one lazy reader chunk. Scheduled official-notice checking publishes validated public records to the canonical repository feed; the app refreshes the raw data when visible, retains an offline saved copy, and falls back to the bundled feed. No media, account, Pages hosting or user-storage changes beyond bounded public notice cache.
 
 Required shell: **3,647,879 bytes raw** and **833,738 bytes estimated gzip**; v123: 3,646,139 raw / 833,260 estimated gzip.
+
+## v125 follow-up
+
+Floating history arrows are layout-independent; equal Notes controls, full-width Practice tabs, equal PYQ filter controls and PSIR core cards. Disabled PSIR chapter arrows are hidden. Minute-keyed canonical notice feed refresh avoids stale CDN views. Adds 453 dictionary entries, 104 source-aligned MCQs, seven verified original DU paper links, deepens DSC-17 (6,130 words), adds DSC-18 (4,686 words) and DSC-19 (4,906 words) through lazy chunks. No new media or dependencies.
+
+Required shell: **3,649,807 bytes raw** and **834,413 bytes estimated gzip**; v124: 3,647,879 raw / 833,738 estimated gzip.

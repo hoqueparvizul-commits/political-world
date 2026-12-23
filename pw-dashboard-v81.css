@@ -980,8 +980,8 @@ html:not(.dark) [class~="text-[#606778]"]{color:var(--pw-secondary)!important}
 /* Reuse the first content row, not a second navigation strip. Reserve inline
    clearance only on that row and only on the side with a usable history arrow. */
 #mainWorkspace {--pw-arrow-start:0px;--pw-arrow-end:0px}
-#mainWorkspace:has(#pwScreenBack:not([hidden])) {--pw-arrow-start:36px}
-#mainWorkspace:has(#pwScreenForward:not([hidden])) {--pw-arrow-end:36px}
+#mainWorkspace:has(#pwScreenBack:not([hidden])) {--pw-arrow-start:0px}
+#mainWorkspace:has(#pwScreenForward:not([hidden])) {--pw-arrow-end:0px}
 #mainWorkspace:not(.pw-focus-reader):has(#pageContainer > :is(.pw-notes-library,.pw-practice-centre,.pw-library-shell,.pw-more-polish)) #mainScroll {margin-block-start:0}
 #mainWorkspace:not(.pw-focus-reader):has(#pageContainer > .pw-more-polish) #pageContainer {padding-top:clamp(.55rem,1.2vw,.9rem)}
 #mainWorkspace:not(.pw-focus-reader) #pageContainer > .pw-notes-library > .pw-notes-toolbar,
@@ -1009,3 +1009,25 @@ html:not(.dark) [class~="text-[#606778]"]{color:var(--pw-secondary)!important}
    arrow gutter; there is no additional visible bar or vertical clearance. */
 .pw-practice-edge-grid{display:grid!important;grid-template-columns:var(--pw-arrow-start,0px) minmax(0,1fr) var(--pw-arrow-end,0px);width:100%;min-width:0}
 .pw-practice-edge-grid>.pw-practice-tabs{grid-column:2;width:100%!important;max-width:100%!important;min-width:0;margin:0!important}
+
+/* Floating history arrows never participate in layout, even when both exist.
+   Their small symbols sit near the top edge; hide while scrolling non-readers. */
+#mainWorkspace{--pw-history-clearance:0px;--pw-arrow-start:0px!important;--pw-arrow-end:0px!important}
+#mainWorkspace:not(.pw-focus-reader).pw-history-scrolled #pwScreenHistory button{visibility:hidden;pointer-events:none}
+.pw-notes-toolbar.pw-notes-compact-toolbar{grid-template-columns:repeat(2,minmax(0,1fr))!important;width:100%!important;max-width:100%}
+.pw-notes-compact-toolbar>.pw-notes-sem-label,.pw-notes-compact-toolbar>.pw-learn-search{width:100%;height:44px;min-width:0}
+.pw-notes-compact-toolbar .pw-notes-sem-label select{text-overflow:ellipsis}
+.pw-practice-edge-grid{grid-template-columns:0px minmax(0,1fr) 0px!important}
+.pw-practice-edge-grid>.pw-practice-tabs{width:100%!important;margin:0!important}
+.pw-psir-collections>.pw-psir-papers{grid-auto-rows:1fr;align-items:stretch}
+.pw-psir-collections>.pw-psir-papers>.ubook-btn{height:100%;min-height:90px}
+.pw-psir-picker-row{grid-template-columns:30px minmax(0,1fr) 30px;gap:.3rem}
+.pw-psir-picker-row>button{background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;color:var(--pw-ink);font-size:1.45rem;min-height:38px}
+.pw-psir-picker-row>button:disabled{visibility:hidden;pointer-events:none}
+@media(max-width:767px){
+.pw-pyq-controls .pw-pyq-collections{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.35rem}
+.pw-pyq-controls .pw-pyq-collections>.pw-button{min-width:0;min-height:44px;height:100%;justify-content:center;text-align:center;white-space:normal;line-height:1.18;padding:.45rem .22rem;font-size:.76rem;overflow-wrap:anywhere}
+.pw-pyq-controls .pw-pyq-fields:not(.pw-pyq-refine){grid-template-columns:repeat(2,minmax(0,1fr))}
+.pw-pyq-controls .pw-pyq-search{grid-column:1/-1}
+.pw-pyq-controls .pw-pyq-fields select{font-size:.84rem;text-overflow:ellipsis}
+}

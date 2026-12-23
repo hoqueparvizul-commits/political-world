@@ -497,3 +497,56 @@ The validator read all eight indexed chunks and 38 inline records (4,100 total),
 - Telangana government, state political history: https://www.telangana.gov.in/about/state-profile/ ; Union Press Information Bureau, parliamentary statement on Telangana state formation: https://www.pib.gov.in/newsite/PrintRelease.aspx?lang=2&reg=48&relid=104006 .
 - Government of Goa, political milestones and 1967 opinion poll: https://dip.goa.gov.in/milestones-of-goa/ .
 - Ministry of Tribal Affairs, Report of the Scheduled Areas and Scheduled Tribes Commission 1960–61, discussion of land tenure and Chotanagpur tenancy: https://tribal.nic.in/downloads/other-important-reports/Dhebhar-Commission-Report-01.pdf .
+
+---
+
+# Political World dictionary expansion batch 010
+453 original entries; 7,702 definition words; 96,990 compact UTF-8 bytes (illustrative gzip 24,441 bytes). SHA-256 c0713f2b2129a858491d31960e40bb233d0b134071f137acefd18e69a7e69fc0. Projected combined total: 5,034.
+
+- Development politics and social policy: 95
+- International law and diplomacy: 92
+- Urban and regional governance: 81
+- Caribbean political history and constitutional institutions: 60
+- Smaller European states and territorial governance: 54
+- Central American comparative politics and constitutional development: 42
+- Caribbean and Central American regional cooperation: 29
+
+Validation against all 4,581 actual prior inline and indexed entries; 59 of 512 candidates excluded for overlap, generic labels or lower educational relevance. Compact lazy JSON does not alter app startup content. All entries independently worded, sorted, validated for schema, normalized titles and aliases. Legal descriptions are academic, not legal advice; historical context and legal qualifications are preserved. Sources provide topical and selected factual verification; no claim that every term has undergone independent external verification.
+
+## Urban and regional governance
+- OECD, regional, rural and urban development: https://www.oecd.org/en/topics/regional-rural-and-urban-development.html
+- OECD, regional development implementation toolkit: https://www.oecd.org/en/about/projects/implementing-the-oecd-recommendation-on-regional-development-policy-toolkit.html
+- OECD, Place-Based Policies for the Future: https://www.oecd.org/en/publications/place-based-policies-for-the-future_e5ff6716-en/full-report/context-and-definition_17ea0def.html
+- OECD, governance of place-based policies and regional institutions: https://www.oecd.org/en/publications/place-based-policies-for-the-future_e5ff6716-en/full-report/governance-of-place-based-policies-now-and-in-the-future_d828f57d.html
+- OECD urban systems: https://www.oecd.org/en/topics/urban-systems.html
+- World Bank, Multilevel-Governance and Decentralization for Delivery Program: https://www.worldbank.org/en/brief/2023/06/11/the-multilevel-governance-and-decentralization-for-delivery-program-mddp
+
+## International law and diplomacy
+- United Nations legal text, Vienna Convention on the Law of Treaties: https://legal.un.org/ilc/texts/instruments/english/conventions/1_1_1969.pdf
+- UN Convention on the Law of the Sea, primary treaty: https://www.un.org/Depts/los/convention_agreements/texts/unclos/unclos_e.pdf
+- UN primary law-of-sea texts, parts II–IV: https://www.un.org/Depts/los/convention_agreements/texts/unclos/part2.htm ; https://www.un.org/Depts/los/convention_agreements/texts/unclos/part3.htm ; https://www.un.org/Depts/los/convention_agreements/texts/unclos/part4.htm
+- United Nations historical overview of law-of-sea development: https://legal.un.org/avl/ha/uncls/uncls.html
+- International Court of Justice, court guide to jurisdiction and proceedings: https://api.icj-cij.org/sites/default/files/documents/the-court-at-a-glance-en.pdf
+
+## Development and social policy
+- World Bank, Social Protection: https://www.worldbank.org/ext/en/topic/social-policy/social-protection
+- World Bank, inequality and shared prosperity: https://www.worldbank.org/ext/en/topic/poverty/inequality-and-shared-prosperity
+- World Bank, Multilevel-Governance and Decentralization for Delivery Program: https://www.worldbank.org/en/brief/2023/06/11/the-multilevel-governance-and-decentralization-for-delivery-program-mddp
+# Caribbean, Central American and smaller European states reference block (batch 010)
+
+185 original concise definitions concerning constitutional development, regional institutions and substantive historical political movements. Country constitutions are identified by their historical date rather than asserting that unamended original texts remain in force. Political organizations are included only where materially relevant to democratization, independence or constitutional transformation. The primary and archived constitutional sources below support selected factual and thematic checks, not independent external verification of every entry.
+
+## Caribbean and regional governance
+- CARICOM original treaty and revised treaty establishing CSME: https://caricom.org/treaties/treaty-establishing-the-caribbean-community/ ; https://caricom.org/treaties/revised-treaty-of-chaguaramas-establishing-the-caricom-including-the-csme/ .
+- CARICOM institutional structure, regional integration history and treaty archive: https://caricom.org/how-we-work/ ; https://caricom.org/projects/caricom-single-market-and-economy/ ; https://caricom.org/treaties/ .
+- UN Department of Political and Peacebuilding Affairs, Caribbean Community relationship: https://dppa.un.org/en/caribbean-community ; UN Charter Chapter XI: https://www.un.org/about-us/un-charter/chapter-11 ; Special Committee territorial governance resolutions: https://mandates.un.org/mandate/A/RES/55/144 ; https://mandates.un.org/mandate/A/RES/53/67 .
+- Comparative Constitutions Project archived constitutional texts: Bahamas 1973 https://www.constituteproject.org/constitution/Bahamas_1973?lang=en ; Dominican Republic 2015 https://www.constituteproject.org/constitution/Dominican_Republic_2015?lang=en .
+
+## Central America
+- UN Peacemaker primary texts, Esquipulas II https://peacemaker.un.org/es/node/9275 ; Chapultepec peace agreement https://peacemaker.un.org/en/node/9167 ; Guatemala agreement on firm and lasting peace https://peacemaker.un.org/sites/default/files/document/files/2024/05/gt961229agreementonfirmandlastingpeace.pdf ; Nicaragua peace agreement archive https://peacemaker.un.org/en/areas-of-work/peace-agreements-database-and-language-of-peace-tool/peace-agreements-search?field_country_entity_target_id=Nicaragua .
+- US Department of State historical archive on the Panama Canal treaty negotiations https://history.state.gov/milestones/1977-1980/panama-canal .
+- Comparative Constitutions Project, archived legal texts: Honduras 1982 revised 2013 https://www.constituteproject.org/constitution/Honduras_2013 ; Panama 1972 revised 2004 https://www.constituteproject.org/constitution/Panama_2004 ; Costa Rica constitutional text revised 2020 https://www.constituteproject.org/constitution/Costa_Rica_2020.pdf?lang=es .
+
+## Smaller European states
+- Assembly of the Portuguese Republic, Constitution and institutional history https://www.parlamento.pt/Legislacao/paginas/constituicaorepublicaportuguesa.aspx ; construction of democracy during 1974–76 https://www.parlamento.pt/Parlamento/Paginas/construcao-democracia_1974-1976.aspx ; constitutional revisions and autonomous regions https://www.parlamento.pt/sites/EN/Parliament/Paginas/Constitutional-revisions.aspx .
+- Comparative Constitutions Project archived texts: Liechtenstein 1921 revised 2020 https://www.constituteproject.org/constitution/Liechtenstein_2020 ; Monaco 1962 revised 2002 https://www.constituteproject.org/constitution/Monaco_2002?lang=en .
