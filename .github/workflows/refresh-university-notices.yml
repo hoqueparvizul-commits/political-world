@@ -1,0 +1,71 @@
+name: Refresh official university notices
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/scripts/refresh_notices.py'
+      - '.github/scripts/test_refresh_notices.py'
+      - '.github/workflows/refresh-university-notices.yml'
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Commit validated new headlines (otherwise dry-run)
+        type: boolean
+        default: false
+  schedule:
+    - cron: '7,22,37,52 * * * *'
+permissions:
+  contents: read
+concurrency:
+  group: university-notice-refresh-main
+  cancel-in-progress: false
+jobs:
+  validate:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install --disable-pip-version-check 'lxml==6.1.1'
+      - run: python .github/scripts/test_refresh_notices.py
+  update:
+    permissions:
+      contents: write
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install --disable-pip-version-check 'lxml==6.1.1'
+      - run: python .github/scripts/test_refresh_notices.py
+      - name: Read supported official indexes
+        env:
+          PUBLISH: ${{ github.event_name == 'schedule' || inputs.publish }}
+        run: |
+          if [[ "$PUBLISH" == true ]]; then
+            python .github/scripts/refresh_notices.py --write
+          else
+            python .github/scripts/refresh_notices.py
+          fi
+      - name: Commit only a changed validated notice feed
+        if: github.event_name == 'schedule' || inputs.publish
+        run: |
+          if git diff --quiet -- data/university-notices.json; then
+            echo 'No verified additions'
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- data/university-notices.json
+          test "$(git diff --cached --name-only)" = 'data/university-notices.json'
+          git commit -m 'Refresh verified university notice headlines'
+          # Never force or replay over another concurrent change.
+          git push origin HEAD:refs/heads/main
