@@ -1879,7 +1879,7 @@ jobs:
                   await page.locator('#pwNotesUniversity').click();
                   await page.locator('#univModalGrid [data-picku="jnu"]').click();
                 }
-                const po419meta=await page.evaluate(()=>{const p=OTHER_UNIV_PAPERS.jnu.find(p=>p.code==='JNU::PO418');return [p.displayCode,p.title,p.sem,p.credits,p.syllabusStatus.includes('not verified'),PW_STUDY_BRIDGES.filter(b=>b.code===p.code).map(b=>b.unit)];});
+                const po419meta=await page.evaluate(()=>{const p=OTHER_UNIV_PAPERS.jnu.find(p=>p.code==='JNU::PO418');return [p.displayCode,p.title,p.sem,p.credits,p.syllabusStatus.includes('Detailed current 2026 syllabus unverified')&&p.syllabusStatus.includes('not official curriculum'),PW_STUDY_BRIDGES.filter(b=>b.code===p.code).map(b=>b.unit)];});
                 assert.deepEqual(po419meta,['PO419','Methods in Social Sciences',3,4,true,[]]);
                 await page.locator('[data-op="JNU::PO418"]').click();
                 assert.equal(await page.locator('[data-ui]').count(),5,'JNU PO419 five independent study groups');
