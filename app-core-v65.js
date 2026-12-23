@@ -1027,7 +1027,7 @@
       pwActiveOverlay=null;pwOverlayOpener=null;
       if(restore){
         if(opener?.isConnected && opener.getClientRects().length && !opener.closest('[inert]'))opener.focus({preventScroll:true});
-        else document.getElementById('pwSearchFocus')?.focus({preventScroll:true});
+        else document.getElementById('pwSearchToggle')?.focus({preventScroll:true});
       }
     }
     function closeUniversityDialog() { closeStudyOverlay('univModal'); }
@@ -1517,11 +1517,13 @@
       const workspace = document.getElementById('mainWorkspace');
       const mobileNav = document.getElementById('sidebarMobileNav');
       const mq = window.matchMedia('(min-width:1024px)');
+      const tablet = window.matchMedia('(min-width:768px)');
       let collapsed = false;
       let drawer = false;
       try { collapsed = localStorage.getItem('pw_sidebar_collapsed') === '1'; } catch (_) {}
       function sync() {
         const desktop = mq.matches;
+        if(!tablet.matches) drawer=false;
         const shown = desktop ? !collapsed : drawer;
         document.body.classList.toggle('pw-sidebar-collapsed', desktop && collapsed);
         document.body.classList.toggle('pw-drawer-open', !desktop && drawer);
@@ -1536,6 +1538,7 @@
         drawer = false; sync(); toggle.focus();
       }
       toggle.addEventListener('click', () => {
+        if(!tablet.matches)return;
         if (mq.matches) {
           collapsed = !collapsed;
           try { localStorage.setItem('pw_sidebar_collapsed', collapsed ? '1' : '0'); } catch (_) {}
@@ -1551,6 +1554,7 @@
       document.querySelectorAll('#leftRail .rail-btn, #openUnivModalBtn').forEach(btn=>btn.addEventListener('click',closeDrawer));
       mobileNav.addEventListener('click', closeDrawer);
       mq.addEventListener('change', () => {drawer = false; sync();});
+      tablet.addEventListener('change', () => {drawer = false; sync();});
       sync();
     }
 
@@ -4977,6 +4981,7 @@
               <section class="pw-panel pw-tools-card pw-more-reference" aria-labelledby="toolLinksTitle">
                 <h2 id="toolLinksTitle">Reference tools</h2>
                 <div class="pw-more-link-list">
+                  <button type="button" id="pwSettingsUniversity"><i data-lucide="graduation-cap" aria-hidden="true"></i><span><strong>University</strong><small id="pwSettingsCampus">${esc((UNIVERSITIES.find(u=>u.id===state.selectedUnivId)||UNIVERSITIES[0]).name)}</small></span><i data-lucide="chevron-right" aria-hidden="true"></i></button>
                   <button type="button" data-tool-link="library"><i data-lucide="library" aria-hidden="true"></i><span><strong>Thinkers &amp; theories</strong><small>Profiles, ideas and schools of thought</small></span><i data-lucide="chevron-right" aria-hidden="true"></i></button>
                   <button type="button" data-tool-link="timeline"><i data-lucide="history" aria-hidden="true"></i><span><strong>Timeline notes</strong><small>Study political history by era</small></span><i data-lucide="chevron-right" aria-hidden="true"></i></button>
                   <button type="button" data-tool-link="catalog"><i data-lucide="book-open" aria-hidden="true"></i><span><strong>Syllabus directory</strong><small>Find official university syllabuses</small></span><i data-lucide="chevron-right" aria-hidden="true"></i></button>
@@ -5046,6 +5051,7 @@
             </div>
           </div>
         </div>`;
+      el.querySelector('#pwSettingsUniversity').onclick = openUnivModal;
       el.querySelector('#openInstallGuide').onclick = () => openWelcome('install');
       el.querySelector('#openAppTour').onclick = () => openWelcome('tour');
       const archivePlay=el.querySelector('#pwDeskArchivePlay'), archiveSelect=el.querySelector('#pwDeskArchiveSelect');
@@ -5304,7 +5310,7 @@
           event.preventDefault();
           const next=idx+(event.key==='ArrowDown'?1:-1);
           if(next<0)globalSearch.focus();else hits[Math.min(next,hits.length-1)]?.focus();
-        }else if(event.key==='Escape'){event.preventDefault();setHeaderSearch(false,true);globalSearch.focus();}
+        }else if(event.key==='Escape'){event.preventDefault();setHeaderSearch(false,true);}
       });
       document.getElementById('globalSearch').addEventListener('input', e => {
         state.searchQuery = e.target.value.trim();
@@ -5354,7 +5360,8 @@
       document.getElementById('closeDetailModalBtn').addEventListener('click', () => closeStudyOverlay('detailModal'));
       document.getElementById('detailModal').addEventListener('click', e => { if (e.target.id === 'detailModal') closeStudyOverlay('detailModal'); });
 
-      document.getElementById('openAddModalBtn').addEventListener('click', () => {
+      document.addEventListener('click', event => {
+        if (!event.target.closest?.('[data-open-personal-note]')) return;
         populateEntryModal();
         setAddMode('note');
         const paper = getActivePapers().find(p => p.code === state.openPaperCode);
@@ -5389,7 +5396,7 @@
         saveState();
         document.getElementById('entryContentInput').value = '';
         closeStudyOverlay('addEntryModal');
-        renderAll();
+        if(document.getElementById('pwNotebookBack')&&window.PWFix)PWFix.renderNotebook();else renderAll();
       });
 
       const params = new URLSearchParams(location.search);
@@ -6121,7 +6128,7 @@ function renderNotebook(){
   var notes=noteEntries();
   var bookmarks=Object.keys(state.bookmarks||{}).filter(function(k){return state.bookmarks[k];});
   el.innerHTML='<div class="pw-workspace pw-stack"><header class="pw-head"><div><p class="pw-kicker">Your saved work</p><h1>Notebook</h1><p class="pw-muted">Your Add-Notes, saved questions and bookmarked units, in one place.</p></div><button type="button" class="pw-button" id="pwNotebookBack">← Tools</button></header>'+
-  '<section class="pw-panel pw-tools-card"><h2>My notes ('+notes.length+')</h2>'+(notes.length?'<div class="pw-notebook-list mt-3">'+notes.map(function(n,i){
+  '<section class="pw-panel pw-tools-card"><div class="pw-row"><h2>My notes ('+notes.length+')</h2><button type="button" class="pw-button" data-open-personal-note>Add note</button></div>'+(notes.length?'<div class="pw-notebook-list mt-3">'+notes.map(function(n,i){
     var title=n.paper?n.paper.title:n.code,unit=n.paper&&n.paper.units[n.unit]?n.paper.units[n.unit].title:'Unit '+(n.unit+1);
     return '<article class="pw-notebook-item" data-note-row="'+i+'"><div class="pw-notebook-meta">'+escFix((n.paper?(n.paper.displayCode||n.paper.code):n.code)+' · '+title+' · '+unit)+'</div><p>'+escFix(n.text)+'</p><div class="pw-fix-actions"><button type="button" class="pw-button" data-note-open="'+i+'">Open unit</button><button type="button" class="pw-button" data-note-delete="'+i+'">Delete note</button></div></article>';
   }).join('')+'</div>':'<p class="pw-muted mt-2">No saved notes yet. Use Add Note, then find it here and in search.</p>')+'</section>'+
@@ -6176,7 +6183,7 @@ function enhanceTools(){
   if(state.activeNav!=='tools'||notebookOpen)return;
   var host=document.querySelector('.pw-tools-layout');if(!host||document.getElementById('pwFixTools'))return;
   var sec=document.createElement('section');sec.className='pw-panel pw-tools-card';sec.id='pwFixTools';
-  sec.innerHTML='<h2>Notebook & backup</h2><p class="pw-muted mt-1">Your saved notes, calendar pins, reading preferences and practice sessions stay on this device. Download a backup to keep a copy.</p><div class="pw-fix-actions"><button type="button" class="pw-button pw-button-primary" id="pwOpenNotebook">Open Notebook</button><button type="button" class="pw-button" id="pwDownloadBackup">Download backup</button><button type="button" class="pw-button" id="pwRestoreBackup">Restore backup</button><input type="file" id="pwRestoreFile" accept="application/json,.json" hidden></div><p class="pw-muted mt-2" id="pwRestoreStatus" role="status"></p>';
+  sec.innerHTML='<h2>Notebook & backup</h2><p class="pw-muted mt-1">Your saved notes, calendar pins, reading preferences and practice sessions stay on this device. Download a backup to keep a copy.</p><div class="pw-fix-actions"><button type="button" class="pw-button pw-button-primary" id="pwOpenNotebook">Open Notebook</button><button type="button" class="pw-button" id="openAddModalBtn" data-open-personal-note>Add note</button><button type="button" class="pw-button" id="pwDownloadBackup">Download backup</button><button type="button" class="pw-button" id="pwRestoreBackup">Restore backup</button><input type="file" id="pwRestoreFile" accept="application/json,.json" hidden></div><p class="pw-muted mt-2" id="pwRestoreStatus" role="status"></p>';
   host.parentNode.insertBefore(sec,host);
   document.getElementById('pwOpenNotebook').onclick=function(){renderNotebook();};
   document.getElementById('pwDownloadBackup').onclick=function(){var b=document.getElementById('exportJsonBtn');if(b)b.click();};

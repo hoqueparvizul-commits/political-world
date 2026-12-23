@@ -399,3 +399,42 @@ html,body,#appRoot,#mainWorkspace{background:var(--pw-canvas);color:var(--pw-ink
 @media(prefers-reduced-motion:reduce){.pw-header-mark .pw-walk-logo{display:none!important}}
 @media(max-width:1023px){#brandMobile .pw-header-mark{width:34px;height:34px;flex-basis:34px}}
 @media(max-width:360px){#brandMobile .pw-header-mark{width:29px;height:29px;flex-basis:29px}}
+
+/* v96: clean phone header; desktop and tablet retain the optional sidebar. */
+#mainWorkspace>.pw-app-header{height:66px;min-height:66px;padding-inline:clamp(.75rem,2.5vw,1.45rem)!important;gap:.7rem!important;box-shadow:none;justify-content:space-between}
+#brandMobile{display:flex!important;align-items:center;gap:.65rem!important;min-width:0}
+#brandMobile .pw-header-mark{width:40px;height:40px;flex:0 0 40px}
+#brandMobile>div>div:first-child{font-size:clamp(.98rem,2.7vw,1.16rem);font-weight:760;letter-spacing:-.025em;color:var(--pw-ink)}
+#brandMobile>div>div:last-child{font-size:.73rem;font-weight:500;color:var(--pw-secondary);margin-top:2px}
+#mobileUnivBtn{display:none!important}
+#pwSearchToggle,#pwToolsShortcut{display:grid;place-items:center;min-width:44px;width:44px;min-height:44px;height:44px;padding:0;border:none;border-radius:50%;background:transparent;color:var(--pw-ink)}
+#pwSearchToggle svg,#pwToolsShortcut svg{width:23px;height:23px}
+#pwSearchToggle:hover,#pwToolsShortcut:hover,#pwSearchToggle[aria-expanded=true],#pwToolsShortcut[aria-current=page]{background:var(--pw-accent-soft);color:var(--pw-accent)}
+#pwHeaderSearch{display:none;position:absolute;right:clamp(.75rem,2.5vw,1.45rem);left:auto;top:calc(100% + .4rem);width:min(30rem,calc(100% - 1.5rem));max-width:none;z-index:35;background:var(--pw-panel);border-radius:.85rem;box-shadow:0 .45rem 1.5rem #100a3133;margin:0}
+#pwHeaderSearch[data-expanded=true]{display:flex}
+@media(max-width:767px){#sidebarDisplayBtn,#leftRail,#sidebarBackdrop{display:none!important}}
+@media(max-width:360px){#brandMobile .pw-header-mark{width:36px;height:36px;flex-basis:36px}#brandMobile>div>div:last-child{font-size:.68rem}}
+@media(min-width:1024px){body.pw-sidebar-collapsed #sidebarMobileNav{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr));padding-inline:max(4px,calc((100vw - 58rem)/2))}body.pw-sidebar-collapsed #mainScroll{padding-bottom:calc(5rem + env(safe-area-inset-bottom))!important}}
+
+/* University picker: intrinsic card heights accommodate multi-line labels. */
+#univModal [role=dialog]{max-height:calc(100dvh - 2rem);max-width:44rem}
+#univModal [role=dialog]>div:first-child{flex:0 0 auto;gap:.65rem;padding:1rem 1.15rem}
+#closeUnivModalBtn{flex:0 0 44px;min-height:44px;display:grid;place-items:center}
+#univModalGrid{display:grid;min-height:0;flex:1 1 auto;align-content:start;align-items:stretch;grid-auto-rows:max-content;gap:.65rem;padding:.85rem;overflow:auto;overscroll-behavior:contain}
+#univModalGrid .pick-u{display:grid;align-content:start;gap:.35rem;width:100%;height:auto;min-height:94px;padding:.85rem;white-space:normal;text-align:left;overflow-wrap:anywhere;border:1px solid var(--pw-stroke);background:var(--pw-paper);color:var(--pw-ink)}
+#univModalGrid .pick-u>div:first-child{display:flex;gap:.45rem;flex-wrap:wrap;align-items:center;margin:0}
+#univModalGrid .pick-u>div:first-child>span:first-child{color:var(--pw-accent);font-size:.86rem}
+#univModalGrid .pick-u>div:nth-child(2){font-size:1rem;line-height:1.35;color:var(--pw-ink)}
+#univModalGrid .pick-u>div:last-child{display:block;overflow:visible;white-space:normal;line-height:1.4;color:var(--pw-secondary);margin:0}
+#univModalGrid .pick-u[aria-pressed=true]{border-color:var(--pw-accent);background:var(--pw-accent-soft)}
+#univModalGrid .pick-u:focus-visible{outline:2px solid var(--pw-accent);outline-offset:-3px}
+@media(max-width:639px){#univModal{padding:.6rem}#univModal [role=dialog]{max-height:calc(100dvh - 1.2rem)}#univModalGrid{grid-template-columns:minmax(0,1fr)}}
+
+/* Separate round arrows, with clearance only when actionable. */
+#pwScreenHistory:not([hidden]){display:flex;align-items:center;justify-content:space-between;flex:0 0 46px;height:46px;padding-inline:clamp(.55rem,2vw,1.2rem);z-index:23;pointer-events:none}
+#pwScreenHistory button:not([hidden]){position:relative;inset:auto;flex:0 0 44px;pointer-events:auto}
+#pwScreenForward:not([hidden]){margin-left:auto}
+#mainWorkspace.pw-focus-reader #pwScreenHistory:not([hidden]){position:absolute;top:var(--pw-reader-head-height);left:0;right:0}
+#mainWorkspace.pw-focus-reader:has(#pwScreenHistory:not([hidden])) #pageContainer{padding-top:calc(1.5rem + var(--pw-reader-head-height) + 49px)}
+#mainWorkspace.pw-focus-reader:has(#pwScreenHistory:not([hidden])) #mainScroll{scroll-padding-top:calc(1rem + var(--pw-reader-head-height) + 46px)}
+#mainWorkspace.pw-focus-chrome-away #pwScreenHistory button{pointer-events:none}
