@@ -99,6 +99,17 @@
           "audience": "General UG/PG academic calendar",
           "description": "This is the planned processing window, not an announcement that results have been declared. Check the official results portal for publication.",
           "url": "https://gauhati.ac.in/academic-calendar/"
+        },
+        {
+          "id": "gu-2026-11-25-med-admission",
+          "kind": "notice",
+          "category": "admission",
+          "title": "M.Ed. admission 2027–28: entrance test and admit cards",
+          "published": "2026-11-25",
+          "audience": "M.Ed. applicants only; not BA Political Science",
+          "description": "Applications closed on 15 December under the published notice. Admit cards are scheduled from 28 December after 5 pm; the entrance examination is scheduled for 3 January 2027, 10:30 am–12:30 pm. Check for subsequent changes and individual eligibility.",
+          "url": "https://gauhati.ac.in/wp-content/uploads/2026/11/M.Ed_.-Admission-Notification-Session-2027-28.pdf",
+          "ends": "2027-01-03"
         }
       ]
     },
@@ -111,16 +122,69 @@
         },
         {
           "category": "result",
-          "label": "Headlines and results",
-          "url": "https://www.rtuassam.ac.in/head-notice.php"
+          "label": "Official results and examination notices",
+          "url": "https://www.rtuassam.ac.in/result_exam_notice.php"
         },
         {
           "category": "other",
-          "label": "University-wide notices portal",
-          "url": "https://www.rtuassam.ac.in/notice.php"
+          "label": "University-wide headlines",
+          "url": "https://www.rtuassam.ac.in/head-notice.php"
         }
       ],
-      "notices": []
+      "notices": [
+        {
+          "id": "rtu-2026-12-18-admit",
+          "kind": "notice",
+          "category": "exam",
+          "title": "UG semester 7 and PG semesters 1 and 3 admit cards available",
+          "published": "2026-12-18",
+          "audience": "UG 7th-semester and postgraduate 1st/3rd-semester students, session 2026–27",
+          "description": "The Controller of Examinations confirmed admit cards are available through individual Samarth profiles. Download in advance and verify the details. Notice 164 is dated 18 December; the public notice board lists it on 19 December.",
+          "url": "https://www.rtuassam.ac.in/upload/notice/1797652991.pdf"
+        },
+        {
+          "id": "rtu-2026-12-18-venue",
+          "kind": "notice",
+          "category": "exam",
+          "title": "December 2026 examination venue: Srimanta Sankardev Campus",
+          "published": "2026-12-18",
+          "audience": "UG semester 7, PG semesters 1 and 3 and PhD coursework; regular and backlog",
+          "description": "The old campus in Hojai is the designated examination venue for these programmes. Confirm your individual admit card or more recent notice before travelling.",
+          "url": "https://www.rtuassam.ac.in/upload/notice/1797583458.pdf"
+        },
+        {
+          "id": "rtu-2026-12-08-schedule",
+          "kind": "notice",
+          "category": "exam",
+          "title": "December 2026 UG semester 7 and PG examination timetable",
+          "published": "2026-12-08",
+          "audience": "UG 7th semester; MA/MSc/MCom semester 1 and MA/MSc semester 3 (see official timetable)",
+          "description": "UG semester 7 papers are scheduled on 22, 24, 28 and 30 December, and 4 January; 10 am–1 pm. PG schedules differ. Practical dates are to be separately notified. Follow the official subject/paper code and any subsequent revision.",
+          "url": "https://www.rtuassam.ac.in/upload/notice/1796874894.pdf",
+          "starts": "2026-12-22",
+          "ends": "2027-01-06"
+        },
+        {
+          "id": "rtu-2026-11-07-reeval3",
+          "kind": "notice",
+          "category": "result",
+          "title": "NEP semester 3 arrear re-evaluation results released",
+          "published": "2026-11-07",
+          "audience": "B.A./B.Sc./B.Com. semester 3, 2023 batch, December 2025 arrear examinations",
+          "description": "The Controller announced the re-evaluation result; affected candidates can view their individual results using Samarth. This is not the December 2026 regular examination result.",
+          "url": "https://www.rtuassam.ac.in/upload/result_exam_notice/1794042200.pdf"
+        },
+        {
+          "id": "rtu-2026-11-07-reeval246",
+          "kind": "notice",
+          "category": "result",
+          "title": "CBCS semesters 2, 4 and 6 arrear re-evaluation results",
+          "published": "2026-11-07",
+          "audience": "B.A./B.Sc./B.Com. CBCS arrear exams held in June 2026",
+          "description": "Re-evaluated results were announced for candidates who applied. Refer to the official publication; no individual marks or student identifiers are stored in Political World.",
+          "url": "https://www.rtuassam.ac.in/upload/result_exam_notice/1794044203.pdf"
+        }
+      ]
     },
     "dibrugarh": {
       "sources": [
@@ -143,9 +207,72 @@
           "category": "scholarship",
           "label": "Scholarship information",
           "url": "https://www.dibru.ac.in/scholarship-information"
+        },
+        {
+          "category": "result",
+          "label": "Official results archive",
+          "url": "https://www.dibru.ac.in/categories/archive/results"
+        },
+        {
+          "category": "holiday",
+          "label": "Holiday list",
+          "url": "https://www.dibru.ac.in/holiday-list"
         }
       ],
-      "notices": []
+      "notices": [
+        {
+          "id": "dib-2026-12-09-cdoe-result",
+          "kind": "notice",
+          "category": "result",
+          "title": "CDOE semester 1 backlog results including Political Science",
+          "published": "2026-12-09",
+          "audience": "Distance and online education B.A./B.Com. general and honours, August 2026 backlog examinations",
+          "description": "The Samarth result publication includes Political Science alongside other subjects. This is a CDOE backlog result, not a regular FYUGP result. Check the official publication for the relevant programme.",
+          "url": "https://www.dibru.ac.in/posts/result-of-b-a-b-com-1st-semester-backloggeneral-hons-examination-samarth-portal-in-the-subjects-of-assamese-economics-political-science-sociology-and-commerce-under-cdoe-du-held-in-august-2026"
+        },
+        {
+          "id": "dib-2026-12-15-fyipgp-grievance",
+          "kind": "notice",
+          "category": "academic",
+          "title": "FYIPGP student marks grievance procedure extended",
+          "published": "2026-12-15",
+          "audience": "Five Year Integrated Postgraduate Programme, 2026–27 onwards",
+          "description": "The Academic Council extended the postgraduate marks grievance mechanism to FYIPGP. Candidates may approach the relevant monitoring committee within three days after department/centre results are notified, subject to the prescribed fee and conditions. Refer to the full circular.",
+          "url": "https://www.dibru.ac.in/posts/notification-regarding-the-provision-for-student-grievance-redressal-in-fyipgp-wef-2026-2027"
+        },
+        {
+          "id": "dib-2026-12-11-hostel-vacation",
+          "kind": "notice",
+          "category": "holiday",
+          "title": "University hostel vacation and vacating notice",
+          "published": "2026-12-11",
+          "audience": "University hostel boarders",
+          "description": "The university posted a circular concerning vacation and hostel departure. Read the original document for the dates and instructions; no unverified dates are reproduced.",
+          "url": "https://www.dibru.ac.in/posts/notification-regarding-vacation-period-and-vacating-of-university-hostels-by-boarders"
+        },
+        {
+          "id": "dib-2026-12-08-executive",
+          "kind": "notice",
+          "category": "administrative",
+          "title": "Executive Council meeting scheduled for 28 December",
+          "published": "2026-12-08",
+          "audience": "University executive council and concerned administrative offices",
+          "description": "The official notification schedules the meeting for 28 December 2026. For administrative information only; not a student examination or holiday notice.",
+          "url": "https://www.dibru.ac.in/posts/notification-regarding-meeting-of-the-executive-council-dibrugarh-university-scheduled-to-be-held-on-28122026",
+          "starts": "2026-12-28",
+          "ends": "2026-12-28"
+        },
+        {
+          "id": "dib-2026-10-05-fyugp-timetable",
+          "kind": "notice",
+          "category": "exam",
+          "title": "FYUGP semesters 1 and 7 examination timetable, 2026",
+          "published": "2026-10-05",
+          "audience": "Regular FYUGP semesters 1 and 7",
+          "description": "The university published separate semester 1 and 7 timetables. Consult the latest examination notice and exact paper codes for any amendments; no dates are inferred here.",
+          "url": "https://www.dibru.ac.in/posts/fyugp-1st-7th-semester-examination-time-table-2026"
+        }
+      ]
     },
     "du": {
       "sources": [
@@ -181,6 +308,27 @@
           "audience": "Eligible students applying for University of Delhi scholarships through their college/department",
           "description": "The Scholarship Cell extended receipt of applications to 15 January 2027. Check the individual award requirements and any earlier college submission deadline; applications must be complete and recommended as required.",
           "url": "https://www.slc.du.ac.in/uploads/focus/Scholarship.pdf#page=1"
+        },
+        {
+          "id": "du-2026-academic-calendar-odd-exams",
+          "kind": "schedule",
+          "category": "exam",
+          "title": "UG and PG odd-semester academic calendar 2026–27",
+          "published": "2026-07-01",
+          "audience": "DU UG and PG students, semesters I/III/V/VII",
+          "description": "The university calendar schedules commencement of the theory examination period for 4 December 2026. Individual paper and college schedules apply; this does not declare results.",
+          "url": "https://www.jdm.du.ac.in/Academic-calendar/Academic-Calendar-2026-27.pdf#page=1",
+          "starts": "2026-12-04"
+        },
+        {
+          "id": "du-2026-dec-ma-polsci-tentative",
+          "kind": "notice",
+          "category": "exam",
+          "title": "MA Political Science December 2026 tentative datesheet",
+          "published": null,
+          "audience": "MA Political Science NEP PGCF and CBCS repeaters, semesters I and III",
+          "description": "Departmental tentative schedule covers regular, NCWEB and SOL candidates as applicable. Use enrolment-specific venue, final datesheet and any revisions rather than treating provisional dates as final.",
+          "url": "https://www.polscience.du.ac.in/userfiles/PDFs/2026/Dec%202026%20Datesheet%20combined.pdf#page=1"
         }
       ]
     },
@@ -214,6 +362,30 @@
           "audience": "General university academic calendar",
           "description": "General calendar window, not a Centre for Political Studies paper-specific timetable. Confirm your programme's official notices.",
           "url": "https://jnu.ac.in/sites/default/files/inline-files/AcademicCalendar2026-27.pdf#page=1"
+        },
+        {
+          "id": "jnu-2026-12-23-winter-registration",
+          "kind": "notice",
+          "category": "registration",
+          "title": "Winter semester 2027 physical registration circular",
+          "published": "2026-12-23",
+          "audience": "Continuing students, including MA and research programmes",
+          "description": "Registration runs 13–18 January 2027; course add/drop is permitted until 1 February. Fees and applicable clearances are required; consult the circular for late fees and ABC/APAAR requirements. The circular is dated 18 December and was posted 23 December.",
+          "url": "https://www.jnu.ac.in/sites/default/files/notices/circular_WS2027registration.pdf",
+          "starts": "2027-01-13",
+          "ends": "2027-01-18"
+        },
+        {
+          "id": "jnu-2026-11-25-constitution-day",
+          "kind": "notice",
+          "category": "event",
+          "title": "Constitution Day celebration on 26 November 2026",
+          "published": "2026-11-25",
+          "audience": "University community",
+          "description": "The university issued its Constitution Day circular for 26 November. Historical event notice; consult the official document for details.",
+          "url": "https://www.jnu.ac.in/sites/default/files/inline-files/ConstitutionDay26Nov2026.pdf",
+          "starts": "2026-11-26",
+          "ends": "2026-11-26"
         }
       ]
     },
@@ -235,7 +407,32 @@
           "url": "https://www.bhu.ac.in/notification/"
         }
       ],
-      "notices": []
+      "notices": [
+        {
+          "id": "bhu-2026-christmas-holiday",
+          "kind": "schedule",
+          "category": "holiday",
+          "title": "Christmas Day in BHU’s 2026 holiday list",
+          "published": null,
+          "audience": "University offices and community",
+          "description": "The official annual holiday list marks Friday 25 December 2026 as a holiday. Check your individual institute or examination instructions for any exceptions.",
+          "url": "https://www.bhu.ac.in/Images/files/doc02805620251104163119.pdf#page=4",
+          "starts": "2026-12-25",
+          "ends": "2026-12-25"
+        },
+        {
+          "id": "bhu-2026-106convocation",
+          "kind": "notice",
+          "category": "event",
+          "title": "106th convocation and degree distribution information",
+          "published": null,
+          "audience": "Graduands qualified in the 2026 examination",
+          "description": "The official information document scheduled convocation on 12 December and faculty degree distribution during 12–15 December. This is an archived event notice, not a new registration window.",
+          "url": "https://www.bhu.ac.in/Images/files/Convo_%20Information%20and%20Consent%20Form.pdf#page=2",
+          "starts": "2026-12-12",
+          "ends": "2026-12-15"
+        }
+      ]
     },
     "uoh": {
       "sources": [
@@ -250,7 +447,44 @@
           "url": "https://acad.uohyd.ac.in/"
         }
       ],
-      "notices": []
+      "notices": [
+        {
+          "id": "uoh-2026-10-13-exam-notification",
+          "kind": "notice",
+          "category": "exam",
+          "title": "Monsoon semester 2026 examination notification",
+          "published": "2026-10-13",
+          "audience": "Odd-semester students; integrated PG first semester separately",
+          "description": "Core/elective exams scheduled 2–11 December for continuing odd semesters, and 11–21 December for integrated PG semester I. Departmental amendments may apply.",
+          "url": "https://acad.uohyd.ac.in/downloads/Sem_Exams_JD_26.pdf#page=1",
+          "starts": "2026-12-02",
+          "ends": "2026-12-21"
+        },
+        {
+          "id": "uoh-2026-12-result-schedule",
+          "kind": "schedule",
+          "category": "academic",
+          "title": "December 2026 scheduled results notification windows",
+          "published": "2026-10-13",
+          "audience": "Odd semesters and integrated PG first semester",
+          "description": "The Controller’s schedule specifies results notifications from 24 December for continuing odd semesters and from 29 December for integrated PG semester I. These dates are planned, not confirmation that any result is declared.",
+          "url": "https://acad.uohyd.ac.in/downloads/Sem_Exams_JD_26.pdf#page=1",
+          "starts": "2026-12-24",
+          "ends": "2026-12-29"
+        },
+        {
+          "id": "uoh-2027-winter-registration",
+          "kind": "schedule",
+          "category": "registration",
+          "title": "Winter semester 2027 registration and improvement exam calendar",
+          "published": null,
+          "audience": "Continuing students and eligible supplementary/improvement candidates",
+          "description": "The academic calendar schedules registration without late fine for 4–24 January. Supplementary/improvement applications are scheduled by 4 January and examinations for 6–9 January. Consult subsequent notices.",
+          "url": "https://acad.uohyd.ac.in/downloads/AcadCal26.pdf#page=2",
+          "starts": "2027-01-04",
+          "ends": "2027-01-24"
+        }
+      ]
     },
     "jmi": {
       "sources": [
@@ -265,7 +499,38 @@
           "url": "https://www.jmi.ac.in/ACADEMICS/Examinations/Notices"
         }
       ],
-      "notices": []
+      "notices": [
+        {
+          "id": "jmi-2026-11-06-kalam",
+          "kind": "notice",
+          "category": "scholarship",
+          "title": "Dr A.P.J. Abdul Kalam Scholarship 2025–26 applications",
+          "published": "2026-11-06",
+          "audience": "Eligible JMI students subject to the official scholarship criteria",
+          "description": "The student welfare office published the scholarship application notice and form. Check the PDF for eligibility and actual deadline; the historical posting does not establish that applications are currently open.",
+          "url": "https://www.jmi.ac.in/upload/advertisement/jobs_dsw_scholarship_2026nov6.pdf"
+        },
+        {
+          "id": "jmi-2026-10-28-nsp",
+          "kind": "notice",
+          "category": "scholarship",
+          "title": "National Scholarship Portal application circular",
+          "published": "2026-10-28",
+          "audience": "JMI students eligible under NSP schemes",
+          "description": "The university published a notice concerning online NSP applications. Check scheme-specific deadlines and the original university notice rather than assuming one common deadline.",
+          "url": "https://www.jmi.ac.in/Notices?Notices=OwCdqG7bCMV8LFGauwa7Dw%3D%3D"
+        },
+        {
+          "id": "jmi-2026-12-07-gender-club",
+          "kind": "notice",
+          "category": "event",
+          "title": "Gender Champions Club tentative selections for 2026–27",
+          "published": "2026-12-07",
+          "audience": "Applicants to the university club",
+          "description": "The official circular lists tentative selections. Check the original notice for follow-up; names and student identifiers are not reproduced in the app.",
+          "url": "https://www.jmi.ac.in/Notices?Notices=xVsHRWe7NrMW3tGDDcBXfw%3D%3D"
+        }
+      ]
     },
     "amu": {
       "sources": [
@@ -285,7 +550,48 @@
           "url": "https://www.amucontrollerexams.com/"
         }
       ],
-      "notices": []
+      "notices": [
+        {
+          "id": "amu-2026-12-02-winter-vacation",
+          "kind": "notice",
+          "category": "holiday",
+          "title": "University winter vacation memorandum for 2026–27",
+          "published": "2026-12-02",
+          "audience": "University and maintained institutions; separate school notice exists",
+          "description": "The Council Section lists the winter vacation memorandum uploaded 2 December. Select the University memo, not the separate schools memo, and verify programme-specific dates.",
+          "url": "https://www.amu.ac.in/ur/offices/council-section/notice-and-circular"
+        },
+        {
+          "id": "amu-2026-12-07-holidays",
+          "kind": "notice",
+          "category": "holiday",
+          "title": "Official holiday list for 2027",
+          "published": "2026-12-07",
+          "audience": "University community",
+          "description": "The Council Section posted its 2027 holiday list. Refer to the listed document for official dates and any subsequent amendments.",
+          "url": "https://www.amu.ac.in/ur/offices/council-section/notice-and-circular"
+        },
+        {
+          "id": "amu-2026-12-04-fyup-exam",
+          "kind": "notice",
+          "category": "exam",
+          "title": "FYUP semester 5 examination schedule, 2026–27",
+          "published": "2026-12-04",
+          "audience": "B.A./B.Sc./B.Com. honours FYUP semester 5",
+          "description": "The department notice list contains the university-wide FYUP fifth-semester evening-shift examination schedule. Check the original notice and paper-specific dates; do not confuse it with the separate CBCS schedule.",
+          "url": "https://www.amu.ac.in/hi/department/history/notice-and-circular"
+        },
+        {
+          "id": "amu-2026-12-03-accessible-exams",
+          "kind": "notice",
+          "category": "academic",
+          "title": "Guidelines for written examinations for students with disabilities",
+          "published": "2026-12-03",
+          "audience": "Students requiring examination accommodations",
+          "description": "An official memorandum on accessible written exams is listed in the departmental notice archive. Consult the actual memorandum and examination office about applicable procedures.",
+          "url": "https://www.amu.ac.in/hi/department/history/notice-and-circular"
+        }
+      ]
     }
   }
 }
