@@ -576,9 +576,11 @@ jobs:
                 assert.equal(await page.locator('[data-ui]').count(),5,'DU DSC-3 official five units');
                 for(const [u,count] of [2,3,3,5,5].entries()){
                   await page.locator('[data-ui="'+u+'"]').click();
-                  await page.locator('[data-open-topic]').first().waitFor();
-                  assert.equal(await page.locator('[data-open-topic]').count(),count);
-                  await page.locator('[data-open-topic]').last().click();
+                  const primaryTopics=page.locator('nav[aria-label="Topics in this unit"] [data-open-topic]');
+                  await primaryTopics.first().waitFor();
+                  assert.equal(await primaryTopics.count(),count,'DSC-3 primary unit '+(u+1));
+                  if(u===0)assert.equal(await page.locator('.pw-topic-extra [data-open-topic]').count(),1,'Existing supplementary study bridge preserved');
+                  await primaryTopics.last().click();
                   await page.locator('.unit-note-reading a[href*="du.ac.in/uploads/06-10-2022"]').waitFor();
                   if(u===4&&viewport.width===390)await draftPreview(page,'du-dsc3-390');
                   await page.locator('[data-topic-back]').first().click();
