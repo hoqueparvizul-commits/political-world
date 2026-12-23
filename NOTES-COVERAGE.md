@@ -5,10 +5,10 @@ Audit started 23 December 2026 (IST). Scope is the universities actually listed 
 | University | Papers currently indexed | Baseline dedicated-note papers | Baseline missing full notes |
 |---|---:|---:|---:|
 | Delhi University | 20 | 20 | depth expansion pending |
-| Jawaharlal Nehru University | 12 | 4 | 8 (overview-only; M.A.; current detailed syllabus pending) |
-| Banaras Hindu University | 20 | 4 | 16 (overview-only) |
+| Jawaharlal Nehru University | 12 | 6 | 6 (overview-only; M.A.; current detailed syllabus pending) |
+| Banaras Hindu University | 20 | 6 | 14 (overview-only) |
 | University of Hyderabad | 12 | 0 | 12 (overview-only; M.A.) |
-| Jamia Millia Islamia | 18 | 3 | 15 (overview-only) |
+| Jamia Millia Islamia | 18 | 5 | 13 (overview-only) |
 | Aligarh Muslim University | 20 | 0 | 20 (overview-only) |
 | Dibrugarh University | 25 | 0 | 25 (short embedded topic notes; depth pending) |
 | Rabindranath Thakur Vishwavidyalaya | 41 | 41 | depth and source audit pending |
@@ -51,5 +51,11 @@ The counts above measure **existing app entries**, not the official full course 
 - BHU, Semester III, POLMJ32, Comparative Political Institutions – I (U.K. & Canada) — [BHU-authored NEP syllabus](https://www.vkm.ac.in/uploads/college-syllabus/UG-Syllabus/NEP%20UG%20Course%20Political%20Science%20Syllabus.pdf#page=22), four units/seven indexed topics (~5,327 original words), prior India-focused overview corrected with identifiers preserved.
 - JNU, M.A. Semester I, PO410, Indian Politics I: Political Thought in Modern India — [current 2026 timetable](https://www.jnu.ac.in/sites/default/files/cps/TT_MS2026.pdf) confirms title/correct semester/code and credits; [2021 official archive](https://www.jnu.ac.in/sites/default/files/cps/PO410N.pdf) provides 14 topics in four areas with four supplemental lessons (~5,944 original words). Current detailed syllabus still unverified; earlier socialism supplement preserved.
 - JMI, Semester II, 24-BHP-C-150, Political Concepts – II — [official July 2024 FYUP syllabus](https://www.jmi.ac.in/upload/menuupload/NEP_FYUP_BAH_Political_Science.pdf#page=24), all three units/nine topics, 54 indexed headings (~6,291 original words).
+- BHU, Semester IV, POLMJ41, Constitution of India II — [BHU-authored NEP syllabus](https://www.vkm.ac.in/uploads/college-syllabus/UG-Syllabus/NEP%20UG%20Course%20Political%20Science%20Syllabus.pdf#page=30), four units, eight topics (~5,879 words).
+- BHU, Semester IV, POLMJ42, Comparative Political Institutions (USA & Russian Federation)-II — [BHU-authored NEP syllabus](https://www.vkm.ac.in/uploads/college-syllabus/UG-Syllabus/NEP%20UG%20Course%20Political%20Science%20Syllabus.pdf#page=32), four units and eight topics (~5,700 words).
+- JMI, Semester II, 24-BHP-C-151, Government and Politics in India – II — [official FYUP syllabus](https://www.jmi.ac.in/upload/menuupload/NEP_FYUP_BAH_Political_Science.pdf#page=26), three units/nine topics (~6,250 words); existing supplemental bridge retained.
+- JMI, Semester III, 24-BHP-C-200, Principles of Public Administration — [official FYUP syllabus](https://www.jmi.ac.in/upload/menuupload/NEP_FYUP_BAH_Political_Science.pdf#page=37), three units/nine topics (~6,540 words).
+- JNU, M.A. Semester III, PO412, Indian Politics III: Political Processes — [2026 public timetable](https://www.jnu.ac.in/sites/default/files/cps/TT_MS2026.pdf) verifies current course identity; [2020 public archive](https://www.jnu.ac.in/sites/default/files/upload/2020-10/indian%20pol%20course%20IV.pdf) supplies five themes and 15 topics (~5,750 words). Detailed current syllabus not verified.
+- JNU, M.A. Semester III, PO419, Methods in Social Sciences — [2026 public timetable](https://www.jnu.ac.in/sites/default/files/cps/TT_MS2026.pdf) verifies identity; 16 independent study lessons in five thematic groups (~6,254 words), based on public methodological sources and earlier topic list. No current detailed syllabus claim; restricted internal outline not reproduced or linked.
 - Next: verified JNU, BHU and JMI papers; AMU detailed official syllabus inaccessible, verify before marking units complete. All 20 previously indexed DU core papers now have primary notes; further depth, additional electives and current track-specific inventory remain separate tasks. Preserve original PYQs and all prior notes.
 
