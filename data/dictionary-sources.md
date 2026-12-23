@@ -678,3 +678,53 @@ Primary-source reference points used for preparation:
 - Vietnam National Assembly: https://quochoi.vn/
 
 Prior canonical dictionary: 5,989 records inclusive of inline starter and indexed chunks. Normalized and terminal-parenthetical unique-name comparison performed against all records. Removed several overlapping candidates (constitutional articles already represented by their associated institution, historical renamed agreement, and an already indexed ceasefire arrangement). No repository modifications.
+
+---
+
+## Dictionary batch 014: political sociology, indigenous rights, political behaviour, regional governance, migration and peace
+
+425 new original educational definitions. Previous total 6,471; new total 6,896. Selected source checks support the thematic coverage, not individual external verification of every entry.
+
+# Dictionary batch 014
+
+425 original concise educational terms covering political sociology and collective action (109), Indigenous rights and nationality (95), electoral behaviour and administration (80), Latin American and African institutions (77), forced migration and peace processes (64). The text is not a reproduction of source wording. Historical instruments and context-sensitive institutional arrangements are described with qualifications when relevant. Primary and scholarly references support selected thematic factual checks, not a claim that each individual entry was independently externally verified. No current officeholders or operational violence guidance.
+
+## Political sociology and democratic practice
+- Tarrow, Power in Movement, political opportunities and constraints: https://www.cambridge.org/core/books/abs/power-in-movement/political-opportunities-and-constraints/671B8882CB094A0FAC776FB3B599457F
+- Taylor, movement abeyance: https://onlinelibrary.wiley.com/doi/abs/10.1002/9780470674871.wbespm001.pub2
+- International IDEA, Political Parties and Citizen Movements in Asia and Europe: https://www.idea.int/sites/default/files/publications/political-parties-and-citizen-movements-in-asia-and-europe.pdf
+- International IDEA democracy methodology and political participation: https://www.idea.int/sites/default/files/2026-04/democracy-tracker-methodology-v3-2026.pdf
+- APSA civic engagement: https://educate.apsanet.org/civic-engagement-resource-collection/apsas-statement-on-civic-engagement-and-voting
+- American National Election Studies archive: https://www.icpsr.umich.edu/sites/rcmd/view/collections/3
+- Comparative Study of Electoral Systems: https://cses.org/
+- World Values Survey: https://www.worldvaluessurvey.org/
+- European Social Survey: https://www.europeansocialsurvey.org/
+- Afrobarometer: https://www.afrobarometer.org/
+- International IDEA electoral management and electoral integrity resources: https://www.idea.int/
+
+## Indigenous rights and nationality
+- UN Declaration on the Rights of Indigenous Peoples: https://www.un.org/development/desa/Indigenouspeoples/wp-content/uploads/sites/19/2018/11/UNDRIP_E_web.pdf
+- ILO Indigenous and Tribal Peoples Convention and standards: https://www.ilo.org/
+- Canada's Nisga'a treaty official description: https://www.canada.ca/en/crown-indigenous-relations-northern-affairs/news/2022/05/celebrating-the-22nd-anniversary-of-the-nisgaa-treaty.html
+- Canadian land claims and treaty instruments: https://natural-resources.canada.ca/sites/nrcan/files/earthsciences/pdf/treaties_and_comprehensive_land_claims_in_canada_WCAG.pdf
+- Elections NZ Māori Electoral Option and local representation: https://elections.nz/democracy-in-nz/what-is-an-electoral-roll/what-is-the-maori-electoral-option ; https://elections.nz/democracy-in-nz/about-elections/what-are-local-elections
+- Council of Europe minority languages and minority protections: https://www.coe.int/en/web/european-charter-regional-or-minority-languages ; https://www.coe.int/en/web/minorities
+- Global Indigenous Data Alliance CARE Principles: https://www.gida-global.org/care
+
+## Migration, peace and transitional justice
+- UNHCR glossary: https://www.unhcr.org/glossary/
+- ILO labour migration and employer responsibilities: https://www.ilo.org/ilo-helpdesk-questions-and-answers-business-and-labour-migration
+- UN Peacemaker mediation process design: https://peacemaker.un.org/en/areas-of-work/mediation-process-design
+- UN sustaining peace guidance: https://www.un.org/peacebuilding/sites/default/files/documents/guidance-on-sustaining-peace.170117.final_.pdf
+- OHCHR transitional justice: https://www.ohchr.org/en/transitional-justice/about-transitional-justice-and-human-rights
+
+## Regional institutions
+- OAS Inter-American Democratic Charter: https://www.oas.org/en/iachr/mandate/Basics/democraticcharter.asp
+- Inter-American Commission procedural and treaty materials: https://www.oas.org/en/iachr/
+- Mercosur institutional structure and foundational texts: https://www.mercosur.int/en/about-mercosur/what-is-mercosur ; https://www.mercosur.int/en/documents/founding-texts
+- ECLAC Escazú Agreement: https://www.cepal.org/en/escazuagreement
+- African Union integration report: https://au.int/sites/default/files/documents/45243-doc-20250722_African_Integration_Report_main_report_EN_1_1.pdf
+- African Union political affairs, governance and election observation: https://au.int/en/blockdatas/political-affairs-political-affairs-peace-and-security-paps/page-political-affairs-3
+- African Union treaty collection: https://au.int/en/treaties
+
+Validation: canonical manifest and inline starter total 6,471. Removed 12 normalized duplicates and 41 additional semantic or low-value candidates, leaving 425. All accepted names and terminal parenthetical aliases unique against canonical and newly accepted entries.
