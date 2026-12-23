@@ -1968,13 +1968,11 @@
 
       el.innerHTML = `
         <div class="pw-list-page pw-notes-library">
-          <header class="pw-notes-heading">
-            <div><p class="pw-kicker">${esc(activeUniv.name)}</p><h1>Study notes</h1></div>
-            <button type="button" id="pwNotesUniversity" class="pw-button" aria-label="Switch university">Switch university</button>
-          </header>
+          <h1 class="pw-compact-a11y-title">Study notes · ${esc(activeUniv.name)}</h1>
           <div class="pw-notes-toolbar pw-panel" aria-label="Find notes and syllabuses">
             <label class="pw-learn-search"><span class="sr-only">Search papers, codes or units</span><i data-lucide="search" aria-hidden="true"></i><input type="search" maxlength="120" autocomplete="off" id="pwLearnPaperSearch" placeholder="Find a paper, code or unit"></label>
             <div class="pw-notes-links">
+              <button type="button" id="pwNotesUniversity" class="pw-button" aria-label="Switch university" title="${esc(activeUniv.name)}">${esc(activeUniv.short||'University')} · Switch university</button>
               ${isGuSelected() ? '<button id="guOfficialSyllabusBtn" type="button" class="pw-button">GU official syllabus</button>' : ''}
               <button id="openUniversityCatalog" type="button" class="pw-button">University syllabuses</button>
             </div>
@@ -2591,12 +2589,13 @@
       const theory=kind==='theories',rows=pwReferenceCatalog(kind),browse=pwReferenceBrowse[kind],label=theory?'theories':'ideologies';
       const categories=theory?[...new Set(rows.map(t=>t.category).filter(Boolean))].sort():[];
       return `<section class="pw-reference-browser pw-panel" aria-labelledby="pwReferenceBrowserTitle">
-        <header><h2 id="pwReferenceBrowserTitle">${theory?'Political theories':'Political ideologies'}</h2><p id="pwReferenceCount" role="status" class="pw-muted"></p></header>
+        <h2 id="pwReferenceBrowserTitle" class="pw-compact-a11y-title">${theory?'Political theories':'Political ideologies'}</h2>
         <div class="pw-reference-filters">
           <label>Find a ${theory?'theory':'political ideology'}<div class="pw-reference-search"><i data-lucide="search" aria-hidden="true"></i><input id="pwReferenceSearch" type="search" maxlength="160" autocomplete="off" value="${esc(q||browse.query)}" placeholder="Search ${label}, ideas or thinkers"></div></label>
           ${categories.length?`<label>Category<select id="pwReferenceCategory"><option value="">All categories</option>${categories.map(c=>`<option value="${esc(c)}"${browse.category===c?' selected':''}>${esc(c)}</option>`).join('')}</select></label>`:''}
           <button type="button" class="pw-button" id="pwReferenceClear">${theory?'Clear filters':'Clear search'}</button>
         </div>
+        <p id="pwReferenceCount" role="status" class="pw-muted"></p>
       </section>
       <div class="pw-reference-grid" aria-label="${theory?'Political theories':'Political ideologies'} cards">${rows.map(t=>`
         <button type="button" ${theory?'data-tid':'data-iid'}="${esc(t.id)}" data-pw-reference-card="${esc(t.id)}" class="pw-panel pw-concept-card ${theory?'open-ty':'open-id'}">
@@ -2646,9 +2645,9 @@
 
       if (state.libSub === 'dictionary') {
         content=`<section aria-labelledby="pwDictionaryTitle" class="pw-stack">
-          <div class="pw-panel p-4"><h2 id="pwDictionaryTitle" class="font-bold text-lg">Find a political term</h2>
+          <div class="pw-panel p-4"><h2 id="pwDictionaryTitle" class="pw-compact-a11y-title">Find a political term</h2>
           <label class="sr-only" for="pwDictionarySearch">Search definitions</label>
-          <input class="pw-dictionary-search mt-3" id="pwDictionarySearch" type="search" autocomplete="off" placeholder="Search terms or definitions">
+          <input class="pw-dictionary-search" id="pwDictionarySearch" type="search" autocomplete="off" placeholder="Search terms or definitions">
           <div class="pw-dictionary-filters"><label>Category<select id="pwDictionaryCategory"><option value="">All categories</option></select></label><label>First letter<select id="pwDictionaryLetter"><option value="">A–Z</option>${'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').map(c=>`<option value="${c}">${c}</option>`).join('')}</select></label></div>
           <p class="pw-muted mt-2" id="pwDictionaryCount" role="status"></p><p id="pwDictionaryLoadStatus" class="pw-muted" role="status"></p><button type="button" id="pwDictionaryRetry" class="pw-button" hidden>Retry loading terms</button></div>
           <div id="pwDictionaryList" class="pw-dictionary-list"></div><button type="button" id="pwDictionaryMore" class="pw-button pw-dictionary-more" hidden>Show more terms</button><a class="pw-muted pw-dictionary-sources" href="./data/dictionary-sources.md" target="_blank" rel="noopener">Dictionary reference sources</a></section>`;
@@ -2660,9 +2659,7 @@
         const query=state.thinkerSearch || q;
         content = `
           <section class="pw-panel pw-thinker-browser" aria-labelledby="pw-thinker-time-title">
-            <header><h2 id="pw-thinker-time-title">Thinkers through time</h2>
-              <p class="pw-muted pw-thinker-total" role="status">${visibleThinkers(query).length} of ${thinkerRecords().length} profiles</p></header>
-            <p class="pw-muted">Browse by birth year or approximate historical period where dates are uncertain.</p>
+            <h2 id="pw-thinker-time-title" class="pw-compact-a11y-title">Thinkers through time</h2>
             <div class="pw-thinker-filters">
               <label>Find a thinker <input type="search" id="pwThinkerSearch" placeholder="Search by name, work, or idea" value="${esc(query)}" autocomplete="off"></label>
               <label>Era <select id="pwThinkerEra"><option value="all">All eras</option>${PW_THINKER_ERAS.map(e=>`<option value="${e.key}" ${state.thinkerEra===e.key?'selected':''}>${esc(e.name)}${e.key==='undated'?'':' · '+esc(e.range)}</option>`).join('')}</select></label>
@@ -2670,6 +2667,7 @@
             <div class="pw-row pw-thinker-filters-trad" role="group" aria-label="Political thought tradition">
               ${['all','Indian','Western','Global'].map(tr=>`<button type="button" data-trad="${tr}" class="pw-button trad-btn" aria-pressed="${state.thinkerTrad===tr}">${tr==='all'?'All traditions':tr}</button>`).join('')}
             </div>
+            <p class="pw-muted pw-thinker-total" role="status">${visibleThinkers(query).length} of ${thinkerRecords().length} profiles · dates may be approximate</p>
           </section>
           <div class="pw-thinker-timeline" id="pwThinkerGallery">${thinkerTimeline(visibleThinkers(query))}</div>`;
       } else if (state.libSub === 'theories') {
@@ -2689,17 +2687,12 @@
 
       el.innerHTML = `
         <div class="space-y-5 pw-library-shell">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div>
-              <h1 class="text-xl sm:text-2xl font-bold text-[#1B2124] dark:text-white">${state.libSub==='dictionary'?'Political Science Dictionary':state.libSub==='videos'?'Documentaries &amp; videos':'Thinkers, Theories &amp; Ideologies'}</h1>
-
-            </div>
-            ${['dictionary','videos'].includes(state.libSub)?'':`<div class="inline-flex p-1 rounded-xl bg-white dark:bg-[#16181E] border border-[#E8EAF0] dark:border-[#242731] self-start">
+          <h1 class="pw-compact-a11y-title">${({dictionary:'Political Science Dictionary',videos:'Documentaries &amp; videos',thinkers:'Thinkers',theories:'Political theories',ideologies:'Political ideologies'})[state.libSub]||'Library'}</h1>
+          ${['dictionary','videos'].includes(state.libSub)?'':`<div class="pw-library-switcher inline-flex p-1 rounded-xl bg-white dark:bg-[#16181E] border border-[#E8EAF0] dark:border-[#242731] self-start">
               ${[['thinkers','Thinkers'],['theories','Theories'],['ideologies','Ideologies']].map(([k,lbl]) => `
                 <button data-ls="${k}" aria-pressed="${state.libSub===k}" class="lib-tab px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all ${state.libSub === k ? 'bg-brand-500 text-white' : 'text-[#545A68] dark:text-[#9CA3B5]'}">${lbl}</button>
               `).join('')}
             </div>`}
-          </div>
           ${content}
         </div>
       `;
@@ -2814,9 +2807,7 @@
         }).join('');
       }
       el.innerHTML=`<div class="pw-workspace pwtl-page">
-        <header class="pw-head pwtl-heading">
-          <div><h1>Timeline Notes</h1><p class="pw-muted">Explore ${TIMELINE.length} political milestones, from ancient to contemporary.</p></div>
-        </header>
+        <h1 class="pw-compact-a11y-title">Timeline Notes</h1>
         <section class="pw-panel pwtl-controls" aria-label="Timeline filters">
           <div class="pwtl-filter-grid">
             <label>Search timeline<input type="search" id="pwtl-search" placeholder="Try citizenship, Ashoka, or 1950" autocomplete="off" value="${esc(f.search??state.searchQuery??'')}"></label>
@@ -4059,21 +4050,16 @@
 
         el.innerHTML = `
           <div class="pw-psir-polish pw-psir-quick space-y-4">
-            <div class="pw-psir-head">
-              <div><h1 class="text-xl sm:text-2xl font-bold text-[#1B2124] dark:text-white">UPSC PSIR Optional</h1><a class="pw-bridge-link" href="${PSIR_SYLLABUS_2026}" target="_blank" rel="noopener noreferrer">UPSC 2026 official syllabus</a></div>
-              <div class="pw-psir-modes" role="group" aria-label="PSIR view">
-                <button data-utab="library" aria-pressed="${state.upscTab==='library'}" class="utab-btn px-3.5 py-2 rounded-xl text-xs font-bold border bg-white dark:bg-[#16181E] text-[#545A68] dark:text-[#9CA3B5] border-[#E8EAF0] dark:border-[#242731]">Notes Library</button>
-                <button data-utab="syllabus" aria-pressed="${state.upscTab==='syllabus'}" class="utab-btn px-3.5 py-2 rounded-xl text-xs font-bold border bg-brand-500 text-white border-brand-500">Quick Cards</button>
-              </div>
-            </div>
-
+            <h1 class="pw-compact-a11y-title">PSIR quick cards</h1>
+            <div class="pw-psir-quick-toolbar"><label>Find a topic<input id="upscQuickFilter" type="search" value="${esc(state.upscQuickFilter??state.searchQuery??'')}" placeholder="Topic or thinker"></label><p class="pw-muted" role="status">${topics.length} of ${arr.length} topics</p></div>
+            <div class="pw-psir-quick-links"><button type="button" data-utab="library" class="utab-btn pw-button">← Notes Library</button><a class="pw-bridge-link" href="${PSIR_SYLLABUS_2026}" target="_blank" rel="noopener noreferrer">Official UPSC syllabus</a></div>
             <div class="pw-psir-quick-papers" role="group" aria-label="PSIR papers">
               ${[['1A','Paper I-A'],['1B','Paper I-B'],['2A','Paper II-A'],['2B','Paper II-B']].map(([k,lbl]) => `
                 <button data-us="${k}" aria-pressed="${state.upscSection===k}" class="us-btn shrink-0 px-3.5 py-1.5 rounded-xl text-xs font-bold border ${state.upscSection === k ? 'bg-brand-500 text-white border-brand-500' : 'bg-white dark:bg-[#16181E] text-[#545A68] dark:text-[#9CA3B5] border-[#E8EAF0] dark:border-[#242731]'}">${lbl}</button>
               `).join('')}
             </div>
 
-            <div class="pw-psir-quick-toolbar"><label>Find a topic<input id="upscQuickFilter" type="search" value="${esc(state.upscQuickFilter??state.searchQuery??'')}" placeholder="Topic or thinker"></label><p class="pw-muted" role="status">${topics.length} of ${arr.length} topics</p></div>
+
             ${topics.length?'':'<p class="pw-panel pw-psir-empty">No matching topic. Try another search or paper.</p>'}
             <div class="pw-psir-quick-grid">
               ${topics.map(t => `
@@ -4093,7 +4079,7 @@
             </div>
           </div>
         `;
-        el.querySelectorAll('.utab-btn').forEach(b => b.addEventListener('click', () => { state.upscTab = b.dataset.utab; renderUpsc(el); }));
+        el.querySelectorAll('.utab-btn').forEach(b => b.addEventListener('click', () => { state.upscTab = b.dataset.utab; renderUpsc(el); document.getElementById('mainScroll').scrollTop=0; el.querySelector('#upscQuickFilter,#upscGlobalSearchInput')?.focus({preventScroll:true}); }));
         el.querySelectorAll('.us-btn').forEach(b=>b.onclick=()=>{state.upscSection=b.dataset.us;renderUpsc(el);el.querySelector('[data-us="'+b.dataset.us+'"]')?.focus({preventScroll:true});});
         el.querySelector('#upscQuickFilter').oninput=e=>{const v=e.target.value;state.upscQuickFilter=v;renderUpsc(el);const next=el.querySelector('#upscQuickFilter');next?.focus({preventScroll:true});};
         el.querySelectorAll('[data-quick-book]').forEach(b=>b.onclick=()=>openPsirChapter(b.dataset.quickBook,Number(b.dataset.quickChapter)));
@@ -4117,14 +4103,7 @@
 
       el.innerHTML = `
         <div class="pw-psir-polish space-y-4">
-          <div class="pw-psir-head">
-            <div><p class="pw-kicker">UPSC optional</p><h1>PSIR notes</h1></div>
-            <div class="pw-psir-modes" role="group" aria-label="PSIR view">
-              <button data-utab="library" aria-pressed="${state.upscTab==='library'}" class="utab-btn px-3.5 py-2 rounded-xl text-xs font-bold border bg-brand-500 text-white border-brand-500">Notes Library</button>
-              <button data-utab="syllabus" aria-pressed="${state.upscTab==='syllabus'}" class="utab-btn px-3.5 py-2 rounded-xl text-xs font-bold border bg-white dark:bg-[#16181E] text-[#545A68] dark:text-[#9CA3B5] border-[#E8EAF0] dark:border-[#242731]">Quick Cards</button>
-            </div>
-          </div>
-
+          <h1 class="pw-compact-a11y-title">PSIR notes</h1>
           <!-- Clean Search Bar -->
           <div class="pw-psir-search pw-panel" role="search" aria-label="Search PSIR notes">
             <input id="upscGlobalSearchInput" aria-label="Search PSIR notes" type="text" value="${esc(state.upscLibQuery || '')}" placeholder="Thinker, topic or PYQ" class="flex-1 px-4 py-2.5 rounded-xl text-sm bg-white dark:bg-[#16181E] border border-[#E8EAF0] dark:border-[#242731] text-[#1B2124] dark:text-white focus:outline-none focus:border-brand-500" />
@@ -4136,7 +4115,7 @@
           <section class="pw-psir-collections" aria-label="PSIR study collections">
             <h2>Core syllabus papers</h2>
             <div class="pw-psir-papers" role="group" aria-label="PSIR papers">${UPSC_PDF_BOOKS.filter(b=>/^psir_[12][ab]$/.test(b.id)).map(bookCard).join('')}</div>
-            <details class="pw-panel pw-psir-references" ${/^psir_[12][ab]$/.test(book.id)?'':'open'}><summary>Reference collections <span class="pw-muted">Thinkers, recall sheets and compendium</span></summary><div class="pw-psir-papers" role="group" aria-label="PSIR reference collections">${UPSC_PDF_BOOKS.filter(b=>!/^psir_[12][ab]$/.test(b.id)).map(bookCard).join('')}</div></details>
+            <details class="pw-panel pw-psir-references" ${/^psir_[12][ab]$/.test(book.id)?'':'open'}><summary>Reference collections <span class="pw-muted">Thinkers, recall sheets and compendium</span></summary><div class="pw-psir-papers" role="group" aria-label="PSIR reference collections">${UPSC_PDF_BOOKS.filter(b=>!/^psir_[12][ab]$/.test(b.id)).map(bookCard).join('')}</div><div class="pw-psir-quick-links"><button type="button" data-utab="syllabus" class="utab-btn pw-button">Quick Cards</button><a class="pw-bridge-link" href="${PSIR_SYLLABUS_2026}" target="_blank" rel="noopener noreferrer">Official UPSC syllabus</a></div></details>
           </section>
 
           <!-- Mobile Chapter Picker -->
@@ -4198,7 +4177,7 @@
         </div>
       `;
 
-      el.querySelectorAll('.utab-btn').forEach(b => b.addEventListener('click', () => { state.upscTab = b.dataset.utab; renderUpsc(el); }));
+      el.querySelectorAll('.utab-btn').forEach(b => b.addEventListener('click', () => { state.upscTab = b.dataset.utab; renderUpsc(el); document.getElementById('mainScroll').scrollTop=0; el.querySelector('#upscQuickFilter,#upscGlobalSearchInput')?.focus({preventScroll:true}); }));
       el.querySelectorAll('.ubook-btn').forEach(b => b.addEventListener('click', () => {
         state.upscBookId = b.dataset.ubid;
         state.upscChapIdx = Number(state.upscLastChapterByBook[b.dataset.ubid])||0;
@@ -5406,10 +5385,7 @@
 
       el.innerHTML = `
         <div class="pw-ref-page pw-practice-centre">
-          <header class="pw-practice-head">
-            <div><p class="pw-kicker">Exam preparation</p><h1>Practice centre</h1></div>
-            <p class="pw-practice-description">${({quiz:'Build confidence with practice questions and explanations.',pyqs:'Find original papers and separately labelled study material.',mock:'Build an honest practice set using available questions.',writing:'Write an answer, compare a model and review your work.',analytics:'See which topics need another round of revision.'})[state.testSub]||''}</p>
-          </header>
+          <h1 class="pw-compact-a11y-title">Practice centre</h1>
           <div class="pw-practice-tabs" role="tablist" aria-label="Practice modes">
             ${[['quiz','MCQs','list-checks','MCQ Practice'],['pyqs','PYQs','file-text','PYQ Bank'],['mock','Mock','clipboard-list','Mock Paper'],['writing','Writing','pen-line','Answer writing'],['analytics','Insights','chart-no-axes-column','Practice insights']].map(([k,lbl,icon,full])=>`
               <button type="button" id="pwPracticeTab-${k}" aria-label="${full}" title="${full}" data-ts="${k}" role="tab" aria-controls="pwPracticePane" aria-selected="${state.testSub===k}" tabindex="${state.testSub===k?0:-1}" class="ts-tab ${state.testSub===k?'bg-brand-500 text-white':''}"><i data-lucide="${icon}" aria-hidden="true"></i><span>${lbl}</span></button>

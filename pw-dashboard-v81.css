@@ -964,3 +964,13 @@ html:not(.dark) [class~="text-[#606778]"]{color:var(--pw-secondary)!important}
 .pw-notice-type-select:focus-visible{outline:2px solid var(--pw-accent);outline-offset:2px}
 #pwNoticeStatus{order:2}
 @media(max-width:767px){.pw-notice-inbox-toolbar{gap:.35rem}.pw-notice-type-select{width:8.8rem;max-width:calc(100% - 9.3rem);font-size:.75rem}}
+
+/* Compact study workspaces: retain semantic headings without repeating nav labels. */
+.pw-compact-a11y-title{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip-path:inset(50%);white-space:nowrap!important;border:0!important}
+#mainWorkspace:not(.pw-focus-reader) #pageContainer:has(>.pw-notes-library,>.pw-practice-centre,>.pwtl-page,>.pw-library-shell,>.pw-psir-polish){padding-top:clamp(.55rem,1.2vw,.9rem)}
+.pw-library-shell,.pw-psir-polish{display:grid;gap:clamp(.7rem,1.5vw,1rem)}
+.pw-library-shell>*,.pw-psir-polish>*{margin-block:0!important;min-width:0}
+.pw-library-switcher{justify-self:start}
+.pw-psir-quick-links{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem .8rem;padding:.3rem 0 .4rem}
+.pw-psir-quick-links button{min-height:44px}
+@media(min-width:768px){.pw-library-shell>.pw-library-switcher{display:none!important}}

@@ -38,3 +38,9 @@ Required shell: **3,648,083 bytes raw** and **832,639 bytes estimated gzip**; v1
 Library now expands inside the original desktop/tablet sidebar and no longer uses a secondary workspace column. Mobile navigation remains unchanged. Adds one verified Delhi University clash examination notice. No new media or dependencies.
 
 Required shell: **3,647,138 bytes raw** and **832,558 bytes estimated gzip**; v118: 3,648,083 raw / 832,639 estimated gzip.
+
+## v120 follow-up
+
+Library is now the last desktop navigation item, after Timeline and PSIR. Redundant visible workspace title banners are replaced with screen-reader headings on Learn, Practice, Timeline, and reference catalogues. PSIR starts with search; Quick Cards remain reachable in the existing reference collection. No new assets or dependencies.
+
+Required shell: **3,646,571 bytes raw** and **832,460 bytes estimated gzip**; v119: 3,647,138 raw / 832,558 estimated gzip.
