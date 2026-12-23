@@ -830,10 +830,13 @@ jobs:
                 await nav('study').click();
                 const island=page.locator('#pwLibraryIsland');
                 const libraryPane=page.locator('#pwLibraryPane'),libraryChoices=viewport.width<768?island:libraryPane;
+                const openLibraryChoices=async()=>{if(!await libraryChoices.isVisible())await nav('library').click();await libraryChoices.waitFor();};
+                const openUniversityChooser=async()=>{if(viewport.width<768){await openLibraryChoices();await libraryChoices.locator('[data-library-go="universities"]').click();}else await page.locator('#openUnivModalBtn').click();};
+                const paneFits=()=>page.evaluate(()=>{const rail=document.querySelector('#leftRail').getBoundingClientRect(),pane=document.querySelector('#pwLibraryPane').getBoundingClientRect(),page=document.querySelector('#pageContainer').getBoundingClientRect(),scroll=document.querySelector('#mainScroll');return !!document.querySelector('#leftRail #pwLibraryPane')&& !document.querySelector('#mainScroll #pwLibraryPane') && pane.left>=rail.left&&pane.right<=rail.right+1&&page.left>=rail.right-1&&page.right<=innerWidth+1&&scroll.scrollWidth<=scroll.clientWidth+2;});
+                await page.waitForFunction(()=>location.hash==='#/home'&&window.PWSmallImprove.currentRoute()==='#/home');
                 assert.deepEqual(await page.locator('#sidebarMobileNav [data-nav]').evaluateAll(items=>items.map(b=>b.dataset.nav)),['study','syllabus','library','tests','upsc']);
                 if(viewport.width===390)await page.emulateMedia({reducedMotion:'no-preference'});
-                await nav('library').click();
-                await libraryChoices.waitFor();
+                await openLibraryChoices();
                 if(viewport.width<768){
                   await page.waitForFunction(()=>{const i=document.querySelector('#pwLibraryIsland'),r=i.getBoundingClientRect(),nav=document.querySelector('#sidebarMobileNav').getBoundingClientRect();return Math.abs(r.left-(innerWidth-r.right))<=1&&Math.abs(r.width-i.offsetWidth)<=1&&r.bottom<=nav.top-8;});
                   assert.ok(await island.evaluate(e=>{const r=e.getBoundingClientRect();return Math.abs(r.left-(innerWidth-r.right))<=1;}),'Centered even after real entrance animation');
@@ -845,23 +848,27 @@ jobs:
                 assert.ok(await island.locator('button').evaluateAll(items=>items.every(b=>b.innerText.trim()===''&&b.getAttribute('aria-label')&&b.getBoundingClientRect().width>=44&&b.getBoundingClientRect().height>=44&&b.querySelector('svg'))));
                 assert.ok(await island.evaluate(e=>{const r=e.getBoundingClientRect();return r.left>=0&&r.right<=innerWidth&&r.top>=0&&r.bottom<=innerHeight;}));
                 } else {
-                  assert.equal(await island.isVisible(),false,'Desktop Library opens native pane, not popup');
-                  assert.deepEqual(await libraryPane.locator('button').evaluateAll(items=>items.map(b=>b.dataset.libraryGo)),['dictionary','thinkers','theories','ideologies','universities','videos']);
-                  assert.ok(await libraryPane.locator('button').evaluateAll(items=>items.every(b=>b.innerText.trim()&&b.getBoundingClientRect().height>=44&&b.querySelector('svg'))));
+                  assert.equal(await island.isVisible(),false,'Desktop Library expands original rail, not popup');
+                  assert.deepEqual(await libraryPane.locator('button').evaluateAll(items=>items.map(b=>b.dataset.libraryGo)),['dictionary','thinkers','theories','ideologies','videos']);
+                  assert.ok(await libraryPane.locator('button').evaluateAll(items=>items.every(b=>b.getAttribute('aria-label')&&b.getBoundingClientRect().height>=44&&b.querySelector('svg'))));
                   assert.ok(await page.locator('#leftRail [data-nav=timeline]').isVisible(),'Timeline remains an independent primary rail action');
-                  assert.equal(await libraryPane.locator('[data-library-go=timeline],[data-library-go=upsc]').count(),0);
-                  await page.waitForFunction(()=>location.hash==='#/library/overview'&&window.PWSmallImprove.currentRoute()==='#/library/overview');
-                  const paneFits=()=>page.evaluate(()=>{const rail=document.querySelector('#leftRail').getBoundingClientRect(),pane=document.querySelector('#pwLibraryPane').getBoundingClientRect(),page=document.querySelector('#pageContainer').getBoundingClientRect(),scroll=document.querySelector('#mainScroll');return pane.left>=rail.right-1&&page.left>=pane.right-1&&page.right<=innerWidth+1&&scroll.scrollWidth<=scroll.clientWidth+2;});
+                  assert.equal(await libraryPane.locator('[data-library-go=timeline],[data-library-go=upsc],[data-library-go=universities]').count(),0);
+                  assert.equal(await nav('library').getAttribute('aria-expanded'),'true');
+                  assert.equal(await page.evaluate(()=>location.hash),'#/home','Opening disclosure does not navigate');
+                  await nav('library').click();
+                  await libraryPane.waitFor({state:'hidden'});
+                  assert.equal(await nav('library').getAttribute('aria-expanded'),'false');
+                  await openLibraryChoices();
                   assert.ok(await paneFits(),'Library pane fits expanded or compact rail');
                   const originalWidth=await rail.evaluate(e=>e.getBoundingClientRect().width);
                   await toggle.click();
                   await page.waitForFunction(w=>Math.abs(document.querySelector('#leftRail').getBoundingClientRect().width-w)>80,originalWidth);
                   assert.ok(await paneFits(),'Library pane fits alternate rail state');
                   assert.equal(await island.isVisible(),false);
-                  await draftPreview(page,'library-pane-rail-alternate-'+viewport.width);
+                  await draftPreview(page,'desktop-library-rail-alternate-'+viewport.width);
                   await toggle.click();
                   await page.waitForFunction(w=>Math.abs(document.querySelector('#leftRail').getBoundingClientRect().width-w)<1,originalWidth);
-                  await draftPreview(page,'library-pane-'+viewport.width);
+                  await draftPreview(page,'desktop-library-inline-'+viewport.width);
                 }
                 await page.screenshot({path:'pw-draft/library-'+viewport.width+'.png'});
                 if(viewport.width===390)await draftPreview(page,'library-390');
@@ -927,31 +934,30 @@ jobs:
                   assert.equal(await libraryPane.locator('[data-library-go=dictionary]').getAttribute('aria-current'),'page');
                   await page.waitForFunction(()=>location.hash==='#/library/dictionary'&&window.PWSmallImprove.currentRoute()==='#/library/dictionary');
                   await page.goBack();
-                  await page.locator('.pw-library-overview').waitFor();
-                  assert.ok(await libraryPane.isVisible());
+                  await page.waitForFunction(()=>location.hash==='#/home'&&window.PWSmallImprove.currentRoute()==='#/home');
+                  assert.equal(await libraryPane.isVisible(),false);
                   await page.goForward();
                   await page.locator('#pwDictionarySearch').waitFor();
                   assert.equal(await libraryPane.locator('[data-library-go=dictionary]').getAttribute('aria-current'),'page');
-                  assert.ok(await page.evaluate(()=>{const p=document.querySelector('#pageContainer'),r=document.querySelector('#pwLibraryPane').getBoundingClientRect();return p.getBoundingClientRect().left>=r.right-1&&p.scrollWidth<=p.clientWidth+2;}),'Dictionary content and pane do not overlap');
+                  assert.ok(await paneFits(),'Library content fits beside the original rail');
                   await draftPreview(page,'desktop-library-dictionary-'+viewport.width);
                 }
                 await page.screenshot({path:'pw-draft/dictionary-'+viewport.width+'.png'});
                 if(viewport.width===390)await draftPreview(page,'dictionary-390');
-                await nav('library').click();
+                await openLibraryChoices();
                 if(viewport.width<768)await libraryChoices.locator('[data-library-go="timeline"]').click();
                 else await nav('timeline').click();
                 await page.getByRole('heading',{name:'Timeline Notes',exact:true}).waitFor();
                 assert.equal(await page.locator('.pwtl-intro').count(),0,'Timeline opens to compact title and real controls');
                 assert.ok(await page.locator('.pwtl-heading').isVisible());
                 assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Timeline is not wider than viewport');
-                await nav('library').click();
-                await libraryChoices.locator('[data-library-go="universities"]').click();
+                await openUniversityChooser();
                 await page.locator('#univModal').waitFor();
                 await page.keyboard.press('Escape');
                 await page.locator('#univModal').waitFor({state:'hidden'});
-                if(viewport.width>=768)assert.equal(await page.evaluate(()=>document.activeElement.dataset.libraryGo),'universities','Focus returns to native Library row after modal Escape');
-                await nav('library').click();
-                if(viewport.width<768){await page.keyboard.press('Escape');await island.waitFor({state:'hidden'});await nav('library').click();}
+                if(viewport.width>=768)assert.equal(await page.evaluate(()=>document.activeElement.id),'openUnivModalBtn','Focus returns to primary university chooser after modal Escape');
+                await openLibraryChoices();
+                if(viewport.width<768){await page.keyboard.press('Escape');await island.waitFor({state:'hidden'});await openLibraryChoices();}
                 else {assert.ok(await libraryPane.isVisible());assert.equal(await island.isVisible(),false);}
                 await libraryChoices.locator('[data-library-go="thinkers"]').click();
 
@@ -959,8 +965,8 @@ jobs:
                 assert.equal(await page.locator('.pw-library-shell .lib-tab:visible').count(),viewport.width<768?3:0,'Native pane replaces horizontal resource tabs only on tablets and desktops');
                 if(viewport.width>=768){
                   assert.equal(await libraryPane.locator('[data-library-go=thinkers]').getAttribute('aria-current'),'page');
-                  assert.equal(await libraryPane.locator('[data-library-go=timeline],[data-library-go=upsc]').count(),0);
-                  assert.ok(await page.evaluate(()=>{const p=document.querySelector('#pageContainer'),r=document.querySelector('#pwLibraryPane').getBoundingClientRect();return p.getBoundingClientRect().left>=r.right-1&&p.scrollWidth<=p.clientWidth+2;}),'Thinker catalogue fits beside native pane');
+                  assert.equal(await libraryPane.locator('[data-library-go=timeline],[data-library-go=upsc],[data-library-go=universities]').count(),0);
+                  assert.ok(await paneFits(),'Library content fits beside the original rail');
                 }
                 await page.locator('#pwThinkerSearch').fill('The City of God, Book XIX');
                 await page.locator('.open-th[data-thid="augustine-of-hippo"]').waitFor();
@@ -989,7 +995,7 @@ jobs:
                 assert.ok(await arendt.locator('strong').filter({hasText:'The Origins of Totalitarianism'}).count()>0);
                 assert.equal(await page.evaluate(()=>pwReferenceInline('**<img src=x onerror=alert(1)>** & *book*')), '<strong>&lt;img src=x onerror=alert(1)&gt;</strong> &amp; <em>book</em>');
                 assert.equal(await page.evaluate(()=>pwReferenceInline('Unclosed **emphasis')), 'Unclosed **emphasis');
-                await nav('library').click();
+                await openLibraryChoices();
                 await libraryChoices.locator('[data-library-go="thinkers"]').click();
                 await (viewport.width<768?page.locator('[data-ls="theories"]'):libraryPane.locator('[data-library-go="theories"]')).click();
                 // Search is local, uses real data, and combines with official category metadata.
@@ -1068,12 +1074,12 @@ jobs:
                 assert.equal(await page.locator('.open-id:visible').count(),18);
                 await draftPreview(page,'ideology-catalogue-'+viewport.width);
                 assert.ok(await page.locator('#pageContainer button:not(.lib-tab)').count()>0);
-                await nav('library').click();
+                await openLibraryChoices();
                 await libraryChoices.locator('[data-library-go="videos"]').click();
                 await page.locator('#pwAllVideos').waitFor();
                 if(viewport.width>=768){
                   assert.equal(await libraryPane.locator('[data-library-go=videos]').getAttribute('aria-current'),'page');
-                  assert.ok(await page.evaluate(()=>{const p=document.querySelector('#pageContainer'),r=document.querySelector('#pwLibraryPane').getBoundingClientRect();return p.getBoundingClientRect().left>=r.right-1&&p.scrollWidth<=p.clientWidth+2;}),'Video library fits beside native pane');
+                  assert.ok(await paneFits(),'Library content fits beside the original rail');
                 }
                 assert.equal(await page.locator('[data-video-sem]').count(),8);
                 await page.locator('[data-video-sem="8"]').click();
@@ -1081,11 +1087,10 @@ jobs:
                 await page.locator('.pw-reel-dialog [data-close]').click();
                 // Active-campus semester videos must not silently reuse GU tags.
                 const openCampusVideos=async id=>{
-                  await nav('library').click();
-                  await libraryChoices.locator('[data-library-go="universities"]').click();
+                  await openUniversityChooser();
                   await page.locator('#univModalGrid [data-picku="'+id+'"]').click();
                   await page.locator('#univModal').waitFor({state:'hidden'});
-                  await nav('library').click();
+                  await openLibraryChoices();
                   await libraryChoices.locator('[data-library-go="videos"]').click();
                   await page.locator('#pwVideoSemesterTitle').waitFor();
                 };
@@ -1298,6 +1303,9 @@ jobs:
                 await notices.locator('#pwNoticeCampus').filter({hasText:'University of Delhi (DU)'}).waitFor();
                 await notices.locator('a[href="https://www.exam.du.ac.in/"]').first().waitFor();
                 assert.equal(await notices.locator('a[href*="gauhati.ac.in"]').count(),0,'Only selected university notices and portals');
+                await notices.locator('#pwNoticeMoreCategory').selectOption('exam');
+                await notices.getByRole('heading',{name:'Semester I essential-repeat clash examinations for semester VII students',exact:true}).waitFor();
+                assert.ok(await notices.locator('a[href*="bee47c0452efc589acbad7936143cea4.pdf"]').count());
                 await notices.locator('#pwNoticeMoreCategory').selectOption('recruitment');
                 await notices.getByRole('heading',{name:'Non-teaching recruitment (R&P/328/2026): application deadline extended',exact:true}).waitFor();
                 await notices.getByRole('heading',{name:'Faculty of Technology non-teaching recruitment (R&P/327/2026): deadline extended',exact:true}).waitFor();
@@ -1555,8 +1563,7 @@ jobs:
                 await notices.getByRole('heading',{name:'CDOE B.A./B.Com. semester 3 backlog results published',exact:true}).waitFor();
                 assert.ok(await notices.locator('a[href*="dibru.ac.in/posts/result-of-b-a-b-com"]').count());
                 await notices.locator('#pwNoticeClose').click();
-                await nav('library').click();
-                await libraryChoices.locator('[data-library-go="universities"]').click();
+                await openUniversityChooser();
                 await page.locator('#univModalGrid [data-picku="rtu"]').click();
                 await bell.click();
                 await notices.getByRole('heading',{name:'December 2026 UG semester 7 and PG examination timetable',exact:true}).waitFor();
@@ -1574,8 +1581,7 @@ jobs:
                     ['uoh','Monsoon semester 2026 examination notification'],
                     ['jmi','National Scholarship Portal application circular'],
                     ['amu','University winter vacation memorandum for 2026–27']]){
-                    await nav('library').click();
-                    await libraryChoices.locator('[data-library-go="universities"]').click();
+                    await openUniversityChooser();
                     await page.locator('#univModalGrid [data-picku="'+univ+'"]').click();
                     await bell.click();
                     await notices.getByRole('heading',{name:title,exact:true}).waitFor();

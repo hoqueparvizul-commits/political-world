@@ -860,53 +860,34 @@ html:not(.dark) [class~="text-[#606778]"]{color:var(--pw-secondary)!important}
 
 #pwThinkerRetry[hidden]{display:none!important}
 
-/* Desktop Library workspace */
+/* Library disclosure lives inside the original rail, not a second column. */
 #pwLibraryPane[hidden]{display:none!important}
 #pwLibraryPane{display:none}
-.pw-library-overview{max-width:34rem;padding:clamp(1rem,4vw,3rem);min-height:15rem;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:.7rem;color:var(--pw-ink);overflow-wrap:anywhere}
-.pw-library-overview>svg{width:36px;height:36px;color:var(--pw-accent);stroke-width:1.6}
-.pw-library-overview h1{font-size:clamp(1.35rem,2vw,1.8rem);font-weight:760}
-.pw-library-overview p{font-size:.95rem;color:var(--pw-secondary);line-height:1.6;margin:0}
+.pw-library-overview{max-width:34rem;padding:clamp(1rem,4vw,3rem);display:flex;flex-direction:column;gap:.7rem;color:var(--pw-ink)}
+.pw-library-overview>svg{width:36px;height:36px;color:var(--pw-accent)}
+.pw-library-overview h1{font-size:1.55rem;font-weight:760}
+.pw-library-overview p{font-size:.95rem;color:var(--pw-secondary);margin:0}
 @media(min-width:768px){
- #appRoot[data-pw-view="library"] #mainScroll{display:grid;grid-template-columns:clamp(140px,18vw,208px) minmax(0,1fr);align-items:start;padding-bottom:0!important}
- #appRoot[data-pw-view="library"] #pwLibraryPane:not([hidden]){display:flex;flex-direction:column;gap:.26rem;position:sticky;top:0;align-self:start;min-height:calc(100dvh - 125px);padding:1.1rem .55rem;border-inline-end:1px solid var(--pw-stroke);background:var(--pw-rail);box-sizing:border-box;min-width:0}
- #pwLibraryPane h2{font-size:1.05rem;font-weight:740;margin:.1rem .55rem .65rem;color:var(--pw-ink)}
- #pwLibraryPane button{display:flex;align-items:center;text-align:left;gap:.58rem;min-height:44px;padding:.6rem .55rem;border-radius:.65rem;min-width:0;color:var(--pw-ink);font-size:.82rem;line-height:1.3;font-weight:630;overflow-wrap:anywhere}
- #pwLibraryPane button svg{width:19px;height:19px;stroke-width:1.85;flex:none;color:var(--pw-secondary)}
- #pwLibraryPane button span{min-width:0}
- #pwLibraryPane button:hover,#pwLibraryPane button:focus-visible{background:var(--pw-accent-soft);color:var(--pw-accent)}
- #pwLibraryPane button:focus-visible{outline:2px solid var(--pw-accent);outline-offset:-2px}
- #pwLibraryPane button[aria-current=page]{background:var(--pw-accent-soft);font-weight:750;color:var(--pw-accent)}
- #pwLibraryPane button[aria-current=page] svg{color:var(--pw-accent)}
- #appRoot[data-pw-view=library] #pageContainer{width:100%;min-width:0;max-width:100%;padding-inline:clamp(.75rem,2vw,1.8rem);padding-bottom:1.6rem}
- #appRoot[data-pw-view=library] #pageContainer .pw-library-shell,#appRoot[data-pw-view=library] #pageContainer .pw-thinker-dossier{min-width:0}
-}
-@media(min-width:768px) and (max-width:1023px){
- #appRoot[data-pw-view=library] .pw-library-shell>div:first-child{flex-direction:column;align-items:flex-start}
- #appRoot[data-pw-view=library] .pw-library-shell .lib-tab{padding-inline:.52rem;font-size:.78rem}
- #appRoot[data-pw-view=library] .pw-reference-grid{grid-template-columns:minmax(0,1fr)}
- #appRoot[data-pw-view=library] .pw-thinker-dossier{overflow-wrap:anywhere}
-}
-/* If a wide viewport is resized while on the overview, retain the actual
-   resource links without changing normal phone Library popup navigation. */
-@media(max-width:767px){
- #appRoot[data-pw-view=library][data-pw-library-sub=overview] #pwLibraryPane:not([hidden]){display:grid;gap:.3rem;margin:1rem;padding:.6rem;background:var(--pw-panel);border-radius:1rem}
- #appRoot[data-pw-view=library][data-pw-library-sub=overview] #pwLibraryPane h2{margin:.4rem;font-size:1rem;font-weight:750}
- #appRoot[data-pw-view=library][data-pw-library-sub=overview] #pwLibraryPane button{display:flex;align-items:center;gap:.6rem;padding:.55rem;min-height:44px;text-align:left}
- #appRoot[data-pw-view=library][data-pw-library-sub=overview] .pw-library-overview{display:none}
-}
-@media(min-width:768px){
+ #leftRail #pwLibraryPane:not([hidden]){display:grid;gap:.1rem;padding:.18rem 0 .25rem .85rem;min-width:0}
+ #leftRail #pwLibraryPane button{display:flex;align-items:center;text-align:left;gap:.52rem;min-height:44px;padding:.4rem .5rem;border-radius:.65rem;color:var(--pw-secondary);font-size:.81rem;line-height:1.25;font-weight:620;min-width:0}
+ #leftRail #pwLibraryPane button svg{width:18px;height:18px;stroke-width:1.8;flex:none}
+ #leftRail #pwLibraryPane button span{min-width:0;overflow-wrap:anywhere}
+ #leftRail #pwLibraryPane button:hover,#leftRail #pwLibraryPane button:focus-visible,#leftRail #pwLibraryPane button[aria-current=page]{background:var(--pw-accent-soft);color:var(--pw-accent)}
+ #leftRail #pwLibraryPane button:focus-visible{outline:2px solid var(--pw-accent);outline-offset:-2px}
+ #leftRail #pwLibraryPane button[aria-current=page]{font-weight:750}
+ #leftRail [data-library-pane-launch] .pw-library-chevron{width:16px;height:16px;margin-inline-start:auto;transition:transform .18s ease}
+ #leftRail [data-library-pane-launch][aria-expanded=true] .pw-library-chevron{transform:rotate(180deg)}
+ body.pw-sidebar-collapsed #leftRail [data-library-pane-launch] .pw-library-chevron{display:none}
+ body.pw-sidebar-collapsed #leftRail #pwLibraryPane:not([hidden]){padding:.12rem .18rem}
+ body.pw-sidebar-collapsed #leftRail #pwLibraryPane button{justify-content:center;padding:.3rem}
+ body.pw-sidebar-collapsed #leftRail #pwLibraryPane button span{display:none}
  #appRoot[data-pw-view=library] .pw-library-shell .lib-tab{display:none!important}
  #appRoot[data-pw-view=library] .pw-library-shell>div:first-child>:has(>.lib-tab){display:none!important}
 }
-@media(min-width:768px) and (max-width:1023px){
- #appRoot[data-pw-view=library] .pw-thinker-browser .pw-thinker-filters{grid-template-columns:minmax(0,1fr)}
- #appRoot[data-pw-view=library] .pw-video-actions{grid-template-columns:minmax(0,1fr)}
- #appRoot[data-pw-view=library] .pw-thinker-hero>div{min-width:0}
+@media(min-width:768px) and (prefers-reduced-motion:no-preference){
+ #leftRail #pwLibraryPane:not([hidden]){animation:pwLibraryUnfold .19s ease-out both}
+ @keyframes pwLibraryUnfold{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:translateY(0)}}
 }
-
-
-
 /* Calendar responsive year selector */
  .pw-cal-head{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;grid-template-rows:auto auto;gap:.15rem .35rem;align-items:center}
  .pw-cal-head .pw-cal-title{grid-column:2;grid-row:1;text-align:center;min-width:0}

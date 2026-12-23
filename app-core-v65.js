@@ -1308,10 +1308,15 @@
       setTimeout(()=>loadNoticeFeed().catch(()=>{}),1800);
     }
 
+    let pwLibraryExpanded=false,pwLibraryWasActive=false;
     function updateLibraryPane(){
       const pane=document.getElementById('pwLibraryPane');
       const active=state.activeNav==='library';
-      pane.hidden=!active;
+      if(active&&!pwLibraryWasActive)pwLibraryExpanded=true;
+      if(!active&&pwLibraryWasActive)pwLibraryExpanded=false;
+      pwLibraryWasActive=active;
+      pane.hidden=!pwLibraryExpanded;
+      document.querySelector('[data-library-pane-launch]').setAttribute('aria-expanded',String(pwLibraryExpanded));
       document.getElementById('appRoot').dataset.pwLibrarySub=active?state.libSub:'';
       pane.querySelectorAll('[data-library-go]').forEach(button=>{
         if(active&&button.dataset.libraryGo===state.libSub)button.setAttribute('aria-current','page');
@@ -1319,7 +1324,7 @@
       });
     }
     function openLibraryPaneResource(action){
-      if(action==='universities'){openUnivModal();return;}
+      pwLibraryExpanded=true;
       state.libSub=action;state.thinkerSearch='';
       navigateWorkspace('library');
       const h=document.querySelector('#pageContainer h1');
@@ -1327,7 +1332,7 @@
     }
     function setupLibraryIsland(){
       const paneLaunch=document.querySelector('[data-library-pane-launch]');
-      paneLaunch.addEventListener('click',()=>openLibraryPaneResource('overview'));
+      paneLaunch.addEventListener('click',()=>{pwLibraryExpanded=!pwLibraryExpanded;updateLibraryPane();});
       document.querySelectorAll('#pwLibraryPane [data-library-go]').forEach(b=>b.addEventListener('click',()=>openLibraryPaneResource(b.dataset.libraryGo)));
       const island=document.getElementById('pwLibraryIsland');
       const launchers=[...document.querySelectorAll('[data-library-launch]')];
@@ -1373,6 +1378,7 @@
       state.openThinkerId = null;
       catalogOpen = false;
       guSyllabusMode = false;
+      if(nav!=='library')pwLibraryExpanded=false;
       state.activeNav = nav;
       state.openPaperCode = null;
       if (nav === 'tests' && showPyqs) {
@@ -2631,7 +2637,7 @@
     function renderLibrary(el) {
       updateLibraryPane();
       if(state.libSub==='overview'){
-        el.innerHTML='<section class="pw-library-overview"><i data-lucide="library-big" aria-hidden="true"></i><h1>Library</h1><p>Choose a resource to explore political science.</p></section>';
+        el.innerHTML='<section class="pw-library-overview"><i data-lucide="library-big" aria-hidden="true"></i><h1>Library</h1><p>Choose a resource from Library in the navigation.</p></section>';
         if(window.lucide)lucide.createIcons();
         return;
       }
@@ -6990,7 +6996,7 @@ document.addEventListener('click',function(e){
      URL behind an earlier restore guard, or immediate reload could return
      to the old workspace instead of the Home now visible to the student.
      Programmatic clicks used to restore topic routes stay protected. */
-  if(e.isTrusted&&(e.target.closest('[data-library-pane-launch],#pwLibraryPane [data-library-go]:not([data-library-go=universities]),#pwSettingsLearning')||(document.getElementById('pwLearningTitle')&&e.target.closest('[data-nav="study"],#pwLearningBack,#pwToolsShortcut,[data-lp-open],[data-lc-source]')))){
+  if(e.isTrusted&&(e.target.closest('#pwLibraryPane [data-library-go],#pwSettingsLearning')||(document.getElementById('pwLearningTitle')&&e.target.closest('[data-nav="study"],#pwLearningBack,#pwToolsShortcut,[data-lp-open],[data-lc-source]')))){
     restoreGeneration++;applying=false;applyingUntil=0;
   }
   try{ensureNavHistory();}catch(_){}

@@ -32,3 +32,9 @@ Required shell: **3,649,026 bytes raw** and **832,394 bytes estimated gzip**, co
 One compact notice toolbar replaces the separate search/category rows. While notices are open and the tab is visible/online, 1-second lightweight HEAD checks revalidate the same published feed; full JSON loads only when its validator changes or a bounded 30-second fallback is needed, with backoff on errors. No university portal is polled by the browser. No new media or dependencies.
 
 Required shell: **3,648,083 bytes raw** and **832,639 bytes estimated gzip**; v117: 3,649,026 raw / 832,394 estimated gzip. Raw decreases 943 bytes; estimated gzip increases 245 bytes.
+
+## v119 follow-up
+
+Library now expands inside the original desktop/tablet sidebar and no longer uses a secondary workspace column. Mobile navigation remains unchanged. Adds one verified Delhi University clash examination notice. No new media or dependencies.
+
+Required shell: **3,647,138 bytes raw** and **832,558 bytes estimated gzip**; v118: 3,648,083 raw / 832,639 estimated gzip.
