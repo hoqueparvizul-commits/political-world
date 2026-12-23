@@ -1055,6 +1055,98 @@
       if(restore&&pwLibraryAnchor?.getClientRects().length)pwLibraryAnchor.focus({preventScroll:true});
       pwLibraryAnchor=null;
     }
+    // Official university notice feed. No inferred dates or promises of instant results.
+    let pwNoticeFeed=null,pwNoticePromise=null;
+    const PW_NOTICES_SEEN='political_world_notice_seen_v1';
+    const PW_NOTICE_CATS={exam:'Examinations',result:'Results',academic:'Academic',admission:'Admissions',registration:'Registration',scholarship:'Scholarships',holiday:'Holidays',event:'Events',administrative:'Circulars & administration',recruitment:'Recruitment & careers',procurement:'Tenders & procurement',other:'General notices'};
+    const pwNoticeCampus=()=>state.selectedUnivId==='dibrugarh_archive'?'dibrugarh':(state.selectedUnivId||'gu');
+    function pwNoticeUrl(value){
+      try{
+        const u=new URL(value);
+        const allowed=['gauhati.ac.in','rtuassam.ac.in','dibru.ac.in','du.ac.in','jnu.ac.in','bhu.ac.in','uohyd.ac.in','jmi.ac.in','amucontrollerexams.com','amu.ac.in'];
+        if(u.protocol==='https:'&&!u.username&&!u.password&&allowed.some(h=>u.hostname===h||u.hostname.endsWith('.'+h)))return u.href;
+      }catch(_){}
+      return '';
+    }
+    function pwNoticeDate(value){
+      if(typeof value!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(value))return '';
+      const d=new Date(value+'T12:00:00');
+      return Number.isNaN(d.getTime())?'':d.toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});
+    }
+    function readNoticeSeen(){
+      try{return JSON.parse(localStorage.getItem(PW_NOTICES_SEEN)||'{}')||{};}catch(_){return {};}
+    }
+    function pwCampusNoticeData(id=pwNoticeCampus()){
+      const c=pwNoticeFeed?.universities?.[id];
+      return {sources:Array.isArray(c?.sources)?c.sources.filter(x=>pwNoticeUrl(x.url)&&PW_NOTICE_CATS[x.category]):[],notices:Array.isArray(c?.notices)?c.notices.filter(x=>pwNoticeUrl(x.url)&&PW_NOTICE_CATS[x.category]&&typeof x.id==='string'):[]};
+    }
+    function updateNoticeBadge(){
+      const button=document.getElementById('pwNoticeToggle'),badge=document.getElementById('pwNoticeBadge');
+      if(!button||!badge)return;
+      const id=pwNoticeCampus(),savedSeen=readNoticeSeen()[id],seen=Array.isArray(savedSeen)?savedSeen:[],now=new Date(),today=[now.getFullYear(),String(now.getMonth()+1).padStart(2,'0'),String(now.getDate()).padStart(2,'0')].join('-');
+      // Academic calendars are NOT fresh notices. Only recent dated verified announcements count.
+      const count=pwCampusNoticeData(id).notices.filter(n=>n.kind==='notice'&&pwNoticeDate(n.published)&&n.published<=today&&(!n.ends||n.ends>=today)&&(Date.parse(today)-Date.parse(n.published))<=30*864e5&&!seen.includes(n.id)).length;
+      badge.hidden=!count;badge.textContent=count>9?'9+':String(count);
+      button.setAttribute('aria-label',count?'Official university notices, '+count+' new':'Official university notices');
+    }
+    async function loadNoticeFeed(force=false){
+      if(pwNoticeFeed&&!force)return pwNoticeFeed;
+      if(!pwNoticePromise){
+        pwNoticePromise=fetch('./data/university-notices.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('Notice feed unavailable');return r.json();}).then(data=>{
+          if(data?.schema!==1||!data.universities||typeof data.universities!=='object')throw Error('Invalid notice feed');
+          pwNoticeFeed=data;updateNoticeBadge();return data;
+        }).finally(()=>{pwNoticePromise=null;});
+      }
+      return pwNoticePromise;
+    }
+    function setupUniversityNotices(){
+      const trigger=document.getElementById('pwNoticeToggle'),dialog=document.getElementById('pwNoticeDialog'),body=document.getElementById('pwNoticeBody'),status=document.getElementById('pwNoticeStatus'),campus=document.getElementById('pwNoticeCampus'),close=document.getElementById('pwNoticeClose'),refresh=document.getElementById('pwNoticeRefresh');
+      if(!trigger||!dialog||!body)return;
+      let category='all',token=0;
+      const markSeen=()=>{
+        const id=pwNoticeCampus();
+        const seen=readNoticeSeen();
+        seen[id]=[...new Set([...(Array.isArray(seen[id])?seen[id]:[]),...pwCampusNoticeData(id).notices.filter(n=>n.kind==='notice').map(n=>n.id)])].slice(-500);
+        try{localStorage.setItem(PW_NOTICES_SEEN,JSON.stringify(seen));}catch(_){}
+        updateNoticeBadge();
+      };
+      const render=()=>{
+        const id=pwNoticeCampus(),univ=UNIVERSITIES.find(u=>u.id===id);
+        campus.textContent=univ?.name||'Selected university';
+        const {sources,notices}=pwCampusNoticeData(id);
+        const filtered=notices.filter(n=>category==='all'||category===n.category).sort((a,b)=>(b.published||b.starts||'').localeCompare(a.published||a.starts||''));
+        const sourceList=sources.filter(n=>category==='all'||category===n.category||n.category==='other');
+        body.innerHTML='<div class="pw-notice-cards">'+(filtered.length?filtered.map(n=>{
+          const date=pwNoticeDate(n.published),start=pwNoticeDate(n.starts),end=pwNoticeDate(n.ends),url=pwNoticeUrl(n.url),isSchedule=n.kind==='schedule';
+          return '<article class="pw-notice-card"><div class="pw-notice-meta"><span>'+esc(isSchedule?'Calendar schedule':PW_NOTICE_CATS[n.category])+'</span><span>'+esc(date?'Issued '+date:'Publication date unverified')+'</span></div><h3>'+esc(n.title)+'</h3>'+(start||end?'<p class="pw-notice-window">'+esc(start?start+(end&&end!==start?' – '+end:''):'Deadline: '+end)+'</p>':'')+'<p class="pw-notice-audience">'+esc(n.audience||'University notice')+'</p><p>'+esc(n.description||'')+'</p><a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">Open official source <span aria-hidden="true">↗</span></a></article>';
+        }).join(''):'<div class="pw-notice-empty"><span aria-hidden="true">◇</span><h3>No individual '+(category==='all'?'notice':esc(PW_NOTICE_CATS[category].toLowerCase())+' notice')+' verified in this feed</h3><p>Use the official university portal below for the latest updates.</p></div>')+'</div><section class="pw-notice-sources"><h3>Official university portals</h3>'+(sourceList.length?sourceList.map(s=>'<a href="'+esc(pwNoticeUrl(s.url))+'" target="_blank" rel="noopener noreferrer"><span>'+esc(s.label)+'</span><span aria-hidden="true">↗</span></a>').join(''):'<p class="pw-muted">No separate portal verified for this category. View All for the university’s official links.</p>')+'</section>';
+        dialog.querySelectorAll('[data-notice-category]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.noticeCategory===category)));
+        const more=dialog.querySelector('#pwNoticeMoreCategory');more.value=['all','exam','result','academic'].includes(category)?'':category;
+      };
+      async function refreshFeed(force=false){
+        const n=++token;
+        refresh.disabled=true;status.textContent='Checking official notice feed…';
+        try{
+          const data=await loadNoticeFeed(force);
+          if(n!==token||!dialog.open)return;
+          render();status.textContent='Sources checked '+(pwNoticeDate(data.checkedOn)||'date unavailable')+'. Open the official portal for any newer notice.';markSeen();
+        }catch(_){
+          if(n!==token||!dialog.open)return;
+          render();status.textContent=pwNoticeFeed?'Showing last saved feed. Refresh when online.':'Feed unavailable. Please try again when connected.';
+        }finally{if(n===token)refresh.disabled=false;}
+      }
+      trigger.addEventListener('click',()=>{
+        closeLibraryIsland();category='all';dialog.showModal();trigger.setAttribute('aria-expanded','true');render();close.focus();refreshFeed();
+      });
+      close.addEventListener('click',()=>dialog.close());
+      dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();}});
+      dialog.addEventListener('close',()=>{token++;trigger.setAttribute('aria-expanded','false');trigger.focus({preventScroll:true});});
+      refresh.addEventListener('click',()=>refreshFeed(true));
+      dialog.querySelectorAll('[data-notice-category]').forEach(b=>b.addEventListener('click',()=>{category=b.dataset.noticeCategory;render();}));
+      dialog.querySelector('#pwNoticeMoreCategory').addEventListener('change',e=>{category=e.target.value||'all';render();});
+      setTimeout(()=>loadNoticeFeed().catch(()=>{}),1800);
+    }
+
     function setupLibraryIsland(){
       const island=document.getElementById('pwLibraryIsland');
       const launchers=[...document.querySelectorAll('[data-library-launch]')];
@@ -5271,6 +5363,7 @@
     function renderAll() {
       updateProgressUI();
       updateUnivLabels();
+      updateNoticeBadge();
       renderNavState();
       const el = document.getElementById('pageContainer');
       document.getElementById('bottomPaperBackBtn').classList.add('hidden');
@@ -5337,6 +5430,7 @@
 
       document.querySelectorAll('.rail-btn, .mob-nav-btn, #pwToolsShortcut').forEach(b => {if(!b.hasAttribute('data-library-launch'))b.addEventListener('click', () => navigateWorkspace(b.dataset.nav,b.dataset.defaultPyqs === 'true'));});
       setupLibraryIsland();
+      setupUniversityNotices();
       installCalendarReminders();
       restoreFocusSession();
       window.addEventListener('storage', event => { if (event.key === FOCUS_SESSION_KEY) restoreFocusSession(); });
