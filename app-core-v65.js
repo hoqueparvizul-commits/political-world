@@ -1361,11 +1361,9 @@
                 <button type="button" id="pwDashboardPyqs" class="pw-action-row"><span class="pw-action-icon pw-action-red"><i data-lucide="clipboard-list"></i></span><span><strong>Previous Year Questions</strong></span><span class="pw-action-arrow subdued"><i data-lucide="arrow-right"></i></span></button>
                 <button type="button" id="pwDashboardPSIR" class="pw-action-row pw-psir-action"><span class="pw-action-icon pw-action-gold"><i data-lucide="graduation-cap"></i></span><span><strong>UPSC PSIR</strong></span><span class="pw-action-arrow subdued"><i data-lucide="arrow-right"></i></span></button>
               </section>
-              <section class="pw-panel pw-learning-revision" id="pwSmartRevision" aria-label="Smart revision"></section>
             </div>
             <aside class="pw-home-personal pw-dashboard-secondary" aria-label="Your study space">
           <section class="pw-panel pw-home-calendar" aria-label="Monthly study calendar" id="pwHomeCalendar"></section>
-              <section class="pw-panel pw-learning-planner" aria-label="Study planner" id="pwSmartPlanner"></section>
 <section class="pw-panel pw-wide-plan" aria-labelledby="pw-plan-title">
                 <header><h2 id="pw-plan-title">Today’s Checklist</h2><button type="button" id="pwPlanReset" class="pw-plan-reset">Reset</button></header>
                 <p class="pw-plan-context pw-history-sr" id="pwPlanContext">Semester ${selected}</p>
@@ -1394,11 +1392,7 @@
         else if(kind==='pyqs') routeSemesterPyqs(sem);
         else {state.selectedSem=String(sem);navigateWorkspace('syllabus');}
       };
-      const openStudyRef=ref=>{if(ref.isUnitOnly)openPaper(ref.code,ref.unit);else openNamedTopic(ref.code,ref.unit,ref.topic);};
-      const mountPlanner=()=>window.PWStudyLearning.mountPlanner(el.querySelector('#pwSmartPlanner'),{campus:u.id,semester:selected,papers:activePs,readPins:readCalendarPins,open:openStudyRef});
-      const mountRevision=()=>window.PWStudyLearning.mountRevision(el.querySelector('#pwSmartRevision'),{campus:u.id,semester:selected,papers:activePs,open:openStudyRef,notify:showToast});
-      mountStudyCalendar(el.querySelector('#pwHomeCalendar'),mountPlanner);
-      mountPlanner();mountRevision();
+      mountStudyCalendar(el.querySelector('#pwHomeCalendar'));
       el.querySelector('#pwDashboardQuiz').onclick=()=>{state.testSub='quiz';navigateWorkspace('tests');if(practiceStatus?.active)window.PWMCQ?.resume?.();};
       el.querySelector('#pwDashboardPyqs').onclick=()=>routeSemesterPyqs(selected);
       el.querySelector('#pwDashboardPSIR').onclick=()=>navigateWorkspace('upsc');
@@ -1440,7 +1434,6 @@
         spotlight.classList.remove('pw-sem-shift');
         requestAnimationFrame(()=>{if(spotlight.isConnected)spotlight.classList.add('pw-sem-shift');});
         plan=readPlan();
-        mountPlanner();mountRevision();
         planFields.forEach(field=>field.checked=plan[field.dataset.planStep]===true);
         resetPlan.disabled=!planFields.some(field=>field.checked);
         statusPlan.textContent=''; statusPlan.hidden=true;
@@ -5546,6 +5539,28 @@
     function readerAutoHideEnabled(){
       try{return localStorage.getItem('pw_reader_auto_hide')!=='off';}catch(_){return true;}
     }
+    function renderLearningWorkspace(el){
+      const u=UNIVERSITIES.find(x=>x.id===state.selectedUnivId)||UNIVERSITIES[0];
+      const papers=getActivePapers();
+      const semesters=[...new Set(papers.map(p=>Number(p.sem)))].filter(Number.isInteger).sort((a,b)=>a-b);
+      const last=papers.find(p=>p.code===state.lastReadByCampus?.[u.id]?.code)||papers.find(p=>p.code===state.lastOpenedCode)||papers[0];
+      const selectionKey='pw_study_desk_semester_'+u.id;
+      let selected=Number(state.studyDeskSem?.[u.id])||Number(last?.sem)||semesters[0]||1;
+      try{selected=Number(sessionStorage.getItem(selectionKey))||selected;}catch(_){}
+      if(!semesters.includes(selected))selected=semesters[0]||1;
+      el.innerHTML='<main class="pw-workspace pw-stack pw-learning-workspace" aria-labelledby="pwLearningTitle"><header class="pw-head"><div><p class="pw-kicker">Study tools</p><h1 id="pwLearningTitle" tabindex="-1">Study planner &amp; revision</h1><p class="pw-muted">'+esc(u.name)+'</p></div><button type="button" class="pw-button" id="pwLearningBack">← Settings</button></header><section class="pw-panel pw-learning-select"><label for="pwLearningSemester"><strong>Semester</strong></label><select id="pwLearningSemester" class="pw-button" aria-label="Learning workspace semester">'+semesters.map(n=>'<option value="'+n+'"'+(n===selected?' selected':'')+'>Semester '+n+'</option>').join('')+'</select></section><div class="pw-learning-workspace-grid"><section class="pw-panel pw-learning-planner" aria-label="Study planner" id="pwSmartPlanner"></section><section class="pw-panel pw-learning-revision" id="pwSmartRevision" aria-label="Smart revision"></section></div></main>';
+      const openStudyRef=ref=>{if(ref.isUnitOnly)openPaper(ref.code,ref.unit);else openNamedTopic(ref.code,ref.unit,ref.topic);};
+      const mount=()=>{
+        window.PWStudyLearning.mountPlanner(el.querySelector('#pwSmartPlanner'),{campus:u.id,semester:selected,papers,readPins:readCalendarPins,open:openStudyRef});
+        window.PWStudyLearning.mountRevision(el.querySelector('#pwSmartRevision'),{campus:u.id,semester:selected,papers,open:openStudyRef,notify:showToast});
+      };
+      el.querySelector('#pwLearningSemester').onchange=e=>{selected=Number(e.target.value);(state.studyDeskSem ||= {})[u.id]=selected;try{sessionStorage.setItem(selectionKey,String(selected));}catch(_){}mount();};
+      el.querySelector('#pwLearningBack').onclick=()=>{renderTools(el);document.getElementById('mainScroll').scrollTop=0;el.querySelector('#pwSettingsLearning')?.focus({preventScroll:true});};
+      mount();
+      if(window.lucide)window.lucide.createIcons();
+      document.getElementById('mainScroll').scrollTop=0;
+      el.querySelector('#pwLearningTitle').focus({preventScroll:true});
+    }
     function renderTools(el) {
       el.innerHTML = `
         <div class="pw-workspace pw-stack pw-more-polish">
@@ -5570,6 +5585,7 @@
                 <h2 id="toolLinksTitle">Study preferences</h2>
                 <div class="pw-more-link-list">
                   <button type="button" id="pwSettingsUniversity"><i data-lucide="graduation-cap" aria-hidden="true"></i><span><strong>University</strong><small id="pwSettingsCampus">${esc((UNIVERSITIES.find(u=>u.id===state.selectedUnivId)||UNIVERSITIES[0]).name)}</small></span><i data-lucide="chevron-right" aria-hidden="true"></i></button>
+                  <button type="button" id="pwSettingsLearning"><i data-lucide="calendar-check" aria-hidden="true"></i><span><strong>Study planner &amp; revision</strong><small>Daily targets and spaced-repetition flashcards</small></span><i data-lucide="chevron-right" aria-hidden="true"></i></button>
                   <button type="button" data-tool-link="catalog"><i data-lucide="book-open" aria-hidden="true"></i><span><strong>Syllabus directory</strong><small>Find official university syllabuses</small></span><i data-lucide="chevron-right" aria-hidden="true"></i></button>
                 </div>
               </section>
@@ -5637,6 +5653,7 @@
             </div>
           </div>
         </div>`;
+      el.querySelector('#pwSettingsLearning').onclick = ()=>renderLearningWorkspace(el);
       el.querySelector('#pwSettingsUniversity').onclick = openUnivModal;
       el.querySelector('#openInstallGuide').onclick = () => openWelcome('install');
       el.querySelector('#openAppTour').onclick = () => openWelcome('tour');
