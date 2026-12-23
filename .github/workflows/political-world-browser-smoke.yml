@@ -134,24 +134,25 @@ jobs:
                 await notices.getByRole('heading',{name:'Odd-semester end examinations (UG and PG)',exact:true}).waitFor();
                 await notices.getByText('This is the planned processing window, not an announcement that results have been declared.',{exact:false}).waitFor();
                 assert.ok(await notices.locator('a[href="https://gauhati.ac.in/results/"]').count());
-                await notices.locator('[data-notice-category="result"]').click();
+                await notices.locator('#pwNoticeMoreCategory').selectOption('result');
                 await notices.getByRole('heading',{name:'No individual results notice verified in this feed'}).waitFor();
                 assert.equal(await notices.locator('.pw-notice-card').count(),0,'Processing is not a published result');
-                await notices.locator('[data-notice-category="all"]').click();
-                assert.equal(await notices.locator('#pwNoticeSearch').isVisible(),false,'Search is initially collapsed');
+                await notices.locator('#pwNoticeMoreCategory').selectOption('all');
+                assert.equal(await notices.locator('#pwNoticeSearch,#pwNoticeSearchToggle,#pwNoticeReadAll,.pw-notice-filters,.pw-notice-more-filter').count(),0,'Search, bulk read and standalone filter controls removed');
                 assert.ok(await notices.locator('.pw-notice-relevance').first().isVisible(),'BA relevance visible on all sizes');
-                assert.ok(await notices.locator('.pw-notice-desktop-icon').first().isVisible(),'Icon-only inbox actions');
-                assert.equal(await notices.locator('.pw-notice-phone-label').first().isVisible(),false);
-                await notices.locator('#pwNoticeSearchToggle').click();
-                assert.ok(await notices.locator('#pwNoticeSearch').isVisible());
-                assert.equal(await page.evaluate(()=>document.activeElement.id),'pwNoticeSearch');
-                await notices.locator('#pwNoticeSearch').fill('odd-semester end examinations');
-                assert.equal(await notices.locator('.pw-notice-card').count(),1,'Search filters actual notice text');
-                await notices.locator('#pwNoticeSearch').fill('zz-no-matching-notice');
-                await notices.getByRole('heading',{name:'No matching notices'}).waitFor();
-                await notices.locator('#pwNoticeClear').click();
-                await notices.locator('#pwNoticeSearchToggle').click();
-                assert.equal(await notices.locator('#pwNoticeSearch').isVisible(),false,'Search closes and clears query');
+                assert.equal(await notices.locator('.pw-notice-desktop-icon').count(),3,'Only three icon-based views');
+                assert.equal(await notices.locator('.pw-notice-inbox-toolbar #pwNoticeMoreCategory').count(),1,'One native type dropdown in same toolbar');
+                assert.equal(await notices.locator('#pwNoticeMoreCategory option').count(),13,'All and all twelve official notice categories remain');
+                const toolbarBoxes=await notices.locator('.pw-notice-inbox-toolbar').evaluate(el=>[el.querySelector('.pw-notice-inbox-tabs'),el.querySelector('#pwNoticeMoreCategory')].map(e=>{const r=e.getBoundingClientRect();return {top:r.top,bottom:r.bottom,left:r.left,right:r.right};}));
+                assert.ok(Math.abs((toolbarBoxes[0].top+toolbarBoxes[0].bottom)-(toolbarBoxes[1].top+toolbarBoxes[1].bottom))<3,'Single horizontal toolbar');
+                assert.ok(toolbarBoxes[0].right<=toolbarBoxes[1].left,'Type selector does not overlap views');
+                await notices.locator('#pwNoticeMoreCategory').selectOption('exam');
+                assert.equal(await notices.locator('.pw-notice-card').count(),1,'Dropdown filters examination notices');
+                await notices.getByRole('heading',{name:'Odd-semester end examinations (UG and PG)',exact:true}).waitFor();
+                await notices.locator('#pwNoticeMoreCategory').selectOption('academic');
+                assert.equal(await notices.locator('.pw-notice-card').count(),1,'Dropdown filters academic notices');
+                await notices.getByRole('heading',{name:'Scheduled processing of odd-semester results',exact:true}).waitFor();
+                await notices.locator('#pwNoticeMoreCategory').selectOption('all');
                 await notices.locator('[data-notice-save]').first().click();
                 await notices.locator('[data-notice-view="saved"]').click();
                 assert.equal(await notices.locator('.pw-notice-card').count(),1,'Saved notice is available');
@@ -169,11 +170,14 @@ jobs:
                 assert.equal(await page.evaluate(()=>state.selectedUnivId),campusBeforeNotices,'Notice campus does not change academic campus');
                 await notices.getByRole('heading',{name:'UG semester 7 and PG semesters 1 and 3 admit cards available',exact:true}).waitFor();
                 const guReadBefore=await page.evaluate(()=>JSON.parse(localStorage.getItem('political_world_notice_seen_v1')||'{}').gu||[]);
-                if(await notices.locator('#pwNoticeReadAll').isEnabled()){
-                  await notices.locator('#pwNoticeReadAll').click();
-                  assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('political_world_notice_seen_v1')||'{}').gu||[]),guReadBefore,'Reading RTU notices does not alter GU read flags');
-                  await notices.locator('[data-notice-view="unread"]').click();
-                  await notices.getByRole('heading',{name:'You’re all caught up'}).waitFor();
+                await notices.locator('[data-notice-view="unread"]').click();
+                const rtuUnreadBefore=await notices.locator('[data-notice-read]').count();
+                if(rtuUnreadBefore){
+                  const firstId=await notices.locator('[data-notice-read]').first().getAttribute('data-notice-read');
+                  await notices.locator('[data-notice-read]').first().click();
+                  assert.equal(await notices.locator('[data-notice-read]').count(),rtuUnreadBefore-1,'Individual read removes one item from unread list');
+                  assert.ok(await page.evaluate(id=>(JSON.parse(localStorage.getItem('political_world_notice_seen_v1')||'{}').rtu||[]).includes(id),firstId),'RTU read persisted');
+                  assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('political_world_notice_seen_v1')||'{}').gu||[]),guReadBefore,'Reading RTU notice does not alter GU flags');
                 }
                 await notices.locator('[data-notice-view="saved"]').click();
                 assert.equal(await notices.locator('.pw-notice-card').count(),0,'RTU saved list does not include GU notice');
@@ -189,7 +193,7 @@ jobs:
                 await notices.locator('[data-notice-save]').first().click();
                 await notices.getByRole('heading',{name:'No saved notices yet'}).waitFor();
                 await notices.locator('[data-notice-view="unread"]').click();
-                if(await notices.locator('#pwNoticeReadAll').isEnabled())await notices.locator('#pwNoticeReadAll').click();
+                for(let remaining=await notices.locator('[data-notice-read]').count();remaining>0;remaining--){await notices.locator('[data-notice-read]').first().click();assert.equal(await notices.locator('[data-notice-read]').count(),remaining-1);}
                 await notices.getByRole('heading',{name:'You’re all caught up'}).waitFor();
                 await notices.locator('[data-notice-view="all"]').click();
                 assert.ok(await notices.evaluate(e=>e.scrollWidth<=e.clientWidth+1),'No horizontal overflow');
@@ -197,6 +201,35 @@ jobs:
                 await notices.locator('#pwNoticeClose').click();
                 await notices.waitFor({state:'hidden'});
                 assert.equal(await bell.getAttribute('aria-expanded'),'false');
+                if(viewport.width===390){
+                  // Intercept only the disposable local fixture: a changed validator
+                  // fetches fresh JSON without a manual tap; unchanged HEADs do not.
+                  const feedPath='**/data/university-notices.json';
+                  const fixture=JSON.parse(require('fs').readFileSync('data/university-notices.json','utf8'));
+                  const chosen=fixture.universities.gu.notices.find(n=>n.title==='Odd-semester end examinations (UG and PG)');
+                  const original=chosen.title;chosen.title+=' (automatic refresh test)';
+                  let probeCount=0,bodyCount=0;
+                  const refreshRoute=async route=>{
+                    const headers={'etag':'"pw-test-revision-118"','content-type':'application/json'};
+                    if(route.request().method()==='HEAD'){probeCount++;await route.fulfill({status:200,headers,body:''});}
+                    else {bodyCount++;await route.fulfill({status:200,headers,body:JSON.stringify(fixture)});}
+                  };
+                  await page.route(feedPath,refreshRoute);
+                  await bell.click();await notices.waitFor({state:'visible'});
+                  await notices.getByRole('heading',{name:chosen.title,exact:true}).waitFor({timeout:12000});
+                  assert.ok(probeCount>=1&&bodyCount===1,'Changed on-screen validator fetched one new feed body');
+                  const oldCount=probeCount,oldBodies=bodyCount;
+                  await page.waitForRequest(req=>req.method()==='HEAD'&&req.url().endsWith('data/university-notices.json'),{timeout:5000});
+                  assert.ok(probeCount>=oldCount,'One-second lightweight checks continue');
+                  assert.equal(bodyCount,oldBodies,'Same revision never downloads or redraws the feed');
+                  await notices.locator('#pwNoticeClose').click();await notices.waitFor({state:'hidden'});
+                  const closedCount=probeCount;await page.waitForTimeout(1400);
+                  assert.equal(probeCount,closedCount,'Closed panel performs no automatic requests');
+                  await page.unroute(feedPath,refreshRoute);
+                  await bell.click();await notices.locator('#pwNoticeRefresh').click();
+                  await notices.getByRole('heading',{name:original,exact:true}).waitFor();
+                  await notices.locator('#pwNoticeClose').click();await notices.waitFor({state:'hidden'});
+                }
 
                 assert.equal(await page.locator('#mainWorkspace>.pw-app-header').evaluate(e=>getComputedStyle(e).borderBottomWidth),'0px','Header has no divider line');
                 assert.equal(await rail.locator('.pw-side-section').count(),0,'No visible Study or Reference group headings');
@@ -1282,7 +1315,7 @@ jobs:
                   assert.equal(await notices.locator('.pw-notice-card.pw-notice-unread').count(),duUnreadTotal,'Unread tab matches actual campus unread count');
                   assert.equal(await notices.locator('.pw-notice-card').count(),duUnreadTotal,'Unread tab never includes read notices');
                   await notices.getByRole('heading',{name:'Generic elective datesheet addition: Semester V Persian',exact:true}).waitFor();
-                  await notices.locator('#pwNoticeReadAll').click();
+                  for(let remaining=await notices.locator('[data-notice-read]').count();remaining>0;remaining--){await notices.locator('[data-notice-read]').first().click();assert.equal(await notices.locator('[data-notice-read]').count(),remaining-1);}
                   await notices.getByRole('heading',{name:'You’re all caught up'}).waitFor();
                 }
                 await page.keyboard.press('Escape');
@@ -1516,7 +1549,7 @@ jobs:
                 await page.locator('#univModalGrid [data-picku="dibrugarh"]').click();
                 await bell.click();
                 await notices.getByRole('heading',{name:'CDOE semester 1 backlog results including Political Science',exact:true}).waitFor();
-                await notices.locator('[data-notice-category="result"]').click();
+                await notices.locator('#pwNoticeMoreCategory').selectOption('result');
                 assert.equal(await notices.locator('.pw-notice-card').count(),3);
                 await notices.getByRole('heading',{name:'CDOE B.A./B.Com. semester 3 regular results published',exact:true}).waitFor();
                 await notices.getByRole('heading',{name:'CDOE B.A./B.Com. semester 3 backlog results published',exact:true}).waitFor();
@@ -1528,10 +1561,10 @@ jobs:
                 await bell.click();
                 await notices.getByRole('heading',{name:'December 2026 UG semester 7 and PG examination timetable',exact:true}).waitFor();
                 assert.ok(await notices.locator('a[href*="1796874894.pdf"]').count());
-                await notices.locator('[data-notice-category="result"]').click();
+                await notices.locator('#pwNoticeMoreCategory').selectOption('result');
                 assert.equal(await notices.locator('.pw-notice-card').count(),2,'RTU actual result announcements');
                 assert.ok(await notices.locator('a[href*="1794042200.pdf"]').count());
-                await notices.locator('[data-notice-category="all"]').click();
+                await notices.locator('#pwNoticeMoreCategory').selectOption('all');
                 if(viewport.width===390)await draftPreview(page,'rtu-notices-390');
                 await notices.locator('#pwNoticeClose').click();
                 if(viewport.width===390){
