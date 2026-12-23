@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="./app-shell-v65.css?v=97">
   <script defer src="./study-desk-animation.js?v=81"></script>
   <script defer src="./documentaries.js?v=81"></script>
-  <script defer src="./app-core-v65.js?v=105"></script>
+  <script defer src="./app-core-v65.js?v=106"></script>
   <script async src="./lucide-0.460.0.min.js" onload="window.lucide&&lucide.createIcons()"></script>
   <script>
     try { const saved=JSON.parse(localStorage.getItem('political_world_pw_v6') || '{}'); if (saved.darkMode !== false) document.documentElement.classList.add('dark'); } catch (_) {}
@@ -1154,7 +1154,7 @@ img{max-width:100%}img.pw-img-broken{visibility:hidden}
 }
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 </style><style>.pw-opening{min-height:7rem;border:1px solid var(--pw-stroke);border-radius:1rem;padding:1.2rem;background:var(--pw-panel);color:var(--pw-ink)}.pw-opening>span{font-size:.8rem;color:var(--pw-accent);font-weight:700}.pw-opening h1{font-size:1.35rem;margin-top:.25rem;font-weight:730}</style>
-  <link rel="stylesheet" href="./pw-dashboard-v81.css?v=105">
+  <link rel="stylesheet" href="./pw-dashboard-v81.css?v=106">
   <style id="pw-home-no-banner">
     .pw-home .pw-study-banner-block,.pw-home .pw-desk-mast{display:none!important}
   </style>
@@ -1474,6 +1474,10 @@ img{max-width:100%}img.pw-img-broken{visibility:hidden}
         <button type="button" id="pwNoticeRefresh" aria-label="Refresh official notice feed" title="Refresh"><i data-lucide="refresh-cw" aria-hidden="true"></i></button>
         <button type="button" id="pwNoticeClose" aria-label="Close university notices" title="Close"><i data-lucide="x" aria-hidden="true"></i></button>
       </div></div>
+      <div class="pw-notice-search"><i data-lucide="search" aria-hidden="true"></i><input type="search" id="pwNoticeSearch" placeholder="Search notices…" aria-label="Search university notices" autocomplete="off"><button type="button" id="pwNoticeClear" aria-label="Clear notice search" hidden>×</button></div>
+      <div class="pw-notice-inbox-toolbar"><div class="pw-notice-inbox-tabs" role="group" aria-label="Notice inbox">
+        <button type="button" data-notice-view="all" aria-pressed="true">Inbox</button><button type="button" data-notice-view="unread" aria-pressed="false">Unread <span id="pwNoticeUnreadCount"></span></button><button type="button" data-notice-view="saved" aria-pressed="false">Saved</button></div>
+        <button type="button" id="pwNoticeReadAll" title="Mark all as read" aria-label="Mark all university notices as read"><i data-lucide="check-check" aria-hidden="true"></i></button></div>
       <div class="pw-notice-filters" role="group" aria-label="Notice category">
         <button type="button" data-notice-category="all" aria-pressed="true">All</button><button type="button" data-notice-category="exam" aria-pressed="false">Exams</button><button type="button" data-notice-category="result" aria-pressed="false">Results</button><button type="button" data-notice-category="academic" aria-pressed="false">Academic</button>
       </div>
