@@ -80,3 +80,9 @@ Required shell: **3,649,807 bytes raw** and **834,413 bytes estimated gzip**; v1
 Adds three lazy reader chunks: DU DSC-20 (4,675 words), BHU POLMJ11 (4,493 words), and JNU PO414 (4,778 words with archive provenance). Adds 479 original dictionary terms and 156 original practice MCQs, two verified original DU paper covers, with no new initial dependencies or media.
 
 Required shell: **3,649,339 bytes raw** and **834,452 bytes estimated gzip**; v125: 3,649,807 raw / 834,413 estimated gzip.
+
+## v127 follow-up
+
+Adds six lazy academic chunks across BHU, JNU and JMI: 30,768 original words, preserving earlier reading IDs and supplementary bridges; JNU archive provenance remains explicit. Adds 476 original dictionary terms, 156 original source-mapped MCQs and five authentic DU exam covers. Corrects the outdated DU campus catalogue summary to reflect the 20 indexed DSC papers without implying all fourth-year tracks are identical. No extra startup media or dependencies.
+
+Required shell: **3,656,916 bytes raw** and **835,466 bytes estimated gzip**; v126: 3,649,339 raw / 834,452 estimated gzip.

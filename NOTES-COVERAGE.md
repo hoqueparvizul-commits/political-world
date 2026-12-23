@@ -5,10 +5,10 @@ Audit started 23 December 2026 (IST). Scope is the universities actually listed 
 | University | Papers currently indexed | Baseline dedicated-note papers | Baseline missing full notes |
 |---|---:|---:|---:|
 | Delhi University | 20 | 20 | depth expansion pending |
-| Jawaharlal Nehru University | 12 | 1 | 11 (overview-only; M.A.; current detailed syllabus pending) |
-| Banaras Hindu University | 20 | 1 | 19 (overview-only) |
+| Jawaharlal Nehru University | 12 | 3 | 9 (overview-only; M.A.; current detailed syllabus pending) |
+| Banaras Hindu University | 20 | 3 | 17 (overview-only) |
 | University of Hyderabad | 12 | 0 | 12 (overview-only; M.A.) |
-| Jamia Millia Islamia | 18 | 0 | 18 (overview-only) |
+| Jamia Millia Islamia | 18 | 2 | 16 (overview-only) |
 | Aligarh Muslim University | 20 | 0 | 20 (overview-only) |
 | Dibrugarh University | 25 | 0 | 25 (short embedded topic notes; depth pending) |
 | Rabindranath Thakur Vishwavidyalaya | 41 | 41 | depth and source audit pending |
@@ -42,5 +42,11 @@ The counts above measure **existing app entries**, not the official full course 
 - DU, Semester VIII, DSC-20, Development Process and Social Movements in Contemporary India — [official core syllabus](https://academicaffairs.du.ac.in/syllabus/ug/B.A.%20%28Hons.%29%20Political%20Science/DSC/SEM8.pdf#page=1), four units, 15 lessons and 79 headings (~4,675 words). UPC 2322104801 corroborated by [DU college examination date sheet](https://ihe.du.ac.in/wp-content/uploads/2026/05/B.A.Hons-May-June-2026-Datesheet.pdf#page=2); central register lists DSE/TBA while linked syllabus confirms DSC. Prior incorrectly titled paper corrected; Habermas/Mouffe supplement preserved.
 - BHU, Semester I, POLMJ11, Principles of Political Science-I — [BHU-authored NEP syllabus archived by affiliated college](https://www.vkm.ac.in/uploads/college-syllabus/UG-Syllabus/NEP%20UG%20Course%20Political%20Science%20Syllabus.pdf#page=4), four official units and nine original lessons (~4,493 words).
 - JNU, M.A. Semester I, PO414, Political Philosophy: Key Concepts I — [current timetable](https://www.jnu.ac.in/sites/default/files/cps/TT_MS2026.pdf) verifies code/title and 4 credits; [2021 archive](https://www.jnu.ac.in/sites/default/files/cps/PO414N.pdf) provides five concept pairs, 10 original lessons (~4,778 words). Current detailed syllabus not independently verified, so this is archive-based study coverage rather than a claim of current syllabus completion.
-- Next: verified JNU and BHU papers. All 20 previously indexed DU core papers now have primary notes; further depth, additional electives and current track-specific inventory remain separate tasks. Preserve original PYQs and all prior notes.
+- BHU, Semester II, POLMJ21, Principles of Political Science-II — [BHU-authored NEP syllabus archived by affiliated college](https://www.vkm.ac.in/uploads/college-syllabus/UG-Syllabus/NEP%20UG%20Course%20Political%20Science%20Syllabus.pdf#page=12), four official units, eight indexed lessons (~4,662 words).
+- BHU, Semester III, POLMJ31, Constitution of India – I — [BHU-authored NEP syllabus](https://www.vkm.ac.in/uploads/college-syllabus/UG-Syllabus/NEP%20UG%20Course%20Political%20Science%20Syllabus.pdf#page=20), four units and ten original lessons (~4,611 words).
+- JNU, M.A. Semester I, PO411, Indian Politics II: Political Institutions — current [2026 timetable](https://www.jnu.ac.in/sites/default/files/cps/TT_MS2026.pdf) confirms code/title/credit. [2021 archive](https://www.jnu.ac.in/sites/default/files/cps/PO411N.pdf) provides six themes/17 subtopics with an explicit supplementary CAG/Finance Commission lesson (~6,066 words). Current detailed syllabus not verified.
+- JNU, M.A. Semester I, PO417, Comparative Politics — current [2026 timetable](https://www.jnu.ac.in/sites/default/files/cps/TT_MS2026.pdf) confirms code/title/credit; [2021 archive](https://www.jnu.ac.in/sites/default/files/cps/PO417N.pdf) provides four themes/19 topics and two supplemental lessons (~6,579 words). Current detailed syllabus not verified. Corrected duplicate visible PO411 legacy entry to PO412, Semester III as listed in the 2026 timetable, retaining unverified study summaries.
+- JMI, Semester I, 24-BHP-C-100, Political Concepts – I — [official July 2024 FYUP syllabus](https://www.jmi.ac.in/upload/menuupload/NEP_FYUP_BAH_Political_Science.pdf#page=11), three units and nine lessons (~4,529 words), course-sheet code transposition resolved by official contents and timetable.
+- JMI, Semester I, 24-BHP-C-101, Government and Politics in India – I — [official FYUP syllabus](https://www.jmi.ac.in/upload/menuupload/NEP_FYUP_BAH_Political_Science.pdf#page=13), three units, nine lessons (~4,321 words); both earlier supplementary bridges preserved.
+- Next: verified JNU, BHU and JMI papers; AMU detailed official syllabus inaccessible, verify before marking units complete. All 20 previously indexed DU core papers now have primary notes; further depth, additional electives and current track-specific inventory remain separate tasks. Preserve original PYQs and all prior notes.
 
