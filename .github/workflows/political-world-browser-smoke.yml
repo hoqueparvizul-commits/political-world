@@ -327,6 +327,16 @@ jobs:
               await walking.waitFor({state:'visible'});
               assert.equal(await walking.locator('.pw-walk-leg').count(),2);
               assert.equal(await walking.locator('.pw-walk-leg-front').evaluate(e=>getComputedStyle(e).animationName),'pwPencilStep');
+              assert.equal(await walking.locator('.pw-walk-leg-front').evaluate(e=>getComputedStyle(e).animationIterationCount),'infinite');
+              assert.equal(await walking.locator('.pw-walk-leg-back').evaluate(e=>getComputedStyle(e).animationName),'pwPencilStepBack');
+              await animatedPage.waitForTimeout(4200);
+              assert.ok(await walking.isVisible(),'Walking mascot must continue past old startup time');
+              await animatedPage.emulateMedia({reducedMotion:'reduce'});
+              await walking.waitFor({state:'detached',timeout:8000});
+              await animatedPage.emulateMedia({reducedMotion:'no-preference'});
+              await walking.waitFor({state:'visible'});
+              await animatedPage.locator('#pwToolsShortcut').click();
+              await animatedPage.locator('#pwHomeMotionPreference').uncheck();
               await walking.waitFor({state:'detached',timeout:8000});
               assert.ok(await animatedPage.locator('#brandMobile .pw-header-mark img').isVisible());
               await animatedContext.close();
