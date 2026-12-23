@@ -1555,50 +1555,34 @@
     }
 
     function setupSidebarDisplay() {
-      const toggle = document.getElementById('sidebarDisplayBtn');
-      const close = document.getElementById('sidebarMobileClose');
-      const overlay = document.getElementById('sidebarBackdrop');
-      const workspace = document.getElementById('mainWorkspace');
-      const mobileNav = document.getElementById('sidebarMobileNav');
-      const mq = window.matchMedia('(min-width:1024px)');
-      const tablet = window.matchMedia('(min-width:768px)');
-      let collapsed = false;
-      let drawer = false;
-      try { collapsed = localStorage.getItem('pw_sidebar_collapsed') === '1'; } catch (_) {}
-      function sync() {
-        const desktop = mq.matches;
-        if(!tablet.matches) drawer=false;
-        const shown = desktop ? !collapsed : drawer;
-        document.body.classList.toggle('pw-sidebar-collapsed', desktop && collapsed);
-        document.body.classList.toggle('pw-drawer-open', !desktop && drawer);
-        overlay.hidden = desktop || !drawer;
-        workspace.inert = !desktop && drawer;
-        toggle.setAttribute('aria-expanded', String(shown));
-        toggle.setAttribute('aria-label', shown ? 'Hide sidebar' : 'Show sidebar');
-        toggle.title = shown ? 'Hide sidebar' : 'Show sidebar';
+      const toggle=document.getElementById('sidebarDisplayBtn');
+      const rail=document.getElementById('leftRail');
+      const overlay=document.getElementById('sidebarBackdrop');
+      const tablet=window.matchMedia('(min-width:768px)');
+      const desktop=window.matchMedia('(min-width:1024px)');
+      let collapsed=!desktop.matches;
+      try {const stored=localStorage.getItem('pw_sidebar_collapsed');if(stored!==null)collapsed=stored==='1';}catch(_){}
+      function sync(){
+        const compact=tablet.matches&&collapsed;
+        document.body.classList.toggle('pw-sidebar-collapsed',compact);
+        document.body.classList.remove('pw-drawer-open');
+        overlay.hidden=true;
+        toggle.setAttribute('aria-expanded',String(tablet.matches&&!compact));
+        toggle.setAttribute('aria-label',compact?'Expand sidebar':'Collapse sidebar');
+        toggle.title=compact?'Expand sidebar':'Collapse sidebar';
       }
-      function closeDrawer() {
-        if (!drawer) return;
-        drawer = false; sync(); toggle.focus();
-      }
-      toggle.addEventListener('click', () => {
-        if(!tablet.matches)return;
-        if (mq.matches) {
-          collapsed = !collapsed;
-          try { localStorage.setItem('pw_sidebar_collapsed', collapsed ? '1' : '0'); } catch (_) {}
-          sync();
-        } else {
-          drawer = !drawer; sync();
-          if (drawer) close.focus();
-        }
+      rail.querySelectorAll('.rail-btn').forEach(b=>{
+        const label=b.querySelector('span')?.textContent.trim();
+        if(label){b.setAttribute('aria-label',label);b.title=label;}
       });
-      close.addEventListener('click', closeDrawer);
-      overlay.addEventListener('click', closeDrawer);
-      document.addEventListener('keydown', e=>{if (e.key === 'Escape' && drawer) closeDrawer();});
-      document.querySelectorAll('#leftRail .rail-btn, #openUnivModalBtn').forEach(btn=>btn.addEventListener('click',closeDrawer));
-      mobileNav.addEventListener('click', closeDrawer);
-      mq.addEventListener('change', () => {drawer = false; sync();});
-      tablet.addEventListener('change', () => {drawer = false; sync();});
+      toggle.addEventListener('click',()=>{
+        if(!tablet.matches)return;
+        closeLibraryIsland();
+        collapsed=!collapsed;
+        try{localStorage.setItem('pw_sidebar_collapsed',collapsed?'1':'0');}catch(_){}
+        sync();
+      });
+      tablet.addEventListener('change',()=>{closeLibraryIsland();sync();});
       sync();
     }
 
