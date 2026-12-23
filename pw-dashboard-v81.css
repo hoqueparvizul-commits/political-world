@@ -609,3 +609,12 @@ html:not(.dark) [class~="text-[#606778]"]{color:var(--pw-secondary)!important}
  #pwLibraryIsland{width:min(22rem,calc(100vw - 24px));border-radius:1.6rem}
  #pwLibraryIsland button{border-radius:1rem}
 }
+
+/* Dictionary: lazy data with focused filters and bounded result rendering. */
+.pw-dictionary-filters{display:flex;flex-wrap:wrap;gap:.65rem;margin-top:.8rem}
+.pw-dictionary-filters label{display:grid;gap:.3rem;flex:1;min-width:min(100%,9rem);font-size:.78rem;font-weight:680;color:var(--pw-secondary)}
+.pw-dictionary-filters select{min-height:44px;min-width:0;max-width:100%;border:1px solid var(--pw-stroke);border-radius:.75rem;background:var(--pw-paper);color:var(--pw-ink);padding:.5rem .7rem}
+.pw-dictionary-category{display:block;font-size:.69rem;font-weight:620;color:var(--pw-secondary);margin-bottom:.35rem}
+.pw-dictionary-more{justify-self:center;min-height:44px;padding:.6rem 1.2rem}
+.pw-dictionary-more[hidden],#pwDictionaryRetry[hidden]{display:none!important}
+.pw-dictionary-sources{font-size:.77rem;text-decoration:underline}

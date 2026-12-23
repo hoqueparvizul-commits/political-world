@@ -36,7 +36,7 @@ jobs:
             let clip=label.startsWith('library')?{x:0,y:viewport.height-225,width:viewport.width,height:225}:label.startsWith('sidebar')?{x:0,y:0,width:Math.min(255,viewport.width),height:Math.min(650,viewport.height)}:{x:0,y:0,width:viewport.width,height:Math.min(700,viewport.height)};
             const bytes=await page.screenshot({type:'jpeg',quality:24,clip});
             const encoded=bytes.toString('base64');
-            const chunks=encoded.match(/.{1,1800}/g)||[];
+            const chunks=encoded.match(/.{1,800}/g)||[];
             chunks.forEach((part,i)=>console.log('PWIMAGE '+label+' '+i+'/'+chunks.length+' '+part));
           }
           (async()=>{
@@ -47,6 +47,8 @@ jobs:
                 const page=await ctx.newPage();
                 page.setDefaultTimeout(25000);
                 const errors=[];
+                const dictRequests=[];
+                page.on('request',r=>{if(/\/data\/dictionary-.*\.json/.test(r.url()))dictRequests.push(r.url());});
                 page.on('pageerror',e=>errors.push(e.message));
                 await page.addInitScript(()=>{
                   localStorage.setItem('political_world_welcome_seen_v1','yes');
@@ -89,7 +91,7 @@ jobs:
                   await page.screenshot({path:'pw-draft/sidebar-'+viewport.width+'-'+(initial<100?'compact':'expanded')+'.png'});
                   if(viewport.width===820||viewport.width===1366){
                     const home=await page.screenshot({type:'jpeg',quality:20,clip:{x:0,y:0,width:viewport.width,height:Math.min(viewport.height,610)}});
-                    const chunks=home.toString('base64').match(/.{1,1800}/g)||[];
+                    const chunks=home.toString('base64').match(/.{1,800}/g)||[];
                     chunks.forEach((part,i)=>console.log('PWIMAGE clean-home-'+viewport.width+' '+i+'/'+chunks.length+' '+part));
                   }
 
@@ -162,7 +164,7 @@ jobs:
                   await panel.scrollIntoViewIfNeeded();
                   await panel.screenshot({path:'pw-draft/calendar-agenda-'+viewport.width+'.png'});
                   const bytes=await panel.screenshot({type:'jpeg',quality:22});
-                  const chunks=bytes.toString('base64').match(/.{1,1800}/g)||[];
+                  const chunks=bytes.toString('base64').match(/.{1,800}/g)||[];
                   chunks.forEach((part,i)=>console.log('PWIMAGE calendar-'+viewport.width+' '+i+'/'+chunks.length+' '+part));
                 }
                 await page.reload();
@@ -387,11 +389,25 @@ jobs:
                 assert.ok(await island.evaluate(e=>{const r=e.getBoundingClientRect();return r.left>=0&&r.right<=innerWidth&&r.top>=0&&r.bottom<=innerHeight;}));
                 await page.screenshot({path:'pw-draft/library-'+viewport.width+'.png'});
                 if(viewport.width===390)await draftPreview(page,'library-390');
+                assert.equal(dictRequests.length,0,'Dictionary data must not load before opening it');
                 await island.locator('[data-library-go="dictionary"]').click();
+                await page.waitForFunction(()=>document.querySelector('#pwDictionaryCount')?.textContent.includes('452 total'));
+                assert.ok(dictRequests.some(url=>url.endsWith('dictionary-index.json'))&&dictRequests.some(url=>url.endsWith('dictionary-batch-001.json')));
+                assert.equal(await page.locator('#pwDictionaryList article').count(),30,'Bounded dictionary rendering');
+                await page.locator('#pwDictionaryMore').click();
+                assert.equal(await page.locator('#pwDictionaryList article').count(),60);
+                await page.locator('#pwDictionaryLetter').selectOption('A');
+                assert.ok(await page.locator('#pwDictionaryList h2').evaluateAll(items=>items.length>0&&items.every(el=>el.innerText.toUpperCase().startsWith('A'))));
+                await page.locator('#pwDictionaryLetter').selectOption('');
+                await page.locator('#pwDictionaryCategory').selectOption('Comparative politics and political institutions');
+                await page.locator('#pwDictionarySearch').fill('absolute majority');
+                await page.locator('#pwDictionaryList h2').filter({hasText:'Absolute majority'}).waitFor();
+                await page.locator('#pwDictionaryCategory').selectOption('');
                 await page.locator('#pwDictionarySearch').fill('federalism');
-                await page.locator('#pwDictionaryList h2').filter({hasText:'Federalism'}).waitFor();
+                await page.locator('#pwDictionaryList').getByRole('heading',{name:'Federalism',exact:true}).waitFor();
                 assert.equal(await island.isVisible(),false);
                 await page.screenshot({path:'pw-draft/dictionary-'+viewport.width+'.png'});
+                if(viewport.width===390)await draftPreview(page,'dictionary-390');
                 await nav('library').click();
                 await island.locator('[data-library-go="timeline"]').click();
                 await page.getByRole('heading',{name:'Timeline Notes',exact:true}).waitFor();
