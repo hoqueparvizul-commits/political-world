@@ -172,6 +172,38 @@
   .pw-video-empty p{margin:0 0 .55rem}
   @media(max-width:620px){.pw-episode-list{grid-template-columns:1fr}.pw-catalog-controls,.pw-reel-dialog[data-scope=semester] .pw-catalog-controls{grid-template-columns:minmax(0,1fr)}.pw-catalog-controls [data-clear-search]{justify-self:start}}
 
+  /* Compact lesson catalogue only; the original Study Desk film stays unchanged. */
+  .pw-reel-dialog[data-catalog]{background:var(--pw-panel,#101724);border-color:var(--pw-stroke,#416176);color:var(--pw-ink,#f4f7fa)}
+  .pw-reel-dialog[data-catalog] button,.pw-reel-dialog[data-catalog] a{color:var(--pw-ink,#eaf6ff);border-color:var(--pw-stroke,#4d6075)}
+  .pw-reel-dialog[data-catalog] button:focus-visible{outline-color:var(--pw-accent,#83dcfb)}
+  .pw-reel-dialog[data-catalog] button:is([aria-current],[aria-pressed=true]){color:var(--pw-accent,#bfe8ff);border-color:var(--pw-accent,#84ddf8);background:var(--pw-accent-soft,#23475c)}
+  .pw-reel-dialog[data-catalog] [data-lesson-panel]>small,.pw-reel-dialog[data-catalog] .pw-episode-count,.pw-reel-dialog[data-catalog] .pw-catalog-controls label{color:var(--pw-secondary,#d6e0eb)}
+  .pw-reel-dialog[data-catalog] .pw-catalog-controls{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:.5rem;align-items:end;margin:.45rem 0 .3rem}
+  .pw-reel-dialog[data-catalog][data-scope=semester] .pw-catalog-controls{grid-template-columns:minmax(0,1fr)}
+  .pw-reel-dialog[data-catalog] .pw-catalog-controls :is(input,select){color:var(--pw-ink,#fff);background:var(--pw-canvas,#162333);border-color:var(--pw-stroke,#4d6075)}
+  .pw-video-search-field{min-width:0;display:grid;gap:.28rem}
+  .pw-video-search-row{display:flex;align-items:center;gap:.32rem;min-width:0}
+  .pw-video-search-row input{flex:1 1 auto;min-width:0;width:0}
+  .pw-video-search-row [data-clear-search]{flex:0 0 auto;min-height:44px;font-size:.85rem;padding-inline:.7rem}
+  .pw-reel-dialog[data-catalog] .pw-episode-list button,.pw-reel-dialog[data-catalog] .pw-video-empty{background:var(--pw-canvas,#162333);border-color:var(--pw-stroke,#4d6075)}
+  .pw-reel-dialog[data-catalog] .pw-episode-list button strong{color:var(--pw-ink,#f4f7fa)}
+  .pw-reel-dialog[data-catalog] .pw-episode-list button span{color:var(--pw-secondary,#b8c6d6)}
+  .pw-reel-dialog[data-catalog] .pw-episode-list .pw-video-match{color:var(--pw-secondary,#d6e0eb);border-color:var(--pw-stroke,#4d6075)}
+  .pw-reel-dialog[data-catalog] .pw-episode-list .pw-video-watch-label{color:var(--pw-accent,#bfe8ff)}
+  .pw-reel-dialog[data-catalog] .pw-episode-list button:hover{border-color:var(--pw-accent,#84ddf8)}
+  .pw-reel-dialog[data-catalog] [data-sem-note]{margin:.32rem 0 .4rem;line-height:1.45}
+  .pw-reel-dialog[data-catalog] .pw-episode-count{margin:.34rem 0 .3rem;font-weight:650}
+  .pw-reel-dialog[data-catalog] .pw-episode-list{margin:.35rem 0}
+  @media(max-width:620px){
+    .pw-reel-dialog[data-catalog]{width:calc(100vw - 14px);max-width:calc(100vw - 14px);padding:.65rem .7rem;border-radius:15px}
+    .pw-reel-dialog[data-catalog] .pw-reel-top h2{font-size:1.12rem;line-height:1.25}
+    .pw-reel-dialog[data-catalog] .pw-reel-top [data-close]{min-width:50px}
+    .pw-reel-dialog[data-catalog] .pw-reel-modes,.pw-reel-dialog[data-catalog] .pw-browse-modes{margin:.4rem 0}
+    .pw-reel-dialog[data-catalog] .pw-catalog-controls{grid-template-columns:minmax(0,1fr);margin:.35rem 0 .25rem;gap:.35rem}
+    .pw-reel-dialog[data-catalog] [data-sem-note]{font-size:.82rem;line-height:1.4}
+    .pw-reel-dialog[data-catalog] .pw-episode-count{font-size:.87rem}
+  }
+
   `;
   document.head.append(css);
   let player;
@@ -191,7 +223,7 @@
       '<section data-reel-panel aria-label="Study Desk film"><video controls playsinline preload="metadata" poster="'+poster+'" aria-label="Political science animated film"></video>'+
       '<div class="pw-reel-chapters" role="group" aria-label="Chapters"></div><small>Original educational illustrations, not archival footage. The film is silent.</small>'+
       '<a href="'+reel+'">Open MP4 directly</a><p data-error hidden role="status">The video couldn’t load. Try opening the MP4 directly.</p></section>'+
-      '<section data-lesson-panel aria-label="Political Science Video Library" hidden><small>Animated explainers, documentaries and lectures. Choose a video to stream it.</small><div class="pw-browse-modes" role="group" aria-label="Browse videos"><button type="button" data-topic-browse aria-pressed="true">By topic</button><button type="button" data-sem-browse aria-pressed="false">By semester</button></div><div class="pw-catalog-controls"><label><span data-filter-label>Topic</span><select aria-label="Topic"></select></label><label>Search videos<input type="search" placeholder="e.g., federalism or sampling" maxlength="120"></label><button type="button" data-clear-search>Clear search</button></div><small data-sem-note hidden></small><p class="pw-episode-count" role="status"></p><button type="button" data-episode-back hidden>← Back to videos</button><div class="pw-episode-screen"></div><div class="pw-episode-links" hidden></div><div class="pw-episode-list"></div><div class="pw-video-empty" hidden><p></p><button type="button" data-show-all-videos hidden>Browse all videos</button></div><div class="pw-catalog-pagination"><button type="button" data-prev>Previous</button><span data-page></span><button type="button" data-next>Next</button></div></section>';
+      '<section data-lesson-panel aria-label="Political Science Video Library" hidden><small data-library-intro>Choose a video to stream.</small><div class="pw-browse-modes" role="group" aria-label="Browse videos"><button type="button" data-topic-browse aria-pressed="true">By topic</button><button type="button" data-sem-browse aria-pressed="false">By semester</button></div><div class="pw-catalog-controls"><label><span data-filter-label>Topic</span><select aria-label="Topic"></select></label><div class="pw-video-search-field"><label for="pwVideoSearch" class="sr-only">Search videos</label><div class="pw-video-search-row"><input id="pwVideoSearch" type="search" placeholder="Search videos" maxlength="120" autocomplete="off"><button type="button" data-clear-search aria-label="Clear search" hidden>Clear</button></div></div></div><small data-sem-note hidden></small><p class="pw-episode-count" role="status"></p><button type="button" data-episode-back hidden>← Back to videos</button><div class="pw-episode-screen"></div><div class="pw-episode-links" hidden></div><div class="pw-episode-list"></div><div class="pw-video-empty" hidden><p></p><button type="button" data-show-all-videos hidden>Browse all videos</button></div><div class="pw-catalog-pagination"><button type="button" data-prev>Previous</button><span data-page></span><button type="button" data-next>Next</button></div></section>';
     if(lockedSemester){
       dialog.dataset.scope='semester';
       dialog.querySelector('#pw-reel-title').textContent=context.name+' · Semester '+lockedSemester+' videos';
@@ -199,6 +231,7 @@
       dialog.querySelector('.pw-browse-modes').hidden=true;
       dialog.querySelector('.pw-catalog-controls label').hidden=true;
       dialog.querySelector('[data-sem-note]').hidden=false;
+      dialog.querySelector('[data-library-intro]').hidden=true;
       dialog.querySelector('input[type=search]').placeholder='Search this semester’s videos';
     }
     let episodes=baseEpisodes, expanded=false, requested=false;
@@ -236,6 +269,7 @@
       if(dialog.hasAttribute('data-watching')){e.preventDefault();returnToVideos();}
     });
     function showLessons(show){
+      dialog.toggleAttribute('data-catalog',show);
       reelPanel.hidden=show;lessonPanel.hidden=!show;
       lessonMode.setAttribute('aria-pressed',String(show));
       reelMode.setAttribute('aria-pressed',String(!show));
@@ -330,9 +364,9 @@
       pagination.hidden=pages===1;
       previousPage.disabled=page===0;nextPage.disabled=page>=pages-1;
       dialog.querySelector('[data-page]').textContent='Page '+(page+1)+' of '+pages;
-      count.textContent=matches.length+' '+(matches.length===1?'video':'videos')+(browse==='sem'?' · '+context.name+' · Semester '+semester:'');
-      clearSearch.disabled=!search.value;
-      semNote.textContent=context.id==='gu'?'Supplementary videos matched to themes in the GU syllabus. Not an official university playlist or full paper-by-paper coverage.':'Supplementary videos matched to named topics or papers in this university’s indexed syllabus. Not an official university playlist or complete syllabus coverage; other videos remain in All videos.';
+      count.textContent=matches.length+' '+(browse==='sem'?'matched ':'')+(matches.length===1?'video':'videos')+(browse==='sem'&&!lockedSemester?' · '+context.short+' · Semester '+semester:'');
+      clearSearch.hidden=!search.value;clearSearch.disabled=!search.value;
+      semNote.textContent=context.id==='gu'?'Matched to GU syllabus themes. Supplementary, not official or complete coverage.':'Matched to this university’s indexed syllabus. Supplementary, not official or complete coverage.';
       noVideos.hidden=matches.length!==0;
       allVideos.hidden=browse!=='sem'||scoped.length!==0;
       if(!matches.length)noVideos.querySelector('p').textContent=browse==='sem'&&!scoped.length?'No reliably matched videos for this semester yet. Browse the general video collection instead.':'No videos match this search or filter. Try a shorter search or clear it.';
@@ -343,6 +377,7 @@
       semMode.setAttribute('aria-pressed',String(which==='sem'));
       dialog.querySelector('[data-filter-label]').textContent=which==='sem'?context.short+' semester':'Topic';
       dialog.querySelector('[data-sem-note]').hidden=which!=='sem';
+      dialog.querySelector('[data-library-intro]').hidden=which==='sem';
       rebuildOptions();display();
     }
     topicMode.onclick=()=>setBrowse('topic');semMode.onclick=()=>setBrowse('sem');
@@ -354,7 +389,7 @@
       dialog.querySelector('#pw-reel-title').textContent='Video library · All videos';
       modes.hidden=false;dialog.querySelector('.pw-browse-modes').hidden=false;
       dialog.querySelector('.pw-catalog-controls label').hidden=false;
-      search.placeholder='e.g., federalism or sampling';
+      search.placeholder='Search videos';
       setBrowse('topic');search.focus();
     };
     previousPage.onclick=()=>{page--;display();};nextPage.onclick=()=>{page++;display();};
