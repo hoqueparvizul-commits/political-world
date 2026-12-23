@@ -130,7 +130,7 @@ jobs:
                 await bell.click();
                 const notices=page.locator('#pwNoticeDialog');
                 await notices.waitFor({state:'visible'});
-                await notices.getByText('Gauhati University (GU)',{exact:true}).waitFor();
+                await notices.locator('#pwNoticeCampus').filter({hasText:'Gauhati University (GU)'}).waitFor();
                 await notices.getByRole('heading',{name:'Odd-semester end examinations (UG and PG)',exact:true}).waitFor();
                 await notices.getByText('This is the planned processing window, not an announcement that results have been declared.',{exact:false}).waitFor();
                 assert.ok(await notices.locator('a[href="https://gauhati.ac.in/results/"]').count());
@@ -138,21 +138,62 @@ jobs:
                 await notices.getByRole('heading',{name:'No individual results notice verified in this feed'}).waitFor();
                 assert.equal(await notices.locator('.pw-notice-card').count(),0,'Processing is not a published result');
                 await notices.locator('[data-notice-category="all"]').click();
+                assert.equal(await notices.locator('#pwNoticeSearch').isVisible(),false,'Search is initially collapsed');
+                assert.ok(await notices.locator('.pw-notice-relevance').first().isVisible(),'BA relevance visible on all sizes');
+                assert.ok(await notices.locator('.pw-notice-desktop-icon').first().isVisible(),'Icon-only inbox actions');
+                assert.equal(await notices.locator('.pw-notice-phone-label').first().isVisible(),false);
+                await notices.locator('#pwNoticeSearchToggle').click();
+                assert.ok(await notices.locator('#pwNoticeSearch').isVisible());
+                assert.equal(await page.evaluate(()=>document.activeElement.id),'pwNoticeSearch');
                 await notices.locator('#pwNoticeSearch').fill('odd-semester end examinations');
                 assert.equal(await notices.locator('.pw-notice-card').count(),1,'Search filters actual notice text');
                 await notices.locator('#pwNoticeSearch').fill('zz-no-matching-notice');
                 await notices.getByRole('heading',{name:'No matching notices'}).waitFor();
                 await notices.locator('#pwNoticeClear').click();
+                await notices.locator('#pwNoticeSearchToggle').click();
+                assert.equal(await notices.locator('#pwNoticeSearch').isVisible(),false,'Search closes and clears query');
                 await notices.locator('[data-notice-save]').first().click();
                 await notices.locator('[data-notice-view="saved"]').click();
                 assert.equal(await notices.locator('.pw-notice-card').count(),1,'Saved notice is available');
+                await notices.locator('#pwNoticeCampusToggle').click();
+                assert.equal(await notices.locator('[data-notice-campus]').count(),9,'All nine universities, no archive duplicate');
+                assert.equal(await page.evaluate(()=>document.activeElement.dataset.noticeCampus),'gu');
+                await page.keyboard.press('ArrowDown');
+                assert.notEqual(await page.evaluate(()=>document.activeElement.dataset.noticeCampus),'gu');
+                await page.keyboard.press('Escape');
+                assert.equal(await notices.locator('#pwNoticeCampusList').isVisible(),false,'Escape closes only campus picker');
+                assert.ok(await notices.isVisible());
+                await notices.locator('#pwNoticeCampusToggle').click();
+                const campusBeforeNotices=await page.evaluate(()=>state.selectedUnivId);
+                await notices.locator('[data-notice-campus="rtu"]').click();
+                assert.equal(await page.evaluate(()=>state.selectedUnivId),campusBeforeNotices,'Notice campus does not change academic campus');
+                await notices.getByRole('heading',{name:'UG semester 7 and PG semesters 1 and 3 admit cards available',exact:true}).waitFor();
+                const guReadBefore=await page.evaluate(()=>JSON.parse(localStorage.getItem('political_world_notice_seen_v1')||'{}').gu||[]);
+                if(await notices.locator('#pwNoticeReadAll').isEnabled()){
+                  await notices.locator('#pwNoticeReadAll').click();
+                  assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('political_world_notice_seen_v1')||'{}').gu||[]),guReadBefore,'Reading RTU notices does not alter GU read flags');
+                  await notices.locator('[data-notice-view="unread"]').click();
+                  await notices.getByRole('heading',{name:'You’re all caught up'}).waitFor();
+                }
+                await notices.locator('[data-notice-view="saved"]').click();
+                assert.equal(await notices.locator('.pw-notice-card').count(),0,'RTU saved list does not include GU notice');
+                await notices.locator('[data-notice-view="all"]').click();
+                await notices.locator('[data-notice-save]').first().click();
+                await notices.locator('[data-notice-view="saved"]').click();
+                assert.equal(await notices.locator('.pw-notice-card').count(),1);
+                await notices.locator('[data-notice-save]').first().click();
+                await notices.locator('#pwNoticeCampusToggle').click();
+                await notices.locator('[data-notice-campus="gu"]').click();
+                await notices.locator('[data-notice-view="saved"]').click();
+                assert.equal(await notices.locator('.pw-notice-card').count(),1,'GU bookmark remains unchanged');
                 await notices.locator('[data-notice-save]').first().click();
                 await notices.getByRole('heading',{name:'No saved notices yet'}).waitFor();
                 await notices.locator('[data-notice-view="unread"]').click();
                 if(await notices.locator('#pwNoticeReadAll').isEnabled())await notices.locator('#pwNoticeReadAll').click();
                 await notices.getByRole('heading',{name:'You’re all caught up'}).waitFor();
                 await notices.locator('[data-notice-view="all"]').click();
-                if(viewport.width===390)await draftPreview(page,'notices-390');
+                assert.ok(await notices.evaluate(e=>e.scrollWidth<=e.clientWidth+1),'No horizontal overflow');
+                if(viewport.width===390||viewport.width===820||viewport.width===1366)await draftPreview(page,'notices-'+viewport.width);
                 await notices.locator('#pwNoticeClose').click();
                 await notices.waitFor({state:'hidden'});
                 assert.equal(await bell.getAttribute('aria-expanded'),'false');
@@ -280,6 +321,21 @@ jobs:
                 await page.locator('[data-select-sem="1"]').click();
                 const cal=page.locator('#pwHomeCalendar');
                 const month=await cal.locator('h2').innerText();
+                // Calendar header arrangement independent of viewport width.
+                const calGeometry=await cal.evaluate(e=>{
+                  const g=s=>{const r=e.querySelector(s).getBoundingClientRect();return {left:r.left,right:r.right,mid:(r.left+r.right)/2};};
+                  return {head:g('.pw-cal-head'),title:g('.pw-cal-title'),prev:g('[data-cal-move="-1"]'),next:g('[data-cal-move="1"]')};
+                });
+                assert.ok(Math.abs(calGeometry.head.mid-calGeometry.title.mid)<2,'Calendar centered on every viewport');
+                assert.ok(calGeometry.prev.right<=calGeometry.title.left+1&&calGeometry.next.left>=calGeometry.title.right-1,'Independent arrows do not overlap heading');
+                assert.equal(await cal.locator('.pw-cal-head [data-lucide="calendar-days"]').count(),0);
+                const calendarYear=Number(await cal.locator('.pw-cal-year').inputValue());
+                await cal.locator('.pw-cal-year').selectOption(String(calendarYear+1));
+                assert.equal(await cal.locator('.pw-cal-year').inputValue(),String(calendarYear+1),'Native calendar year selector changes year');
+                assert.equal(await cal.locator('h2').innerText(),month,'Year change retains month');
+                assert.equal(await cal.locator('.pw-cal-year').evaluate(e=>document.activeElement===e),true,'Year chooser retains keyboard focus');
+                await cal.locator('[data-cal-today]').click();
+                assert.equal(await cal.locator('.pw-cal-year').inputValue(),String(calendarYear));
                 await cal.locator('[data-cal-move="1"]').click();
                 assert.notEqual(await cal.locator('h2').innerText(),month);
                 await cal.locator('[data-cal-today]').click();
@@ -341,6 +397,27 @@ jobs:
                 await agenda.getByText('Next month exam; Paper 2',{exact:true}).waitFor();
                 assert.equal(await page.evaluate(()=>window.PWStudyLearning.load().cards[0].reviews),1,'Scheduled review survives reload');
                 assert.equal(await page.evaluate(()=>window.PWStudyLearning.load().plans.find(p=>p.id==='gu|1').pin.text),'Next month exam; Paper 2','Planner target survives reload');
+                // Fresh user-pinned due dates produce a transient non-modal popup.
+                // Place after existing calendar reload/pin persistence checks.
+                await page.evaluate(()=>{
+                  const key='pw_study_calendar_pins_v1',saved=localStorage.getItem(key);
+                  window.__pwCalendarTestPins=saved;
+                  const today=new Date(),tomorrow=new Date();tomorrow.setDate(today.getDate()+1);
+                  const iso=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
+                  localStorage.setItem(key,JSON.stringify({[iso(today)]:['Calendar alert test today'],[iso(tomorrow)]:['Calendar alert test tomorrow']}));
+                  document.querySelector('#pwCalendarAlertPopup')?.remove();
+                  pwCalendarAlert();
+                });
+                const duePopup=page.locator('#pwCalendarAlertPopup');
+                await duePopup.getByText('Calendar alert test today',{exact:false}).waitFor();
+                await duePopup.getByText('Calendar alert test tomorrow',{exact:false}).waitFor();
+                await duePopup.getByRole('button',{name:'Dismiss study reminders'}).click();
+                await page.evaluate(()=>{pwCalendarAlert();window.dispatchEvent(new Event('focus'));});
+                assert.equal(await duePopup.count(),0,'Same due date/content does not repeat on foreground');
+                await page.evaluate(()=>{
+                  localStorage.setItem('pw_study_calendar_pins_v1',window.__pwCalendarTestPins||'{}');
+                  delete window.__pwCalendarTestPins;
+                });
                 await agenda.locator('[data-cal-day-key="'+firstDate+'"][data-cal-remove="0"]').click();
                 assert.equal(await agenda.getByText('Smoke test pin',{exact:true}).count(),0);
                 assert.equal(await agenda.getByText('Next month exam; Paper 2',{exact:true}).count(),1);
@@ -719,23 +796,44 @@ jobs:
                 await page.locator('[data-utab="library"]').click();
                 await nav('study').click();
                 const island=page.locator('#pwLibraryIsland');
+                const libraryPane=page.locator('#pwLibraryPane'),libraryChoices=viewport.width<768?island:libraryPane;
                 assert.deepEqual(await page.locator('#sidebarMobileNav [data-nav]').evaluateAll(items=>items.map(b=>b.dataset.nav)),['study','syllabus','library','tests','upsc']);
                 if(viewport.width===390)await page.emulateMedia({reducedMotion:'no-preference'});
                 await nav('library').click();
-                await island.waitFor();
+                await libraryChoices.waitFor();
                 if(viewport.width<768){
                   await page.waitForFunction(()=>{const i=document.querySelector('#pwLibraryIsland'),r=i.getBoundingClientRect(),nav=document.querySelector('#sidebarMobileNav').getBoundingClientRect();return Math.abs(r.left-(innerWidth-r.right))<=1&&Math.abs(r.width-i.offsetWidth)<=1&&r.bottom<=nav.top-8;});
                   assert.ok(await island.evaluate(e=>{const r=e.getBoundingClientRect();return Math.abs(r.left-(innerWidth-r.right))<=1;}),'Centered even after real entrance animation');
                 }
                 if(viewport.width===390)await page.emulateMedia({reducedMotion:'reduce'});
+                if(viewport.width<768){
                 assert.equal(await island.locator('button').count(),5);
                 assert.deepEqual(await island.locator('button').evaluateAll(items=>items.map(b=>b.dataset.libraryGo)),['dictionary','timeline','thinkers','universities','videos']);
                 assert.ok(await island.locator('button').evaluateAll(items=>items.every(b=>b.innerText.trim()===''&&b.getAttribute('aria-label')&&b.getBoundingClientRect().width>=44&&b.getBoundingClientRect().height>=44&&b.querySelector('svg'))));
                 assert.ok(await island.evaluate(e=>{const r=e.getBoundingClientRect();return r.left>=0&&r.right<=innerWidth&&r.top>=0&&r.bottom<=innerHeight;}));
+                } else {
+                  assert.equal(await island.isVisible(),false,'Desktop Library opens native pane, not popup');
+                  assert.deepEqual(await libraryPane.locator('button').evaluateAll(items=>items.map(b=>b.dataset.libraryGo)),['dictionary','thinkers','theories','ideologies','universities','videos']);
+                  assert.ok(await libraryPane.locator('button').evaluateAll(items=>items.every(b=>b.innerText.trim()&&b.getBoundingClientRect().height>=44&&b.querySelector('svg'))));
+                  assert.ok(await page.locator('#leftRail [data-nav=timeline]').isVisible(),'Timeline remains an independent primary rail action');
+                  assert.equal(await libraryPane.locator('[data-library-go=timeline],[data-library-go=upsc]').count(),0);
+                  await page.waitForFunction(()=>location.hash==='#/library/overview'&&window.PWSmallImprove.currentRoute()==='#/library/overview');
+                  const paneFits=()=>page.evaluate(()=>{const rail=document.querySelector('#leftRail').getBoundingClientRect(),pane=document.querySelector('#pwLibraryPane').getBoundingClientRect(),page=document.querySelector('#pageContainer').getBoundingClientRect(),scroll=document.querySelector('#mainScroll');return pane.left>=rail.right-1&&page.left>=pane.right-1&&page.right<=innerWidth+1&&scroll.scrollWidth<=scroll.clientWidth+2;});
+                  assert.ok(await paneFits(),'Library pane fits expanded or compact rail');
+                  const originalWidth=await rail.evaluate(e=>e.getBoundingClientRect().width);
+                  await toggle.click();
+                  await page.waitForFunction(w=>Math.abs(document.querySelector('#leftRail').getBoundingClientRect().width-w)>80,originalWidth);
+                  assert.ok(await paneFits(),'Library pane fits alternate rail state');
+                  assert.equal(await island.isVisible(),false);
+                  await draftPreview(page,'library-pane-rail-alternate-'+viewport.width);
+                  await toggle.click();
+                  await page.waitForFunction(w=>Math.abs(document.querySelector('#leftRail').getBoundingClientRect().width-w)<1,originalWidth);
+                  await draftPreview(page,'library-pane-'+viewport.width);
+                }
                 await page.screenshot({path:'pw-draft/library-'+viewport.width+'.png'});
                 if(viewport.width===390)await draftPreview(page,'library-390');
                 assert.equal(dictRequests.length,0,'Dictionary data must not load before opening it');
-                await island.locator('[data-library-go="dictionary"]').click();
+                await libraryChoices.locator('[data-library-go="dictionary"]').click();
                 await page.waitForFunction(()=>document.querySelector('#pwDictionaryCount')?.textContent.includes('4100 total'));
                 assert.ok(dictRequests.some(url=>url.endsWith('dictionary-index.json'))&&dictRequests.some(url=>url.endsWith('dictionary-batch-001.json'))&&dictRequests.some(url=>url.endsWith('dictionary-batch-002.json'))&&dictRequests.some(url=>url.endsWith('dictionary-batch-003.json'))&&dictRequests.some(url=>url.endsWith('dictionary-batch-004.json'))&&dictRequests.some(url=>url.endsWith('dictionary-batch-005.json'))&&dictRequests.some(url=>url.endsWith('dictionary-batch-006.json'))&&dictRequests.some(url=>url.endsWith('dictionary-batch-007.json'))&&dictRequests.some(url=>url.endsWith('dictionary-batch-008.json')));
                 assert.equal(await page.locator('#pwDictionaryList article').count(),30,'Bounded dictionary rendering');
@@ -792,26 +890,45 @@ jobs:
                 await page.locator('#pwDictionaryCategory').selectOption('');
                 assert.equal(await page.locator('#pwDictionaryList article').count(),30,'Reset retains bounded rendering after filters');
                 assert.equal(await island.isVisible(),false);
+                if(viewport.width>=768){
+                  assert.equal(await libraryPane.locator('[data-library-go=dictionary]').getAttribute('aria-current'),'page');
+                  await page.waitForFunction(()=>location.hash==='#/library/dictionary'&&window.PWSmallImprove.currentRoute()==='#/library/dictionary');
+                  await page.goBack();
+                  await page.locator('.pw-library-overview').waitFor();
+                  assert.ok(await libraryPane.isVisible());
+                  await page.goForward();
+                  await page.locator('#pwDictionarySearch').waitFor();
+                  assert.equal(await libraryPane.locator('[data-library-go=dictionary]').getAttribute('aria-current'),'page');
+                  assert.ok(await page.evaluate(()=>{const p=document.querySelector('#pageContainer'),r=document.querySelector('#pwLibraryPane').getBoundingClientRect();return p.getBoundingClientRect().left>=r.right-1&&p.scrollWidth<=p.clientWidth+2;}),'Dictionary content and pane do not overlap');
+                  await draftPreview(page,'desktop-library-dictionary-'+viewport.width);
+                }
                 await page.screenshot({path:'pw-draft/dictionary-'+viewport.width+'.png'});
                 if(viewport.width===390)await draftPreview(page,'dictionary-390');
                 await nav('library').click();
-                await island.locator('[data-library-go="timeline"]').click();
+                if(viewport.width<768)await libraryChoices.locator('[data-library-go="timeline"]').click();
+                else await nav('timeline').click();
                 await page.getByRole('heading',{name:'Timeline Notes',exact:true}).waitFor();
                 assert.equal(await page.locator('.pwtl-intro').count(),0,'Timeline opens to compact title and real controls');
                 assert.ok(await page.locator('.pwtl-heading').isVisible());
                 assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Timeline is not wider than viewport');
                 await nav('library').click();
-                await island.locator('[data-library-go="universities"]').click();
+                await libraryChoices.locator('[data-library-go="universities"]').click();
                 await page.locator('#univModal').waitFor();
                 await page.keyboard.press('Escape');
                 await page.locator('#univModal').waitFor({state:'hidden'});
+                if(viewport.width>=768)assert.equal(await page.evaluate(()=>document.activeElement.dataset.libraryGo),'universities','Focus returns to native Library row after modal Escape');
                 await nav('library').click();
-                await page.keyboard.press('Escape');
-                await island.waitFor({state:'hidden'});
-                await nav('library').click();
-                await island.locator('[data-library-go="thinkers"]').click();
+                if(viewport.width<768){await page.keyboard.press('Escape');await island.waitFor({state:'hidden'});await nav('library').click();}
+                else {assert.ok(await libraryPane.isVisible());assert.equal(await island.isVisible(),false);}
+                await libraryChoices.locator('[data-library-go="thinkers"]').click();
 
                 assert.equal(thinkerRequests.length,0,'Thinker details must not load on Home, Timeline or catalogue browse');
+                assert.equal(await page.locator('.pw-library-shell .lib-tab:visible').count(),viewport.width<768?3:0,'Native pane replaces horizontal resource tabs only on tablets and desktops');
+                if(viewport.width>=768){
+                  assert.equal(await libraryPane.locator('[data-library-go=thinkers]').getAttribute('aria-current'),'page');
+                  assert.equal(await libraryPane.locator('[data-library-go=timeline],[data-library-go=upsc]').count(),0);
+                  assert.ok(await page.evaluate(()=>{const p=document.querySelector('#pageContainer'),r=document.querySelector('#pwLibraryPane').getBoundingClientRect();return p.getBoundingClientRect().left>=r.right-1&&p.scrollWidth<=p.clientWidth+2;}),'Thinker catalogue fits beside native pane');
+                }
                 await page.locator('#pwThinkerSearch').fill('The City of God, Book XIX');
                 await page.locator('.open-th[data-thid="augustine-of-hippo"]').waitFor();
                 assert.equal(thinkerRequests.length,0,'Primary reading search works from compact metadata only');
@@ -840,9 +957,13 @@ jobs:
                 assert.equal(await page.evaluate(()=>pwReferenceInline('**<img src=x onerror=alert(1)>** & *book*')), '<strong>&lt;img src=x onerror=alert(1)&gt;</strong> &amp; <em>book</em>');
                 assert.equal(await page.evaluate(()=>pwReferenceInline('Unclosed **emphasis')), 'Unclosed **emphasis');
                 await nav('library').click();
-                await island.locator('[data-library-go="thinkers"]').click();
-                await page.locator('[data-ls="theories"]').click();
+                await libraryChoices.locator('[data-library-go="thinkers"]').click();
+                await (viewport.width<768?page.locator('[data-ls="theories"]'):libraryPane.locator('[data-library-go="theories"]')).click();
                 // Search is local, uses real data, and combines with official category metadata.
+                if(viewport.width>=768){
+                  assert.equal(await libraryPane.locator('[data-library-go=theories]').getAttribute('aria-current'),'page');
+                  assert.equal(await page.locator('.pw-library-shell .lib-tab:visible').count(),0);
+                }
                 const refSearch=page.locator('#pwReferenceSearch'),refCategory=page.locator('#pwReferenceCategory');
                 await refSearch.waitFor();
                 await refSearch.focus();
@@ -890,7 +1011,7 @@ jobs:
                   await page.locator('#detailModal').waitFor({state:'hidden'});
                   assert.ok(await page.locator('#appRoot').evaluate(e=>!e.inert));
                 }
-                await page.locator('[data-ls="ideologies"]').click();
+                await (viewport.width<768?page.locator('[data-ls="ideologies"]'):libraryPane.locator('[data-library-go="ideologies"]')).click();
                 await page.locator('#pwReferenceSearch').waitFor();
                 assert.equal(await page.locator('.open-id:visible').count(),18);
                 assert.equal(await page.locator('#pwReferenceCategory').count(),0,'Do not fabricate ideology categories');
@@ -915,8 +1036,12 @@ jobs:
                 await draftPreview(page,'ideology-catalogue-'+viewport.width);
                 assert.ok(await page.locator('#pageContainer button:not(.lib-tab)').count()>0);
                 await nav('library').click();
-                await island.locator('[data-library-go="videos"]').click();
+                await libraryChoices.locator('[data-library-go="videos"]').click();
                 await page.locator('#pwAllVideos').waitFor();
+                if(viewport.width>=768){
+                  assert.equal(await libraryPane.locator('[data-library-go=videos]').getAttribute('aria-current'),'page');
+                  assert.ok(await page.evaluate(()=>{const p=document.querySelector('#pageContainer'),r=document.querySelector('#pwLibraryPane').getBoundingClientRect();return p.getBoundingClientRect().left>=r.right-1&&p.scrollWidth<=p.clientWidth+2;}),'Video library fits beside native pane');
+                }
                 assert.equal(await page.locator('[data-video-sem]').count(),8);
                 await page.locator('[data-video-sem="8"]').click();
                 await page.locator('.pw-reel-dialog[open]').waitFor();
@@ -924,11 +1049,11 @@ jobs:
                 // Active-campus semester videos must not silently reuse GU tags.
                 const openCampusVideos=async id=>{
                   await nav('library').click();
-                  await island.locator('[data-library-go="universities"]').click();
+                  await libraryChoices.locator('[data-library-go="universities"]').click();
                   await page.locator('#univModalGrid [data-picku="'+id+'"]').click();
                   await page.locator('#univModal').waitFor({state:'hidden'});
                   await nav('library').click();
-                  await island.locator('[data-library-go="videos"]').click();
+                  await libraryChoices.locator('[data-library-go="videos"]').click();
                   await page.locator('#pwVideoSemesterTitle').waitFor();
                 };
                 await openCampusVideos('dibrugarh');
@@ -1137,7 +1262,7 @@ jobs:
                 await page.locator('#pwNotesUniversity').click();
                 await page.locator('#univModalGrid [data-picku="du"]').click();
                 await bell.click();
-                await notices.getByText('University of Delhi (DU)',{exact:true}).waitFor();
+                await notices.locator('#pwNoticeCampus').filter({hasText:'University of Delhi (DU)'}).waitFor();
                 await notices.locator('a[href="https://www.exam.du.ac.in/"]').first().waitFor();
                 assert.equal(await notices.locator('a[href*="gauhati.ac.in"]').count(),0,'Only selected university notices and portals');
                 await notices.locator('#pwNoticeMoreCategory').selectOption('recruitment');
@@ -1372,6 +1497,22 @@ jobs:
                 }
                 await nav('syllabus').click();
                 await page.locator('#pwNotesUniversity').click();
+                await page.locator('#univModalGrid [data-picku="du"]').click();
+                const dsc13meta=await page.evaluate(()=>{const p=OTHER_UNIV_PAPERS.du.find(p=>p.code==='DU::DSC-13');return [p.displayCode,p.title,p.subtitle.includes('2322103501')];});
+                assert.deepEqual(dsc13meta,['DSC-13','Western Political Philosophy – I',true]);
+                await page.locator('[data-op="DU::DSC-13"]').click();
+                assert.equal(await page.locator('[data-ui]').count(),4,'DU DSC-13 official four units');
+                for(const [u,count] of [1,2,1,2].entries()){
+                  await page.locator('[data-ui="'+u+'"]').click();
+                  const p=page.locator('nav[aria-label="Topics in this unit"] [data-open-topic]');
+                  await p.last().waitFor();
+                  assert.equal(await p.count(),count,'DSC-13 primary unit '+(u+1));
+                  await p.last().click();
+                  await page.locator('.unit-note-reading a[href*="SEM5.pdf#page=1"]').waitFor();
+                  await page.locator('[data-topic-back]').first().click();
+                }
+                await nav('syllabus').click();
+                await page.locator('#pwNotesUniversity').click();
                 await page.locator('#univModalGrid [data-picku="dibrugarh"]').click();
                 await bell.click();
                 await notices.getByRole('heading',{name:'CDOE semester 1 backlog results including Political Science',exact:true}).waitFor();
@@ -1382,7 +1523,7 @@ jobs:
                 assert.ok(await notices.locator('a[href*="dibru.ac.in/posts/result-of-b-a-b-com"]').count());
                 await notices.locator('#pwNoticeClose').click();
                 await nav('library').click();
-                await island.locator('[data-library-go="universities"]').click();
+                await libraryChoices.locator('[data-library-go="universities"]').click();
                 await page.locator('#univModalGrid [data-picku="rtu"]').click();
                 await bell.click();
                 await notices.getByRole('heading',{name:'December 2026 UG semester 7 and PG examination timetable',exact:true}).waitFor();
@@ -1401,7 +1542,7 @@ jobs:
                     ['jmi','National Scholarship Portal application circular'],
                     ['amu','University winter vacation memorandum for 2026–27']]){
                     await nav('library').click();
-                    await island.locator('[data-library-go="universities"]').click();
+                    await libraryChoices.locator('[data-library-go="universities"]').click();
                     await page.locator('#univModalGrid [data-picku="'+univ+'"]').click();
                     await bell.click();
                     await notices.getByRole('heading',{name:title,exact:true}).waitFor();

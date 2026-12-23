@@ -20,3 +20,9 @@ The browser workflow enforces a 4,000,000-byte base shell and a 950,000-byte com
 All 176 thinker dossiers are split into an on-demand detail chunk. First launch, timeline and catalogue do not fetch dossier bodies; the existing cache keeps previously downloaded dossiers available offline. Older embedded cached dossiers are migrated without evaluating script text. GU semester 7 proofreading preserves compressed note data and its indexing, with no new initial downloads.
 
 Required shell: **3,627,289 bytes raw**; **827,711 bytes estimated gzip** (previous v115: 3,829,446 raw; 886,463 estimated gzip). The existing 4 MB / 950 KB budgets remain in CI.
+
+## v117 follow-up
+
+Notification controls and calendar refinements work at all viewport sizes; the native Library sidebar is desktop/tablet only. There are no added media files or dependency bundles. The Lucide icon subset includes one additional exact upstream icon (44 names total).
+
+Required shell: **3,649,026 bytes raw** and **832,394 bytes estimated gzip**, compared to v116 (3,627,289 raw / 827,711 gzip). Growth is 21,737 raw bytes (0.60%) and 4,683 estimated compressed bytes (0.57%). DU DSC-13, notice annotations and tests add only bounded on-demand or source data.

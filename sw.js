@@ -1,9 +1,9 @@
 /* Versioned app shell, responsive repeat opens, and offline notes. */
-const SHELL = 'political-world-shell-v116';
+const SHELL = 'political-world-shell-v117';
 const DATA = 'political-world-readings-v1';
 const OLD = 'political-world-shell-v66';
-const SHELL_FILES = ['./', './app-shell-v65.css?v=97', './pw-dashboard-v81.css?v=116', './app-core-v65.js?v=116',
-  './study-desk-animation.js?v=115', './documentaries.js?v=81', './lucide-0.460.0.min.js?v=pw1', './manifest.json',
+const SHELL_FILES = ['./', './app-shell-v65.css?v=97', './pw-dashboard-v81.css?v=117', './app-core-v65.js?v=117',
+  './study-desk-animation.js?v=115', './documentaries.js?v=81', './lucide-0.460.0.min.js?v=pw2', './manifest.json',
   './political-world-header-logo.webp', './pencil-figure-192.png', './pw-study-learning.js?v=1', './pw-study-learning.css?v=2', './pw-app-update.js?v=1'];
 // Removed Home-banner preview posters stay available on demand; they are not part of initial shell.
 const versioned = /\/(app-shell-v65\.css|app-core-v65\.js|lucide-0\.460\.0\.min\.js)$/;
