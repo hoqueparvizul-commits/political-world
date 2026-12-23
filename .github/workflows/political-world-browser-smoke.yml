@@ -242,6 +242,8 @@ jobs:
               });
               await offlinePage.goto('http://localhost:8765/');
               await offlinePage.locator('#pwHomeCalendar').waitFor();
+              const onlineRelease=await offlinePage.locator('meta[name="pw-release"]').getAttribute('content');
+              assert.match(onlineRelease,/^\d+$/);
               await offlinePage.waitForFunction(()=>!!navigator.serviceWorker.controller,null,{timeout:45000});
               const fresh=await offlinePage.evaluate(async()=>{
                 const url=new URL('data/mcq/manifest.json',location.href).href;
@@ -274,7 +276,7 @@ jobs:
               assert.equal(cached.missing,503);
               await offlinePage.reload();
               await offlinePage.locator('#pwHomeCalendar').waitFor();
-              assert.equal(await offlinePage.locator('meta[name="pw-release"]').getAttribute('content'),'87');
+              assert.equal(await offlinePage.locator('meta[name="pw-release"]').getAttribute('content'),onlineRelease);
               await offlineContext.close();
               console.log('PASS service worker stale-cache refresh, offline fallback and shell reload');
             } finally {await browser.close();}
