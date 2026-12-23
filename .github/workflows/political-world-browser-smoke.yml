@@ -522,15 +522,20 @@ jobs:
                 assert.equal(backup.studyPreferences.readerAutoHide,true);
                 await page.evaluate(()=>PWFix.restoreBackup({calendarPins:{}}));
 
+                await page.locator('#mainScroll').evaluate(e=>e.scrollTop=0);
                 await page.locator('#pwScreenBack').waitFor();
-                const arrowGap=await page.evaluate(()=>{const a=document.querySelector('#pwScreenBack').getBoundingClientRect(),m=document.querySelector('#mainScroll').getBoundingClientRect();return {gap:m.top-a.bottom,arrowHeight:a.height,focusReader:document.querySelector('#mainWorkspace').classList.contains('pw-focus-reader')};});assert.ok(arrowGap.gap>=-1||arrowGap.focusReader,'Arrow must not overlap content: '+JSON.stringify(arrowGap));
+                const inlineHistory=async selector=>{
+                  const geometry=await page.evaluate(sel=>{const main=document.querySelector('#mainScroll'),header=document.querySelector('.pw-app-header'),target=document.querySelector(sel),a=target?.getBoundingClientRect();const buttons=[...document.querySelectorAll('#pwScreenHistory button:not([hidden])')].filter(b=>getComputedStyle(b).visibility!=='hidden');const arrows=buttons.map(b=>b.getBoundingClientRect());return {space:main.getBoundingClientRect().top-header.getBoundingClientRect().bottom,overlap:arrows.some(r=>a&&r.left<a.right-1&&r.right>a.left+1&&r.top<a.bottom-1&&r.bottom>a.top+1),active:buttons.length,content:a?.toJSON(),arrows:arrows.map(r=>r.toJSON())};},selector);
+                  assert.ok(geometry.space<=5&&geometry.active>0&&!geometry.overlap,'No extra history strip or covering '+selector+': '+JSON.stringify(geometry));
+                };
+                await inlineHistory('.pw-settings-head');
                 const bareHistory=await page.evaluate(()=>{const n=document.querySelector('#pwScreenHistory'),b=document.querySelector('#pwScreenBack'),cs=getComputedStyle(b),pseudo=getComputedStyle(b,'::before'),main=document.querySelector('#mainScroll').getBoundingClientRect(),h=document.querySelector('.pw-app-header').getBoundingClientRect(),r=b.getBoundingClientRect();return {d:getComputedStyle(n).display,background:cs.backgroundColor,border:cs.borderTopWidth,shadow:cs.boxShadow,pseudo:pseudo.content,width:r.width,height:r.height,space:main.top-h.bottom};});
                 assert.equal(bareHistory.d,'contents','No full history row is allocated');
                 assert.equal(bareHistory.background,'rgba(0, 0, 0, 0)');
                 assert.equal(bareHistory.border,'0px');
                 assert.equal(bareHistory.shadow,'none');
                 assert.ok(['none','normal'].includes(bareHistory.pseudo),'No decorative round pseudo-element');
-                assert.ok(bareHistory.width>=44&&bareHistory.height>=24&&bareHistory.height<=28&&bareHistory.space<=33,'Compact but accessible history clearance: '+JSON.stringify(bareHistory));
+                assert.ok(bareHistory.width>=44&&bareHistory.height>=24&&bareHistory.height<=28&&bareHistory.space<=5,'Compact but accessible history clearance: '+JSON.stringify(bareHistory));
 
                 await page.locator('#pwScreenBack').click();
                 await page.getByRole('heading',{name:'My Targets'}).waitFor();
@@ -543,13 +548,14 @@ jobs:
                 else await page.locator('[data-sem="all"]').click();
                 await page.locator('#pwLearnPaperSearch').waitFor();
                 const compactStart=async selector=>{
-                  const check=sel=>{const title=document.querySelector('#pageContainer>.pw-notes-library>.pw-compact-a11y-title,#pageContainer>.pw-practice-centre>.pw-compact-a11y-title,#pageContainer>.pwtl-page>.pw-compact-a11y-title,#pageContainer>.pw-library-shell>.pw-compact-a11y-title,#pageContainer>.pw-psir-polish>.pw-compact-a11y-title');const target=document.querySelector(sel),main=document.querySelector('#mainScroll'),header=document.querySelector('#mainWorkspace .pw-app-header'),history=document.querySelector('#pwScreenHistory');const base=Math.max(main.getBoundingClientRect().top,header.getBoundingClientRect().bottom,history.hidden?0:Math.max(...[...history.querySelectorAll('button:not([hidden])')].map(b=>b.getBoundingClientRect().bottom)));const gap=target?target.getBoundingClientRect().top-base:NaN;return {ok:!!title&&title.getBoundingClientRect().height<=1.1&&!!target&&gap<=18&&gap>=-2,gap,base,titleHeight:title?.getBoundingClientRect().height,scrollTop:main.scrollTop};};
+                  const check=sel=>{const title=document.querySelector('#pageContainer>.pw-notes-library>.pw-compact-a11y-title,#pageContainer>.pw-practice-centre>.pw-compact-a11y-title,#pageContainer>.pwtl-page>.pw-compact-a11y-title,#pageContainer>.pw-library-shell>.pw-compact-a11y-title,#pageContainer>.pw-psir-polish>.pw-compact-a11y-title');const target=document.querySelector(sel),main=document.querySelector('#mainScroll'),header=document.querySelector('#mainWorkspace .pw-app-header'),history=document.querySelector('#pwScreenHistory');const inline=!!document.querySelector('#pageContainer>:is(.pw-notes-library,.pw-practice-centre,.pw-library-shell,.pw-more-polish)');const base=Math.max(main.getBoundingClientRect().top,header.getBoundingClientRect().bottom,inline||history.hidden?0:Math.max(...[...history.querySelectorAll('button:not([hidden])')].map(b=>b.getBoundingClientRect().bottom)));const gap=target?target.getBoundingClientRect().top-base:NaN;return {ok:!!title&&title.getBoundingClientRect().height<=1.1&&!!target&&gap<=18&&gap>=-2,gap,base,titleHeight:title?.getBoundingClientRect().height,scrollTop:main.scrollTop};};
                   // Wait for the existing reader chrome mutation/history row to settle, then measure from
                   // the actual bottom edge of whichever header/history controls are visible.
                   for(let i=0;i<12;i++){const measured=await page.evaluate(check,selector);if(measured.ok)return true;await page.waitForTimeout(50);}
                   console.log('Compact workspace geometry',selector,await page.evaluate(check,selector));return false;
                 };
                 assert.ok(await compactStart('.pw-notes-toolbar'),'Learn starts with search and controls without a visible banner');
+                await inlineHistory('.pw-notes-toolbar');
                 assert.equal(await page.locator('.pw-notes-heading').count(),0);
                 assert.ok(await page.locator('.pw-notes-toolbar #pwNotesUniversity').isVisible(),'University chooser remains usable on every device');
                 assert.equal(await page.locator('[data-pw-semester-group]:visible').count(),8);
@@ -762,6 +768,7 @@ jobs:
                 assert.ok(await page.locator('#resetPyqFiltersBtn').isVisible(),'Clear filters accessible when advanced filters collapsed');
                 const practiceNav=page.getByRole('tablist',{name:'Practice modes'});
                 assert.ok(await compactStart('.pw-practice-tabs'),'Practice tabs directly below navigation');
+                await inlineHistory('.pw-practice-tabs');
                 assert.equal(await page.locator('.pw-practice-head').count(),0);
                 if(viewport.width>=768)await draftPreview(page,'compact-practice-'+viewport.width);
                 assert.equal(await practiceNav.getByRole('tab').count(),5);
@@ -975,6 +982,8 @@ jobs:
                   assert.ok(await paneFits(),'Library content fits beside the original rail');
                   await draftPreview(page,'desktop-library-dictionary-'+viewport.width);
                 }
+                await page.locator('#mainScroll').evaluate(e=>e.scrollTop=0);
+                await inlineHistory('#pwDictionarySearch');
                 await page.screenshot({path:'pw-draft/dictionary-'+viewport.width+'.png'});
                 if(viewport.width===390)await draftPreview(page,'dictionary-390');
                 await openLibraryChoices();
