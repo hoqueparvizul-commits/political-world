@@ -427,3 +427,73 @@ Validation read all seven actual indexed JSON chunks and the inline starter glos
 - Netherlands government, Constitution and Kingdom Charter including judicial review limitation https://www.government.nl/themes/government-and-democracy/constitution/constitution-and-charter .
 - Austrian federal legal information system, Federal Constitutional Law https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10000138 .
 - Swedish parliament, fundamental laws and Instrument of Government https://www.riksdagen.se/en/how-the-riksdag-works/democracy/the-constitution/ ; English primary text https://www.riksdagen.se/globalassets/03.-dokument-och-lagar/bestall-och-ladda-ner/other-languages/grundlagar-2023-engelsk-web.pdf ; official documents and transparency https://www.riksdagen.se/en/documents-and-laws/official-documents/ .
+
+---
+
+# Political World dictionary expansion batch 009
+
+**481 original new terms**, 8,266 definition words, **105,815 compact UTF-8 JSON bytes**, SHA-256 51f262278e2e8b30bd0829d6be813c03c60f206722682cd84d646a4e3aa93089. Projected total **4,581**.
+
+The identical indented data would occupy 115,917 bytes, so compact JSON saves 10,102 bytes (8.7%). Illustrative gzip size: 26,339 bytes. Actual network compression depends on hosting. No startup asset or application core is changed; new data remains in an external manifest-indexed chunk requested on dictionary entry.
+
+## Coverage
+- Administrative organization and behavioural public policy: 126.
+- Formal political theory and collective decision-making: 102.
+- Citizenship, nationalism and migration politics: 95.
+- Northeast Indian politics and institutional agreements: 55.
+- Indian regional movements and state policy history: 45.
+- Indian federal institutions and territorial development: 39.
+- Indian local and decentralized governance: 19.
+
+The validator read all eight indexed chunks and 38 inline records (4,100 total), and filtered 80 of 561 new candidates for near overlap, weak labels or lower educational priority. Every retained entry meets three-string row format, alphabetical ordering, meaningful punctuation and normalized and parenthetical-alias uniqueness. Definitions are independently worded, academic explanations rather than legal advice. Historical arrangements are contextualized. Grouped sources below are mapped to topical categories and consulted for conceptual and selected factual verification; this is not a claim of independent source verification for every single entry.
+
+## Source mapping by subject
+
+### Citizenship, nationalism and migration politics
+- UNHCR master glossary, legal and institutional protection terminology, status and durable solutions: https://www.unhcr.org/glossary
+- UNHCR, protection-related complementary admission pathways and policy objectives: https://www.unhcr.org/what-we-do/build-better-futures/solutions/complementary-pathways-admission-third-countries
+- UNHCR, key terms for complementary pathways and durable solutions: https://www.unhcr.org/complementary-pathways-guidance/wp-content/uploads/sites/159/2024/12/Complementary-Pathways_Glossary-of-Key-Terms.pdf
+- UNODC, the distinction and legal framework for trafficking in persons and smuggling of migrants: https://www.unodc.org/e4j/en/tip-and-som/module-13/key-issues/international-legal-frameworks-and-definitions.html ; https://sherloc.unodc.org/cld/ar/education/tertiary/tip-and-som/module-1/key-issues/migrant-smuggling-v-irregular-migration.html
+- Stanford Encyclopedia of Philosophy, nationalism, national identity and self-determination: https://plato.stanford.edu/entries/nationalism/index.html
+- Stanford Encyclopedia of Philosophy, global justice, borders and political membership: https://plato.stanford.edu/entries/justice-global/index.html
+
+### Formal political theory and collective decision-making
+- Stanford Encyclopedia of Philosophy, Social Choice Theory: https://plato.stanford.edu/entries/social-choice/index.html
+- SEP, Arrow's Theorem and conditions of collective aggregation: https://plato.stanford.edu/entries/arrows-theorem/
+- SEP, Prisoner's Dilemma and formal collective-action problems: https://plato.stanford.edu/entries/prisoner-dilemma/
+- SEP, Normative Economics and Economic Justice: https://plato.stanford.edu/entries/economic-justice/
+- OpenStax, Introduction to Political Science, collective dilemmas and group decisions: https://openstax.org/books/introduction-political-science/pages/6-3-collective-dilemmas-making-group-decisions
+
+### Administrative organization and behavioural public policy
+- IGNOU eGyanKosh, Organisation and Leadership (motivation and organizational behaviour): https://egyankosh.ac.in/bitstream/123456789/16920/1/Unit-12.pdf
+- IGNOU eGyanKosh, postmodern approach and organizational humanism: https://egyankosh.ac.in/bitstream/123456789/57797/3/Unit-16.pdf
+- OECD, Tools and Ethics for Applied Behavioural Insights (BASIC Toolkit): https://www.oecd.org/en/publications/tools-and-ethics-for-applied-behavioural-insights-the-basic-toolkit_9ea76a8f-en.html
+- OECD, ethical behavioural science principles: https://www.oecd.org/en/publications/good-practice-principles-for-ethical-behavioural-science-in-public-policy_e19a9be9-en.html
+- OECD, behavioural insights for public integrity: https://www.oecd.org/en/publications/behavioural-insights-for-public-integrity_9789264297067-en/full-report/component-7.html
+- OECD, policy framework on sound public governance: https://www.oecd.org/en/publications/2020/12/policy-framework-on-sound-public-governance_931b05fc.html
+- World Bank, Governance and the Law, institutions and public-sector governance: https://www.worldbank.org/en/publication/wdr2017
+
+### Indian political history, federal and decentralized institutions
+# Indian federalism, state politics and Northeast India reference block for dictionary batch 009
+
+158 independently formulated terms concerning Indian federal and territorial arrangements, decentralization, the political development of Northeast India, statehood movements and regional institutional settlements. Historical arrangements are dated or identified as historical; peace-agreement entries describe institutional purposes, not claims that all provisions have been implemented. The primary sources below were consulted for thematic and selected factual checks; this is not a claim of individual external verification for every definition.
+
+## Constitutional and federal institutions
+- Legislative Department, Government of India, Constitution of India: https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf
+- India Code, States Reorganisation Act 1956: https://www.indiacode.nic.in/indiacode/handle/123456789/1680?view_type=browse ; Jammu and Kashmir Reorganisation Act 2019: https://www.indiacode.nic.in/bitstream/123456789/15875/1/the_jammu_and_kashmir_reorganisation_act_2019.pdf ; Andhra Pradesh Reorganisation Act 2014 listing: https://www.indiacode.nic.in/handle/123456789/1362/simple-search?etal=0&filter_field_1=department&filter_field_2=department&filter_field_3=department&filter_field_4=department&filter_field_5=actyear&filter_field_6=ministry&filter_type_1=equals&filter_type_2=equals&filter_type_3=equals&filter_type_4=equals&filter_type_5=equals&filter_type_6=equals&filter_value_1=+States&filter_value_2=States&filter_value_3=States&filter_value_4=States&filter_value_5=2014&filter_value_6=Home+Affairs&order=asc&query=&rpp=85&sort_by=dc.date.issued_dt&title_page=1 .
+- Union Ministry of Home Affairs, Centre-State Division and Zonal Councils: https://mha.gov.in/centre-state-division ; annual report on statutory cooperation mechanisms: https://www.mha.gov.in/sites/default/files/AnnualReport_27122024.pdf .
+
+## Local institutions and northeastern governance
+- Kerala Local Self-Government Department, People's Plan Campaign background: https://lsgd.kerala.gov.in/en/evolution/power-to-the-people/ .
+- India Code, Nagaland Village and Area Councils Act: https://www.indiacode.nic.in/bitstream/123456789/11037/1/the_nagaland_village_area_and_area_councils_act_1979.pdf ; Manipur Village Authorities Act: https://www.indiacode.nic.in/indiacode/handle/123456789/1666?col=123456789%2F1362&view_type=search ; Manipur Hill Areas District Councils Act: https://www.indiacode.nic.in/bitstream/123456789/1600/1/197176.pdf .
+- Government of India's North Eastern Council, establishment and amended regional planning mandate: https://www.necouncil.gov.in/about-us/nec-act-1971 ; https://necouncil.gov.in/about-us/nec-amendment-act-2002 ; https://necouncil.gov.in/about-us/nec-regional-plan .
+- Union Ministry of Home Affairs, northeastern peace agreements summary (May 2025): https://www.mha.gov.in/sites/default/files/2025-05/NE_MajorInitiaPeaceProcess_20052025.pdf .
+- Assam government, original Assam Accord and commitments: https://assamaccord.assam.gov.in/portlets/the-assam-accord ; agitation history: https://assamaccord.assam.gov.in/portlets/martyrs-of-assam-agitation-0 ; tribal land governance historical account: https://airtsc.assam.gov.in/sites/default/files/swf_utility_folder/departments/dairtsc_wpt_uneecopscloud_com_oid_6/portlet/level_1/files/BULLETIN%202014-2015.pdf .
+- Assam Department of Tribal Affairs, autonomous councils and statutory executive functions: https://directoratetribalaffairsplain.assam.gov.in/frontimpotentdata/autonomous-councils ; https://wptbc.assam.gov.in/portlet-innerpage/autonomous-councils ; state statutory index: https://legislative.assam.gov.in/portlet-innerpage/assam-acts-1951-2000 .
+- Meghalaya government, traditional local governance and autonomous district councils: https://meghalaya.gov.in/22429-sq-km ; https://meghalaya.gov.in/node/15414 ; https://meghalaya.gov.in/khasi-hills-autonomous-district-council-khadc .
+
+## Regional movements and historical arrangements
+- Ministry of Home Affairs, Committee for Consultations on the Situation in Andhra Pradesh report including historical agreements: https://www.mha.gov.in/files/commissions_committees_documents/CCSAP_REPORT_060111.pdf ; expert committee on Andhra Pradesh capital and territorial governance: https://mha.gov.in/files/documents/ExpertCommittee_CapitalAP_Final_0_1_1.pdf .
+- Telangana government, state political history: https://www.telangana.gov.in/about/state-profile/ ; Union Press Information Bureau, parliamentary statement on Telangana state formation: https://www.pib.gov.in/newsite/PrintRelease.aspx?lang=2&reg=48&relid=104006 .
+- Government of Goa, political milestones and 1967 opinion poll: https://dip.goa.gov.in/milestones-of-goa/ .
+- Ministry of Tribal Affairs, Report of the Scheduled Areas and Scheduled Tribes Commission 1960–61, discussion of land tenure and Chotanagpur tenancy: https://tribal.nic.in/downloads/other-important-reports/Dhebhar-Commission-Report-01.pdf .
