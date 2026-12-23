@@ -86,3 +86,9 @@ Required shell: **3,649,339 bytes raw** and **834,452 bytes estimated gzip**; v1
 Adds six lazy academic chunks across BHU, JNU and JMI: 30,768 original words, preserving earlier reading IDs and supplementary bridges; JNU archive provenance remains explicit. Adds 476 original dictionary terms, 156 original source-mapped MCQs and five authentic DU exam covers. Corrects the outdated DU campus catalogue summary to reflect the 20 indexed DSC papers without implying all fourth-year tracks are identical. No extra startup media or dependencies.
 
 Required shell: **3,656,916 bytes raw** and **835,466 bytes estimated gzip**; v126: 3,649,339 raw / 834,452 estimated gzip.
+
+## v128 GU semester 7 typography-only follow-up
+
+Corrects 78 definite typos or lost spaces in existing note files only, preserving all 49 document IDs, 1,330 fragments and original reading ranges. No new note content or startup dependencies.
+
+Required shell: **3,656,916 bytes raw**, **835,467 bytes estimated gzip**.
