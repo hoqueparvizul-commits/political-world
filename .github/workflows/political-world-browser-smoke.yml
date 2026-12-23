@@ -85,6 +85,7 @@ jobs:
                 await notices.locator('[data-notice-save]').first().click();
                 await notices.getByRole('heading',{name:'No saved notices yet'}).waitFor();
                 await notices.locator('[data-notice-view="unread"]').click();
+                if(await notices.locator('#pwNoticeReadAll').isEnabled())await notices.locator('#pwNoticeReadAll').click();
                 await notices.getByRole('heading',{name:'You’re all caught up'}).waitFor();
                 await notices.locator('[data-notice-view="all"]').click();
                 if(viewport.width===390)await draftPreview(page,'notices-390');
@@ -581,6 +582,41 @@ jobs:
                   await page.locator('.unit-note-reading a[href*="du.ac.in/uploads/06-10-2022"]').waitFor();
                   if(u===4&&viewport.width===390)await draftPreview(page,'du-dsc3-390');
                   await page.locator('[data-topic-back]').first().click();
+                }
+                await nav('syllabus').click();
+                await page.locator('#pwNotesUniversity').click();
+                await page.locator('#univModalGrid [data-picku="dibrugarh"]').click();
+                await bell.click();
+                await notices.getByRole('heading',{name:'CDOE semester 1 backlog results including Political Science',exact:true}).waitFor();
+                await notices.locator('[data-notice-category="result"]').click();
+                assert.equal(await notices.locator('.pw-notice-card').count(),1);
+                assert.ok(await notices.locator('a[href*="dibru.ac.in/posts/result-of-b-a-b-com"]').count());
+                await notices.locator('#pwNoticeClose').click();
+                await page.locator('#pwNotesUniversity').click();
+                await page.locator('#univModalGrid [data-picku="rtu"]').click();
+                await bell.click();
+                await notices.getByRole('heading',{name:'December 2026 UG semester 7 and PG examination timetable',exact:true}).waitFor();
+                assert.ok(await notices.locator('a[href*="1796874894.pdf"]').count());
+                await notices.locator('[data-notice-category="result"]').click();
+                assert.equal(await notices.locator('.pw-notice-card').count(),2,'RTU actual result announcements');
+                assert.ok(await notices.locator('a[href*="1794042200.pdf"]').count());
+                await notices.locator('[data-notice-category="all"]').click();
+                if(viewport.width===390)await draftPreview(page,'rtu-notices-390');
+                await notices.locator('#pwNoticeClose').click();
+                if(viewport.width===390){
+                  for(const [univ,title] of [
+                    ['jnu','Winter semester 2027 physical registration circular'],
+                    ['bhu','Christmas Day in BHU’s 2026 holiday list'],
+                    ['uoh','Monsoon semester 2026 examination notification'],
+                    ['jmi','National Scholarship Portal application circular'],
+                    ['amu','University winter vacation memorandum for 2026–27']]){
+                    await page.locator('#pwNotesUniversity').click();
+                    await page.locator('#univModalGrid [data-picku="'+univ+'"]').click();
+                    await bell.click();
+                    await notices.getByRole('heading',{name:title,exact:true}).waitFor();
+                    assert.ok(await notices.locator('.pw-notice-card').count()>0,'Non-empty official feed for '+univ);
+                    await notices.locator('#pwNoticeClose').click();
+                  }
                 }
                 assert.equal(errors.length,0,errors.join('\n'));
                 console.log('PASS',viewport.width,'Home, calendar, Settings, backup, notes, exact search/resume, PYQ, PSIR, Library, MCQ');
