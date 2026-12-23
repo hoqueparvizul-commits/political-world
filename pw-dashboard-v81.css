@@ -976,3 +976,20 @@ html:not(.dark) [class~="text-[#606778]"]{color:var(--pw-secondary)!important}
 /* PSIR's native reader overlay still needs its header/history clearance. */
 #mainWorkspace.pw-focus-reader #pageContainer:has(>.pw-psir-polish){padding-top:calc(var(--pw-reader-head-height) + 8px)}
 #mainWorkspace.pw-focus-reader:has(#pwScreenHistory:not([hidden])) #pageContainer:has(>.pw-psir-polish){padding-top:calc(var(--pw-reader-head-height) + var(--pw-history-clearance) + 4px)}
+
+/* Reuse the first content row, not a second navigation strip. Reserve inline
+   clearance only on that row and only on the side with a usable history arrow. */
+#mainWorkspace {--pw-arrow-start:0px;--pw-arrow-end:0px}
+#mainWorkspace:has(#pwScreenBack:not([hidden])) {--pw-arrow-start:36px}
+#mainWorkspace:has(#pwScreenForward:not([hidden])) {--pw-arrow-end:36px}
+#mainWorkspace:not(.pw-focus-reader):has(#pageContainer > :is(.pw-notes-library,.pw-practice-centre,.pw-library-shell,.pw-more-polish)) #mainScroll {margin-block-start:0}
+#mainWorkspace:not(.pw-focus-reader):has(#pageContainer > .pw-more-polish) #pageContainer {padding-top:clamp(.55rem,1.2vw,.9rem)}
+#mainWorkspace:not(.pw-focus-reader) #pageContainer > .pw-notes-library > .pw-notes-toolbar,
+#mainWorkspace:not(.pw-focus-reader) #pageContainer > .pw-practice-centre > .pw-practice-tabs,
+#mainWorkspace:not(.pw-focus-reader) #pageContainer > .pw-more-polish > .pw-settings-head,
+#mainWorkspace:not(.pw-focus-reader) #pageContainer > .pw-library-shell:not(:has(>.pw-library-switcher)) > :nth-child(2) > :first-child {
+ margin-inline-start:var(--pw-arrow-start);margin-inline-end:var(--pw-arrow-end);width:auto!important;min-width:0
+}
+@media(max-width:767px){#mainWorkspace:not(.pw-focus-reader) #pageContainer > .pw-library-shell > .pw-library-switcher {margin-inline-start:var(--pw-arrow-start);margin-inline-end:var(--pw-arrow-end);max-width:calc(100% - var(--pw-arrow-start) - var(--pw-arrow-end));width:auto!important;min-width:0;flex-wrap:wrap}}
+@media(min-width:768px){#mainWorkspace:not(.pw-focus-reader) #pageContainer > .pw-library-shell:has(>.pw-library-switcher) > :nth-child(3) {margin-inline-start:var(--pw-arrow-start);margin-inline-end:var(--pw-arrow-end);width:auto!important;min-width:0}}
+#mainWorkspace:not(.pw-focus-reader).pw-history-scrolled:has(#pageContainer > :is(.pw-notes-library,.pw-practice-centre,.pw-library-shell,.pw-more-polish)) #pwScreenHistory button {visibility:hidden;pointer-events:none}

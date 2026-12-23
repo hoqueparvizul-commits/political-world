@@ -7055,7 +7055,10 @@ document.addEventListener('DOMContentLoaded',()=>{
     else if(hidden&&sign<0&&distance>=18){setChrome(false);distance=0;}
   };
   document.addEventListener('pw-reader-preference',()=>{setChrome(false);reset();});
-  scroll.addEventListener('scroll',()=>{if(reader&&!frame)frame=requestAnimationFrame(scrollFrame);},{passive:true});
+  const syncHistoryScroll=()=>workspace.classList.toggle('pw-history-scrolled',scroll.scrollTop>6);
+  scroll.addEventListener('scroll',()=>{syncHistoryScroll();if(reader&&!frame)frame=requestAnimationFrame(scrollFrame);},{passive:true});
+  new MutationObserver(syncHistoryScroll).observe(page,{childList:true});
+  syncHistoryScroll();
   page.addEventListener('toggle',event=>{if(event.target.matches?.('details.unit-note-item'))updateReader();},true);
   new MutationObserver(updateReader).observe(page,{subtree:true,childList:true});
   measure();

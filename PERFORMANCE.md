@@ -59,6 +59,6 @@ Required shell: **3,644,295 bytes raw** and **832,570 bytes estimated gzip**; v1
 
 ## v123 follow-up
 
-Adds DU DSC-16 Public Policy: four official units, eleven indexed lessons in one lazy-loaded chunk. No new media or libraries.
+Adds DU DSC-16 Public Policy: four official units, eleven indexed lessons in one lazy-loaded chunk. No new media or libraries. The four reported workspaces now reuse the first content row for bare arrows; no vertical history strip. Only the corresponding row receives inline clearance, and arrows hide while its content scrolls.
 
-Required shell: **3,642,558 bytes raw** and **832,480 bytes estimated gzip**; v122: 3,644,295 raw / 832,570 estimated gzip.
+Required shell: **3,644,765 bytes raw** and **832,853 bytes estimated gzip**; v122: 3,644,295 raw / 832,570 estimated gzip.
