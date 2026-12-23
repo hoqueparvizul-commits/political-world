@@ -1424,7 +1424,7 @@
       if(row && !row[7]){
         if(row[0]!=='—')paper.displayCode=row[0];
         paper.track=row[2];
-        paper.subtitle=[row[0]==='—'?'':row[0],paper.code==='GU2026::SOUTHASIA'?'FYUGP 2026 · foundational notes':'FYUGP 2026 · study notes'].filter(Boolean).join(' · ');
+        paper.subtitle=[row[0]==='—'?'':row[0],'FYUGP 2026 · study notes'].filter(Boolean).join(' · ');
         paper.publicSyllabusPage=row[4];
       } else if(row?.[7]==='partial'){
         paper.track='Earlier study edition · partial current coverage';
@@ -1480,7 +1480,7 @@
               <div><h2 class="text-lg font-bold">Semester ${semester}</h2><p class="text-sm text-[#545A68] dark:text-[#B7BDCD]"><a class="underline" href="${GU_PUBLIC_PDF}" target="_blank" rel="noopener noreferrer">Official FYUGP 2026 PDF</a></p></div>
             </div>
             ${semester===3 ? `<aside class="pw-panel p-3 text-sm">GU prints different codes for the Public Administration minor in its summary and detailed outline. This directory uses the summary code POL4300104MN; the detailed outline (PDF page 40) prints POL4200104MN. Confirm your registration code.</aside>` : ''}
-            ${[5,6].includes(semester) ? `<aside class="pw-panel p-3 text-sm">The revised course lineup differs from the earlier study edition. The current Comparative Government and Politics paper has its own reorganized notes, and Understanding South Asia has foundational notes for all four units. Earlier study editions remain accessible.</aside>` : ''}
+            ${[5,6].includes(semester) ? `<aside class="pw-panel p-3 text-sm">The revised course lineup differs from the earlier study edition. The current Comparative Government and Politics paper has its own reorganized notes, and Understanding South Asia has syllabus-aligned study notes for all four units. Earlier study editions remain accessible.</aside>` : ''}
             ${semester===6 ? `<aside class="rounded-xl border border-[#E8EAF0] dark:border-[#303444] p-4"><h3 class="font-bold">Optional companion reading</h3><p class="text-sm mt-1">Disaster Management VAC. For reference only; not listed as a required Semester 6 Political Science paper here.</p><button class="gu-related-note text-brand-600 dark:text-[#BDB5FF] underline mt-2" type="button" data-paper="GU6::DMCOMP">Open disaster management notes</button></aside>` : ''}
             ${semester===8 ? '<aside aria-label="Semester 8 pathways" class="p-3 rounded-xl bg-amber-50 text-amber-950 dark:bg-amber-500/10 dark:text-amber-200 text-sm"><div class="grid gap-3 md:grid-cols-2"><div><h3 class="font-semibold">Honours</h3><p>Use the taught papers and practical component on your registration. The Honours with Research dissertation is not part of this route.</p></div><div><h3 class="font-semibold">Honours with Research</h3><p>The dissertation is required. GU’s course summary gives the dissertation 12 credits; the subject outline prints 4 on its detailed dissertation page. Confirm the registered credits with your college.</p></div></div><p class="mt-3">The Western Political Thought Minor follows the same four units as the Major; use the code on your registration. Not all displayed papers are compulsory for every student.</p><p class="mt-2"><a class="underline" href="https://gauhati.ac.in/wp-content/uploads/2026/07/fyugp-fourth-year-guidelines.pdf#page=6" target="_blank" rel="noopener noreferrer">GU fourth-year guidelines</a> · <a class="underline" href="https://gauhati.ac.in/wp-content/uploads/2026/07/FYUGP__Syllabus-FYUGP_Political_Science-1.pdf#page=167" target="_blank" rel="noopener noreferrer">Official Western Political Thought Minor outline</a></p></aside>' : ''}
             ${courses.length ? `<div class="grid grid-cols-1 lg:grid-cols-2 gap-4">${courses.map(([code,name,category,credits,page,note,summaries,coverage])=>`
@@ -1601,9 +1601,10 @@
             ${papers.map(p => {
               const done=p.units.filter((_,i)=>getUnitProgress(p.code,i)!=='unread').length;
               const unique='pw-notes-paper-'+esc(p.code.replace(/[^A-Za-z0-9_-]/g,'-'));
+              const earlier=isGuSelected() && (p.track||'').startsWith('Earlier study edition');
               return `
                 <article class="pw-panel pw-notes-card" aria-labelledby="${unique}">
-                  <div class="pw-notes-meta"><span>Semester ${p.sem}</span><span>${esc(p.displayCode || p.code)}</span></div>
+                  <div class="pw-notes-meta"><span>Semester ${p.sem}</span><span>${earlier?'Earlier code: ':''}${esc(p.displayCode || p.code)}</span></div>
                   <h2 id="${unique}">${esc(p.title)}</h2>
                   <p class="pw-muted pw-notes-track">${esc(p.track)} · ${p.units.length} ${p.units.length===1?'unit':'units'}</p>
                   ${done?'<p class="pw-notes-progress">'+done+' of '+p.units.length+' units started</p>':''}
