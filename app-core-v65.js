@@ -4964,7 +4964,7 @@
                   <button type="button" data-theme-mode="light" class="pw-button"><i data-lucide="sun" aria-hidden="true"></i>Light</button>
                   <button type="button" data-theme-mode="dark" class="pw-button"><i data-lucide="moon" aria-hidden="true"></i>Dark</button>
                 </div>
-                <label class="pw-row mt-3"><input type="checkbox" id="pwHomeMotionPreference" ${homeMotionEnabled()?'checked':''} ${window.matchMedia('(prefers-reduced-motion: reduce)').matches?'disabled aria-describedby="pwMotionHint"':''}> <span>Play video previews in Library</span></label>
+                <label class="pw-row mt-3"><input type="checkbox" id="pwHomeMotionPreference" ${homeMotionEnabled()?'checked':''} ${window.matchMedia('(prefers-reduced-motion: reduce)').matches?'disabled aria-describedby="pwMotionHint"':''}> <span>Play logo animation and Library video previews</span></label>
                 <p class="pw-muted mt-1" id="pwMotionHint">Respects your device’s Reduce Motion setting.</p>
               </section>
               <section class="pw-panel pw-tools-card pw-settings-reader" aria-labelledby="readerSettingsTitle">
@@ -5076,6 +5076,7 @@
       el.querySelector('#pwHomeMotionPreference').onchange = event => {
         homeMotionChoice=event.target.checked?'on':'off';
         try{localStorage.setItem('pw_home_motion',homeMotionChoice);}catch(_){}
+        document.dispatchEvent(new Event('pw-motion-preference'));
       };
       el.querySelector('#focusMainButton').onclick = focusAction;
       el.querySelector('#focusReset').onclick = () => { resetFocusPhase(focusSession.phase); saveFocusSession(); syncFocusSchedule(); };
@@ -5132,26 +5133,36 @@
       const preference=window.matchMedia('(prefers-reduced-motion: reduce)');
       const dialog=document.getElementById('pwWelcome');
       const marks=Array.from(document.querySelectorAll('.pw-header-mark'));
-      function playVisible(mark) {
-        if (preference.matches || dialog?.open || document.hidden || !mark.getClientRects().length || mark.dataset.played) return;
-        const animation=new Image();
+      const stop=mark=>{mark.classList.remove('is-playing');mark.querySelector('.pw-walk-logo')?.remove();};
+      const playVisible=mark=>{
+        if (!homeMotionEnabled() || dialog?.open || document.hidden || !mark.getClientRects().length || mark.dataset.played) return;
+        const poster=mark.querySelector('img');
+        if(!poster?.complete||!poster.naturalWidth)return;
         mark.dataset.played='yes';
-        animation.className='pw-mark-motion';
-        animation.alt='';
-        animation.onload=()=>{
-          if (preference.matches) return;
-          mark.append(animation);
-          mark.classList.add('is-playing');
-          setTimeout(()=>{mark.classList.remove('is-playing');animation.remove();},3350);
-        };
-        animation.src='political-world-logo-motion.webp';
-      }
-      const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting) playVisible(entry.target);}),{threshold:.8});
-      if (!preference.matches) marks.forEach(mark=>observer.observe(mark));
+        // The original mascot's upper body and pencil are retained. Two alternating legs create a real walk cycle.
+        mark.insertAdjacentHTML('beforeend', `<svg class="pw-walk-logo" viewBox="0 0 192 192" aria-hidden="true" focusable="false">
+          <rect width="192" height="192" fill="#f4ede5"/>
+          <g class="pw-walk-body">
+            <path class="pw-walk-leg pw-walk-leg-back" d="M86 123 Q105 120 118 138 Q133 153 141 173 H103 Q102 153 85 145 Z" fill="#292723"/>
+            <path class="pw-walk-leg pw-walk-leg-front" d="M67 122 H91 Q98 136 94 151 Q93 173 72 173 H44 V148 H67 Z" fill="#171715"/>
+            <svg x="0" y="0" width="192" height="129" viewBox="0 0 192 129" overflow="hidden">
+              <image href="pencil-figure-192.png" x="0" y="0" width="192" height="192"/>
+            </svg>
+          </g>
+        </svg>`);
+        mark.classList.add('is-playing');
+        setTimeout(()=>stop(mark),3800);
+      };
+      const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting)playVisible(entry.target);}),{threshold:.75});
+      marks.forEach(mark=>{
+        if(!preference.matches)observer.observe(mark);
+        mark.querySelector('img')?.addEventListener('load',()=>playVisible(mark));
+      });
       dialog?.addEventListener('close',()=>marks.forEach(playVisible));
-      document.addEventListener('visibilitychange',()=>{if(!document.hidden)marks.forEach(playVisible);});
+      document.addEventListener('visibilitychange',()=>{if(document.hidden)marks.forEach(stop);else marks.forEach(playVisible);});
+      document.addEventListener('pw-motion-preference',()=>marks.forEach(mark=>{if(homeMotionEnabled())playVisible(mark);else stop(mark);}));
       preference.addEventListener('change',()=>marks.forEach(mark=>{
-        if (preference.matches) {observer.unobserve(mark);mark.querySelector('.pw-mark-motion')?.remove();mark.classList.remove('is-playing');}
+        if(preference.matches){observer.unobserve(mark);stop(mark);}
         else observer.observe(mark);
       }));
     }
@@ -5413,6 +5424,7 @@
         renderAll();
       }
       setupWelcome();
+      setupHeaderMarkMotion();
       if ("requestIdleCallback" in window) window.requestIdleCallback(setupHeaderMarkMotion,{timeout:3600});
       else setTimeout(setupHeaderMarkMotion,1800);
     }
