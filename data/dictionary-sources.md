@@ -72,3 +72,67 @@ File: `second-batch.json` (593 newly authored entries, 9,599 definition words). 
 - Ministry of External Affairs, *Encyclopedia of India-China Cultural Contacts*, contextual reference for Panchsheel: https://www.mea.gov.in/images/pdf/India-ChinaEncyclopedia_Vol-2.pdf
 
 Future expansion: continue with political theory and Indian political thought (doctrines, concepts, ideologies rather than bare names), comparative constitutional systems by country, public administration thinkers and models, research-method terminology and regional relations. Preserve exact count and avoid padding with alternate names or duplicated general/specific definitions.
+
+---
+
+# Political World Dictionary: expansion batch 003
+File: `dictionary-batch-003.json` (597 original glossary entries; 10,201 definition words; UTF-8 JSON). The combined dictionary contains 1,642 distinct entries after integration: 38 core + 414 batch 001 + 593 batch 002 + 597 batch 003.
+
+## Coverage
+- Political theory and philosophy: 146
+- Research methodology: 132
+- Indian political thought and political history: 115
+- International relations and global institutions: 93
+- Public administration and governance: 62
+- Comparative government and institutions: 49
+
+The expansion emphasizes contemporary theory and the actual student curriculum: Taylor and Kymlicka, Rawls, Sen, Sandel, Young, Fraser, Nozick, Arendt and Foucault; historical Indian statecraft, Gandhi and Ambedkar, caste and regional politics; research design and statistics; Riggs, Simon, Weber, Barnard, Fayol, classical administration; comparative constitutional institutions and IR theory. The entries are concise independently worded definitions, not biographies, keyword stuffing or extracts from course notes.
+
+## Quality control
+- Reproducible validation against the **actual current repository snapshot** in the v108 preparation tree, including the 38 starter records in the core JS and both data chunks enumerated in dictionary-index.json.
+- Normalization uses Unicode decomposition, removal of punctuation and spaces, and case folding. Zero normalized exact overlaps with the previous 1,045 terms; no within-batch duplicate. Also checks aliases in parenthetical full names or acronyms, avoiding distinct duplicate rows for the same abbreviation; future batches should preserve this discipline.
+- Reviewed 734 candidate concepts and retained 597 after excluding lower-priority, peripheral or near-alias terms. Terms such as bureaucratic discretion, red tape, French cohabitation, and rajamandala were excluded where their meanings were already substantially present. Distinct named doctrines or explicitly different theoretical concepts remain separate.
+- Every row contains exactly three nonempty string fields, valid UTF-8, sensible sentence capitalization and punctuation, and compact definitions at least 6 words and below 400 characters. All rows alphabetically ordered. The output is data only, with no app or repository modifications.
+- References below were consulted as topical verification of selected key concepts and institutional facts. They are not individually mapped to every row. The definitions use original explanatory wording; do not imply that every term has been independently externally cross-checked. Legal terms are for academic revision, rather than legal advice. Security concepts remain non-operational institutional and theoretical definitions.
+
+## References consulted (23 December 2026)
+
+### Political theory
+- Stanford Encyclopedia of Philosophy, Authority: https://plato.stanford.edu/entries/authority/
+- Stanford Encyclopedia of Philosophy, Aristotle: https://plato.stanford.edu/entries/aristotle/
+- Stanford Encyclopedia of Philosophy, Rawls and Original Position: https://plato.stanford.edu/entries/rawls/ ; https://plato.stanford.edu/entries/original-position/
+- Stanford Encyclopedia of Philosophy, Equality and Capability Approach: https://plato.stanford.edu/entries/equality/ ; https://plato.stanford.edu/entries/capability-approach/
+- Stanford Encyclopedia of Philosophy, Multiculturalism, Citizenship and Recognition: https://plato.stanford.edu/entries/multiculturalism/ ; https://plato.stanford.edu/entries/citizenship/ ; https://plato.stanford.edu/entries/recognition/
+- Stanford Encyclopedia of Philosophy, Arendt: https://plato.stanford.edu/entries/arendt/
+- Stanford Encyclopedia of Philosophy, Foucault: https://plato.stanford.edu/archives/fall2024/entries/foucault/
+
+### Indian political thought, history and polity
+- IGNOU eGyanKosh, state formation and classical Indian thought: https://egyankosh.ac.in/bitstream/123456789/64794/1/Unit16.pdf
+- Indian Knowledge Systems, Kautilya’s Arthaśāstra: https://iksindia.org/uploads/ebook/Arthashastra_textbook.pdf
+- Government of India-supported Gandhi Heritage Portal: https://www.gandhiheritageportal.org/
+- Dr Babasaheb Ambedkar, Writings and Speeches, vol. 1: https://www.drambedkarwritings.gov.in/upload/uploadfiles/files/Volume_01.pdf
+- Dr Babasaheb Ambedkar, Writings and Speeches, vol. 9: https://drambedkarwritings.gov.in/upload/uploadfiles/files/Volume_09.pdf
+- Government of India, Ambedkar biography and political history: https://drambedkarwritings.gov.in/content/innerpage/about-dr-b-r-ambedkar.php
+- Government of India, Constitution, including amendments through 106th Amendment: https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf
+- Government of India, PESA Act 1996: https://www.indiacode.nic.in/bitstream/123456789/1973/1/A1996-40.pdf
+- Government of Assam, Assam Accord: https://assamaccord.assam.gov.in/portlets/the-assam-accord
+- Government of India, Assam Accord/Bodoland institutional context: https://www.pmindia.gov.in/en/news_updates/cabinet-approves-high-level-committee-to-implement-clause-6-of-assam-accord-several-longstanding-demands-of-bodos-also-approved/
+
+### Social-science methods and public administration
+- UN Statistics, National Statistical System handbook: https://unstats.un.org/unsd/dnss/docViewer.aspx?docID=1709
+- UN Statistics, household survey design and method standards: https://unstats.un.org/unsd/dnss/docs-nqaf/USA_standards_stat_surveys.pdf
+- UN Statistics, survey weights and sample surveys: https://unstats.un.org/unsd/hhsurveys/pdf/chapter_2.pdf
+- IGNOU eGyanKosh, administrative thinkers: https://egyankosh.ac.in/handle/123456789/55753
+- IGNOU eGyanKosh, public organization and administrative paradigms: https://www.egyankosh.ac.in/handle/123456789/18055
+- IGNOU, comparative public administration and Riggs: https://www.egyankosh.ac.in/bitstream/123456789/19171/1/Unit-5.pdf
+
+### Comparative government and IR
+- UK Parliament, parliamentary sovereignty and devolution: https://commonslibrary.parliament.uk/research-briefings/CBP-10377/ ; https://commonslibrary.parliament.uk/research-briefings/CBP-8599/ ; https://commonslibrary.parliament.uk/research-briefings/CBP-8883/
+- U.S. National Archives, Constitution transcription: https://www.archives.gov/founding-docs/constitution-transcript
+- U.S. Senate, legislative procedure glossary: https://www.senate.gov/about/research-tools/glossary.htm
+- German Bundestag, constitutional framework and institutional functions: https://www.bundestag.de/en/parliament/function/legal/legal-197642 ; https://www.bundestag.de/en/parliament/function-197608
+- French Constitutional Council, constitutional block: https://qpc360.conseil-constitutionnel.fr/constitutional-block
+- Swiss government, Federal Council, Federal Assembly and double majority: https://www.ch.ch/en/political-system/government/ ; https://www.ch.ch/en/activities-of-the-swiss-parliament/ ; https://www.ch.ch/en/votes-and-elections/votes/popular-majority-and-majority-of-the-cantons/
+- Japan House of Councillors, Constitution and institutions: https://www.sangiin.go.jp/eng/law/tcoj/index.htm ; https://www.sangiin.go.jp/eng/guide/relation/
+- United Nations, Vienna Convention on the Law of Treaties: https://legal.un.org/ilc/texts/instruments/english/conventions/1_1_1969.pdf
+- UNFCCC, Paris Agreement, NDCs and global stocktake: https://unfccc.int/files/meetings/paris_nov_2015/application/pdf/paris_agreement_english_.pdf ; https://unfccc.int/process-and-meetings/the-paris-agreement/nationally-determined-contributions-ndcs ; https://unfccc.int/topics/global-stocktake/about-the-global-stocktake/frequently-asked-questions-about-the-global-stocktake
