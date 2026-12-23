@@ -893,8 +893,8 @@ jobs:
                 if(viewport.width===390)await draftPreview(page,'library-390');
                 assert.equal(dictRequests.length,0,'Dictionary data must not load before opening it');
                 await libraryChoices.locator('[data-library-go="dictionary"]').click();
-                await page.waitForFunction(()=>document.querySelector('#pwDictionaryCount')?.textContent.includes('4100 total'));
-                assert.ok(dictRequests.some(url=>url.endsWith('dictionary-index.json'))&&dictRequests.some(url=>url.endsWith('dictionary-batch-001.json'))&&dictRequests.some(url=>url.endsWith('dictionary-batch-002.json'))&&dictRequests.some(url=>url.endsWith('dictionary-batch-003.json'))&&dictRequests.some(url=>url.endsWith('dictionary-batch-004.json'))&&dictRequests.some(url=>url.endsWith('dictionary-batch-005.json'))&&dictRequests.some(url=>url.endsWith('dictionary-batch-006.json'))&&dictRequests.some(url=>url.endsWith('dictionary-batch-007.json'))&&dictRequests.some(url=>url.endsWith('dictionary-batch-008.json')));
+                await page.waitForFunction(()=>document.querySelector('#pwDictionaryCount')?.textContent.includes('4581 total'));
+                assert.ok(dictRequests.some(url=>url.endsWith('dictionary-index.json'))&&dictRequests.some(url=>url.endsWith('dictionary-batch-001.json'))&&dictRequests.some(url=>url.endsWith('dictionary-batch-002.json'))&&dictRequests.some(url=>url.endsWith('dictionary-batch-003.json'))&&dictRequests.some(url=>url.endsWith('dictionary-batch-004.json'))&&dictRequests.some(url=>url.endsWith('dictionary-batch-005.json'))&&dictRequests.some(url=>url.endsWith('dictionary-batch-006.json'))&&dictRequests.some(url=>url.endsWith('dictionary-batch-007.json'))&&dictRequests.some(url=>url.endsWith('dictionary-batch-008.json'))&&dictRequests.some(url=>url.endsWith('dictionary-batch-009.json')));
                 assert.equal(await page.locator('#pwDictionaryList article').count(),30,'Bounded dictionary rendering');
                 await page.locator('#pwDictionaryMore').click();
                 assert.equal(await page.locator('#pwDictionaryList article').count(),60);
@@ -939,6 +939,12 @@ jobs:
                 await page.locator('#pwDictionaryCategory').selectOption('North American constitutional politics and political history');
                 await page.locator('#pwDictionarySearch').fill('Connecticut Compromise');
                 await page.locator('#pwDictionaryList').getByRole('heading',{name:'Connecticut Compromise',exact:true}).waitFor();
+                await page.locator('#pwDictionaryCategory').selectOption('Formal political theory and collective decision-making');
+                await page.locator('#pwDictionarySearch').fill('Nash equilibrium');
+                await page.locator('#pwDictionaryList').getByRole('heading',{name:'Nash equilibrium',exact:true}).waitFor();
+                await page.locator('#pwDictionaryCategory').selectOption('Indian federal institutions and territorial development');
+                await page.locator('#pwDictionarySearch').fill('Admission of new states under Article 2');
+                await page.locator('#pwDictionaryList').getByRole('heading',{name:'Admission of new states under Article 2',exact:true}).waitFor();
                 await page.locator('#pwDictionaryCategory').selectOption('Indian political thought and political history');
                 await page.locator('#pwDictionarySearch').fill('Satyagraha');
                 await page.locator('#pwDictionaryList').getByRole('heading',{name:'Satyagraha',exact:true}).waitFor();
@@ -1575,6 +1581,22 @@ jobs:
                   assert.equal(await p.count(),count,'DSC-13 primary unit '+(u+1));
                   await p.last().click();
                   await page.locator('.unit-note-reading a[href*="SEM5.pdf#page=1"]').waitFor();
+                  await page.locator('[data-topic-back]').first().click();
+                }
+                await nav('syllabus').click();
+                await page.locator('#pwNotesUniversity').click();
+                await page.locator('#univModalGrid [data-picku="du"]').click();
+                const dsc14meta=await page.evaluate(()=>{const p=OTHER_UNIV_PAPERS.du.find(p=>p.code==='DU::DSC-14');return [p.displayCode,p.title,p.subtitle.includes('2322103502')];});
+                assert.deepEqual(dsc14meta,['DSC-14','Modern Indian Political Thought',true]);
+                await page.locator('[data-op="DU::DSC-14"]').click();
+                assert.equal(await page.locator('[data-ui]').count(),6,'DU DSC-14 official six units');
+                for(const [u,count] of [1,3,4,2,2,1].entries()){
+                  await page.locator('[data-ui="'+u+'"]').click();
+                  const p=page.locator('nav[aria-label="Topics in this unit"] [data-open-topic]');
+                  await p.last().waitFor();
+                  assert.equal(await p.count(),count,'DSC-14 primary unit '+(u+1));
+                  await p.last().click();
+                  await page.locator('.unit-note-reading a[href*="SEM5.pdf#page=4"]').waitFor();
                   await page.locator('[data-topic-back]').first().click();
                 }
                 await nav('syllabus').click();
