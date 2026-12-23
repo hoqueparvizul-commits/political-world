@@ -391,6 +391,11 @@ jobs:
                 await page.locator('.pw-unit-action-slot #pwReaderBookmark').waitFor();
                 await page.locator('.pw-topic-tools summary').first().click();
                 await page.locator('#mainScroll').evaluate(e=>e.scrollTop=0);
+                if(viewport.width<768){
+                  await page.waitForFunction(()=>document.querySelector('#mainScroll').scrollTop<2&&!document.querySelector('#mainWorkspace').classList.contains('pw-focus-chrome-away'));
+                  const gap=await page.evaluate(()=>{const h=document.querySelector('#pwScreenHistory');const bottom=h.hidden?document.querySelector('.pw-app-header').getBoundingClientRect().bottom:h.getBoundingClientRect().bottom;return document.querySelector('.pw-topic-topbar').getBoundingClientRect().top-bottom;});
+                  assert.ok(gap>=-1&&gap<=40,'Reader controls follow independent history without blank gap: '+gap);
+                }
                 await draftPreview(page,'reader-course-polish-'+viewport.width);
                 await page.locator('[data-topic-back]').first().click();
                 await page.locator('#backToSymBtn').click();
@@ -767,8 +772,11 @@ jobs:
                 await notices.locator('[data-notice-view="saved"]').click();
                 assert.equal(await notices.locator('.pw-notice-card').count(),1);
                 if(await notices.locator('[data-notice-read]').count()){
+                  const duUnreadTotal=Number(await notices.locator('#pwNoticeUnreadCount').innerText());
                   await notices.locator('[data-notice-view="unread"]').click();
-                  assert.equal(await notices.locator('.pw-notice-card').count(),1);
+                  assert.equal(await notices.locator('.pw-notice-card.pw-notice-unread').count(),duUnreadTotal,'Unread tab matches actual campus unread count');
+                  assert.equal(await notices.locator('.pw-notice-card').count(),duUnreadTotal,'Unread tab never includes read notices');
+                  await notices.getByRole('heading',{name:'Generic elective datesheet addition: Semester V Persian',exact:true}).waitFor();
                   await notices.locator('#pwNoticeReadAll').click();
                   await notices.getByRole('heading',{name:'You’re all caught up'}).waitFor();
                 }
