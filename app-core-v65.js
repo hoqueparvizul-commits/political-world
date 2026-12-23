@@ -879,6 +879,7 @@
       lastOpenedCode: 'POL010104',
       lastOpenedUnit: 0,
       lastReadByCampus: {},
+      lastReadByPaper: {},
       progress: {},
       bookmarks: {},
       customNotes: {},
@@ -896,6 +897,7 @@
         if (p.selectedUnivId) state.selectedUnivId = p.selectedUnivId;
         if (p.lastOpenedCode) state.lastOpenedCode = p.lastOpenedCode;
         if (typeof p.lastOpenedUnit === 'number') state.lastOpenedUnit = p.lastOpenedUnit;
+        if(p.lastReadByPaper && typeof p.lastReadByPaper==='object'&&!Array.isArray(p.lastReadByPaper))state.lastReadByPaper=p.lastReadByPaper;
         if(p.lastReadByCampus && typeof p.lastReadByCampus==='object'&&!Array.isArray(p.lastReadByCampus))state.lastReadByCampus=p.lastReadByCampus;
         if (p.progress) state.progress = p.progress;
         if (p.bookmarks) state.bookmarks = p.bookmarks;
@@ -914,6 +916,7 @@
           lastOpenedCode: state.lastOpenedCode,
           lastOpenedUnit: state.lastOpenedUnit,
           lastReadByCampus:state.lastReadByCampus,
+          lastReadByPaper:state.lastReadByPaper,
           progress: state.progress,
           bookmarks: state.bookmarks,
           customNotes: state.customNotes,
@@ -1358,9 +1361,11 @@
                 <button type="button" id="pwDashboardPyqs" class="pw-action-row"><span class="pw-action-icon pw-action-red"><i data-lucide="clipboard-list"></i></span><span><strong>Previous Year Questions</strong></span><span class="pw-action-arrow subdued"><i data-lucide="arrow-right"></i></span></button>
                 <button type="button" id="pwDashboardPSIR" class="pw-action-row pw-psir-action"><span class="pw-action-icon pw-action-gold"><i data-lucide="graduation-cap"></i></span><span><strong>UPSC PSIR</strong></span><span class="pw-action-arrow subdued"><i data-lucide="arrow-right"></i></span></button>
               </section>
+              <section class="pw-panel pw-learning-revision" id="pwSmartRevision" aria-label="Smart revision"></section>
             </div>
             <aside class="pw-home-personal pw-dashboard-secondary" aria-label="Your study space">
           <section class="pw-panel pw-home-calendar" aria-label="Monthly study calendar" id="pwHomeCalendar"></section>
+              <section class="pw-panel pw-learning-planner" aria-label="Study planner" id="pwSmartPlanner"></section>
 <section class="pw-panel pw-wide-plan" aria-labelledby="pw-plan-title">
                 <header><h2 id="pw-plan-title">Today’s Checklist</h2><button type="button" id="pwPlanReset" class="pw-plan-reset">Reset</button></header>
                 <p class="pw-plan-context pw-history-sr" id="pwPlanContext">Semester ${selected}</p>
@@ -1389,7 +1394,11 @@
         else if(kind==='pyqs') routeSemesterPyqs(sem);
         else {state.selectedSem=String(sem);navigateWorkspace('syllabus');}
       };
-      mountStudyCalendar(el.querySelector('#pwHomeCalendar'));
+      const openStudyRef=ref=>{if(ref.isUnitOnly)openPaper(ref.code,ref.unit);else openNamedTopic(ref.code,ref.unit,ref.topic);};
+      const mountPlanner=()=>window.PWStudyLearning.mountPlanner(el.querySelector('#pwSmartPlanner'),{campus:u.id,semester:selected,papers:activePs,readPins:readCalendarPins,open:openStudyRef});
+      const mountRevision=()=>window.PWStudyLearning.mountRevision(el.querySelector('#pwSmartRevision'),{campus:u.id,semester:selected,papers:activePs,open:openStudyRef,notify:showToast});
+      mountStudyCalendar(el.querySelector('#pwHomeCalendar'),mountPlanner);
+      mountPlanner();mountRevision();
       el.querySelector('#pwDashboardQuiz').onclick=()=>{state.testSub='quiz';navigateWorkspace('tests');if(practiceStatus?.active)window.PWMCQ?.resume?.();};
       el.querySelector('#pwDashboardPyqs').onclick=()=>routeSemesterPyqs(selected);
       el.querySelector('#pwDashboardPSIR').onclick=()=>navigateWorkspace('upsc');
@@ -1431,6 +1440,7 @@
         spotlight.classList.remove('pw-sem-shift');
         requestAnimationFrame(()=>{if(spotlight.isConnected)spotlight.classList.add('pw-sem-shift');});
         plan=readPlan();
+        mountPlanner();mountRevision();
         planFields.forEach(field=>field.checked=plan[field.dataset.planStep]===true);
         resetPlan.disabled=!planFields.some(field=>field.checked);
         statusPlan.textContent=''; statusPlan.hidden=true;
@@ -1496,7 +1506,7 @@
       const blob=new Blob([lines.map(fold).join('\r\n')+'\r\n'],{type:'text/calendar;charset=utf-8'}),url=URL.createObjectURL(blob);
       const link=document.createElement('a');link.href=url;link.download='political-world-reminder-'+date+'.ics';link.click();setTimeout(()=>URL.revokeObjectURL(url),1500);
     }
-    function mountStudyCalendar(root) {
+    function mountStudyCalendar(root,onPinsChange=()=>{}) {
       if(!root)return;
       let pins=readCalendarPins();
       const now=new Date();
@@ -1525,7 +1535,7 @@
         root.querySelectorAll('[data-cal-remove]').forEach(btn=>btn.onclick=()=>{
           const key=btn.dataset.calDayKey,items=records(key);items.splice(Number(btn.dataset.calRemove),1);
           if(items.length)pins[key]=items;else delete pins[key];
-          const ok=save();render();root.querySelector('.pw-cal-status').textContent=ok?'Pin removed.':'Pin removed for this session only.';
+          const ok=save();render();root.querySelector('.pw-cal-status').textContent=ok?'Pin removed.':'Pin removed for this session only.';if(ok)onPinsChange();
         });
         root.querySelectorAll('[data-cal-export]').forEach(btn=>btn.onclick=()=>{exportPinReminders(btn.dataset.calExport,records(btn.dataset.calExport));root.querySelector('.pw-cal-status').textContent='Open the calendar file and add the reminders to your device calendar.';});
         root.querySelector('#pwEnablePinAlerts')?.addEventListener('click',async()=>{
@@ -1534,7 +1544,7 @@
         root.querySelector('form').onsubmit=e=>{
           e.preventDefault();const input=root.querySelector('input'),task=input.value.trim();if(!task)return;
           const items=records(selected);if(items.includes(task)){root.querySelector('.pw-cal-status').textContent='This task is already pinned.';return;}
-          pins[selected]=[...items,task];const ok=save();render();root.querySelector('.pw-cal-status').textContent=ok?'Task pinned.':'Task pinned for this session only.';
+          pins[selected]=[...items,task];const ok=save();render();root.querySelector('.pw-cal-status').textContent=ok?'Task pinned.':'Task pinned for this session only.';if(ok)onPinsChange();
         };
         if(window.lucide)window.lucide.createIcons();
       }
@@ -1872,6 +1882,7 @@
         </tr>
       `).join('');
 
+      queueMicrotask(()=>{if(state.openPaperCode===code)pwMountOfflinePaper(el,code);});
       el.innerHTML = `
         <div class="pw-paper-page pw-reader-refined space-y-4">
           <!-- Reader navigation and utilities -->
@@ -2942,6 +2953,192 @@
       } catch (e) {}
     }
 
+    // Notebook topic references are local study data, not personal account records.
+    const PW_SAVED_TOPIC_KEY = 'pw_saved_topics_v1';
+    const PW_OFFLINE_PAPERS_KEY = 'pw_offline_papers_v1';
+    const pwReadSavedTopics=()=>loadEdStore(PW_SAVED_TOPIC_KEY,{})||{};
+    function pwReaderLocation(paper,unitIdx,title,resource=0){
+      return {campus:paper.univId||state.selectedUnivId||'gu',code:paper.code,unitIdx,title:String(title),resource};
+    }
+    function pwSavedTopicId(loc){return JSON.stringify([loc.campus,loc.code,loc.unitIdx,loc.title,loc.resource||0]);}
+    function pwReaderPaper(code){
+      return GU_PAPERS.find(p=>p.code===code)||Object.values(OTHER_UNIV_PAPERS).flat().find(p=>p.code===code);
+    }
+    function pwOpenSavedLocation(loc){
+      if(!loc)return false;
+      if(loc.book){const b=UPSC_PDF_BOOKS.find(x=>x.id===loc.book);if(!b?.chapters[loc.chapter])return false;openPsirChapter(loc.book,loc.chapter);return true;}
+      const p=pwReaderPaper(loc.code);
+      if(!p?.units[loc.unitIdx])return false;
+      state.selectedUnivId=p.univId||loc.campus||'gu';
+      state.selectedSem=String(p.sem);
+      if(loc.title)openNamedTopic(p.code,loc.unitIdx,loc.title,loc.resource||0);
+      else openPaper(p.code,loc.unitIdx);
+      return true;
+    }
+    function pwLegacyMarkLocation(key,item){
+      if(item.location)return item.location;
+      if(key.startsWith('upsc_')){
+        const b=UPSC_PDF_BOOKS.find(x=>x.id===key.slice(5));
+        if(b){const idx=b.chapters.findIndex(c=>c.title===item.sectionTitle);return {book:b.id,chapter:Math.max(0,idx)};}
+      }
+      if(key.startsWith('sem7_')){
+        const d=SEM7_P1_DOCS.find(x=>x.id===key.slice(5)),p=d&&pwReaderPaper(d.paperCode);
+        if(p)return {campus:p.univId||'gu',code:p.code,unitIdx:d.unitIdx,title:''};
+      }
+      if(key.startsWith('unit_note:')){
+        const rest=key.slice(10);
+        const p=[...GU_PAPERS,...Object.values(OTHER_UNIV_PAPERS).flat()].find(x=>rest.startsWith(x.code+':'));
+        if(p){const m=rest.slice(p.code.length+1).match(/^(\d+):(.*)$/s);if(m)return {campus:p.univId||'gu',code:p.code,unitIdx:Number(m[1]),title:m[2],resource:0};}
+      }
+      return null;
+    }
+    function pwNotebookMarkRows(store){
+      return Object.entries(loadEdStore(store,{})||{}).flatMap(([key,items])=>(Array.isArray(items)?items:[]).filter(v=>v&&typeof v==='object').map(item=>({...item,key,location:pwLegacyMarkLocation(key,item)}))).sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
+    }
+    function pwNotebookLocationLabel(loc){
+      if(!loc)return 'Saved reading';
+      if(loc.book){const b=UPSC_PDF_BOOKS.find(x=>x.id===loc.book);return (b?.short||'PSIR')+' · '+(b?.chapters[loc.chapter]?.title||'Chapter');}
+      const p=pwReaderPaper(loc.code),campus=UNIVERSITIES.find(x=>x.id===(p?.univId||loc.campus));
+      return (campus?.short||'GU')+' · '+(p?.title||loc.code)+' · Unit '+(loc.unitIdx+1);
+    }
+    function pwInstallTopicSave(container,n,loc){
+      n.location=loc;
+      const row=container.querySelector('.note-tool-row');
+      if(!row)return;
+      const b=document.createElement('button');b.type='button';b.className='pw-button';b.dataset.pwSaveTopic='';
+      const id=pwSavedTopicId(loc);
+      const paint=()=>{const on=!!pwReadSavedTopics()[id];b.textContent=on?'★ Topic saved':'☆ Save topic';b.setAttribute('aria-pressed',String(on));};
+      b.onclick=()=>{const all=pwReadSavedTopics();if(all[id])delete all[id];else all[id]={...loc,createdAt:Date.now()};saveEdStore(PW_SAVED_TOPIC_KEY,all);paint();showToast(pwReadSavedTopics()[id]?'Topic saved in Notebook':'Topic removed from Notebook');};
+      row.appendChild(b);paint();
+    }
+    // Keep the existing network-first reading cache. A paper download explicitly fills it
+    // with every actual JSON chunk part and checks that the application shell is saved.
+    function pwPaperOfflinePaths(code){
+      const docs=SEM7_P1_DOCS.filter(d=>d.paperCode===code||d.altPaperCodes?.includes(code));
+      const chunks=[...new Set(docs.map(d=>'data/notes/'+d.chunk))];
+      return chunks.flatMap(path=>{const n=pwPartCount(path);return n>1?Array.from({length:n},(_,i)=>path.slice(0,-5)+'.part'+i+'.json'):[path];});
+    }
+    async function pwOfflineShellReady(){
+      if(!window.caches||!navigator.serviceWorker?.controller)return false;
+      const keys=(await caches.keys()).filter(k=>k.startsWith('political-world-shell-'));
+      // The install code caches canonical root and the versioned JS/CSS on each release.
+      for(const k of keys){
+        const c=await caches.open(k),requests=await c.keys();
+        const path=p=>new URL('./'+p,location.href).pathname;
+        const has=p=>requests.some(r=>new URL(r.url).pathname===path(p));
+        if(has('')&&has('app-core-v65.js')&&has('pw-dashboard-v81.css')&&has('app-shell-v65.css')&&has('lucide-0.460.0.min.js'))return true;
+      }
+      return false;
+    }
+    async function pwOfflinePaperReady(code){
+      try{
+        if(!await pwOfflineShellReady())return false;
+        const c=await caches.open('political-world-readings-v1');
+        const paths=pwPaperOfflinePaths(code);
+        const hits=await Promise.all(paths.map(path=>c.match(new URL(path,location.href).href)));
+        return hits.every(r=>r?.ok);
+      }catch(_){return false;}
+    }
+    const pwOfflineBusy=new Set();
+    async function pwPrepareOfflinePaper(code,progress=()=>{}){
+      if(pwOfflineBusy.has(code))return false;
+      if(!window.caches||!navigator.serviceWorker?.controller)throw new Error('Offline storage is not ready. Open the app online, then reload once.');
+      const paper=pwReaderPaper(code);
+      if(!paper)throw new Error('Paper unavailable');
+      if(!await pwOfflineShellReady())throw new Error('The app shell is not fully saved. Reload online and try again.');
+      pwOfflineBusy.add(code);
+      const paths=pwPaperOfflinePaths(code);
+      try{
+        const cache=await caches.open('political-world-readings-v1');
+        let done=0;progress(done,paths.length);
+        // Download one file at a time; do not fetch unrelated papers or streaming media.
+        for(const path of paths){
+          const url=new URL(path,location.href).href;
+          const hit=await cache.match(url);
+          if(!hit?.ok){
+            const response=await fetch(url);
+            if(!response.ok)throw new Error('Some note files are unavailable. Reconnect and retry; downloaded files are kept.');
+            // Reject unexpected HTML/error files rather than marking them as usable notes.
+            const type=response.headers.get('content-type')||'';
+            if(type.includes('text/html'))throw new Error('A note file could not be verified.');
+            await cache.put(url,response);
+          }
+          progress(++done,paths.length);
+        }
+        if(!await pwOfflinePaperReady(code))throw new Error('This device could not retain every required file. Check storage and retry.');
+        const saved=loadEdStore(PW_OFFLINE_PAPERS_KEY,{})||{};
+        saved[code]={campus:paper.univId||'gu',code,createdAt:Date.now()};
+        saveEdStore(PW_OFFLINE_PAPERS_KEY,saved);
+        return true;
+      }finally{pwOfflineBusy.delete(code);}
+    }
+    function pwMountOfflinePaper(el,code){
+      const header=el.querySelector('.pw-reader-paper-head');
+      if(!header||header.querySelector('[data-pw-offline-paper]'))return;
+      const panel=document.createElement('div');panel.className='pw-offline-paper no-print';panel.dataset.pwOfflinePaper='';
+      panel.innerHTML='<button type="button" class="pw-button" data-pw-download-paper>Save paper offline</button><span class="pw-muted" role="status">Download this paper’s available notes, not videos.</span>';
+      header.appendChild(panel);
+      const btn=panel.querySelector('button'),status=panel.querySelector('[role=status]');
+      const paint=async()=>{
+        const ready=await pwOfflinePaperReady(code);
+        if(!panel.isConnected||pwOfflineBusy.has(code))return;
+        if(ready){
+          btn.textContent='✓ Offline ready';
+          status.textContent='Available on this device. Browser storage can be cleared.';
+        }else if(loadEdStore(PW_OFFLINE_PAPERS_KEY,{})?.[code]){
+          btn.textContent='Save paper again';status.textContent='Some files are no longer stored on this device.';
+        }
+      };
+      btn.onclick=async()=>{
+        btn.disabled=true;
+        try{
+          const ok=await pwPrepareOfflinePaper(code,(done,total)=>{btn.textContent=total?'Saving '+done+' / '+total:'Saving…';status.textContent='Keep this app open while saving.';});
+          if(ok){btn.textContent='✓ Offline ready';status.textContent='Available on this device. Browser storage can be cleared.';}
+          else{btn.textContent='Save paper offline';status.textContent='This paper is already being saved.';}
+        }catch(e){btn.textContent='Retry offline save';status.textContent=e.message||'Unable to save; try again when online.';}
+        finally{btn.disabled=false;}
+      };
+      paint();
+    }
+    function pwAppendNotebookExtras(el,onOpen=()=>{}){
+      const host=el.querySelector('.pw-workspace');
+      if(!host||host.querySelector('#pwNotebookArchive'))return;
+      const section=document.createElement('section');section.id='pwNotebookArchive';section.className='pw-panel pw-tools-card';
+      const topics=Object.entries(pwReadSavedTopics()).filter(([,x])=>x&&typeof x==='object').map(([id,x])=>({id,location:x,title:x.title,createdAt:x.createdAt,kind:'Topic',store:PW_SAVED_TOPIC_KEY}));
+      const marks=[...pwNotebookMarkRows(ED_HL_STORE_KEY).map(x=>({...x,kind:'Highlight',store:ED_HL_STORE_KEY,title:x.sectionTitle||'Highlight',snippet:x.text})),...pwNotebookMarkRows(ED_BM_STORE_KEY).map(x=>({...x,kind:'Bookmark',store:ED_BM_STORE_KEY,title:x.sectionTitle||'Section bookmark'}))];
+      const items=[...topics,...marks].sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
+      section.innerHTML='<div class="pw-row"><h2>Saved topics & highlights ('+items.length+')</h2></div><p class="pw-muted mt-1">Open a topic directly or revisit a highlighted passage. Earlier marks may open their original unit.</p><label class="pw-notebook-search">Find saved reading<input type="search" placeholder="Search your saved work" maxlength="120"></label><div class="pw-notebook-filters" role="group" aria-label="Filter saved reading">'+['All','Topic','Highlight','Bookmark'].map(x=>'<button type="button" class="pw-button" data-kind="'+x+'" aria-pressed="'+String(x==='All')+'">'+(x==='All'?'All':x+'s')+'</button>').join('')+'</div><div class="pw-notebook-list mt-3" data-pw-notebook-list></div>';
+      const search=section.querySelector('input'),list=section.querySelector('[data-pw-notebook-list]');let kind='All';
+      const paint=()=>{
+        const q=search.value.trim().toLocaleLowerCase();
+        const matches=items.filter(x=>(kind==='All'||x.kind===kind)&&(!q||[x.title,x.snippet,pwNotebookLocationLabel(x.location)].join(' ').toLocaleLowerCase().includes(q)));
+        list.innerHTML=matches.length?matches.map(x=>{
+          const i=items.indexOf(x),color=ED_HL_COLORS[x.color]?.dot;
+          return '<article class="pw-notebook-item"><div class="pw-notebook-meta">'+(color?'<span class="pw-highlight-dot" style="background:'+color+'" aria-hidden="true"></span>':'')+esc(x.kind+' · '+pwNotebookLocationLabel(x.location))+'</div><h3>'+esc(x.title||'Saved reading')+'</h3>'+(x.snippet?'<p>'+esc(x.snippet)+'</p>':'')+'<div class="pw-fix-actions">'+(x.location?'<button type="button" class="pw-button" data-open="'+i+'">Open reading</button>':'')+'<button type="button" class="pw-button" data-remove="'+i+'">Remove saved item</button></div></article>';
+        }).join(''):'<p class="pw-muted">'+(items.length?'No matching saved items.':'Open a note, expand Reading tools, then save the topic or highlight a passage.')+'</p>';
+      };
+      search.oninput=paint;
+      section.querySelectorAll('[data-kind]').forEach(b=>b.onclick=()=>{kind=b.dataset.kind;section.querySelectorAll('[data-kind]').forEach(c=>c.setAttribute('aria-pressed',String(c===b)));paint();});
+      list.onclick=e=>{
+        const b=e.target.closest('button');if(!b)return;
+        if(b.dataset.open!=null){const x=items[Number(b.dataset.open)];if(x){onOpen();if(!pwOpenSavedLocation(x.location))showToast('Original reading is unavailable. Your saved passage is retained.');}}
+        if(b.dataset.remove!=null){
+          const i=Number(b.dataset.remove),x=items[i];if(!x||!confirm('Remove this saved reading item? Your original notes are unchanged.'))return;
+          const all=loadEdStore(x.store,{})||{};
+          if(x.store===PW_SAVED_TOPIC_KEY)delete all[x.id];
+          else if(Array.isArray(all[x.key]))all[x.key]=all[x.key].filter(v=>v.id!==x.id);
+          saveEdStore(x.store,all);items.splice(i,1);section.querySelector('h2').textContent='Saved topics & highlights ('+items.length+')';paint();
+        }
+      };
+      host.insertBefore(section,host.children[1]||null);paint();
+      const offline=document.createElement('section');offline.className='pw-panel pw-tools-card';offline.id='pwNotebookOffline';
+      const saved=Object.values(loadEdStore(PW_OFFLINE_PAPERS_KEY,{})||{}).filter(x=>x&&pwReaderPaper(x.code));
+      offline.innerHTML='<h2>Offline papers ('+saved.length+')</h2><p class="pw-muted mt-1">Check saved papers on this device and return to your last topic. Files are not included in your study-data backup.</p><div class="pw-notebook-list mt-3">'+(saved.length?saved.map((x,i)=>'<article class="pw-notebook-item"><div class="pw-notebook-meta">'+esc(pwNotebookLocationLabel({...x,unitIdx:0}).split(' · Unit ')[0])+'</div><h3>'+esc(pwReaderPaper(x.code).title)+'</h3><p data-offline-status="'+i+'" role="status">Checking files…</p><button type="button" class="pw-button" data-offline-open="'+i+'">Resume paper</button></article>').join(''):'<p class="pw-muted">Open a semester paper and choose Save paper offline.</p>')+'</div>';
+      offline.querySelectorAll('[data-offline-open]').forEach(b=>b.onclick=()=>{const x=saved[Number(b.dataset.offlineOpen)];const loc=state.lastReadByPaper?.[x.code]||state.lastReadByCampus?.[x.campus];onOpen();pwOpenSavedLocation(loc?.code===x.code?{...loc,campus:x.campus}:{...x,unitIdx:0,title:''});});
+      offline.querySelectorAll('[data-offline-status]').forEach(async status=>{const x=saved[Number(status.dataset.offlineStatus)];status.textContent=await pwOfflinePaperReady(x.code)?'Available offline on this device':'Some files missing; open paper online to save again.';});
+      host.appendChild(offline);
+    }
+
     function getDocHighlights(docKey) {
       const all = loadEdStore(ED_HL_STORE_KEY, {});
       return Array.isArray(all[docKey]) ? all[docKey] : [];
@@ -3053,6 +3250,7 @@
             text: snippet,
             color: colorKey,
             sectionTitle: currentSectionTitle,
+            location:opts.book?{book:opts.book,chapter:Math.max(0,opts.sections.findIndex(sec=>sec.title===currentSectionTitle))}:opts.location,
             createdAt: Date.now(),
           });
         }
@@ -3081,6 +3279,7 @@
           bms.unshift({
             id: 'bm_' + Date.now(),
             sectionTitle: secKey,
+            location:opts.book?{book:opts.book,chapter:Math.max(0,opts.sections.findIndex(sec=>sec.title===currentSectionTitle))}:opts.location,
             anchorId: secObj ? secObj.anchorId : '',
             snippet: firstPara ? firstPara.text.slice(0, 110) + (firstPara.text.length > 110 ? '…' : '') : '',
             createdAt: Date.now(),
@@ -3757,6 +3956,7 @@
       el.querySelector('#upscOpenEditorialBtn').addEventListener('click', () => {
         openEditorialReader({
           docKey: 'upsc_' + book.id,
+          book:book.id,
           title: book.short,
           sections: book.chapters,
           loadPages: () => loadUpscBookPages(book.id),
@@ -3996,6 +4196,7 @@
           const before = getDocHighlights(n.docKey);
           const old = before.find(h => h.text.toLowerCase() === value.toLowerCase() && (h.contextBefore || '') === target.contextBefore);
           const item = old ? {...old,color} : {id:'hl_' + Date.now() + '_' + Math.random().toString(36).slice(2,8),text:value,color,contextBefore:target.contextBefore,contextAfter:target.text.length > 260 ? '' : target.contextAfter,sectionTitle:n.doc?.sections[n.sec]?.title ?? n.title,createdAt:Date.now()};
+          if(n.location)item.location=n.location;
           setDocHighlights(n.docKey, [item, ...before.filter(h => h.id !== item.id)]);
           window.getSelection()?.removeAllRanges();
           selected = null;
@@ -4343,7 +4544,9 @@
             event.preventDefault();
             openPsirChapter(n.sourceBook,n.chapter,{code:paper.code,unit:unitIdx,sem:paper.sem,campus:state.selectedUnivId});
           });
+          pwInstallTopicSave(container,n,pwReaderLocation(paper,unitIdx,entry.title,resourceIndex));
           enableInlineNoteTools(container,[n]);
+          window.PWStudyLearning.sourceButton(container,{campus:state.selectedUnivId,code:paper.code,unit:unitIdx,title:entry.title,notify:showToast});
           const copy = container.querySelector('[data-unit-copy]');
           if (copy) copy.onclick=()=>{if(n.blocks.length)copyTextSafe(n.title+'\n\n'+container.querySelector('.unit-note-reading').innerText);};
           const full = container.querySelector('[data-unit-full]');
@@ -4351,7 +4554,7 @@
             // A topic must not reopen the entire unit in full screen. Retain its original bookmark anchor.
             const focused=n.sectionOnly || n.doc.topicCode==='Notes';
             const sections=focused ? [{...n.doc.sections[n.sec],originalIndex:n.sec,title:n.title}] : n.doc.sections;
-            openEditorialReader({docKey:n.docKey,title:n.title,sections,
+            openEditorialReader({docKey:n.docKey,title:n.title,sections,location:n.location,
               sectionPages:n.sectionOnly?n.sectionPages:undefined,loadPages:()=>loadSem7DocPages(n.doc.id),
               initialSecIdx:focused?0:n.sec,formatBlocks:unitNoteBlocks,onClose:()=>{
                 container.querySelector('.unit-note-item')?.dispatchEvent(new Event('note-reader-closed'));
@@ -4373,6 +4576,7 @@
         rendering(n.readingHtml,true);
         if(blocks.length){
           (state.lastReadByCampus||={})[state.selectedUnivId]={code:paper.code,unitIdx,title:entry.title,resource:resourceIndex};
+          (state.lastReadByPaper||={})[paper.code]=pwReaderLocation(paper,unitIdx,entry.title,resourceIndex);
           saveState();
         }
         mainScroll.scrollTop=0;
@@ -4737,10 +4941,119 @@
       });
     }
 
+    // Student answer workshop: generated practice is kept distinct from original PYQs.
+    const pwWritingSamples = [
+      ['POL010104',0,5,'Distinguish politics from political theory.','Politics refers to the processes through which people make collectively binding decisions, distribute resources and negotiate conflict. Harold Lasswell’s formulation emphasizes who gets what, when and how; David Easton highlights the authoritative allocation of values. Political theory, by contrast, critically examines the concepts, values and arguments through which these processes are interpreted and justified. It asks not only how a law operates but whether the law is just. For example, allocating hostel rooms is a political decision, whereas evaluating whether need, merit or equal opportunity should guide allocation is a question of political theory. The two are connected: political practice raises dilemmas for theory, and theory provides standards for evaluating practice.'],
+      ['POL010104',2,10,'Examine the relationship between liberty and equality.','Liberty is the capacity to make choices free from unjustified constraint, while equality entails equal moral standing and the removal of arbitrary disadvantage. Their relation is contested rather than inherently opposed.\n\nFirst, negative liberty emphasizes freedom from interference. Equal legal rights protect that freedom for everyone. Yet a purely formal guarantee can coexist with severe poverty and unequal access to education. Second, positive liberty emphasizes the effective capacity for self-direction. Equal access to schooling, healthcare and public institutions can increase rather than diminish meaningful freedom. Sen’s capability approach clarifies this point by distinguishing resources from the real opportunities people have to achieve valuable functionings.\n\nThird, conflict can arise when policies intended to promote equality excessively restrict freedom of choice; conversely, unrestricted market power can reduce the effective liberty of disadvantaged groups. The relevant question is not whether all inequalities must be removed but which inequalities undermine equal freedom. Constitutional protections, due process and proportionate social policies can reconcile individual autonomy with substantive opportunity. Thus liberty and equality should be evaluated together within democratic justice.'],
+      ['POL070104',0,5,'Explain Isaiah Berlin’s distinction between negative and positive liberty.','Isaiah Berlin distinguishes two questions of freedom in his 1958 lecture Two Concepts of Liberty. Negative liberty concerns the sphere within which a person can act without interference by others. For example, freedom of speech protects a person against censorship. Positive liberty concerns who controls one’s life: it emphasizes self-mastery and the capacity to direct one’s purposes. Participation in democratic decision-making can express this aspiration. Berlin did not reject the value of self-direction, but warned that identifying an individual’s supposedly rational or true self may justify coercion in the name of freedom. His value pluralism therefore rejects a final arrangement that harmonizes every political good. The distinction illuminates why freedom requires both careful attention to coercion and recognition of competing human purposes.'],
+      ['POL070104',0,10,'Critically assess Amartya Sen’s capability approach to equality.','Sen’s capability approach asks which dimension of human advantage should be the basis of equality. His 1979 Tanner lecture Equality of What? challenged assessments based exclusively on utility or resources.\n\nFunctionings are achieved beings and doings, such as being nourished or educated. Capabilities represent the genuinely available combinations of functionings from which a person may choose. The familiar distinction between fasting and starvation illustrates the point: identical non-eating can coexist with very different freedoms. Differences in health, disability, gender norms and public services also affect how people convert resources into opportunities.\n\nThe approach criticizes utilitarianism for overlooking adaptive preferences and Rawlsian primary-goods comparisons for giving insufficient attention to differences in people’s conversion of goods into valuable lives. It directs public policy towards removing actual obstacles to agency rather than merely equalizing money.\n\nA challenge is how to identify and measure relevant capabilities without paternalism or an overly demanding informational framework. Sen stresses public reasoning rather than a single universal fixed list. His contribution is to redefine equality around substantive freedom while keeping evaluation open to democratic deliberation.'],
+      ['POL070104',1,5,'Explain Michel Foucault’s understanding of disciplinary power.','Foucault’s analysis in Discipline and Punish shifts attention from sovereign commands towards dispersed techniques that organize everyday conduct. Disciplinary power operates through observation, classification, examination and normalization in institutions such as schools, prisons and hospitals. The Panopticon is a model for understanding how possible observation can encourage people to regulate themselves. Such power is productive as well as restrictive: it produces categories, habits and forms of subjectivity. Power and knowledge therefore mutually reinforce one another; accepted classifications can authorize interventions while those interventions generate further knowledge. Foucault’s approach does not mean all power is identical or centralized. It directs political analysis towards routine institutional practices and their effects on bodies, identities and conduct.'],
+      ['POL070104',1,10,'Discuss Hannah Arendt’s account of totalitarianism.','In The Origins of Totalitarianism (1951), Arendt treats totalitarian rule as a historically distinctive form of domination, not simply dictatorship intensified. Her analysis centres on Nazi Germany and Stalinist rule.\n\nTotalitarian movements exploit mass atomization, uprootedness and the erosion of stable social associations. Ideology claims to disclose an inexorable law of history or nature; it replaces independent judgment with the purported logical necessity of a doctrine. Terror then attempts to organize social reality according to that doctrine, destroying the spaces in which people can act together or dissent.\n\nUnlike a limited authoritarian regime that may leave separate social spheres intact, totalitarian domination aspires to eliminate spontaneity and plurality. Arendt regards political freedom as the capacity of unique persons to initiate action with others in a shared public world. The destruction of this world is therefore central to totalitarian domination.\n\nCritics question the explanatory breadth of grouping different historical regimes together and the adequacy of the account of social and economic structures. Nonetheless, Arendt’s distinction helps explain why political isolation, ideological certainty and attacks on independent association matter, while warning against casually labelling every authoritarian policy totalitarian.'],
+      ['POL070104',2,5,'Explain T. H. Marshall’s three dimensions of citizenship.','T. H. Marshall’s Citizenship and Social Class distinguishes civil, political and social elements of citizenship. Civil rights include individual liberty, property, freedom of expression and access to justice. Political rights enable participation in the exercise of political power, especially through voting and representative institutions. Social rights concern economic security, education and participation in the standards of life recognized within society. Marshall associated their broad historical development in Britain with different centuries, but the sequence should not be treated as a universal law. Feminist and postcolonial critics note that formally equal citizenship may obscure care work, gendered exclusion, racial hierarchy and other inequalities. His framework remains useful because equal membership requires more than legal status or voting alone.'],
+      ['POL070104',2,10,'Compare Ruth Lister and Iris Marion Young on inclusive citizenship.','Classical accounts of citizenship often assume that citizens participate on formally equal terms. Lister and Young expose how apparently universal institutions can privilege particular social groups.\n\nLister examines the gendered public–private distinction and the unequal distribution of care. Women’s unpaid labour and economic dependency can reduce their capacity to participate as citizens. Her differentiated universalism seeks universal membership while recognizing different experiences and needs; citizenship involves both rights and the agency to exercise them.\n\nYoung criticizes an ideal of impartial universal citizenship when it demands assimilation to dominant group norms. Differentiated citizenship and group representation can make structurally marginalized experiences visible in public deliberation. Her concern is not that every group has identical interests, but that institutional exclusion restricts whose voices count.\n\nBoth reject formal equality as sufficient. Lister places particular emphasis on feminist social rights, care and agency, while Young emphasizes structural difference, representation and inclusive public communication. Their approaches raise questions about how to acknowledge difference without fixing identities or reproducing internal hierarchies. Together they show that democratic citizenship requires institutional arrangements through which diverse people can influence decisions as equals.'],
+      ['POL070104',3,5,'Why does Charles Taylor regard recognition as a political issue?','Taylor argues in The Politics of Recognition that identity develops dialogically: people become who they are through relations and languages shared with others. Misrecognition can therefore harm people by imposing demeaning images, rather than merely causing offence. Taylor distinguishes a politics of equal dignity, which emphasizes universal rights, and a politics of difference, which calls attention to distinct identities threatened by assimilation. In a multicultural society, apparently neutral institutions may reproduce the culture of a majority. Recognition therefore calls for respectful evaluation and dialogue. It does not automatically entail endorsing every cultural practice or denying individual rights. Taylor’s argument makes equality sensitive to the social conditions within which identities and agency are formed.'],
+      ['POL070104',3,10,'Compare Kymlicka and Parekh on multicultural citizenship.','Kymlicka and Parekh both reject the assumption that a homogeneous national culture is necessary for democratic membership. However, they justify multicultural accommodation differently.\n\nKymlicka’s liberal account stresses access to a societal culture as a context of meaningful individual choice. He distinguishes external protections that reduce a minority’s vulnerability to majority decisions from internal restrictions that can limit freedom within a community. Different forms of group-differentiated rights, including self-government for some national minorities and accommodation for immigrant groups, require distinct justifications. Individual autonomy remains a normative constraint.\n\nParekh treats cultural diversity as an enduring feature of human life and emphasizes intercultural dialogue. He questions deriving public principles exclusively from one cultural tradition, including liberal assumptions treated as self-evident. A shared political community can develop through negotiated institutions and mutual learning rather than assimilation.\n\nBoth approaches must address unequal power and internal diversity. Kymlicka offers a more explicit rights-based framework, whereas Parekh gives greater weight to dialogue and the reciprocal transformation of cultures. Their work suggests balancing minority protections, individual dignity and a common political identity through democratic institutions rather than enforcing cultural uniformity.'],
+      ['POL070304',1,5,'Explain Mary Parker Follett’s approach to organizational conflict.','Follett sees conflict as a normal consequence of different interests and perspectives rather than as a dysfunction to eliminate. She distinguishes domination, in which one side prevails; compromise, in which each sacrifices part of its demands; and integration, in which participants seek a solution addressing the underlying interests of both. Integration requires discovering what the parties truly need and reconsidering assumed alternatives. Her idea of power-with, as opposed to power-over, emphasizes collaborative capacity. The law of the situation directs attention to the requirements of the problem rather than arbitrary personal commands. Integration is not always attainable under severe power inequalities, but her approach remains valuable for participatory management and administrative negotiation.'],
+      ['POL070504',2,10,'Distinguish a research problem, research gap, research objectives and research questions.','A research problem identifies the political or social phenomenon that requires systematic explanation. It specifies what is puzzling, contested or consequential. A research gap identifies what existing scholarship has not adequately explained: for example, an overlooked population, unresolved theoretical disagreement or weak evidence. The literature review should substantiate the gap rather than merely assert that no studies exist.\n\nResearch objectives identify what the investigation seeks to accomplish, such as describing patterns, comparing institutions or explaining variation. Research questions translate these objectives into focused, answerable inquiries that guide the evidence required. They should be clear, feasible and linked to the research design.\n\nFor example, a study of student participation in college elections may identify uneven turnout as its problem. Existing research might explain national elections but offer little evidence on campus-level barriers. An objective could be to examine the role of access to information, with the question: how does awareness of election procedures relate to participation among eligible students?\n\nThese elements are iterative: literature and practical constraints may refine each one. Their alignment improves conceptual clarity, methodological consistency and the justification of conclusions.']
+    ];
+    // Match only identifiable concepts in the paper's displayed unit topics.
+    const pwWritingCrosswalk=[
+      [0,/what is polit|concept of the political|meaning.{0,30}political theory|political theory.{0,30}meaning|nature.{0,25}scope.{0,20}political science/],
+      [1,/liberty.{0,25}equality|equality.{0,25}liberty/],
+      [2,/isaiah berlin|negative.{0,22}positive.{0,20}liberty|liberty.{0,25}negative.{0,22}positive/],
+      [3,/amartya sen|capability approach/], [4,/foucault/], [5,/hannah arendt|totalitarianism/],
+      [6,/t\.?\s*h\.?\s*marshall|citizenship and social class/], [7,/feminist.{0,25}citizenship|differentiated citizenship|ruth lister/],
+      [8,/charles taylor|politics of recognition/], [9,/kymlicka|parekh|multicultural citizenship/],
+      [10,/mary parker follett/], [11,/research gap|research problem.{0,25}research question|research objectives/]
+    ];
+    const pwSharedWritingSamples=[
+      [/normative.{0,60}empirical|normative.{0,45}historical|approaches.{0,30}political theory/,5,'Distinguish normative and empirical approaches to political theory.','A normative approach evaluates political institutions and actions by asking what ought to be. It clarifies principles such as justice, freedom and legitimacy and develops arguments about their justification. An empirical approach asks what actually occurs and explains patterns through observation and evidence. It may examine, for example, how inequality affects electoral participation. Normative claims cannot be established simply by counting opinions, while empirical claims cannot be settled by moral reasoning alone. The two approaches can complement each other: evidence helps determine whether institutions realize an ideal, and normative reasoning helps explain why the ideal is worth pursuing. A sound political analysis makes both its evidence and its evaluative assumptions explicit.'],
+      [/normative.{0,60}empirical|normative.{0,45}historical|approaches.{0,30}political theory/,10,'Evaluate the significance of normative, historical and empirical approaches in the study of politics.','Political analysis seeks to interpret institutions, explain behaviour and evaluate collective choices. Different approaches address different questions, and their value depends on the research problem.\n\nThe normative approach examines what ought to be. It clarifies concepts such as justice and legitimacy and evaluates political arrangements through reasoned principles. Its strength is that it addresses values that empirical description alone cannot justify. However, it can become detached from practice if it overlooks institutional constraints.\n\nThe historical approach situates political ideas and institutions in the circumstances in which they emerged. For example, interpreting Locke’s arguments on government requires attention to seventeenth-century conflicts over authority. Historical context guards against anachronism, though it does not alone decide whether an argument is desirable today.\n\nThe empirical approach investigates observable facts and causal patterns through methods such as surveys, interviews, comparative studies or historical evidence. It can test claims about political participation and institutional outcomes. Nevertheless, measurement depends on conceptual definitions, and description cannot by itself establish moral conclusions.\n\nCombining these approaches makes political inquiry more complete: historical interpretation clarifies meaning, empirical evidence establishes patterns and normative reasoning evaluates their significance. Methodological pluralism should serve the question rather than indiscriminately combine methods.'],
+      [/constitutional assembly|constituent assembly|making of the constitution|constitutional development/,5,'Explain the significance of India’s Constituent Assembly in constitution-making.','The Constituent Assembly was formed under the Cabinet Mission arrangements in 1946. It deliberated over the structure of government, rights, federal relations and the character of independent India. The Assembly included members from varied political, regional and social backgrounds, although its original electoral basis was indirect rather than universal adult suffrage. B. R. Ambedkar chaired the Drafting Committee, while debates and committee reports involved many other members. The Constitution was adopted on 26 November 1949 and came into force on 26 January 1950. The Assembly’s significance lies in the attempt to reconcile political democracy with social transformation, parliamentary responsibility, constitutional rights and national unity through public reasoning and institutional design.'],
+      [/constitutional assembly|constituent assembly|making of the constitution|constitutional development/,10,'Examine the major principles and institutional choices shaping India’s constitution-making.','The Constitution of India emerged from debates conducted amid colonial inheritance, independence, partition and demands for social transformation. The Constituent Assembly sought a democratic framework capable of managing diversity while protecting rights.\n\nFirst, the Assembly adopted parliamentary government, placing the political executive under legislative responsibility. It combined a federal distribution of functions with a comparatively strong Union, reflecting the need for common institutions alongside regional autonomy.\n\nSecond, Fundamental Rights protect individual liberties and equality, while the Directive Principles guide the state towards social and economic justice. These principles reflect recognition that formal political freedom alone does not remove poverty and entrenched exclusion. Universal adult franchise established political equality despite unequal social conditions.\n\nThird, the Constitution provides judicial review and institutional checks on public power. Its amendment process allows adaptation without making every constitutional provision equally easy to change. The Preamble expresses the underlying commitment to justice, liberty, equality and fraternity.\n\nDebates were not unanimous: questions concerning minority protections, language, centre–state relations and social reform required negotiation. The Assembly’s indirect electoral basis is also a limitation. Nevertheless, its achievement was to transform an intensely divided historical setting into a constitutional framework that allows disagreement, democratic change and continuing claims for justice.'],
+      [/preamble|constitutional philosophy/,5,'Explain the constitutional significance of India’s Preamble.','The Preamble states the source and purposes of the Constitution. It declares that authority derives from the people and describes India as a sovereign, socialist, secular, democratic republic. It commits the constitutional order to justice, liberty, equality and fraternity. The words socialist, secular and integrity were added by the Forty-second Amendment in 1976. The Preamble provides an interpretive guide to constitutional provisions and helps reveal their underlying values. In Kesavananda Bharati (1973), the Supreme Court held that the Preamble is part of the Constitution. However, the Preamble does not independently confer enforceable rights or powers. Its significance lies in articulating the direction and moral commitments of constitutional government.'],
+      [/federalism|federal relations|centre.state relations|center.state relations/,10,'Critically discuss Indian federalism as a balance between national unity and regional autonomy.','Federalism divides public authority across levels of government in a constitutional order. Indian federalism combines constitutionally protected state governments with a strong Union, reflecting both territorial diversity and the requirement for national coordination.\n\nThe Constitution distributes legislative subjects through Union, State and Concurrent Lists. States have elected governments and legislatures, and the judiciary interprets the distribution of constitutional competence. The Rajya Sabha represents states at the Union level, although seats are not equally allocated.\n\nThe Union has important coordinating and centralizing powers, including residuary legislative competence and emergency provisions. Fiscal transfers and centrally sponsored schemes influence state capacity. Institutions such as the Finance Commission and GST Council can facilitate bargaining, while intergovernmental disagreement exposes the limits of cooperative mechanisms.\n\nAsymmetric arrangements recognize differing regional histories and circumstances. The Sixth Schedule provides autonomous arrangements in specified tribal areas, illustrating how constitutional design can accommodate diversity without requiring identical institutions everywhere.\n\nFederalism therefore depends on more than the formal division of lists. Democratic bargaining, fiscal fairness, judicial safeguards and respect for regional mandates determine whether coordination becomes cooperation or domination. The balance must be continuously maintained rather than assumed from the constitutional text alone.'],
+      [/plato|philosopher.king|philosopher.ruler/,5,'Explain Plato’s conception of justice in the Republic.','Plato treats justice as an ordered relationship among the parts of a city and the parts of a soul. In the ideal city, producers provide material needs, auxiliaries defend it and philosopher-rulers govern through knowledge of the good. Justice requires each group to perform its proper function without usurping the function of the others. Similarly, in the individual, reason should guide spirit and appetite. Justice therefore concerns harmony and appropriate order rather than merely obedience to laws or an equal distribution of goods. Plato links political justice to education and moral formation. Critics question his hierarchical social arrangement and restrictions on individual choice. His account nevertheless makes justice central to the purpose and organization of political community.'],
+      [/plato|philosopher.king|philosopher.ruler/,10,'Critically evaluate Plato’s ideal state and philosopher-ruler.','Plato’s Republic investigates justice through the construction of an ideal political community. Its central proposal is that political authority should be exercised by those educated to understand the good rather than driven by wealth, honour or appetite.\n\nThe city contains producers, auxiliaries and rulers, corresponding broadly to appetite, spirit and reason in the soul. Justice consists in each performing its appropriate function in a harmonious order. Philosopher-rulers undergo a demanding education intended to transform intellectual ability into knowledge and ethical responsibility. Plato links authority to competence rather than inherited privilege alone.\n\nThe guardian arrangements, including limits on private property and family relationships among guardians, are designed to reduce factional self-interest. Plato is sceptical of unchecked democratic opinion because popular preference may be manipulated without knowledge.\n\nThese proposals raise substantial objections. A rigid functional hierarchy can suppress mobility and diversity; concentration of authority among rulers leaves uncertain how they are held accountable. The claim to knowledge of the good may justify exclusion when citizens reasonably disagree about values. Plato’s criticism of political ignorance remains relevant, but modern democratic institutions generally seek to combine expertise with public deliberation, rights and accountability.\n\nThe ideal state is thus best understood as a philosophical argument about the moral conditions of good rule, not an administrative blueprint to transplant uncritically.'],
+      [/aristotle|constitutional typology/,5,'Explain Aristotle’s classification of constitutions.','Aristotle classifies constitutions by the number of rulers and whether they govern for the common advantage or private interest. The correct forms are kingship, aristocracy and polity; their corresponding deviations are tyranny, oligarchy and democracy in Aristotle’s narrower ancient usage. The classification therefore distinguishes legitimate public purpose from self-serving government rather than relying solely on numerical rule. Aristotle favours practical arrangements that can sustain political stability and civic participation, often emphasizing a substantial middle class. His terminology should not be equated directly with modern constitutional democracy, and his conception of citizenship excluded many inhabitants. Nonetheless, the classification remains instructive because it evaluates political institutions according to both their organization and their purposes.'],
+      [/liberalism|liberal tradition|liberal political theory/,10,'Discuss the main commitments and internal tensions of liberalism.','Liberalism places the moral standing of individuals at the centre of political justification. It broadly emphasizes liberty, rights, limited and accountable government and the legitimacy of disagreement, although liberal thinkers differ considerably in their interpretation of these values.\n\nClassical liberalism stresses protection against arbitrary coercion, security of rights and limits on state intervention. Locke connects legitimate rule to consent and the protection of natural rights, while Mill defends individuality and freedom of opinion subject to the harm principle.\n\nSocial and egalitarian liberal approaches argue that effective freedom requires more than non-interference. Poverty, discrimination and lack of education can prevent meaningful choice. Rawls develops principles of justice protecting equal basic liberties and addressing inequalities in the basic structure.\n\nLiberalism faces challenges from several directions. Marxists question whether formal rights overcome structural inequalities in property and economic power. Communitarian critics emphasize the socially constituted character of identity and the importance of shared obligations. Feminists highlight relations of dependency and power within the supposedly private sphere.\n\nLiberalism is therefore not a fixed policy programme. Its continuing debate concerns how to reconcile liberty, equal standing, economic institutions and shared social conditions without imposing a single comprehensive conception of the good.'],
+      [/marxism|marxist tradition|marxist political theory|historical materialism/,5,'Explain the Marxist account of class and political power.','In Marxist analysis, social classes are shaped by their relationship to the means of production. In capitalism, owners control productive assets while workers sell labour power. Class relations influence political institutions because economic power affects which interests possess resources and organizational capacity. The state and law cannot therefore be understood exclusively through formal constitutional arrangements. Marxists distinguish political equality in legal status from material inequalities in social life. However, a serious Marxist analysis need not treat all decisions as direct commands from individual capitalists; institutions can possess relative autonomy and class conflict can create compromises. The approach directs attention to the structural connections between production, inequality and political power.'],
+      [/realism|realist theor/,5,'Explain the concept of anarchy in realist international relations theory.','In realist international relations theory, anarchy denotes the absence of a world government with final authority over states; it does not mean constant chaos. States operate under uncertainty about others’ intentions and seek security in a system where protection cannot be guaranteed by a higher authority. They may develop capabilities, build alliances or balance against threats. Even defensive measures can be interpreted as threatening, contributing to a security dilemma. Classical realism emphasizes political judgment and power, whereas structural realism focuses on the constraints associated with the international system. Anarchy alone does not explain every foreign policy choice, and cooperation remains possible. The concept captures why security and relative power recur in interstate politics.'],
+      [/realism|realist theor/,10,'Critically evaluate realism as an explanation of international politics.','Realism treats international politics as a field in which power, security and uncertainty shape relations among states. Its appeal lies in explaining the persistence of strategic rivalry despite legal and institutional arrangements.\n\nClassical realism, associated with Hans Morgenthau, emphasizes interest defined in terms of power, political prudence and the limitations of moral abstraction. Structural realism, associated with Kenneth Waltz, explains recurrent patterns through international anarchy and the distribution of capabilities rather than primarily through individual leaders’ motives.\n\nRealist insights help explain balancing, alliances and security dilemmas. States may interpret others’ military preparations as threats even when those preparations are defensively intended. Relative gains matter when an advantage acquired through cooperation could later change a security relationship.\n\nHowever, realism’s emphasis on states and material capabilities can understate domestic institutions, identity, economic interdependence and transnational actors. Liberal institutionalism emphasizes how repeated interaction and institutions can support cooperation; constructivism highlights changing norms and interpretations of interests. Realist assumptions are also debated internally, especially over whether security pressures favour restraint or expansion.\n\nRealism is therefore a valuable but incomplete framework. It highlights constraints and rivalry, while a fuller analysis considers how institutions, domestic politics and identities modify the effects of those constraints.'],
+      [/research design|qualitative research|quantitative research|research methods/,5,'Distinguish qualitative and quantitative approaches in political research.','Qualitative research explores meanings, processes and contextual relationships through methods such as interviews, observation and documentary analysis. It often seeks to explain how and why political outcomes emerge. Quantitative research represents variables numerically and examines patterns or relationships using data such as surveys, counts and statistical analysis. It can estimate distributions or test hypotheses under specified assumptions. Neither approach is inherently more scientific or objective: both require sound conceptual definitions, appropriate sampling or case selection, transparent evidence and attention to limitations. For example, turnout data may identify unequal participation, while interviews may reveal the reasons behind it. Mixed-methods research can combine these complementary strengths when the research question warrants doing so.'],
+      [/research design|qualitative research|quantitative research|research methods/,10,'Assess the strengths and limitations of combining qualitative and quantitative methods in political research.','Mixed-methods research integrates qualitative and quantitative evidence to address a question that benefits from both measurement and contextual explanation. It is not simply the mechanical addition of interviews to numerical data.\n\nQuantitative methods can describe distributions, estimate relationships and test hypotheses. Qualitative methods can investigate how actors understand institutions, trace causal mechanisms and uncover factors that fixed measures overlook. Combining them may strengthen explanation: survey evidence can show differences in political participation, while interviews reveal how citizens experience institutional barriers.\n\nThe integration can be sequential, where one phase informs another, or concurrent, where both forms of evidence are collected and interpreted together. Triangulation may reveal convergence, but disagreement is also informative: it can expose differences in concepts, samples or levels of analysis.\n\nChallenges include time and resource demands, incompatible sampling strategies, unequal methodological expertise and tensions between underlying assumptions. Quantitative association should not be mistaken for causal proof, and qualitative cases should not be generalized beyond their evidential basis. A mixed design must explain how evidence is combined and what each component contributes.\n\nMethodological choice should therefore follow the research problem. Integration is valuable where complementary evidence can answer a question more adequately, provided researchers remain transparent about limitations and the logic of inference.']
+    ];
+
+    const PW_WRITING_LS='pwAnswerDraftsV1';
+    let pwWritingSelection={};
+    function pwWords(text){return (String(text||'').trim().match(/\S+/g)||[]).length;}
+    function pwReadDrafts(){try{const d=JSON.parse(localStorage.getItem(PW_WRITING_LS)||'{}');return d&&typeof d==='object'&&!Array.isArray(d)?d:{}}catch(_){return {}}}
+    function pwValidWritingDrafts(d){return d&&typeof d==='object'&&!Array.isArray(d)&&Object.keys(d).length<=200&&Object.entries(d).every(([k,v])=>k.length<=500&&typeof v==='string'&&v.length<=12000);}
+    function pwWriteDraft(key,value){const all=pwReadDrafts();delete all[key];if(value.trim())all[key]=value;while(Object.keys(all).length>200)delete all[Object.keys(all)[0]];try{localStorage.setItem(PW_WRITING_LS,JSON.stringify(all));return true}catch(_){return false}}
+    function pwPlainNote(s){return String(s||'').replace(/\*\*/g,'').trim();}
+    function pwWritingQuestions(paper,marks){
+      const result=[];
+      pwWritingSamples.forEach(([code,unit,m,q,a],i)=>{if(code===paper.code&&marks===m)result.push({id:'curated-'+i,unit,q,a,type:'Model answer · original practice'});});
+      const unitMatch=pattern=>paper.units.findIndex(u=>pattern.test((String(u.title||'')+' '+(u.topics||[]).join(' ')).toLowerCase()));
+      pwWritingCrosswalk.forEach(([i,pattern])=>{const [code,,m,q,a]=pwWritingSamples[i];const unit=unitMatch(pattern);if(code!==paper.code&&m===marks&&unit>=0)result.push({id:'shared-curated-'+i,unit,q,a,type:'Model answer · original practice'});});
+      pwSharedWritingSamples.forEach(([pattern,m,q,a],i)=>{const unit=unitMatch(pattern);if(m===marks&&unit>=0&&!result.some(x=>x.q===q))result.push({id:'shared-'+i,unit,q,a,type:'Model answer · original practice'});});
+      // A framework is not a complete model; preserve the distinction in the interface.
+      (paper.pyqs||[]).forEach((p,i)=>{if(Number(p.marks)===marks&&pwWords(p.a)>=25&&typeof p.q==='string')result.push({id:'framework-'+i,unit:null,q:p.q,a:p.a,type:'Answer framework · existing practice'});});
+      // Only substantive unit notes qualify; do not turn outline-only course placeholders into model answers.
+      paper.units.forEach((u,i)=>{
+        const lead=pwPlainNote(u.overview),details=(u.deepDive||[]).map(x=>pwPlainNote(x.body)).filter(x=>pwWords(x)>=18);
+        if(/^Covers the official|^This unit covers|^Optional synthesis|^See the|^Use the official/i.test(lead)||pwWords(lead)<30)return;
+        if(!details.length||marks===10&&details.length<2)return;
+        const paragraphs=[lead,...details.slice(0,marks===5?1:4)];
+        if(pwWords(paragraphs.join(' '))<(marks===5?65:135))return;
+        const title=String(u.title||'').replace(/^Unit\s+(?:\d+|[IVXLCDM]+)\s*[:.–—-]\s*/i,'');
+        const q=(marks===5?'Explain the major ideas in ':'Discuss and evaluate the key dimensions of ')+title+'.';
+        result.push({id:'unit-'+i,unit:i,q,a:paragraphs.join('\n\n'),type:'Study model · based on unit notes'});
+      });return result;
+    }
+    function pwWritingMarkup(){
+      const papers=getActivePapers().filter(p=>!p.isPractical&&p.units?.length);
+      if(!papers.length)return '<section class="pw-panel pw-answer-workshop"><h2>Answer writing</h2><p>No eligible syllabus papers are listed for this university yet.</p></section>';
+      const campus=state.selectedUnivId||'gu',sem=Number(pwWritingSelection.campus===campus&&pwWritingSelection.sem)||papers.find(p=>p.code===state.lastOpenedCode)?.sem||papers[0].sem;
+      const sems=[...new Set(papers.map(p=>p.sem))].sort((a,b)=>a-b),pickedSem=sems.includes(sem)?sem:sems[0],semPapers=papers.filter(p=>p.sem===pickedSem);
+      const paper=semPapers.find(p=>p.code===pwWritingSelection.paper)||semPapers.find(p=>p.code===state.lastOpenedCode)||semPapers[0];
+      const marks=pwWritingSelection.marks===10?10:5,qs=pwWritingQuestions(paper,marks),q=qs.find(q=>q.id===pwWritingSelection.question)||qs[0];
+      const opts=(rows,current)=>rows.map(([v,l])=>'<option value="'+esc(v)+'" '+(String(v)===String(current)?'selected':'')+'>'+esc(l)+'</option>').join('');
+      pwWritingSelection={campus,sem:pickedSem,paper:paper.code,marks,question:q?.id};
+      const title='Answer writing',limit=marks===5?'Suggested: 100–150 words':'Suggested: 200–250 words';
+      const filter='<div class="pw-answer-filters"><label>Semester<select id="pwWriteSemester">'+opts(sems.map(n=>[n,'Semester '+n]),pickedSem)+'</select></label><label>Paper<select id="pwWritePaper">'+opts(semPapers.map(p=>[p.code,p.title]),paper.code)+'</select></label><label>Marks<select id="pwWriteMarks">'+opts([[5,'5 marks'],[10,'10 marks']],marks)+'</select></label></div>';
+      if(!q)return '<section class="pw-panel pw-answer-workshop"><h2>'+title+'</h2><p class="pw-muted">Original practice, not previous-year questions.</p>'+filter+'<p class="pw-muted" role="status">A reliable model has not yet been prepared for this paper and mark value. Try another paper or explore its syllabus notes.</p></section>';
+      const key=[campus,paper.code,marks,q.id].join('|'),draft=pwReadDrafts()[key]||'';
+      return '<section class="pw-panel pw-answer-workshop"><div class="pw-row"><div><h2>'+title+'</h2><p class="pw-muted">Original practice, not previous-year questions. Your writing stays on this device.</p></div></div>'+filter+'<label class="pw-answer-question-select">Choose a practice question<select id="pwWriteQuestion">'+opts(qs.map((q,i)=>[q.id,(i+1)+'. '+q.q]),q.id)+'</select></label><article class="pw-answer-card"><div class="pw-answer-meta"><span>'+marks+' marks</span><span>'+esc(limit)+'</span></div><h3>'+esc(q.q)+'</h3><label for="pwWrittenAnswer">Write your answer before viewing the reference</label><textarea id="pwWrittenAnswer" rows="9" maxlength="12000" placeholder="Start with a clear definition or argument…">'+esc(draft)+'</textarea><div class="pw-answer-meta"><span id="pwWriteWords" aria-live="polite">'+pwWords(draft)+' words</span><span id="pwWriteStatus" role="status">'+(draft?'Draft saved on this device':'')+'</span></div><div class="pw-answer-actions"><button type="button" class="pw-button pw-button-primary" id="pwWriteShowModel" aria-expanded="false" aria-controls="pwWriteModel">Compare '+(q.type.startsWith('Answer framework')?'framework':'model answer')+'</button>'+(q.unit!==null?'<button type="button" class="pw-button" id="pwWriteOpenNotes">Read the source unit</button>':'')+'</div><div id="pwWriteModel" hidden><h3>'+esc(q.type)+'</h3><div class="pw-answer-reference">'+q.a.split(/\n\s*\n/).map(x=>'<p>'+esc(x)+'</p>').join('')+'</div><fieldset class="pw-answer-review"><legend>Self-review checklist (not an automated grade)</legend>'+['I answered the command word directly.','I defined the concept and explained the main arguments.','I used a relevant thinker, evidence or example.','My conclusion answers the question.'].map(t=>'<label><input type="checkbox"> '+esc(t)+'</label>').join('')+'</fieldset></div></article></section>';
+    }
+    function pwWireWriting(el){
+      [['pwWriteSemester','sem'],['pwWritePaper','paper'],['pwWriteMarks','marks'],['pwWriteQuestion','question']].forEach(([id,key])=>{const v=el.querySelector('#'+id);if(v)v.onchange=()=>{pwWritingSelection[key]=['sem','marks'].includes(key)?Number(v.value):v.value;if(key==='sem')delete pwWritingSelection.paper;if(key!=='question')delete pwWritingSelection.question;renderTests(el)}});
+      const input=el.querySelector('#pwWrittenAnswer');if(!input)return;const k=[pwWritingSelection.campus,pwWritingSelection.paper,pwWritingSelection.marks,pwWritingSelection.question].join('|');
+      input.oninput=()=>{el.querySelector('#pwWriteWords').textContent=pwWords(input.value)+' words';el.querySelector('#pwWriteStatus').textContent=pwWriteDraft(k,input.value)?'Draft saved on this device':'Storage is full; this draft could not be saved.';};
+      const show=el.querySelector('#pwWriteShowModel'),box=el.querySelector('#pwWriteModel');show.onclick=()=>{box.hidden=!box.hidden;show.setAttribute('aria-expanded',String(!box.hidden));show.textContent=box.hidden?'Compare reference answer':'Hide reference answer';};
+      const open=el.querySelector('#pwWriteOpenNotes');if(open)open.onclick=()=>{const p=getActivePapers().find(x=>x.code===pwWritingSelection.paper),q=p&&pwWritingQuestions(p,pwWritingSelection.marks).find(x=>x.id===pwWritingSelection.question);if(q?.unit!==null&&q?.unit!==undefined)openPaper(p.code,q.unit);};
+    }
+    function pwAnalyticsMarkup(){
+      const a=window.PWMCQ?.analytics?.();
+      if(!a?.attempted)return '<section class="pw-panel pw-answer-workshop"><h2>Practice insights</h2><p class="pw-muted">Complete a practice session first. Your topic results will appear here; no data is invented.</p><button type="button" class="pw-button pw-button-primary" id="pwInsightPractice">Start MCQ practice</button></section>';
+      const bar=(r)=>'<progress max="100" value="'+r.accuracy+'" aria-label="'+esc(r.label)+' accuracy">'+r.accuracy+'%</progress>';
+      const row=(r,cat=false)=>'<article class="pw-insight-row"><div><strong>'+esc(r.label)+'</strong><small>'+(!cat?esc(r.category)+' · ':'')+r.correct+'/'+r.attempted+' correct · '+r.wrong+' missed'+(r.attempted<3?' · small sample':'')+'</small></div><div class="pw-insight-score"><b>'+r.accuracy+'%</b>'+bar(r)+'</div>'+(cat?'<button type="button" data-insight-cat="'+esc(r.label)+'" class="pw-button">Practise</button>':'')+'</article>';
+      const priorities=a.topics.filter(t=>t.wrong>0).sort((x,y)=>(y.attempted>=3)-(x.attempted>=3)||y.wrong-x.wrong||x.accuracy-y.accuracy||x.label.localeCompare(y.label)).slice(0,12);
+      return '<section class="pw-panel pw-answer-workshop"><h2>Practice insights</h2><p class="pw-muted">Uses the latest answer to each distinct question from completed MCQ sessions on this device. Retrying a question updates its result rather than inflating totals. Skipped questions are excluded; fewer than 3 answers is a small sample.</p><div class="pw-insight-metrics"><div><strong>'+a.attempted+'</strong><span>Questions answered</span></div><div><strong>'+a.accuracy+'%</strong><span>Correct</span></div><div><strong>'+a.wrong+'</strong><span>Need review</span></div></div><h3>Revision priorities</h3>'+(priorities.length?priorities.map(t=>row(t)).join(''):'<p class="pw-muted">No missed questions in your latest answers. Keep practising new material to broaden coverage.</p>')+'<h3>By subject</h3>'+a.categories.map(r=>row(r,true)).join('')+'<p class="pw-muted">These are practice indicators, not examination marks or predicted grades.</p><button type="button" class="pw-button" id="pwInsightPractice">Open MCQ practice</button></section>';
+    }
+    function pwWireAnalytics(el){
+      const go=(category)=>{state.testSub='quiz';renderTests(el);window.PWMCQ?.openAnalyticsPractice?.(category);};
+      el.querySelector('#pwInsightPractice')?.addEventListener('click',()=>go());el.querySelectorAll('[data-insight-cat]').forEach(b=>b.onclick=()=>go(b.dataset.insightCat));
+    }
+
     function renderTests(el) {
       let inner = '';
 
       if (state.testSub === 'quiz') { inner = '<div id="pwMcqMount"></div>';
+      } else if (state.testSub === 'writing') {
+        inner=pwWritingMarkup();
+      } else if (state.testSub === 'analytics') {
+        inner=pwAnalyticsMarkup();
       } else if (state.testSub === 'pyqs') {
         inner=renderPyqLibrary();
       } else {
@@ -4800,9 +5113,9 @@
               <h1 class="text-xl sm:text-2xl font-bold text-[#1B2124] dark:text-white">${state.testSub==='pyqs'?'Previous Year Questions':'Test Series'}</h1>
               <p class="text-sm text-[#545A68] dark:text-[#b1b5c9]">${state.testSub==='pyqs'?'':'Practise exam questions or build a mock paper.'}</p>
             </div>
-            <div class="inline-flex p-1 rounded-xl bg-white dark:bg-[#16181E] border border-[#E8EAF0] dark:border-[#242731] self-start">
-              ${[['quiz','MCQ Practice'],['pyqs','PYQ Bank'],['mock','60M Mock Paper']].map(([k,lbl]) => `
-                <button data-ts="${k}" class="ts-tab px-3.5 py-1.5 rounded-lg text-xs font-bold ${state.testSub === k ? 'bg-brand-500 text-white' : 'text-[#545A68] dark:text-[#9CA3B5]'}">${lbl}</button>
+            <div class="pw-practice-tabs inline-flex p-1 rounded-xl bg-white dark:bg-[#16181E] border border-[#E8EAF0] dark:border-[#242731] self-start">
+              ${[['quiz','MCQ Practice'],['pyqs','PYQ Bank'],['mock','60M Mock Paper'],['writing','Answer writing'],['analytics','Practice insights']].map(([k,lbl]) => `
+                <button data-ts="${k}" aria-pressed="${state.testSub===k}" class="ts-tab px-3.5 py-1.5 rounded-lg text-xs font-bold ${state.testSub === k ? 'bg-brand-500 text-white' : 'text-[#545A68] dark:text-[#9CA3B5]'}">${lbl}</button>
               `).join('')}
             </div>
           </div>
@@ -4835,6 +5148,8 @@
 
       if (state.testSub==='quiz' && window.PWMCQ) PWMCQ.mount(document.getElementById('pwMcqMount'));
       if (state.testSub==='pyqs') wirePyqLibrary(el);
+      if (state.testSub==='writing') pwWireWriting(el);
+      if (state.testSub==='analytics') pwWireAnalytics(el);
 
       // Mock Paper listeners
       const mockSel = document.getElementById('mockPaperSel');
@@ -5625,7 +5940,7 @@
       });
 
       document.getElementById('exportJsonBtn').addEventListener('click', () => {
-        const blob = new Blob([JSON.stringify({ formatVersion:4, practiceState:window.PWMCQ?.exportState?.(), progress:state.progress, customNotes:state.customNotes, customPyqs:state.customPyqs, bookmarks:state.bookmarks, readPsirChapters:state.upscReadChaps, readerHighlights:loadEdStore(ED_HL_STORE_KEY,{}), readerBookmarks:loadEdStore(ED_BM_STORE_KEY,{}), readerPreferences:loadEdStore(ED_PREF_STORE_KEY,{}), calendarPins:loadEdStore('pw_study_calendar_pins_v1',{}), lastReadByCampus:state.lastReadByCampus, studyPreferences:{darkMode:state.darkMode,fontSize:state.fontSize,readerAutoHide:readerAutoHideEnabled(),videoPreview:(()=>{try{return (homeMotionChoice??localStorage.getItem('pw_home_motion'))!=='off';}catch(_){return homeMotionChoice!=='off';}})()} }, null, 2)], { type: 'application/json' });
+        const blob = new Blob([JSON.stringify({ formatVersion:4, learningWorkspace:window.PWStudyLearning.load(), practiceState:window.PWMCQ?.exportState?.(), progress:state.progress, customNotes:state.customNotes, customPyqs:state.customPyqs, bookmarks:state.bookmarks, readPsirChapters:state.upscReadChaps, savedTopics:pwReadSavedTopics(), readerHighlights:loadEdStore(ED_HL_STORE_KEY,{}), readerBookmarks:loadEdStore(ED_BM_STORE_KEY,{}), readerPreferences:loadEdStore(ED_PREF_STORE_KEY,{}), calendarPins:loadEdStore('pw_study_calendar_pins_v1',{}), lastReadByCampus:state.lastReadByCampus,lastReadByPaper:state.lastReadByPaper, studyPreferences:{darkMode:state.darkMode,fontSize:state.fontSize,readerAutoHide:readerAutoHideEnabled(),videoPreview:(()=>{try{return (homeMotionChoice??localStorage.getItem('pw_home_motion'))!=='off';}catch(_){return homeMotionChoice!=='off';}})()} }, null, 2)], { type: 'application/json' });
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a'); a.href = url; a.download = 'political_world_backup.json'; a.click();
         setTimeout(()=>URL.revokeObjectURL(url),1500);
@@ -5930,6 +6245,35 @@
     return { opts: order.map(function (i) { return q.opts[i]; }), ans: order.indexOf(q.ans) };
   }
 
+  // Latest completed answer per distinct question, not a misleading total of retries.
+  var LS_ANALYTICS='pwMcqTopicHistoryV1';
+  function validAnalytics(value){return objectRecord(value)&&Object.keys(value).length<=50000&&Object.entries(value).every(([id,r])=>id.length<=200&&objectRecord(r)&&typeof r.category==='string'&&r.category.length<=300&&typeof r.topic==='string'&&r.topic.length<=500&&typeof r.correct==='boolean');}
+  function getAnalyticsHistory(){var x=lsGet(LS_ANALYTICS,{});return validAnalytics(x)?x:{};}
+  function captureAnalytics(s){
+    if(!s||!s.done||s.analyticsRecorded||!Array.isArray(s.items)||!objectRecord(s.answers))return;
+    const history=Object.assign(Object.create(null),getAnalyticsHistory());
+    s.items.forEach(q=>{var answer=s.answers[q.id];if(!Number.isInteger(answer)||answer<0||answer>3||typeof q.id!=='string')return;const category=String(q.cat||'General').slice(0,300);history[q.id]={category,topic:String(q.topic||category).slice(0,500),correct:answer===q.ans};});
+    // The question bank is bounded; keep an honest latest-answer window only if device storage grows exceptionally large.
+    if(!validAnalytics(history))return;
+    try{localStorage.setItem(LS_ANALYTICS,JSON.stringify(history));s.analyticsRecorded=true;saveSession(s);}catch(_){}
+  }
+  function buildAnalytics(history){
+    const cats=new Map(),topics=new Map();let attempted=0,correct=0;
+    Object.values(history).forEach(r=>{attempted++;if(r.correct)correct++;const key=JSON.stringify([r.category,r.topic]);
+      [[cats,r.category,r.category,r.category],[topics,key,r.topic,r.category]].forEach(([map,k,label,category])=>{const item=map.get(k)||{label,category,attempted:0,correct:0};item.attempted++;if(r.correct)item.correct++;map.set(k,item);});});
+    const rows=map=>Array.from(map.values()).map(r=>({...r,wrong:r.attempted-r.correct,accuracy:Math.round(r.correct/r.attempted*100)})).sort((a,b)=>a.accuracy-b.accuracy||b.attempted-a.attempted||a.label.localeCompare(b.label));
+    return {attempted,correct,wrong:attempted-correct,accuracy:attempted?Math.round(correct/attempted*100):0,categories:rows(cats),topics:rows(topics)};
+  }
+  function practiceAnalytics(){captureAnalytics(getSession());return buildAnalytics(getAnalyticsHistory());}
+  function openAnalyticsPractice(category){
+    var s=getSession();
+    if(s&&!s.done&&s.items?.length){ui.view='setup';render();return;}
+    if(s?.done)captureAnalytics(s);
+    if(s?.done)localStorage.removeItem(LS_SESSION);
+    if(category){ui.scope='cat:'+category;lsSet(LS_PREF,{size:ui.size,scope:ui.scope,difficulty:ui.difficulty});}
+    ui.view='setup';render();
+  }
+
   function getSession() { return lsGet(LS_SESSION, null); }
   function saveSession(s) { lsSet(LS_SESSION, s); }
   function sessionSummary(s) {
@@ -5960,10 +6304,12 @@
       const r=value.lastResult;
       if(!objectRecord(r)||r.active!==false||!Number.isInteger(r.total)||r.total<1||r.total>200||!Number.isInteger(r.answered)||!Number.isInteger(r.correct)||r.correct<0||r.answered<r.correct||r.answered>r.total)throw new Error('Practice result is damaged.');
     }
+    if('analytics' in value&&!validAnalytics(value.analytics))throw new Error('Practice analytics backup is damaged.');
+    if('writingDrafts' in value&&!pwValidWritingDrafts(value.writingDrafts))throw new Error('Answer-writing backup is damaged.');
     return value;
   }
   function exportPracticeState(){
-    const record={schema:1,session:lsGet(LS_SESSION,null),rotation:lsGet(LS_PROGRESS,{}),preferences:lsGet(LS_PREF,null),lastResult:lsGet(LS_LAST,null)};
+    const record={schema:1,session:lsGet(LS_SESSION,null),rotation:lsGet(LS_PROGRESS,{}),preferences:lsGet(LS_PREF,null),lastResult:lsGet(LS_LAST,null),analytics:getAnalyticsHistory(),writingDrafts:pwReadDrafts()};
     try{return validatePracticeState(record);}catch(e){return undefined;}
   }
   function restorePracticeState(value){
@@ -5971,6 +6317,8 @@
     for(const [key,item] of [[LS_SESSION,value.session],[LS_PROGRESS,value.rotation],[LS_PREF,value.preferences],[LS_LAST,value.lastResult]]){
       if(item===null)localStorage.removeItem(key);else localStorage.setItem(key,JSON.stringify(item));
     }
+    if('analytics' in value)localStorage.setItem(LS_ANALYTICS,JSON.stringify(value.analytics));
+    if('writingDrafts' in value)localStorage.setItem(PW_WRITING_LS,JSON.stringify(value.writingDrafts));
     const p=value.preferences||{};
     ui.size=p.size||20;ui.scope=p.scope||'all';ui.difficulty=p.difficulty||'mixed';ui.view='setup';ui.idx=0;
   }
@@ -6011,7 +6359,7 @@
 
   function finishSession() {
     var s = getSession(); if (!s) return;
-    s.done = true; saveSession(s);lsSet(LS_LAST,sessionSummary(s));
+    s.done = true; saveSession(s);captureAnalytics(s);lsSet(LS_LAST,sessionSummary(s));
     /* Mark today's slice consumed so a fresh same-day session advances. */
     var progressAll = lsGet(LS_PROGRESS, {});
     if (progressAll[s.scope]) { progressAll[s.scope].consumed = true; lsSet(LS_PROGRESS, progressAll); }
@@ -6107,6 +6455,7 @@
   function renderResults() {
     var s = getSession();
     if (!s) { ui.view = 'setup'; return renderSetup(); }
+    captureAnalytics(s);
     var total = s.items.length;
     var correct = s.items.filter(function (it) { return s.answers[it.id] === it.ans; });
     var wrong = s.items.filter(function (it) { return s.answers[it.id] !== undefined && s.answers[it.id] !== it.ans; });
@@ -6119,7 +6468,7 @@
       '<div class="mq-bar"><i style="width:' + Math.round(correct.length / total * 100) + '%"></i></div>' +
       '<div class="mq-row" style="margin:14px 0">' +
       (wrong.length ? '<button class="mq-btn" id="mqRetryWrong">Retry ' + wrong.length + ' wrong</button>' : '') +
-      '<button class="mq-btn ghost" id="mqNew">New session</button></div>' +
+      '<button class="mq-btn ghost" id="mqNew">New session</button><button class="mq-btn ghost" id="mqInsights">Practice insights</button></div>' +
       '<div class="mq-label">Review with explanations</div>' +
       s.items.map(function (it, i) {
         var a = s.answers[it.id];
@@ -6132,17 +6481,18 @@
       '</div></div>';
     var rw = document.getElementById('mqRetryWrong');
     if (rw) rw.onclick = function () { startSession(wrong.map(function (it) { return it.id; })); };
+    document.getElementById('mqInsights').onclick=function(){state.testSub='analytics';renderTests(document.getElementById('pageContainer'));};
     var nw = document.getElementById('mqNew');
     if (nw) nw.onclick = function () { localStorage.removeItem(LS_SESSION); ui.view = 'setup'; render(); };
   }
 
   window.PWMCQ = {
-    summary: practicalSummary,
+    summary: practicalSummary, analytics:practiceAnalytics, openAnalyticsPractice:openAnalyticsPractice,
     exportState: exportPracticeState, validateState: validatePracticeState, restoreState: restorePracticeState,
     resume: function(){var s=getSession();if(s&&!s.done&&s.items?.length){ui.view='question';ui.idx=s.idx||0;render();}},
     mount: function (el) { if (!el) return; mountEl = el; var s = getSession(); ui.view = (s && s.done) ? 'results' : 'setup'; render(); },
     _test: { nextSlice: nextSlice, todayIST: todayIST, shuffle: shuffle, hashStr: hashStr,
-      setManifest: function (m) { manifest = m; } }
+      setManifest: function (m) { manifest = m; }, buildAnalytics:buildAnalytics, validAnalytics:validAnalytics }
   };
 })();
 
@@ -6205,7 +6555,7 @@ function currentRoute(){
       if(isGuSelected()&&guSyllabusMode)return '#/gu-syllabus/'+(Number(state.selectedSem)||1);
       return '#/notes'+(state.selectedSem&&state.selectedSem!=='all'?'/sem/'+state.selectedSem:'');
     }
-    if(state.activeNav==='tests')return state.testSub==='quiz'?'#/mcq':state.testSub==='mock'?'#/mock':'#/pyq';
+    if(state.activeNav==='tests')return ({quiz:'#/mcq',mock:'#/mock',writing:'#/writing',analytics:'#/insights',pyqs:'#/pyq'})[state.testSub]||'#/pyq';
     if(state.activeNav==='library')return state.libSub&&state.libSub!=='thinkers'?'#/library/'+state.libSub:'#/thinkers';
     if(state.activeNav==='timeline')return '#/timeline';
     if(state.activeNav==='upsc')return '#/psir/'+(state.upscTab==='syllabus'?'cards/'+(state.upscSection||'1A'):'book/'+encodeURIComponent(state.upscBookId||'psir_1a')+'/'+(state.upscChapIdx||0));
@@ -6242,6 +6592,7 @@ function applyRoute(route){
     else if(parts[0]==='pyq'){navigateWorkspace('tests',true);}
     else if(parts[0]==='mcq'){state.testSub='quiz';navigateWorkspace('tests',false);state.testSub='quiz';renderAll();}
     else if(parts[0]==='mock'){state.testSub='mock';navigateWorkspace('tests',false);state.testSub='mock';renderAll();}
+    else if(parts[0]==='writing'||parts[0]==='insights'){state.testSub=parts[0]==='writing'?'writing':'analytics';navigateWorkspace('tests',false);}
     else if(parts[0]==='thinkers'){state.libSub='thinkers';navigateWorkspace('library');}
     else if(parts[0]==='library'){state.libSub=['thinkers','theories','ideologies','videos','dictionary'].includes(parts[1])?parts[1]:'thinkers';navigateWorkspace('library');}
     else if(parts[0]==='timeline')navigateWorkspace('timeline');
@@ -6410,6 +6761,7 @@ function renderNotebook(){
   }).join('')+'</div>':'<p class="pw-muted mt-2">No saved notes yet. Use Add Note, then find it here and in search.</p>')+'</section>'+
   '<section class="pw-panel pw-tools-card"><h2>Saved questions ('+((state.customPyqs||[]).length)+')</h2>'+((state.customPyqs||[]).length?'<div class="pw-notebook-list mt-3">'+state.customPyqs.map(function(q){return '<article class="pw-notebook-item"><div class="pw-notebook-meta">'+escFix((q.paperCode||'')+' · '+(q.year||'')+' · '+(q.marks||'')+' marks')+'</div><p>'+escFix(q.q||'')+'</p></article>';}).join('')+'</div>':'<p class="pw-muted mt-2">No saved questions yet.</p>')+'</section>'+
   '<section class="pw-panel pw-tools-card"><h2>Bookmarked units ('+bookmarks.length+')</h2>'+(bookmarks.length?'<div class="pw-fix-actions">'+bookmarks.map(function(k){var sep=k.lastIndexOf('-'),code=k.slice(0,sep),unit=Number(k.slice(sep+1));var p=getPaperByCode(code);return '<button type="button" class="pw-button" data-bookmark-open="'+escFix(code)+'|'+unit+'">'+escFix((p?p.title:code)+' · Unit '+(unit+1))+'</button>';}).join('')+'</div>':'<p class="pw-muted mt-2">No bookmarks yet. Open a topic and choose Bookmark unit.</p>')+'</section></div>';
+  pwAppendNotebookExtras(el,()=>{notebookOpen=false;});
   document.getElementById('pwNotebookBack').onclick=function(){notebookOpen=false;navigateWorkspace('tools');};
   el.querySelectorAll('[data-note-open]').forEach(function(b){b.onclick=function(){var n=notes[Number(b.dataset.noteOpen)];notebookOpen=false;openPaper(n.code,n.unit);};});
   el.querySelectorAll('[data-note-delete]').forEach(function(b){b.onclick=function(){var n=notes[Number(b.dataset.noteDelete)];if(!confirm('Delete this saved note?'))return;state.customNotes[n.key].splice(n.index,1);if(!state.customNotes[n.key].length)delete state.customNotes[n.key];saveState();renderNotebook();showToast('Note deleted');};});
@@ -6418,19 +6770,23 @@ function renderNotebook(){
 }
 function validateBackup(data){
   if(!data||typeof data!=='object'||Array.isArray(data))throw new Error('This is not a Political World backup file.');
-  var fields=['progress','customNotes','customPyqs','bookmarks','readPsirChapters','readerHighlights','readerBookmarks','readerPreferences','calendarPins','lastReadByCampus','studyPreferences','practiceState'];
+  var fields=['progress','customNotes','customPyqs','bookmarks','readPsirChapters','savedTopics','readerHighlights','readerBookmarks','readerPreferences','calendarPins','lastReadByCampus','lastReadByPaper','studyPreferences','practiceState','learningWorkspace'];
   if(!fields.some(function(f){return f in data;}))throw new Error('No Political World data was found in this file.');
-  ['progress','customNotes','bookmarks','readPsirChapters','readerHighlights','readerBookmarks','readerPreferences','calendarPins','lastReadByCampus','studyPreferences'].forEach(function(f){if(f in data&&(typeof data[f]!=='object'||data[f]===null||Array.isArray(data[f])))throw new Error('Backup field "'+f+'" is damaged.');});
+  ['progress','customNotes','bookmarks','readPsirChapters','savedTopics','readerHighlights','readerBookmarks','readerPreferences','calendarPins','lastReadByCampus','lastReadByPaper','studyPreferences'].forEach(function(f){if(f in data&&(typeof data[f]!=='object'||data[f]===null||Array.isArray(data[f])))throw new Error('Backup field "'+f+'" is damaged.');});
+  if('savedTopics' in data&&Object.values(data.savedTopics).some(x=>!x||typeof x.code!=='string'||typeof x.campus!=='string'||typeof x.title!=='string'||!Number.isInteger(x.unitIdx)||x.unitIdx<0))throw new Error('Saved topics are damaged.');
   if('customPyqs' in data&&!Array.isArray(data.customPyqs))throw new Error('Backup field "customPyqs" is damaged.');
   if('calendarPins' in data&&Object.entries(data.calendarPins).some(([day,pins])=>!/^\d{4}-\d{2}-\d{2}$/.test(day)||!Array.isArray(pins)||pins.some(pin=>typeof pin!=='string')))throw new Error('Calendar pins are damaged.');
+  if('lastReadByPaper' in data&&Object.values(data.lastReadByPaper).some(r=>!r||typeof r.code!=='string'||typeof r.title!=='string'||typeof r.campus!=='string'||!Number.isInteger(r.unitIdx)||r.unitIdx<0))throw new Error('Saved paper reading locations are damaged.');
   if('lastReadByCampus' in data&&Object.values(data.lastReadByCampus).some(r=>!r||typeof r.code!=='string'||typeof r.title!=='string'||!Number.isInteger(r.unitIdx)||r.unitIdx<0))throw new Error('Saved reading locations are damaged.');
   if('studyPreferences' in data){const p=data.studyPreferences;if(('darkMode'in p&&typeof p.darkMode!=='boolean')||('fontSize'in p&&!['sm','md','lg'].includes(p.fontSize))||('readerAutoHide'in p&&typeof p.readerAutoHide!=='boolean')||('videoPreview'in p&&typeof p.videoPreview!=='boolean'))throw new Error('Study preferences are damaged.');}
 
   if('practiceState' in data)window.PWMCQ.validateState(data.practiceState);
+  if('learningWorkspace' in data)window.PWStudyLearning.validate(data.learningWorkspace);
   return data;
 }
 function restoreBackup(data){
   validateBackup(data);
+  if('learningWorkspace' in data&&!window.PWStudyLearning.save(data.learningWorkspace))throw new Error('Could not restore your learning workspace to this device.');
   if('practiceState' in data)window.PWMCQ.restoreState(data.practiceState);
   if('progress' in data)state.progress=data.progress;
   if('customNotes' in data)state.customNotes=data.customNotes;
@@ -6438,6 +6794,7 @@ function restoreBackup(data){
   if('bookmarks' in data)state.bookmarks=data.bookmarks;
   if('readPsirChapters' in data)state.upscReadChaps=data.readPsirChapters;
   if('lastReadByCampus' in data)state.lastReadByCampus=data.lastReadByCampus;
+  if('lastReadByPaper' in data)state.lastReadByPaper=data.lastReadByPaper;
   if('studyPreferences' in data){const p=data.studyPreferences;
     if(typeof p.darkMode==='boolean')state.darkMode=p.darkMode;
     if(['sm','md','lg'].includes(p.fontSize))state.fontSize=p.fontSize;
@@ -6448,6 +6805,7 @@ function restoreBackup(data){
   }
 
   try{
+    if('savedTopics' in data)localStorage.setItem(PW_SAVED_TOPIC_KEY,JSON.stringify(data.savedTopics));
     if('readerHighlights' in data)localStorage.setItem(ED_HL_STORE_KEY,JSON.stringify(data.readerHighlights));
     if('readerBookmarks' in data)localStorage.setItem(ED_BM_STORE_KEY,JSON.stringify(data.readerBookmarks));
     if('readerPreferences' in data)localStorage.setItem(ED_PREF_STORE_KEY,JSON.stringify(data.readerPreferences));
