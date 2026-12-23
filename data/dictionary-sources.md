@@ -244,3 +244,57 @@ Environmental governance:
 - Organization of American States, founding Charter text https://www.oas.org/en/sla/dil/inter_american_treaties_A-41_charter_OAS.asp ; Inter-American Democratic Charter https://www.oas.org/en/democratic-charter/pdf/demcharter_en.pdf ; Commission and Court legal system overview https://www.oas.org/en/iachr/jsForm/?File=%2Fen%2Fiachr%2Fmandate%2Fbasics%2Fintro.asp
 - MERCOSUR: foundational documents and protocols https://www.mercosur.int/en/documents/founding-texts ; institutional structure https://www.mercosur.int/en/about-mercosur/organizational-chart ; official integration objectives https://www.mercosur.int/en/about-mercosur/objectives-of-mercosur ; Ouro Preto Protocol historical overview https://www.mercosur.int/ouro-preto-30-anos-do-marco-historico-que-consolido-al-mercosur
 - Comparative Constitutions Project, archived constitutional texts: Bolivia (2009) https://www.constituteproject.org/constitution/Bolivia_2009 ; Cuba (2019) https://www.constituteproject.org/constitution/Cuba_2019
+
+---
+
+# Political World dictionary expansion 006
+
+**477 original new terms**, 7,844 definition words, 109,333 UTF-8 bytes. SHA-256 68c55aa56199ed3786472daf433c0b4f15a442db45317192c403bdacc79943cc. Projected cumulative count: **3,100** from the previous 2,623.
+
+## Coverage
+- Political theory and philosophy: 161
+- International political history and diplomacy: 130
+- Southeast Asian comparative politics and political history: 56
+- East Asian comparative politics and political history: 53
+- Oceania comparative politics and constitutional development: 32
+- Political theory and political analysis: 28
+- Asia-Pacific regional institutions and diplomacy: 17
+
+The focus is political thought and ideologies, historically significant agreements, regional institutions and foundational comparative/system theories. No weapon specifications, operational advice, current officeholders, or extensive attack details are included. Historical and legal institutions are contextualized, not presented as legal advice. The validator compared all 2,623 existing rows (38 inline plus five indexed chunks) and excluded 54 of 531 candidates as prior terms, near aliases, weak compounds or nonessential concepts. All remaining terms pass normalized exact and parenthetical alias uniqueness checks and definitions use original concise wording. Grouped authoritative and academic sources support selected claims and conceptual context; they are not a claim of individual external verification for each term.
+
+## Political thought references consulted
+- Stanford Encyclopedia of Philosophy, Ancient Political Philosophy: https://plato.stanford.edu/entries/ancient-political/
+- SEP, Aristotle's Political Theory: https://plato.stanford.edu/entries/aristotle-politics/
+- SEP, Hegel's Social and Political Philosophy: https://plato.stanford.edu/entries/hegel-social-political/
+- SEP, Locke's Political Philosophy: https://plato.stanford.edu/archives/sum2026/entries/locke-political/
+- SEP, Hobbes's Moral and Political Philosophy: https://plato.stanford.edu/archives/spr2024/entries/hobbes-moral/
+- SEP, Rousseau: https://plato.stanford.edu/entries/rousseau/
+- SEP, Kant's Social and Political Philosophy: https://plato.stanford.edu/entries/kant-social-political/
+- SEP, Antonio Gramsci: https://plato.stanford.edu/entries/gramsci/
+- SEP, Conservatism: https://plato.stanford.edu/entries/conservatism/
+- SEP, Anarchism: https://plato.stanford.edu/entries/anarchism/
+- SEP, Democracy: https://plato.stanford.edu/entries/democracy/
+- OpenStax, Introduction to Political Science, chapter 6: https://openstax.org/books/introduction-political-science/pages/6-summary
+
+## International political history and regional integration
+- US Department of State Office of the Historian, historical archive: NATO https://history.state.gov/milestones/1945-1952/nato ; Marshall Plan https://history.state.gov/milestones/1945-1952/marshall-plan ; Warsaw Treaty https://history.state.gov/milestones/1953-1960/warsaw-treaty ; Détente https://history.state.gov/milestones/1969-1976/detente ; SALT https://history.state.gov/milestones/1969-1976/salt ; late Cold War US-Soviet relations https://history.state.gov/milestones/1981-1988/u.s.-soviet-relations ; post-Soviet political agreements https://history.state.gov/milestones/1993-2000/clinton-yeltsin . These are historical archives, not current policy statements.
+- OSCE, primary Helsinki Final Act: https://odihr.osce.org/sites/default/files/f/documents/0/f/16378.pdf ; institutional history https://www.osce.org/history ; summit documents https://resources.osce.org/node/660560
+- European Union, foundational agreements and reform history: https://european-union.europa.eu/principles-countries-history/principles-and-values/founding-agreements_en
+- European Council and Council of the EU, treaty development: https://www.consilium.europa.eu/en/policies/how-eu-treaties-shaped-the-council-of-the-eu-and-the-european-council/
+- EUR-Lex, ordinary legislative procedure and legal basis: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=legissum%3Aordinary_legislative_procedure
+- European Parliament, legislative procedure overview: https://www.europarl.europa.eu/infographic/legislative-procedure/index_en.html
+
+# East and Southeast Asia and Oceania reference block for dictionary batch 006
+
+158 independently drafted definitions concerning constitutional and political history, comparative institutions, regional cooperation and decolonization. Historical orders are described in their own periods. No current officeholders, membership counts, military operational details or legal advice. These primary and academic constitutional references were consulted for thematic and selected factual verification, not a claim of separate external verification for every definition.
+
+## East and Southeast Asia
+- Comparative Constitutions Project, archived national constitutional texts: Japan (1946) https://constituteproject.org/constitution/Japan_1946 ; Korea (1987) https://www.constituteproject.org/constitution/Republic_of_Korea_1987 ; Indonesia (1945 text, revised through 2002) https://constituteproject.org/constitution/Indonesia_2002?lang=en ; Malaysia (1957, revised through 2025) https://www.constituteproject.org/constitution/Malaysia_2025 ; Philippines (1987) https://www.constituteproject.org/constitution/Philippines_1987?lang=en ; Vietnam (2013 text) https://www.constituteproject.org/constitution/Socialist_Republic_of_Vietnam_2013.html ; Thailand (2017) https://www.constituteproject.org/constitution/Thailand_2017?lang=en ; Timor-Leste (2002) https://www.constituteproject.org/constitution/East_Timor_2002 .
+- ASEAN institutional and treaty source documents: ASEAN Charter https://asean.org/book/the-asean-charter-23rd-reprint/ ; TAC https://asean.org/our-communities/asean-political-security-community/outward-looking-community/treaty-of-amity-and-cooperation-in-southeast-asia-tac ; Bali Concord II https://asean.org/speechandstatement/declaration-of-asean-concord-ii-bali-concord-ii/ ; ASEAN Political-Security Community https://forestry.asean.org/our-communities/asean-political-security-community/ ; ASEAN Community fact sheet https://asean.org/wp-content/uploads/2023/12/ASEAN-Community-Fact-Sheet-2023-FINAL.pdf ; ASEAN treaty catalogue https://agreement.asean.org/home/index/2.html .
+
+## Pacific and Oceania
+- United Nations, decolonization and former Pacific trust territories https://www.un.org/en/global-issues/decolonization ; UN peacebuilding, Bougainville peace agreement and referendum https://www.un.org/peacebuilding/en/content/papua-new-guinea .
+- Parliament of New Zealand, description of constitutional system https://www.parliament.nz/en/visit-and-learn/how-parliament-works/our-system-of-government ; parliamentary education publication discussing founding laws https://www.parliament.nz/media/11589/what-is-parliament-workbook-indesign_2025-update.pdf .
+- Governor-General of New Zealand, constitutional sources and free association https://gg.govt.nz/office-governor-general/roles-and-functions-governor-general/constitutional-role/constitution/constitution .
+- Waitangi Tribunal, jurisdiction and claims process https://waitangitribunal.govt.nz/en/about/about-the-waitangi-tribunal/about-the-tribunal ; https://waitangitribunal.govt.nz/en/claims-process/about-the-claims-process/the-claims-process .
+- New Zealand Ministry of Foreign Affairs and Trade, constitutional relationships with the Cook Islands https://www.mfat.govt.nz/en/countries-and-regions/australia-and-pacific/cook-islands and Niue https://www.mfat.govt.nz/en/countries-and-regions/australia-and-pacific/niue ; NZ government historical encyclopedia, Pacific political transitions https://teara.govt.nz/en/pacific-islands-and-new-zealand/print .
