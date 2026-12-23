@@ -1899,7 +1899,7 @@
                 </article>`).join('')}</div>` : '<p class="p-4 rounded-xl border border-[#E8EAF0] dark:border-[#303444] text-sm">No courses are listed for this semester.</p>'}
           </section>
         </div>`;
-      el.querySelector('#backToStudyNotes').onclick = () => { guSyllabusMode=false; renderSyllabus(el); el.querySelector('#guOfficialSyllabusBtn')?.focus({preventScroll:true}); };
+      el.querySelector('#backToStudyNotes').onclick = () => { guSyllabusMode=false; renderSyllabus(el); el.querySelector('#pwNotesSemester')?.focus({preventScroll:true}); };
       const switchSem = n => { state.selectedSem=String(n); renderGuSemesterSyllabus(el); el.querySelector('#gu-semester-'+n)?.focus({preventScroll:true}); };
       el.querySelectorAll('.gu-syl-tab').forEach(tab=>{
         tab.onclick=()=>switchSem(Number(tab.dataset.semester));
@@ -1969,25 +1969,15 @@
       el.innerHTML = `
         <div class="pw-list-page pw-notes-library">
           <h1 class="pw-compact-a11y-title">Study notes · ${esc(activeUniv.name)}</h1>
-          <div class="pw-notes-toolbar pw-panel" aria-label="Find notes and syllabuses">
-            <label class="pw-learn-search"><span class="sr-only">Search papers, codes or units</span><i data-lucide="search" aria-hidden="true"></i><input type="search" maxlength="120" autocomplete="off" id="pwLearnPaperSearch" placeholder="Find a paper, code or unit"></label>
-            <div class="pw-notes-links">
-              <button type="button" id="pwNotesUniversity" class="pw-button" aria-label="Switch university" title="${esc(activeUniv.name)}">${esc(activeUniv.short||'University')} · Switch university</button>
-              ${isGuSelected() ? '<button id="guOfficialSyllabusBtn" type="button" class="pw-button">GU official syllabus</button>' : ''}
-              <button id="openUniversityCatalog" type="button" class="pw-button">University syllabuses</button>
-            </div>
-            <label class="pw-notes-sem-label"><span>Semester</span>
+          <div class="pw-notes-toolbar pw-notes-compact-toolbar" aria-label="Find notes">
+            <label class="pw-notes-sem-label"><span class="sr-only">Choose semester</span><svg class="pw-sem-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
               <select id="pwNotesSemester" aria-label="Semester">
                 ${sems.map(sem=>'<option value="'+sem+'"'+(String(state.selectedSem)===String(sem)?' selected':'')+'>'+(sem==='all'?'All semesters':'Semester '+sem)+'</option>').join('')}
               </select>
             </label>
-            <div class="pw-notes-sem-chips" role="group" aria-label="Filter by semester">
-              ${sems.map(sem=>'<button type="button" data-sem="'+sem+'" class="sem-chip pw-button" aria-pressed="'+(String(state.selectedSem)===String(sem))+'">'+(sem==='all'?'All semesters':'Sem '+sem)+'</button>').join('')}
-            </div>
+            <label class="pw-learn-search"><span class="sr-only">Search papers, codes or units</span><i data-lucide="search" aria-hidden="true"></i><input type="search" maxlength="120" autocomplete="off" id="pwLearnPaperSearch" placeholder="Search notes"></label>
           </div>
-          ${state.selectedUnivId === 'dibrugarh' || state.selectedUnivId === 'dibrugarh_archive' ? '<div class="uni-links"><button id="dibCurrentSyllabus" class="uni-choice">Dibrugarh syllabus</button><button id="dibArchiveNotes" class="uni-choice">' + (state.selectedUnivId === 'dibrugarh' ? 'Older study outlines' : 'Back to revised 2026–27 notes') + '</button></div>' : ''}
-          ${isGuSelected()?'<p class="pw-muted text-sm">Study notes include the earlier supplied edition and supplementary papers. Use GU official syllabus to check the current course list and revised units.</p>':''}
-          <div class="pw-learn-summary"><span id="pwLearnPaperCount" role="status"></span><span>Open a paper or jump straight to a unit.</span></div>
+          <div class="sr-only" id="pwLearnPaperCount" role="status"></div>
           <div class="pw-notes-results pw-grouped-papers" aria-label="Study papers">
             ${[...new Set(papers.map(p=>p.sem))].map(sem=>{
               const group=papers.filter(p=>p.sem===sem);
@@ -2010,9 +2000,9 @@
             }).join('')}
             <p class="pw-panel pw-notes-empty" id="pwLearnNoPapers" role="status" hidden>No matching papers found. Try another semester or search.</p>
           </div>
+          ${state.selectedUnivId === 'dibrugarh' || state.selectedUnivId === 'dibrugarh_archive' ? '<details class="pw-note-source-details"><summary>Earlier editions and syllabus</summary><div class="uni-links"><button id="dibCurrentSyllabus" class="uni-choice">Dibrugarh syllabus</button><button id="dibArchiveNotes" class="uni-choice">' + (state.selectedUnivId === 'dibrugarh' ? 'Older study outlines' : 'Back to revised 2026–27 notes') + '</button></div></details>' : ''}
         </div>`;
 
-      el.querySelector('#pwNotesUniversity').onclick=openUnivModal;
       const learnSearch=el.querySelector('#pwLearnPaperSearch');
       learnSearch.value=pwLearnBrowse.query;
       const updateLearnSearch=()=>{
@@ -2035,8 +2025,7 @@
       };
       learnSearch.addEventListener('input',updateLearnSearch);updateLearnSearch();
       const semesterSelect=el.querySelector('#pwNotesSemester');
-      semesterSelect.onchange=()=>{state.selectedSem=semesterSelect.value;renderSyllabus(el);el.querySelector('#pwNotesSemester')?.focus({preventScroll:true});};
-      el.querySelector('#openUniversityCatalog').onclick = () => openUniversityCatalog(state.selectedUnivId);
+      semesterSelect.onchange=()=>{state.selectedSem=semesterSelect.value;saveState();renderSyllabus(el);el.querySelector('#pwNotesSemester')?.focus({preventScroll:true});};
       const db = el.querySelector('#dibCurrentSyllabus');
       if (db) db.onclick = () => openUniversityCatalog('dibrugarh', Number(state.selectedSem) || 1);
       const arc = el.querySelector('#dibArchiveNotes');
@@ -2047,8 +2036,6 @@
         state.lastOpenedUnit = 0;
         saveState(); renderAll();
       };
-      el.querySelector('#guOfficialSyllabusBtn')?.addEventListener('click', () => openGuSemesterSyllabus(Number(state.selectedSem) || 1));
-      el.querySelectorAll('.sem-chip').forEach(b => b.addEventListener('click', () => { state.selectedSem = b.dataset.sem; renderSyllabus(el); el.querySelector('.sem-chip[aria-pressed=true]')?.focus({preventScroll:true}); }));
       el.querySelectorAll('.open-paper-btn').forEach(b => b.addEventListener('click', () => openPaper(b.dataset.op, 0)));
       el.querySelectorAll('[data-open-learn-unit]').forEach(b=>b.addEventListener('click',()=>openPaper(b.dataset.learnPaper,Number(b.dataset.openLearnUnit))));
     }
