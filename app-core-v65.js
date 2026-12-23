@@ -1057,7 +1057,8 @@
       if (nav === 'tests' && showPyqs) {
         state.testSub = 'pyqs';
         state.pyqUniversity = state.selectedUnivId === 'dibrugarh_archive' ? 'dibrugarh' : state.selectedUnivId;
-        state.pyqSemFilter = state.pyqPaperFilter = state.pyqYearFilter = state.pyqMarkFilter = state.pyqRegimeFilter = 'all';
+        state.pyqSemFilter = state.pyqPaperFilter = state.pyqYearFilter = state.pyqMarkFilter = 'all';
+        state.pyqRegimeFilter=state.pyqUniversity==='dibrugarh'?'Uploaded':'all';state.pyqLocalSearch='';
         state.pyqShowLimit = 30;
       }
       renderAll();
@@ -1334,7 +1335,8 @@
     function routeSemesterPyqs(sem) {
       state.pyqUniversity = state.selectedUnivId === 'dibrugarh_archive' ? 'dibrugarh' : state.selectedUnivId;
       state.pyqSemFilter = String(sem);
-      state.pyqPaperFilter = state.pyqYearFilter = state.pyqMarkFilter = state.pyqRegimeFilter = 'all';
+      state.pyqPaperFilter = state.pyqYearFilter = state.pyqMarkFilter = 'all';
+      state.pyqRegimeFilter=state.pyqUniversity==='dibrugarh'?'Uploaded':'all';state.pyqLocalSearch='';
       state.pyqShowLimit = 30;
       state.searchQuery = '';
       state.testSub = 'pyqs';
@@ -4276,16 +4278,31 @@
       renderTests(el);
     }
 
-    const GU_ARCHIVE_ADDITIONAL_ORIGINALS = [{"university":"gu","sem":2,"year":2024,"code":"POL0200104","title":"Indian Government and Politics","url":"https://www.namce.ajmalgroupofcolleges.org/upload/dept_question/1762242995.pdf","regime":"NEP"},{"university":"gu","sem":4,"year":2024,"code":"POL-HG/RC-4016/4026/4036","title":"Political Science · Combined options","url":"https://www.namce.ajmalgroupofcolleges.org/upload/dept_question/1762243276.pdf","regime":"CBCS"},{"university":"gu","sem":1,"year":2024,"code":"POL0100104","title":"Introduction to Political Theory","url":"https://www.namce.ajmalgroupofcolleges.org/upload/dept_question/1762505060.pdf","regime":"NEP"},{"university":"gu","sem":6,"year":2025,"code":"POL-HC-6016","title":"Modern Political Philosophy","url":"https://www.namce.ajmalgroupofcolleges.org/upload/dept_question/1763203970.pdf","regime":"CBCS"},{"university":"gu","sem":3,"year":2025,"code":"POL4300104MJ","title":"Perspectives on Public Administration · Major","url":"https://www.namce.ajmalgroupofcolleges.org/upload/dept_question/1773480275.pdf","regime":"NEP"},{"university":"gu","sem":3,"year":2025,"code":"POL4300104MN","title":"Perspectives on Public Administration · Minor","url":"https://www.namce.ajmalgroupofcolleges.org/upload/dept_question/1773480406.pdf","regime":"NEP"}];
+    const GU_ARCHIVE_ADDITIONAL_ORIGINALS = [{"university":"gu","sem":2,"year":2024,"code":"POL0200104","title":"Indian Government and Politics","url":"https://www.namce.ajmalgroupofcolleges.org/upload/dept_question/1762242995.pdf","regime":"NEP"},{"university":"gu","sem":4,"year":2024,"code":"POL-HG/RC-4016/4026/4036","title":"Political Science · Combined options","url":"https://www.namce.ajmalgroupofcolleges.org/upload/dept_question/1762243276.pdf","regime":"CBCS"},{"university":"gu","sem":1,"year":2024,"code":"POL0100104","title":"Introduction to Political Theory","url":"https://www.namce.ajmalgroupofcolleges.org/upload/dept_question/1762505060.pdf","regime":"NEP"},{"university":"gu","sem":6,"year":2025,"code":"POL-HC-6016","title":"Modern Political Philosophy","url":"https://www.namce.ajmalgroupofcolleges.org/upload/dept_question/1763203970.pdf","regime":"CBCS"},{"university":"gu","sem":3,"year":2025,"code":"POL4300104MJ","title":"Perspectives on Public Administration · Major","url":"https://www.namce.ajmalgroupofcolleges.org/upload/dept_question/1773480275.pdf","regime":"NEP"},{"university":"gu","sem":3,"year":2025,"code":"POL4300104MN","title":"Perspectives on Public Administration · Minor","url":"https://www.namce.ajmalgroupofcolleges.org/upload/dept_question/1773480406.pdf","regime":"NEP"},{"university":"gu","sem":1,"year":2020,"code":"POL-HC-1016","title":"Understanding Political Theory","url":"https://www.goalparacollege.ac.in/upload/dept_question/1669800836.pdf","regime":"CBCS"},{"university":"gu","sem":1,"year":2022,"code":"POL-HC-1016","title":"Understanding Political Theory","url":"https://dimoriacollegedigitallibrary.in/bitstream/123456789/182/1/POL-HC-1016.pdf","regime":"CBCS"},{"university":"gu","sem":1,"year":2022,"code":"POL-HC-1026","title":"Constitutional Government and Democracy in India","url":"https://dimoriacollegedigitallibrary.in/bitstream/123456789/182/2/POL-HC-1026.pdf","regime":"CBCS"}];
     const pyqSourceKey = url=>url.split('#')[0].replace(/^https?:\/\/(?:www\.)?/,'');
     const GU_ORIGINAL_SOURCES = [...GU_VERIFIED_PYQS.sources,...GU_ARCHIVE_ADDITIONAL_ORIGINALS.filter(x=>!GU_VERIFIED_PYQS.sources.some(y=>pyqSourceKey(y.url)===pyqSourceKey(x.url)))];
+    const GU_PYQ_PREFERRED_COPY = 'https://www.goalparacollege.ac.in/upload/dept_question/1669800836.pdf';
+    const GU_PYQ_OLDER_COPY = 'https://www.khagarijancollege.ac.in/online/attendence/lib/1680254377.pdf';
+    const pyqSourceHost = url => {try{return new URL(url).hostname.replace(/^www\./,'');}catch(_){return 'archive';}};
+    function orderedPyqSources(urls, verified) {
+      const unique=new Map();
+      for(const url of urls){
+        const key=pyqSourceKey(url);
+        if(!unique.has(key))unique.set(key,url);
+      }
+      return [...unique.values()].sort((a,b)=>verified?(Number(b===GU_PYQ_PREFERRED_COPY)-Number(a===GU_PYQ_PREFERRED_COPY))||Number(a===GU_PYQ_OLDER_COPY)-Number(b===GU_PYQ_OLDER_COPY):0);
+    }
     const pyqTextKey = value => String(value || '').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
     function guPaperPyqHref(paper) {
       if (!paper.providedPage) return '';
       const match = x=>x.sem===paper.sem && (pyqTextKey(x.title)===pyqTextKey(paper.title)||((x.code===paper.displayCode||x.code===paper.code)&&!x.title));
-      const hit=GU_ORIGINAL_SOURCES.find(match);
-      if(!hit)return '';
-      return '?'+new URLSearchParams({view:'pyqs',semester:String(paper.sem),paper:hit.code}).toString();
+      const hits=GU_ORIGINAL_SOURCES.filter(match);
+      if(!hits.length)return '';
+      const codes=[...new Set(hits.map(x=>x.code))];
+      const params={view:'pyqs',semester:String(paper.sem)};
+      if(codes.length===1)params.paper=codes[0];
+      else params.subject=paper.title;
+      return '?'+new URLSearchParams(params).toString();
     }
 
     function groupPyqPapers(sources, rows, collection) {
@@ -4321,10 +4338,10 @@
         ...state.customPyqs.map(q=>({...q,code:q.paperCode,title:GU_PAPERS.find(p=>p.code===q.paperCode)?.title,regime:'Practice'})),
         ...GU_PAPERS.flatMap(p=>(p.pyqs||[]).map(q=>({...q,code:p.code,title:p.title,sem:p.sem,regime:'Practice'})))
       ] : [];
-      const collection=state.pyqRegimeFilter==='Uploaded'||(scope==='dibrugarh'&&uploaded.length)?'uploaded':state.pyqRegimeFilter==='Practice'?'practice':'verified';
+      const collection=state.pyqRegimeFilter==='Uploaded'&&uploaded.length?'uploaded':state.pyqRegimeFilter==='Practice'&&practice.length?'practice':'verified';
       const scheme=collection==='verified'&&['NEP','CBCS'].includes(state.pyqRegimeFilter)?state.pyqRegimeFilter:'all';
       const all=groupPyqPapers(collection==='verified'?verified.sources:[],collection==='uploaded'?uploaded:collection==='practice'?practice:verified.questions,collection)
-        .map(p=>({...p,sources:collection==='verified'?[...new Set(p.sources.map(u=>u.split('#')[0]))]:p.sources}));
+        .map(p=>({...p,sources:orderedPyqSources(p.sources,collection==='verified')}));
       const sem=state.pyqSemFilter||'all', year=state.pyqYearFilter||'all', paper=state.pyqPaperFilter||'all', marks=state.pyqMarkFilter||'all';
       const bySem=all.filter(p=>sem==='all'||String(p.sem)===sem);
       const choices=new Map(bySem.map(p=>[p.code,p.title]));
@@ -4338,11 +4355,11 @@
       const select=(id,label,options)=>'<label>'+esc(label)+'<select id="'+id+'">'+options.join('')+'</select></label>';
       const sourceLink=(url,label,primary=false)=>'<a class="pw-button'+(primary?' pw-pyq-original-link':'')+'" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(label)+'</a>';
       const cardStatus=(p,count)=>collection==='verified'?(p.sources.length?'Original PDF':'Original unavailable'):(count+(count===1?' question':' questions'));
-      const choicesHtml=[['verified','Original papers'],...(uploaded.length?[['uploaded','Uploaded sets']]:[]),...(practice.length?[['practice','Practice']]:[])].filter(([key])=>scope!=='dibrugarh'||key==='uploaded').map(([key,label])=>
+      const choicesHtml=[['verified','Original papers'],...(uploaded.length?[['uploaded','Uploaded sets']]:[]),...(practice.length?[['practice','Practice']]:[])].map(([key,label])=>
         '<button type="button" class="pw-button" data-pyq-collection="'+key+'" aria-pressed="'+(key===collection)+'">'+label+'</button>').join('');
       const scopeChoices=[['gu','Gauhati University'],['dibrugarh','Dibrugarh University'],['rtu','Rabindranath Thakur Vishwavidyalaya (RTU)'],...(!['gu','dibrugarh','rtu'].includes(scope)?[[scope,university]]:[])];
       const narrow=scheme!=='all'||paper!=='all'||year!=='all'||marks!=='all';
-      const guide=collection==='uploaded'?'From your uploads, not independently verified.':collection==='practice'?'Practice only, not past papers.':'';
+      const guide=collection==='uploaded'?'Uploaded study material; verify against the source before relying on it.':collection==='practice'?'Practice only, not past papers.':'Original PDFs open at the available source page. Search and mark filters cover listed study excerpts, not the full scans.';
       const listName=collection==='uploaded'?'Uploaded sets':collection==='practice'?'Practice by paper':'Original question papers';
       const body=model.map((p,pi)=>{
         const meta=[p.scheme,'Sem '+p.sem,p.code].filter(Boolean).join(' · ');
@@ -4351,10 +4368,10 @@
           const qMeta=[q.number?'Q'+q.number:'',q.marks+(Number(q.marks)===1?' mark':' marks')].filter(Boolean).join(' · ');
           return '<details class="pw-pyq-question" data-pyq-row="'+qi+'"><summary><span><span class="pw-pyq-meta">'+esc(qMeta)+'</span><span class="pw-pyq-question-text">'+esc(q.q)+'</span></span><span class="pw-pyq-chevron" aria-hidden="true">⌄</span></summary>'+
             '<div class="pw-pyq-answer">'+(q.a?'<div class="pw-pyq-answer-label">Study answer</div><div class="ed-article pyq-answer">'+buildEditorialBlocks(q.a,'').map(b=>b.html).join('')+'</div>':'<p class="pw-muted">No study answer for this question yet.</p>')+
-            '<div class="pw-pyq-paper-actions">'+(q.url&&q.url.includes('#page=')?sourceLink(q.url,'View source page'):'')+'<button type="button" class="pw-button" data-pyq-copy="'+qi+'">Copy question and answer</button></div></div></details>';
+            '<div class="pw-pyq-paper-actions">'+(q.url&&q.url.includes('#page=')?sourceLink(collection==='verified'&&pyqSourceKey(q.url)===pyqSourceKey(GU_PYQ_OLDER_COPY)?GU_PYQ_PREFERRED_COPY+'#'+q.url.split('#')[1]:q.url,'View source page'):'')+'<button type="button" class="pw-button" data-pyq-copy="'+qi+'">Copy question and answer</button></div></div></details>';
         }).join('');
-        const originalLabel=collection==='verified'?'Open original PDF':'Source PDF';
-        const actions=p.sources.length?'<div class="pw-pyq-paper-actions">'+p.sources.map((url,i)=>sourceLink(url,originalLabel+(p.sources.length>1?' '+(i+1):''),collection==='verified')).join('')+'</div>':
+        const originalLabel=collection==='verified'?'Open original PDF':'Open source';
+        const actions=p.sources.length?'<div class="pw-pyq-paper-actions">'+p.sources.map((url,i)=>{const page=url.match(/#page=(\d+)/)?.[1];return sourceLink(url,originalLabel+' · '+pyqSourceHost(url)+(page&&page!=='1'?' · p. '+page:'')+(url===GU_PYQ_OLDER_COPY?' (older copy)':''),collection==='verified');}).join('')+'</div>':
           collection==='verified'?'<p class="pw-muted">No original scan is available for this paper yet.</p>':'';
         // Model answers and extracted question excerpts are study material, not the exam paper.
         const study=entries&&collection==='verified'?'<details class="pw-pyq-study"><summary>Study answers <span class="pw-pyq-meta">Selected questions</span></summary>'+entries+'</details>':entries;
@@ -4371,11 +4388,11 @@
         (collection==='verified'&&scope==='gu'?select('pyqSchemeSel','Scheme', [['all','All schemes'],['NEP','NEP / FYUGP'],['CBCS','CBCS']].map(([x,l])=>option(x,l,scheme))):'')+
         (collection!=='practice'?select('pyqYearSel','Year',[option('all','All years',year),...years.map(x=>option(x,x,year))]):'')+
         select('pyqPaperSel','Paper',[option('all','All papers',paper),...[...choices].map(([x,l])=>option(x,x+' · '+l,paper))])+
-        select('pyqMarkSel','Marks',[option('all','All marks',marks),...allMarks.map(x=>option(x,x+(x===1?' mark':' marks'),marks))])+
+        select('pyqMarkSel',collection==='verified'?'Marks (study excerpts)':'Marks',[option('all','All marks',marks),...allMarks.map(x=>option(x,x+(x===1?' mark':' marks'),marks))])+
         '</div><button id="resetPyqFiltersBtn" type="button" class="pw-button">Clear filters</button></details></div></section>'+
         '<div class="pw-pyq-results-bar"><h2>'+esc(listName)+'</h2><p class="pw-muted" id="pyqIndexCount" aria-live="polite"></p></div>'+
         (guide?'<p class="pw-pyq-meta">'+esc(guide)+'</p>':'')+'<div class="pw-pyq-results">'+body+'</div>'+
-        '<section class="pw-panel pw-pyq-empty pw-muted" id="pyqIndexEmpty" hidden>'+esc(all.length?'No papers match. Try a different search or clear the filters.':(scope==='rtu'?'No verified original RTU Political Science papers are available yet. Practice questions and assignments are not listed as past papers.':'No papers are available here yet. Try another university or collection.'))+'</section>'+
+        '<section class="pw-panel pw-pyq-empty pw-muted" id="pyqIndexEmpty" hidden>'+esc(all.length?'No papers match. Try a different search or clear the filters.':(scope==='dibrugarh'&&collection==='verified'?'No independently verified original Dibrugarh papers are listed yet. Use Uploaded sets for available study material.':scope==='rtu'?'No verified original RTU Political Science papers are available yet. Practice questions and assignments are not listed as past papers.':'No papers are available here yet. Try another university or collection.'))+'</section>'+
         (scope==='gu'&&collection==='verified'?'<details class="pw-panel pw-pyq-archives"><summary>Source archives</summary><div class="pw-pyq-paper-actions">'+GU_PYQ_ARCHIVES.map(([label,url])=>sourceLink(url,label)).join('')+'</div></details>':'')+'</div>';
     }
 
@@ -4388,7 +4405,7 @@
       const reset=()=>{state.pyqPaperFilter=state.pyqYearFilter=state.pyqMarkFilter='all';state.pyqRefineOpen=false;};
       field('pyqRefine').addEventListener('toggle',e=>{state.pyqRefineOpen=e.target.open;});
       field('pyqScope').onchange=e=>{
-        state.pyqUniversity=e.target.value;state.pyqSemFilter='all';state.pyqRegimeFilter=e.target.value==='dibrugarh'||collection==='uploaded'?'Uploaded':'all';reset();refocus('pyqScope');
+        state.pyqUniversity=e.target.value;state.pyqSemFilter='all';state.pyqRegimeFilter=e.target.value==='dibrugarh'?'Uploaded':'all';state.pyqLocalSearch='';reset();refocus('pyqScope');
       };
       field('pyqSemSel').onchange=e=>{state.pyqSemFilter=e.target.value;reset();refocus('pyqSemSel');};
       for(const [id,key] of [['pyqPaperSel','pyqPaperFilter'],['pyqYearSel','pyqYearFilter'],['pyqMarkSel','pyqMarkFilter'],['pyqSchemeSel','pyqRegimeFilter']]){
@@ -4396,7 +4413,7 @@
       }
       el.querySelectorAll('[data-pyq-collection]').forEach(b=>b.onclick=()=>{
         const mode=b.dataset.pyqCollection;if(mode===collection)return;
-        state.pyqRegimeFilter={verified:'all',uploaded:'Uploaded',practice:'Practice'}[mode];reset();refocus(null,mode);
+        state.pyqRegimeFilter={verified:'all',uploaded:'Uploaded',practice:'Practice'}[mode];state.pyqLocalSearch='';reset();refocus(null,mode);
       });
       field('resetPyqFiltersBtn').onclick=()=>{
         state.pyqSemFilter='all';state.pyqLocalSearch='';reset();
@@ -5206,7 +5223,7 @@
         GU_PAPERS.forEach(p => {
           (p.pyqs || []).forEach(pq => {
             if (pq.q.toLowerCase().includes(q)) {
-              hits.push({ kind: 'Practice', badge: `Practice · ${pq.marks}M`, title: pq.q, sub: p.title, action: () => { state.activeNav = 'tests'; state.testSub = 'pyqs'; state.pyqUniversity='gu'; state.pyqRegimeFilter='Practice'; state.pyqPaperFilter=p.code; state.pyqSemFilter=String(p.sem); state.pyqYearFilter=state.pyqMarkFilter='all'; state.pyqShowLimit=30; state.openPaperCode=null; renderAll(); document.getElementById('mainScroll').scrollTop=0; } });
+              hits.push({ kind: 'Practice', badge: `Practice · ${pq.marks}M`, title: pq.q, sub: p.title, action: () => { state.activeNav = 'tests'; state.testSub = 'pyqs'; state.pyqUniversity='gu'; state.pyqRegimeFilter='Practice'; state.pyqLocalSearch=''; state.pyqPaperFilter=p.code; state.pyqSemFilter=String(p.sem); state.pyqYearFilter=state.pyqMarkFilter='all'; state.pyqShowLimit=30; state.openPaperCode=null; renderAll(); document.getElementById('mainScroll').scrollTop=0; } });
             }
           });
         });
@@ -5358,12 +5375,14 @@
       } else if (params.get('view') === 'pyqs') {
         state.activeNav='tests';state.testSub='pyqs';state.pyqUniversity=['dibrugarh','rtu'].includes(params.get('university'))?params.get('university'):'gu';
         const which=params.get('collection');
-        state.pyqRegimeFilter=which==='uploaded'||state.pyqUniversity==='dibrugarh'?'Uploaded':which==='practice'?'Practice':'all';
+        state.pyqRegimeFilter=which==='uploaded'||(!which&&state.pyqUniversity==='dibrugarh')?'Uploaded':which==='practice'?'Practice':'all';
+        state.pyqLocalSearch=params.get('subject')||'';state.pyqRefineOpen=false;
         const sem=params.get('semester');
         state.pyqSemFilter=/^[1-8]$/.test(sem||'')?sem:'all';
         const paperCode=params.get('paper');
-        if(which==='uploaded'&&state.pyqUniversity==='gu'&&GU_ARCHIVE_ADDITIONAL_ORIGINALS.some(p=>p.code===paperCode&&(state.pyqSemFilter==='all'||String(p.sem)===state.pyqSemFilter)))state.pyqRegimeFilter='all';
-        state.pyqPaperFilter=GU_ORIGINAL_SOURCES.some(p=>p.code===paperCode&&(state.pyqSemFilter==='all'||String(p.sem)===state.pyqSemFilter))?paperCode:'all';state.pyqYearFilter=state.pyqMarkFilter='all';
+        if(which==='uploaded'&&state.pyqUniversity==='gu'&&!UPLOADED_PYQ_SETS.some(p=>p.university==='gu'&&p.code===paperCode&&(state.pyqSemFilter==='all'||String(p.sem)===state.pyqSemFilter))&&GU_ARCHIVE_ADDITIONAL_ORIGINALS.some(p=>p.code===paperCode&&(state.pyqSemFilter==='all'||String(p.sem)===state.pyqSemFilter)))state.pyqRegimeFilter='all';
+        const routePapers=state.pyqRegimeFilter==='Uploaded'?UPLOADED_PYQ_SETS.filter(p=>p.university===state.pyqUniversity):state.pyqRegimeFilter==='Practice'?GU_PAPERS:state.pyqUniversity==='gu'?GU_ORIGINAL_SOURCES:[];
+        state.pyqPaperFilter=routePapers.some(p=>p.code===paperCode&&(state.pyqSemFilter==='all'||String(p.sem)===state.pyqSemFilter))?paperCode:'all';state.pyqYearFilter=state.pyqMarkFilter='all';
         renderAll();
       } else if (params.get('view') === 'timeline') {
         navigateWorkspace('timeline');
