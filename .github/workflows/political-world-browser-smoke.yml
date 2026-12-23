@@ -658,9 +658,53 @@ jobs:
                 await page.locator('#pwThinkerSearch').fill('Amartya Sen');
                 await page.locator('.open-th').first().click();
                 await page.locator('#pwThinkerTitle').filter({hasText:'Amartya Sen'}).waitFor();
+                // The raw asterisk markup in the supplied Arendt record must be rendered safely.
+                await page.locator('#pwBackThinkers').click();
+                await page.locator('#pwThinkerSearch').fill('Hannah Arendt');
+                await page.locator('.open-th[data-thid="arendt"]').click();
+                await page.locator('#pwThinkerTitle').filter({hasText:'Hannah Arendt'}).waitFor();
+                const arendt=page.locator('.pw-thinker-prose');
+                assert.equal(await arendt.innerText().then(t=>t.includes('**')),false,'Arendt text must not expose literal bold markup');
+                assert.ok(await arendt.locator('strong').filter({hasText:/^totalitarianism$/i}).count()>0);
+                assert.ok(await arendt.locator('strong').filter({hasText:'The Origins of Totalitarianism'}).count()>0);
+                assert.equal(await page.evaluate(()=>pwReferenceInline('**<img src=x onerror=alert(1)>** & *book*')), '<strong>&lt;img src=x onerror=alert(1)&gt;</strong> &amp; <em>book</em>');
+                assert.equal(await page.evaluate(()=>pwReferenceInline('Unclosed **emphasis')), 'Unclosed **emphasis');
                 await nav('library').click();
                 await island.locator('[data-library-go="thinkers"]').click();
                 await page.locator('[data-ls="theories"]').click();
+                // Search is local, uses real data, and combines with official category metadata.
+                const refSearch=page.locator('#pwReferenceSearch'),refCategory=page.locator('#pwReferenceCategory');
+                await refSearch.waitFor();
+                assert.equal(await page.locator('.open-ty:visible').count(),20);
+                assert.equal(await refCategory.locator('option').count(),6);
+                await refCategory.selectOption('International Relations');
+                assert.equal(await page.locator('.open-ty:visible').count(),6);
+                await refSearch.fill('Securitization Theory');
+                const securitization=page.locator('.open-ty[data-tid="securitization-theory"]');
+                await securitization.waitFor();
+                assert.equal(await page.locator('#pwReferenceCount').innerText(),'1 of 20 theories');
+                await refCategory.selectOption('Political Theory');
+                await page.locator('#pwReferenceEmpty').waitFor();
+                assert.equal(await page.locator('.open-ty:visible').count(),0);
+                await page.locator('#pwReferenceClear').click();
+                assert.equal(await refSearch.inputValue(),'');
+                assert.equal(await refCategory.inputValue(),'');
+                assert.equal(await page.locator('.open-ty:visible').count(),20);
+                await draftPreview(page,'theory-catalogue-'+viewport.width);
+                await refSearch.fill('Securitization Theory');
+                await securitization.click();
+                await page.locator('#detailModal[role="dialog"]').waitFor();
+                assert.equal(await page.locator('#detailModalTitle').innerText(),'Securitization Theory');
+                assert.equal(await page.evaluate(()=>document.activeElement.id),'detailModalTitle');
+                assert.ok(await page.locator('#appRoot').evaluate(e=>e.inert));
+                assert.ok(await page.locator('#detailModalBody .pw-reference-lead').evaluate(e=>parseFloat(getComputedStyle(e).fontSize)>=16),'Theory body is readable');
+                assert.ok(await page.locator('#detailModalBody').evaluate(e=>e.scrollWidth<=e.clientWidth+2),'Theory detail fits the viewport');
+                await draftPreview(page,'theory-detail-'+viewport.width);
+                await page.keyboard.press('Escape');
+                await page.locator('#detailModal').waitFor({state:'hidden'});
+                assert.equal(await page.evaluate(()=>document.activeElement.dataset.tid),'securitization-theory');
+                assert.ok(await page.locator('#appRoot').evaluate(e=>!e.inert));
+                await page.locator('#pwReferenceClear').click();
                 assert.ok(await page.locator('#pageContainer button:not(.lib-tab)').count()>0);
                 const theory=page.locator('#pageContainer .open-ty').first();
                 {
@@ -673,6 +717,28 @@ jobs:
                   assert.ok(await page.locator('#appRoot').evaluate(e=>!e.inert));
                 }
                 await page.locator('[data-ls="ideologies"]').click();
+                await page.locator('#pwReferenceSearch').waitFor();
+                assert.equal(await page.locator('.open-id:visible').count(),18);
+                assert.equal(await page.locator('#pwReferenceCategory').count(),0,'Do not fabricate ideology categories');
+                await page.locator('#pwReferenceSearch').fill('Ambedkarite Thought');
+                const ideology=page.locator('.open-id[data-iid="ambedkarite-thought"]');
+                await ideology.waitFor();
+                await ideology.click();
+                await page.locator('#detailModal[role="dialog"]').waitFor();
+                assert.equal(await page.locator('#detailModalTitle').innerText(),'Ambedkarite Thought');
+                assert.ok(await page.locator('#detailModalBody').getByRole('heading',{name:'Core tenets',exact:true}).isVisible());
+                assert.ok(await page.locator('#detailModalBody .pw-reference-lead').evaluate(e=>parseFloat(getComputedStyle(e).fontSize)>=16),'Ideology body is readable');
+                assert.ok(await page.locator('#detailModalBody').evaluate(e=>e.scrollWidth<=e.clientWidth+2),'Ideology detail fits the viewport');
+                await draftPreview(page,'ideology-detail-'+viewport.width);
+                await page.locator('#closeDetailModalBtn').click();
+                await page.locator('#detailModal').waitFor({state:'hidden'});
+                assert.equal(await page.evaluate(()=>document.activeElement.dataset.iid),'ambedkarite-thought');
+                assert.ok(await page.locator('#appRoot').evaluate(e=>!e.inert));
+                await page.locator('#pwReferenceSearch').fill('zz-no-ideology-match-zz');
+                await page.locator('#pwReferenceEmpty').waitFor();
+                await page.locator('#pwReferenceClear').click();
+                assert.equal(await page.locator('.open-id:visible').count(),18);
+                await draftPreview(page,'ideology-catalogue-'+viewport.width);
                 assert.ok(await page.locator('#pageContainer button:not(.lib-tab)').count()>0);
                 await nav('library').click();
                 await island.locator('[data-library-go="videos"]').click();
@@ -881,6 +947,27 @@ jobs:
                 }
                 await nav('syllabus').click();
                 await page.locator('#pwNotesUniversity').click();
+                await page.locator('#univModalGrid [data-picku="du"]').click();
+                const dsc7Codes=await page.evaluate(()=>OTHER_UNIV_PAPERS.du.filter(p=>['DU::DSC-7','DU::DSC-8'].includes(p.code)).map(p=>[p.code,p.displayCode,p.title]));
+                assert.deepEqual(dsc7Codes,[['DU::DSC-8','DSC-7','Ancient and Medieval Indian Political Thought'],['DU::DSC-7','DSC-8','Political Theory: Concepts and Debates']]);
+                await page.locator('[data-op="DU::DSC-8"]').click();
+                assert.equal(await page.locator('[data-ui]').count(),11,'DU DSC-7 official eleven units');
+                for(const [u,count] of [3,2,1,2,1,1,1,1,1,1,1].entries()){
+                  await page.locator('[data-ui="'+u+'"]').click();
+                  const primaryTopics=page.locator('nav[aria-label="Topics in this unit"] [data-open-topic]');
+                  await primaryTopics.first().waitFor();
+                  assert.equal(await primaryTopics.count(),count,'DSC-7 primary unit '+(u+1));
+                  if(u===5){
+                    const extra=page.locator('.pw-topic-extra');
+                    await extra.locator('summary').click();
+                    await extra.getByText('Aggañña Sutta and Kautilya: political authority versus administrative capacity',{exact:true}).waitFor();
+                  }
+                  await primaryTopics.last().click();
+                  await page.locator('.unit-note-reading a[href*="17022023_Appendix-29.pdf#page=6"]').waitFor();
+                  await page.locator('[data-topic-back]').first().click();
+                }
+                await nav('syllabus').click();
+                await page.locator('#pwNotesUniversity').click();
                 await page.locator('#univModalGrid [data-picku="dibrugarh"]').click();
                 await bell.click();
                 await notices.getByRole('heading',{name:'CDOE semester 1 backlog results including Political Science',exact:true}).waitFor();
@@ -941,6 +1028,28 @@ jobs:
               await walking.waitFor({state:'detached',timeout:8000});
               assert.ok(await animatedPage.locator('#brandMobile .pw-header-mark img').isVisible());
               await animatedContext.close();
+              // Christmas flyover is a single 26 December IST event, not a week-long banner.
+              for(const [date,motion,shouldShow] of [
+                ['2026-12-25T23:59:00+05:30','on',false],
+                ['2026-12-26T12:00:00+05:30','on',true],
+                ['2026-12-27T00:00:00+05:30','on',false],
+                ['2026-12-26T12:00:00+05:30','off',false]]){
+                const festive=await browser.newContext({viewport:{width:390,height:844},reducedMotion:'no-preference',serviceWorkers:'block'});
+                const leaf=await festive.newPage();
+                await leaf.addInitScript(({date,motion})=>{Date.now=()=>Date.parse(date);localStorage.setItem('political_world_welcome_seen_v1','yes');localStorage.setItem('pw_home_motion',motion);},{date,motion});
+                await leaf.goto('http://127.0.0.1:8765/');await leaf.locator('#pwHomeCalendar').waitFor();
+                const overlay=leaf.locator('#pwChristmasFlyover');
+                if(shouldShow){
+                  await overlay.waitFor({state:'visible',timeout:5000});
+                  await overlay.waitFor({state:'detached',timeout:10500});
+                  await leaf.reload();await leaf.locator('#pwHomeCalendar').waitFor();await leaf.waitForTimeout(350);
+                  assert.equal(await overlay.count(),0,'Christmas animation does not repeat in the same session');
+                }else{
+                  await leaf.waitForTimeout(350);assert.equal(await overlay.count(),0,'No Christmas flyover outside 26 Dec or with motion disabled');
+                }
+                await festive.close();
+              }
+              console.log('PASS Christmas-only date window, once per session and animation preference');
               // Exercise the real service worker with a stale cache and an offline transition.
               const offlineContext=await browser.newContext({viewport:{width:390,height:844},serviceWorkers:'allow',reducedMotion:'reduce'});
               const offlinePage=await offlineContext.newPage();
