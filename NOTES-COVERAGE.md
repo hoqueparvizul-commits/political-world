@@ -4,7 +4,7 @@ Audit started 23 December 2026 (IST). Scope is the universities actually listed 
 
 | University | Papers currently indexed | Baseline dedicated-note papers | Baseline missing full notes |
 |---|---:|---:|---:|
-| Delhi University | 20 | 14 | 6 (overview-only) |
+| Delhi University | 20 | 15 | 5 (overview-only) |
 | Jawaharlal Nehru University | 12 | 0 | 12 (overview-only; M.A.) |
 | Banaras Hindu University | 20 | 0 | 20 (overview-only) |
 | University of Hyderabad | 12 | 0 | 12 (overview-only; M.A.) |
@@ -34,5 +34,6 @@ The counts above measure **existing app entries**, not the official full course 
 - DU, Semester IV, DSC-12 (UPC 2322102403), Global Politics — [official Semester IV syllabus](https://academicaffairs.du.ac.in/syllabus/ug/B.A.%20%28Hons.%29%20Political%20Science/DSC/SEM4.pdf#page=9); four official units and 13 original topic lessons (1, 4, 5, 3); existing deglobalisation study bridge preserved. Foundational depth; further expansion pending.
 - DU, Semester V, DSC-13 (UPC 2322103501), Western Political Philosophy – I — [official Semester V syllabus](https://academicaffairs.du.ac.in/syllabus/ug/B.A.%20%28Hons.%29%20Political%20Science/DSC/SEM5.pdf#page=1); four units with six indexed lessons and 24 sections (~1,478 original words). Foundational notes; expansion pending.
 - DU, Semester V, DSC-14 (UPC 2322103502), Modern Indian Political Thought — [official Semester V syllabus](https://academicaffairs.du.ac.in/syllabus/ug/B.A.%20%28Hons.%29%20Political%20Science/DSC/SEM5.pdf#page=4); six official units (13 indexed lessons and 52 numbered sections, ~2,230 original words). Earlier four-unit outline corrected while preserving internal ID. Foundational depth; expansion pending.
-- Next: DU DSC-15. Continue DU in semester/paper order. Distinguish official courses not yet indexed from existing shortened notes. Preserve original PYQs and all prior notes.
+- DU, Semester V, DSC-15 (UPC 2322103503), Political Process in India — [official Semester V syllabus](https://academicaffairs.du.ac.in/syllabus/ug/B.A.%20%28Hons.%29%20Political%20Science/DSC/SEM5.pdf#page=8); six official units and 12 indexed lessons (48 numbered sections, ~2,135 original words). Existing tribal-governance study bridge moved intact into its official Unit V. Foundational depth; expansion pending.
+- Next: DU DSC-16. Continue DU in semester/paper order. Distinguish official courses not yet indexed from existing shortened notes. Preserve original PYQs and all prior notes.
 

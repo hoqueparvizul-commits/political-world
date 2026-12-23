@@ -430,15 +430,14 @@ html,body,#appRoot,#mainWorkspace{background:var(--pw-canvas);color:var(--pw-ink
 #univModalGrid .pick-u:focus-visible{outline:2px solid var(--pw-accent);outline-offset:-3px}
 @media(max-width:639px){#univModal{padding:.6rem}#univModal [role=dialog]{max-height:calc(100dvh - 1.2rem)}#univModalGrid{grid-template-columns:minmax(0,1fr)}}
 
-/* Separate round arrows, with clearance only when actionable. */
-#pwScreenHistory:not([hidden]){display:flex;align-items:center;justify-content:space-between;flex:0 0 46px;height:46px;padding-inline:clamp(.55rem,2vw,1.2rem);z-index:23;pointer-events:none}
-#pwScreenHistory button:not([hidden]){position:relative;inset:auto;flex:0 0 44px;pointer-events:auto}
-#pwScreenForward:not([hidden]){margin-left:auto}
-#mainWorkspace.pw-focus-reader #pwScreenHistory:not([hidden]){position:absolute;top:var(--pw-reader-head-height);left:0;right:0}
-#mainWorkspace.pw-focus-reader:has(#pwScreenHistory:not([hidden])) #pageContainer{padding-top:calc(1.5rem + var(--pw-reader-head-height) + 49px)}
-#mainWorkspace.pw-focus-reader:has(#pwScreenHistory:not([hidden])) #mainScroll{scroll-padding-top:calc(1rem + var(--pw-reader-head-height) + 46px)}
+/* Absolute icon-only arrows: no in-flow navigation bar. A small safe gap
+   appears only when actual history is available so controls never cover text. */
+#pwScreenHistory:not([hidden]){display:contents}
+#pwScreenHistory button:not([hidden]){pointer-events:auto}
+#mainWorkspace:not(.pw-focus-reader):has(#pwScreenHistory:not([hidden])) #mainScroll{margin-block-start:var(--pw-history-clearance)}
+#mainWorkspace.pw-focus-reader:has(#pwScreenHistory:not([hidden])) #pageContainer{padding-top:calc(1.5rem + var(--pw-reader-head-height) + var(--pw-history-clearance) + 3px)}
+#mainWorkspace.pw-focus-reader:has(#pwScreenHistory:not([hidden])) #mainScroll{scroll-padding-top:calc(1rem + var(--pw-reader-head-height) + var(--pw-history-clearance))}
 #mainWorkspace.pw-focus-chrome-away #pwScreenHistory button{pointer-events:none}
-
 /* Shared theme for older utility-based screens (PSIR, library, PYQ, dialogs).
    Explicit sepia reading, highlights, media and answer/status colours remain distinct. */
 html:not(.dark) [class~="bg-[#F6F7FB]"],
@@ -780,7 +779,7 @@ html:not(.dark) [class~="text-[#606778]"]{color:var(--pw-secondary)!important}
 /* Topic mode reserves only the independent arrow row; hidden paper-index siblings cannot leave phantom margins. */
 @media(max-width:767px){
  #mainWorkspace.pw-focus-reader:has(.pw-topic-open) #pageContainer{padding-top:calc(var(--pw-reader-head-height) + 8px)}
- #mainWorkspace.pw-focus-reader:has(#pwScreenHistory:not([hidden])):has(.pw-topic-open) #pageContainer{padding-top:calc(var(--pw-reader-head-height) + 46px + 8px)}
+ #mainWorkspace.pw-focus-reader:has(#pwScreenHistory:not([hidden])):has(.pw-topic-open) #pageContainer{padding-top:calc(var(--pw-reader-head-height) + var(--pw-history-clearance) + 4px)}
  #mainWorkspace.pw-focus-reader .pw-topic-open>.pw-paper-article{margin-block-start:0!important;padding-block-start:8px!important}
  #mainWorkspace.pw-focus-reader .pw-topic-open>.pw-paper-article>#gu-unit-index{margin-block-start:0!important}
 }
@@ -976,4 +975,4 @@ html:not(.dark) [class~="text-[#606778]"]{color:var(--pw-secondary)!important}
 @media(min-width:768px){.pw-library-shell>.pw-library-switcher{display:none!important}}
 /* PSIR's native reader overlay still needs its header/history clearance. */
 #mainWorkspace.pw-focus-reader #pageContainer:has(>.pw-psir-polish){padding-top:calc(var(--pw-reader-head-height) + 8px)}
-#mainWorkspace.pw-focus-reader:has(#pwScreenHistory:not([hidden])) #pageContainer:has(>.pw-psir-polish){padding-top:calc(var(--pw-reader-head-height) + 46px + 8px)}
+#mainWorkspace.pw-focus-reader:has(#pwScreenHistory:not([hidden])) #pageContainer:has(>.pw-psir-polish){padding-top:calc(var(--pw-reader-head-height) + var(--pw-history-clearance) + 4px)}

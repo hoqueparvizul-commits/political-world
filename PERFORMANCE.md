@@ -50,3 +50,9 @@ Required shell: **3,646,935 bytes raw** and **832,524 bytes estimated gzip**; v1
 Adds DU DSC-14 native Modern Indian Political Thought and 481 distinct dictionary definitions. Neither new data chunk is included in the startup shell; no additional media/dependencies.
 
 Required shell: **3,645,696 bytes raw** and **832,587 bytes estimated gzip**; v120: 3,646,935 raw / 832,524 estimated gzip.
+
+## v122 follow-up
+
+Independent back and forward controls are now bare arrow icons, no background, border, circle, shadow or separate in-flow row. Only a 28px collision-free gap appears when actionable; reader chrome and automatic hide continue. Adds 12 DSC-15 indexed lessons in one lazy content chunk.
+
+Required shell: **3,644,295 bytes raw** and **832,570 bytes estimated gzip**; v121: 3,645,696 raw / 832,587 estimated gzip.
