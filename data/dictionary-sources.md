@@ -550,3 +550,50 @@ Validation against all 4,581 actual prior inline and indexed entries; 59 of 512 
 ## Smaller European states
 - Assembly of the Portuguese Republic, Constitution and institutional history https://www.parlamento.pt/Legislacao/paginas/constituicaorepublicaportuguesa.aspx ; construction of democracy during 1974–76 https://www.parlamento.pt/Parlamento/Paginas/construcao-democracia_1974-1976.aspx ; constitutional revisions and autonomous regions https://www.parlamento.pt/sites/EN/Parliament/Paginas/Constitutional-revisions.aspx .
 - Comparative Constitutions Project archived texts: Liechtenstein 1921 revised 2020 https://www.constituteproject.org/constitution/Liechtenstein_2020 ; Monaco 1962 revised 2002 https://www.constituteproject.org/constitution/Monaco_2002?lang=en .
+
+---
+
+# Political World dictionary expansion 011
+479 original entries, 7,903 definition words, 107,128 compact UTF-8 JSON bytes (illustrative gzip 25,482). SHA-256 b3fbd9231ed6656f173aa0acc9cef1c6a77e540df1f044c1b91024929ea83efb. Projected total 5,513.
+
+- Comparative public law and judicial institutions: 110
+- Energy, resources and environmental public policy: 100
+- Elections, representation and democratic administration: 71
+- West African political institutions and history: 56
+- Central and Eastern African political institutions and history: 54
+- Southern African and island-state comparative governance: 44
+- African regional institutions and indigenous governance: 38
+- Indian electoral and constitutional law: 6
+
+All 5,034 existing terms checked; 121 of 600 candidate entries excluded for exact duplicates, near aliases, generic compounds or weak institutional relevance. Every retained entry passes normalized title and alias collision checks, schema, meaningful punctuation and alphabetical sorting. Definitions are original academic explanations, not advice about particular legal cases or energy systems. Grouped sources support selected facts, legal terms and conceptual context, not a claim of individual external verification of every term. Compact data remains lazy-loaded.
+
+## Electoral institutions and public law
+- International IDEA, Electoral System Design: https://www.idea.int/sites/default/files/publications/electoral-system-design-the-new-international-idea-handbook.pdf
+- International IDEA, Electoral System Reform and Design: https://www.idea.int/sites/default/files/publications/electoral-system-reform-and-design.pdf
+- International IDEA, quota design and definitions: https://www.idea.int/data-tools/data/gender-quotas-database/about
+- Election Commission of India, Model Code of Conduct: https://www.eci.gov.in/mcc
+- Election Commission of India, election symbols: https://www.eci.gov.in/election-symbol/
+- India Code, Representation of the People Act 1950: https://www.indiacode.nic.in/indiacode/handle/123456789/1663
+- India Code, Representation of the People Act 1951: https://www.indiacode.nic.in/indiacode/handle/123456789/2096
+- India's Legislative Department, Constitution text: https://www.legislative.gov.in/static/uploads/2025/07/359f70a69695affb9d72f8393102bd2e.pdf
+- Supreme Court of India, constitutional institutions overview: https://www.sci.gov.in/constitution/
+- Supreme Court of India, official landmark judgment summaries including 2024 electoral bonds and 2026 electoral-roll revision judgments: https://www.sci.gov.in/landmark-judgment-summaries/ ; https://www.sci.gov.in/landmark-judgment-summaries/?judgment_year=2024
+- Supreme Court of India, 2017 privacy judgment summaries: https://www.sci.gov.in/landmark-judgment-summaries/?judgment_year=2017
+
+## Energy and resource governance
+- IEA, Electricity Market Design: https://www.iea.org/reports/electricity-market-design
+- IEA, access and affordability: https://www.iea.org/topics/access-and-affordability
+- IEA, Household Energy Affordability: https://www.iea.org/reports/household-energy-affordability/executive-summary
+- IEA, India energy profile and policy context: https://www.iea.org/countries/india
+- IEA, State of Energy Policy 2026: https://www.iea.org/reports/state-of-energy-policy-2026/executive-summary
+- IRENA, renewable energy auction governance: https://www.irena.org/News/expertinsights/2026/Mar/How-Auctions-Can-Distribute-Risks-More-Equitably-and-Maximise-Benefits
+# African comparative political institutions, political history and regional governance (batch 011)
+
+192 original concise academic definitions covering underrepresented African states, peace agreements, Indigenous political institutions, and regional governance. Historical constitutional instruments are described as such; inclusion does not claim that their original provisions remain in force. Contested autonomy arrangements are presented without treating disputed sovereignty claims as settled. No military operational detail, casualty lists or current officeholders. Primary and institutional sources below support selective factual and thematic checks; the references are not an assertion that every definition has undergone individual external verification.
+
+- African Union, founding Constitutive Act: https://achpr.au.int/en/node/884 ; African Governance Architecture: https://www.au.int/en/aga/about ; AU mechanisms on conflict prevention and peace: https://www.au.int/en/conflict-resolution-peace-security ; regional economic communities framework: https://au.int/en/recs .
+- African Union Handbook 2023, regional institutions and relationships: https://au.int/sites/default/files/documents/31829-doc-African_Union_Handbook_2023_ENGLISH.pdf ; African Integration Report 2025, discussion of APSA and East African institutional architecture: https://au.int/sites/default/files/documents/45243-doc-20250722_African_Integration_Report_main_report_EN_1_1.pdf .
+- United Nations Peacemaker, primary Sudan Comprehensive Peace Agreement: https://peacemaker.un.org/en/documents/2005-sudanese-comprehensive-peace-agreement ; full agreement and protocols: https://peacemaker.un.org/sites/default/files/document/files/2024/05/sd060000the20comprehensive20peace20agreement.pdf ; Darfur settlement: https://peacemaker.un.org/en/node/9468 ; UNMIS background and Machakos protocol: https://peacekeeping.un.org/sites/default/files/past/unmis/background.shtml .
+- UNESCO safeguarding records and original nomination documentation on Oromo Gada institutions: https://ich.unesco.org/en/RL/gada-system-an-indigenous-democratic-socio-political-system-of-the-oromo-01164 ; https://ich.unesco.org/en/individual-case-study-00988?id=00005 ; https://ich.unesco.org/doc/src/30580.pdf .
+- South African government, traditional leadership and customary institutional arrangements: https://www.gov.za/about-government/government-system/traditional-affairs ; government paper on customary governance and African comparative examples: https://www.cogta.gov.za/cgta_2016/wp-content/uploads/2023/10/White-Paper-on-Traditional-Leadership-and-Governance.pdf .
+- OHADA regional judicial institution, official mandate: https://www.ohada.org/en/ccja-at-a-glance/ ; https://www.ohada.org/en/ccja-tasks-and-responsibilities/ .
