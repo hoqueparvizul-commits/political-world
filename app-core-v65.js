@@ -6846,6 +6846,10 @@ function updateNavButtons(){
   if(back){back.hidden=!canBack;back.disabled=!canBack;}
   if(forward){forward.hidden=!canForward;forward.disabled=!canForward;}
   if(nav)nav.hidden=!(canBack||canForward);
+  var host=document.getElementById('mainWorkspace');
+  if(host){host.style.setProperty('--pw-arrow-start',canBack?'36px':'0px');host.style.setProperty('--pw-arrow-end',canForward?'36px':'0px');}
+  var grid=document.querySelector('.pw-practice-edge-grid');
+  if(grid){grid.style.setProperty('display','grid','important');grid.style.setProperty('grid-template-columns',(canBack?'36px':'0px')+' minmax(0,1fr) '+(canForward?'36px':'0px'),'important');var modes=grid.querySelector('.pw-practice-tabs');if(modes)modes.style.setProperty('grid-column','2','important');}
 }
 function writeRoute(route,replace){
   var i=navIndex();
