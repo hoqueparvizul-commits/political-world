@@ -1138,9 +1138,17 @@
       trigger.addEventListener('click',()=>{
         closeLibraryIsland();category='all';dialog.showModal();trigger.setAttribute('aria-expanded','true');render();close.focus();refreshFeed();
       });
-      close.addEventListener('click',()=>dialog.close());
-      dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();}});
-      dialog.addEventListener('close',()=>{token++;trigger.setAttribute('aria-expanded','false');trigger.focus({preventScroll:true});});
+      const dismissNotice=()=>{
+        if(!dialog.open)return;
+        token++;
+        trigger.setAttribute('aria-expanded','false');
+        dialog.close();
+        trigger.focus({preventScroll:true});
+      };
+      close.addEventListener('click',dismissNotice);
+      dialog.addEventListener('cancel',e=>{e.preventDefault();dismissNotice();});
+      dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dismissNotice();}});
+      dialog.addEventListener('close',()=>{if(!dialog.open&&trigger.getAttribute('aria-expanded')==='true'){token++;trigger.setAttribute('aria-expanded','false');trigger.focus({preventScroll:true});}});
       refresh.addEventListener('click',()=>refreshFeed(true));
       dialog.querySelectorAll('[data-notice-category]').forEach(b=>b.addEventListener('click',()=>{category=b.dataset.noticeCategory;render();}));
       dialog.querySelector('#pwNoticeMoreCategory').addEventListener('change',e=>{category=e.target.value||'all';render();});
