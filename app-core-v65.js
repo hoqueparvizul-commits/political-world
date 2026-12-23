@@ -2506,14 +2506,22 @@
     // Format the raw text in spans before escaping and highlighting. Never search inside HTML entities.
     function renderPdfInline(rawText, query) {
       const raw=String(rawText ?? '');
-      const re=/\*\*\*([^*\n]+?)\*\*\*|\*\*([^*\n]+?)\*\*|(?<!\*)\*([^*\n]+?)\*(?!\*)/g;
+      // Recognize explicit, safe HTTPS Markdown references; never treat arbitrary HTML as markup.
+      const re=/\[([^\]\n]+)\]\((https:\/\/[^\s<>()"']+)\)|\*\*\*([^*\n]+?)\*\*\*|\*\*([^*\n]+?)\*\*|(?<!\*)\*([^*\n]+?)\*(?!\*)/g;
       let out='',pos=0;
       for(const m of raw.matchAll(re)){
         out+=highlightSearchEsc(raw.slice(pos,m.index),query);
-        const body=highlightSearchEsc(m[1]??m[2]??m[3],query);
-        if(m[1])out+='<strong class="font-semibold text-[#11151C] dark:text-white"><em>'+body+'</em></strong>';
-        else if(m[2])out+='<strong class="font-semibold text-[#11151C] dark:text-white">'+body+'</strong>';
-        else out+='<em class="italic">'+body+'</em>';
+        if(m[1]&&m[2]){
+          let url=null;
+          try{const candidate=new URL(m[2]);if(candidate.protocol==='https:'&&candidate.hostname&&!candidate.username&&!candidate.password)url=candidate;}catch(_){}
+          if(url)out+='<a class="text-brand-500 underline" href="'+esc(url.href)+'" target="_blank" rel="noopener noreferrer">'+highlightSearchEsc(m[1],query)+'</a>';
+          else out+=highlightSearchEsc(m[0],query);
+        }else{
+          const body=highlightSearchEsc(m[3]??m[4]??m[5],query);
+          if(m[3])out+='<strong class="font-semibold text-[#11151C] dark:text-white"><em>'+body+'</em></strong>';
+          else if(m[4])out+='<strong class="font-semibold text-[#11151C] dark:text-white">'+body+'</strong>';
+          else out+='<em class="italic">'+body+'</em>';
+        }
         pos=m.index+m[0].length;
       }
       return out+highlightSearchEsc(raw.slice(pos),query);
