@@ -1,0 +1,67 @@
+import copy, datetime as dt, json, unittest
+from pathlib import Path
+from refresh_notices import HOSTS, extract, merge, validate
+
+TODAY=dt.date(2026,12,24)
+EXAMPLES=[
+ ('gu','https://gauhati.ac.in/notices/academic/','gu-record','<main><div class="gu-record-item"><p class="gu-record-item__title"><a href="/wp-content/uploads/2026/12/a.pdf">Academic Calendar for January 2027 ↗</a></p><div class="gu-record-item__meta"><span>23 Dec 2026</span><span>Academic</span></div></div></main>'),
+ ('gu','https://admissions.gauhati.ac.in/notices/','gu-admissions','<div class="gu-notice-item"><div class="gu-notice-title">Admission Notification for January 2027</div><div class="gu-notice-meta"><span>23 Dec 2026</span></div><a class="gu-notice-view-link" href="/media/notices/2026/12/notice.pdf">View</a></div>'),
+ ('bhu','https://admission.bhu.ac.in/en','bhu-adm','<table><tbody><tr><td>1</td><td><a href="/en/notice/ug-admission/a4oqvdz6y4g99eisy5s33nna">Undergraduate Admission Information 2027</a></td><td>23/12/2026</td><td>View</td></tr></tbody></table>'),
+ ('rtu','https://www.rtuassam.ac.in/notice.php','rtu','<table><tr><td class="text-danger">UG Semester Examination Schedule 2026<a href="/upload/notice/123.pdf">View</a><span class="text-primary">23-Dec-2026</span></td></tr></table>'),
+ ('du','https://www.du.ac.in/index.php?page=notifications','du','<li class="ma_news"><a href="/index.php?mact=News,cntnt01,detail,0&amp;cntnt01articleid=23">Last date of undergraduate admissions</a><div class="news-date">posted on Dec 23, 2026</div></li>'),
+ ('jnu','https://www.jnu.ac.in/notices','jnu','<table><tr><td headers="view-title-table-column"><a href="/sites/default/files/notices/a.pdf">Registration for the Winter Semester 2027</a></td><td headers="view-field-notice-date-table-column">Wed, 23-12-2026</td></tr></table>'),
+ ('jmi','https://www.jmi.ac.in/ACADEMICS/Examinations/Notices','jmi','<div id="MainContent"><div class="post-desc tb_dott"><a href="/ACADEMICS/Examinations/Notices?Notices=iUMkgdMPSUp2LjZvUpDJHQ==">End Semester Examination Instructions</a><span class="date-post">23-Dec-2026</span></div></div>'),
+ ('amu','https://www.amucontrollerexams.com/','amu','<div class="card"><div class="card-header text-white bg-amu-green">Notices &amp; Updates</div><div><div class="pb-3"><a href="/page/view/schedule-admission-1797932439">Revised Admission Schedule 2026-27</a></div></div></div>'),
+ ('uoh','https://acad.uohyd.ac.in/','uoh','<a class="auto-style140" href="MBA27.html"><span class="auto-style252">Admission Notification :: M.B.A.-2027</span></a>'),
+ ('dibrugarh','https://www.dibru.ac.in/categories/notifications','dib','<main><article><time datetime="2026-12-23T10:20:00Z">23rd Dec 2026</time><a href="/posts/ug-examination-schedule">UG Semester Examination Schedule</a></article></main>'),
+]
+def out(e):
+ k,url,mode,doc=e
+ return extract(k,url,mode,doc.encode(),TODAY)[0]
+class Test(unittest.TestCase):
+ def test_each_layout(self):
+  for e in EXAMPLES:
+   with self.subTest(e[0]):self.assertEqual(len(out(e)),1)
+  self.assertIsNone(out(EXAMPLES[7])[0]['published'])
+  self.assertIsNone(out(EXAMPLES[8])[0]['published'])
+ def test_foreign_link_and_login(self):
+  k,u,m,doc=EXAMPLES[3]
+  for host in ['https://example.invalid','https://rtuassam.ac.in.example.invalid','https://rtuassam.ac.in@evil.invalid']:
+   self.assertEqual(out((k,u,m,doc.replace('href="','href="'+host))),[])
+  self.assertEqual(out((k,u,m,'<a href="/upload/notice/a.pdf">Exam Schedule</a>')),[])
+ def test_closed_invalid_date_staleness_and_privacy(self):
+  k,u,m,doc=EXAMPLES[3]
+  for old,new in [('23-Dec-2026','99-Dec-2026'),('23-Dec-2026','30-Dec-2026'),('23-Dec-2026','23-Dec-2025'),('UG Semester Examination Schedule','Selected candidates and roll numbers Examination Schedule'),('UG Semester Examination Schedule','Examination Schedule student@example.org')]:
+   with self.subTest(new): self.assertEqual(out((k,u,m,doc.replace(old,new))),[])
+ def test_merge_idempotent_and_keep_existing(self):
+  e=EXAMPLES[0];old={'id':'old','title':'Historical notice','kind':'notice','category':'exam','url':'https://example.com/old'}
+  feed={'schema':1,'checkedOn':'2026-12-23','universities':{k:{'sources':[],'notices':[]} for k in HOSTS}}
+  feed['universities'][e[0]]['notices'].append(old)
+  self.assertEqual(merge(feed,[(e[0],out(e))],TODAY),1);validate(feed)
+  current=copy.deepcopy(feed)
+  self.assertEqual(merge(feed,[(e[0],out(e))],TODAY),0)
+  self.assertEqual(feed,current);self.assertIn(old,feed['universities'][e[0]]['notices'])
+ def test_public_dibrugarh_json(self):
+  good={'title':'Examination fee deadline for B.A. and B.Com.', 'slug':'exam-fee-deadline', 'status':'published','visibility':'Public','published_date':'2026-12-23T23:30:00+00:00','categories':[{'id':1,'slug':'notifications'}]}
+  private=dict(good,visibility='Private',slug='not-for-publication')
+  deleted=dict(good,deleted_at='2026-12-23T00:00:00Z')
+  draft=dict(good,status='draft')
+  payload={'current_page':1,'data':[good,private,deleted,draft]}
+  rows,_=extract('dibrugarh','https://www.dibru.ac.in/categories/notifications','dib-api',json.dumps(payload).encode(),TODAY)
+  self.assertEqual(len(rows),1);self.assertEqual(rows[0]['published'],'2026-12-24')
+  self.assertEqual(rows[0]['observedOn'],TODAY.isoformat())
+  self.assertEqual(rows[0]['url'],'https://www.dibru.ac.in/posts/exam-fee-deadline')
+ def test_other_explicit_dated_notice_not_navigation(self):
+  k,u,m,doc=EXAMPLES[3]
+  notice=doc.replace('UG Semester Examination Schedule 2026','Notification on change of building access hours')
+  result=out((k,u,m,notice))
+  self.assertEqual(result[0]['category'],'other')
+  self.assertEqual(result[0]['observedOn'],TODAY.isoformat())
+  nav=doc.replace('UG Semester Examination Schedule 2026','View all university notices')
+  self.assertEqual(out((k,u,m,nav)),[])
+ def test_probes_never_publish(self):
+  self.assertEqual(extract('gu','https://gauhati.ac.in/results/','probe',b'<a href="/abc.pdf">Results 2026</a>',TODAY)[0],[])
+ def test_validate_current_seed(self):
+  p=Path('data/university-notices.json')
+  if p.exists():validate(json.loads(p.read_text()))
+if __name__=='__main__':unittest.main()
