@@ -1046,7 +1046,51 @@
         event.preventDefault();(event.shiftKey?last:first).focus({preventScroll:true});
       }
     }
+    let pwLibraryAnchor=null;
+    function closeLibraryIsland(restore=false){
+      const island=document.getElementById('pwLibraryIsland');
+      if(!island||island.hidden)return;
+      island.hidden=true;
+      document.querySelectorAll('[data-library-launch]').forEach(b=>b.setAttribute('aria-expanded','false'));
+      if(restore&&pwLibraryAnchor?.getClientRects().length)pwLibraryAnchor.focus({preventScroll:true});
+      pwLibraryAnchor=null;
+    }
+    function setupLibraryIsland(){
+      const island=document.getElementById('pwLibraryIsland');
+      const launchers=[...document.querySelectorAll('[data-library-launch]')];
+      const position=()=>{
+        if(island.hidden)return;
+        const mobile=document.querySelector('#sidebarMobileNav [data-library-launch]');
+        const anchor=pwLibraryAnchor?.getClientRects().length?pwLibraryAnchor:mobile;
+        if(!anchor?.getClientRects().length){closeLibraryIsland();return;}
+        const rect=anchor.getBoundingClientRect(),size=island.getBoundingClientRect();
+        const isBottom=anchor.closest('#sidebarMobileNav');
+        const left=isBottom?rect.left+rect.width/2-size.width/2:rect.right+10;
+        island.style.left=Math.max(8,Math.min(innerWidth-size.width-8,left))+'px';
+        island.style.top=Math.max(8,Math.min(innerHeight-size.height-8,isBottom?rect.top-size.height-10:rect.top+rect.height/2-size.height/2))+'px';
+      };
+      launchers.forEach(b=>b.addEventListener('click',()=>{
+        if(!island.hidden){closeLibraryIsland(true);return;}
+        pwLibraryAnchor=b.getClientRects().length?b:document.querySelector('#sidebarMobileNav [data-library-launch]');
+        island.hidden=false;launchers.forEach(t=>t.setAttribute('aria-expanded',String(t===pwLibraryAnchor)));
+        position();island.querySelector('button').focus({preventScroll:true});
+      }));
+      island.querySelectorAll('[data-library-go]').forEach(button=>button.addEventListener('click',()=>{
+        const action=button.dataset.libraryGo;
+        closeLibraryIsland(action==='universities');
+        if(action==='universities'){openUnivModal();return;}
+        if(action==='timeline'){navigateWorkspace('timeline');return;}
+        state.libSub=action;state.thinkerSearch='';navigateWorkspace('library');
+        document.querySelector('#pageContainer h1')?.setAttribute('tabindex','-1');
+        document.querySelector('#pageContainer h1')?.focus({preventScroll:true});
+      }));
+      document.addEventListener('click',e=>{if(!island.hidden&&!e.target.closest('#pwLibraryIsland,[data-library-launch]'))closeLibraryIsland();});
+      document.addEventListener('keydown',e=>{if(!island.hidden&&e.key==='Escape'){e.preventDefault();closeLibraryIsland(true);}});
+      window.addEventListener('resize',position);
+      window.addEventListener('scroll',()=>closeLibraryIsland(),{passive:true});
+    }
     function navigateWorkspace(nav, showPyqs = false) {
+      closeLibraryIsland();
       pendingNamedTopic=null;
       pwClearGlobalSearch();
       state.openThinkerId = null;
@@ -1067,7 +1111,7 @@
     function renderNavState() {
       document.getElementById('appRoot').dataset.pwView=state.activeNav;
       document.querySelectorAll('.rail-btn, .mob-nav-btn, #pwToolsShortcut').forEach(b => {
-        if (b.dataset.nav === state.activeNav) b.setAttribute('aria-current','page');
+        if (b.dataset.nav === state.activeNav || (b.matches('#sidebarMobileNav [data-library-launch]') && state.activeNav==='timeline')) b.setAttribute('aria-current','page');
         else b.removeAttribute('aria-current');
       });
     }
@@ -2107,11 +2151,19 @@
       }).join('');
     }
 
+    const PW_DICTIONARY = [["Authority","A recognized right to exercise power or make binding decisions; not identical to the ability to compel obedience."],["Autonomy","The capacity to make meaningful choices and govern oneself without undue interference."],["Behaviouralism","An approach emphasizing systematic evidence about political behaviour, including participation, voting and attitudes."],["Bureaucracy","An administrative organization structured by offices, rules, specialization and responsibility."],["Capability","In Amartya Sen’s approach, the genuine opportunity to achieve valued ways of living, distinct from an achieved functioning."],["Citizenship","Membership in a political community associated with legal status, rights, duties and participation."],["Civil society","The sphere of voluntary associations and organized collective activity outside the formal state and private household, with boundaries that vary by theory."],["Communitarianism","A family of arguments emphasizing how social membership, shared practices and communities shape identity and political values."],["Constitutionalism","The principle that political power is constrained by a constitutional framework, rights and accountable institutions."],["Democracy","A political order in which people participate in public decision-making directly or through accountable representatives."],["Distributive justice","The principles by which social benefits and burdens, such as resources, opportunities and responsibilities, should be distributed."],["Equality","Equal moral or political standing; different theories distinguish equal treatment, opportunity, resources and substantive outcomes."],["Federalism","A constitutional arrangement dividing governing authority between a general government and constituent territorial units."],["Feminism","A diverse family of theories and movements examining gendered power and seeking equality and freedom from oppression."],["Hegemony","A form of leadership or dominance maintained in part through consent, institutions and ideas, particularly in Gramscian analysis."],["Human security","An approach to security focused on protecting people's lives, dignity and livelihoods as well as territorial security."],["Ideology","A system of political ideas and values that interprets society and guides political action."],["Justice","The standards of fairness and rightful treatment used to assess institutions, decisions and social relations."],["Legitimacy","The justified or socially recognized right of an institution or ruler to exercise authority."],["Liberty","Freedom from unjustified restrictions or the effective ability to act, depending on the theory."],["Liberalism","A political tradition emphasizing individual freedom, rights and limits on arbitrary government, with competing accounts of equality and welfare."],["Marxism","A tradition of analysis examining class relations, material production, ideology and historical change."],["Multiculturalism","Approaches to accommodating cultural diversity while considering equal citizenship, recognition and minority rights."],["Nationalism","The principle or movement that identifies a nation as a significant political community and seeks its self-determination or collective interests."],["Political obligation","The moral question of whether and under what conditions citizens ought to obey the laws of their political community."],["Political socialization","The process through which people acquire political values, identities, beliefs and practices."],["Power","The capacity to influence actions, decisions, agendas or social possibilities."],["Public policy","A course of action or inaction adopted by public authorities in response to a collective issue."],["Republican freedom","Freedom understood as non-domination, meaning protection from another's arbitrary power."],["Representation","The process by which people or institutions act on behalf of others, including questions of accountability and inclusion."],["Rule of law","The principle that public power is exercised under publicly known, applicable laws, with legal protections and accountability."],["Secularism","Approaches to regulating the relationship between religion and public authority while protecting freedom of conscience and equality."],["Social contract","A family of theories explaining legitimate political authority through a real or hypothetical agreement among persons."],["Sovereignty","Supreme authority within a political order, or a state's independence in international relations; its practical exercise can be constrained."],["State","An enduring set of public institutions exercising political authority over a defined territory and population."],["Structural inequality","Persistent unequal opportunities or outcomes arising from social arrangements and institutions rather than isolated individual choices."],["Totalitarianism","A form of rule seeking extensive control of political and social life through ideology, repression and monopolization of authority."],["Welfare state","A state that takes substantial responsibility for social protection and public services, such as education, health and income support."]];
     function renderLibrary(el) {
       const q = state.searchQuery.toLowerCase();
       let content = '';
 
-      if (state.libSub === 'thinkers') {
+      if (state.libSub === 'dictionary') {
+        content=`<section aria-labelledby="pwDictionaryTitle" class="pw-stack">
+          <div class="pw-panel p-4"><h2 id="pwDictionaryTitle" class="font-bold text-lg">Find a political term</h2>
+          <label class="sr-only" for="pwDictionarySearch">Search definitions</label>
+          <input class="pw-dictionary-search mt-3" id="pwDictionarySearch" type="search" autocomplete="off" placeholder="Search terms or definitions">
+          <p class="pw-muted mt-2" id="pwDictionaryCount" role="status"></p></div>
+          <div id="pwDictionaryList" class="pw-dictionary-list"></div></section>`;
+      } else if (state.libSub === 'thinkers') {
         if (state.openThinkerId) {
           const selected=thinkerRecords().find(t=>t.id===state.openThinkerId);
           if(selected) {renderThinkerDossier(el,selected);return;}
@@ -2166,19 +2218,26 @@
         <div class="space-y-5 pw-library-shell">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
-              <h1 class="text-xl sm:text-2xl font-bold text-[#1B2124] dark:text-white">Knowledge Library</h1>
+              <h1 class="text-xl sm:text-2xl font-bold text-[#1B2124] dark:text-white">${state.libSub==='dictionary'?'Political Science Dictionary':state.libSub==='videos'?'Documentaries &amp; videos':'Thinkers, Theories &amp; Ideologies'}</h1>
 
             </div>
-            <div class="inline-flex p-1 rounded-xl bg-white dark:bg-[#16181E] border border-[#E8EAF0] dark:border-[#242731] self-start">
-              ${[['thinkers','Thinkers'],['theories','Theories'],['ideologies','Ideologies'],['videos','Videos']].map(([k,lbl]) => `
+            ${['dictionary','videos'].includes(state.libSub)?'':`<div class="inline-flex p-1 rounded-xl bg-white dark:bg-[#16181E] border border-[#E8EAF0] dark:border-[#242731] self-start">
+              ${[['thinkers','Thinkers'],['theories','Theories'],['ideologies','Ideologies']].map(([k,lbl]) => `
                 <button data-ls="${k}" aria-pressed="${state.libSub===k}" class="lib-tab px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all ${state.libSub === k ? 'bg-brand-500 text-white' : 'text-[#545A68] dark:text-[#9CA3B5]'}">${lbl}</button>
               `).join('')}
-            </div>
+            </div>`}
           </div>
           ${content}
         </div>
       `;
 
+      const dictionaryInput=el.querySelector('#pwDictionarySearch');
+      if(dictionaryInput){
+        const update=()=>{const q=dictionaryInput.value.trim().toLocaleLowerCase();const matches=PW_DICTIONARY.filter(([term,definition])=>(term+' '+definition).toLocaleLowerCase().includes(q));
+          el.querySelector('#pwDictionaryList').innerHTML=matches.map(([term,definition])=>'<article><h2>'+esc(term)+'</h2><p>'+esc(definition)+'</p></article>').join('')||'<p class="pw-muted">No matching terms. Try a shorter search.</p>';
+          el.querySelector('#pwDictionaryCount').textContent=matches.length+' of '+PW_DICTIONARY.length+' terms';};
+        dictionaryInput.addEventListener('input',update);update();
+      }
       el.querySelectorAll('.lib-tab').forEach(b => b.addEventListener('click', () => { state.openThinkerId=null; state.libSub = b.dataset.ls; renderLibrary(el); }));
       el.querySelector('#pwAllVideos')?.addEventListener('click',event=>window.PWOpenStudyVideoLibrary?.(event.currentTarget));
       el.querySelectorAll('[data-video-sem]').forEach(btn=>btn.addEventListener('click',()=>window.PWOpenStudyVideoLibrary?.(btn,Number(btn.dataset.videoSem))));
@@ -4969,7 +5028,7 @@
                   <button type="button" data-theme-mode="light" class="pw-button"><i data-lucide="sun" aria-hidden="true"></i>Light</button>
                   <button type="button" data-theme-mode="dark" class="pw-button"><i data-lucide="moon" aria-hidden="true"></i>Dark</button>
                 </div>
-                <label class="pw-row mt-3"><input type="checkbox" id="pwHomeMotionPreference" ${homeMotionEnabled()?'checked':''} ${window.matchMedia('(prefers-reduced-motion: reduce)').matches?'disabled aria-describedby="pwMotionHint"':''}> <span>Play logo animation and Library video previews</span></label>
+                <label class="pw-row mt-3"><input type="checkbox" id="pwHomeMotionPreference" ${homeMotionEnabled()?'checked':''} ${window.matchMedia('(prefers-reduced-motion: reduce)').matches?'disabled aria-describedby="pwMotionHint"':''}> <span>Play logo animation and video previews</span></label>
                 <p class="pw-muted mt-1" id="pwMotionHint">Respects your device’s Reduce Motion setting.</p>
               </section>
               <section class="pw-panel pw-tools-card pw-settings-reader" aria-labelledby="readerSettingsTitle">
@@ -4980,11 +5039,9 @@
           </div>
 
               <section class="pw-panel pw-tools-card pw-more-reference" aria-labelledby="toolLinksTitle">
-                <h2 id="toolLinksTitle">Reference tools</h2>
+                <h2 id="toolLinksTitle">Study preferences</h2>
                 <div class="pw-more-link-list">
                   <button type="button" id="pwSettingsUniversity"><i data-lucide="graduation-cap" aria-hidden="true"></i><span><strong>University</strong><small id="pwSettingsCampus">${esc((UNIVERSITIES.find(u=>u.id===state.selectedUnivId)||UNIVERSITIES[0]).name)}</small></span><i data-lucide="chevron-right" aria-hidden="true"></i></button>
-                  <button type="button" data-tool-link="library"><i data-lucide="library" aria-hidden="true"></i><span><strong>Thinkers &amp; theories</strong><small>Profiles, ideas and schools of thought</small></span><i data-lucide="chevron-right" aria-hidden="true"></i></button>
-                  <button type="button" data-tool-link="timeline"><i data-lucide="history" aria-hidden="true"></i><span><strong>Timeline notes</strong><small>Study political history by era</small></span><i data-lucide="chevron-right" aria-hidden="true"></i></button>
                   <button type="button" data-tool-link="catalog"><i data-lucide="book-open" aria-hidden="true"></i><span><strong>Syllabus directory</strong><small>Find official university syllabuses</small></span><i data-lucide="chevron-right" aria-hidden="true"></i></button>
                 </div>
               </section>
@@ -5187,7 +5244,8 @@
       setupSidebarDisplay();
 
 
-      document.querySelectorAll('.rail-btn, .mob-nav-btn, #pwToolsShortcut').forEach(b => b.addEventListener('click', () => navigateWorkspace(b.dataset.nav,b.dataset.defaultPyqs === 'true')));
+      document.querySelectorAll('.rail-btn, .mob-nav-btn, #pwToolsShortcut').forEach(b => {if(!b.hasAttribute('data-library-launch'))b.addEventListener('click', () => navigateWorkspace(b.dataset.nav,b.dataset.defaultPyqs === 'true'));});
+      setupLibraryIsland();
       restoreFocusSession();
       window.addEventListener('storage', event => { if (event.key === FOCUS_SESSION_KEY) restoreFocusSession(); });
       document.addEventListener('visibilitychange', () => { if (!document.hidden) updateFocusSession(); });
@@ -5969,7 +6027,7 @@ function applyRoute(route){
     else if(parts[0]==='mcq'){state.testSub='quiz';navigateWorkspace('tests',false);state.testSub='quiz';renderAll();}
     else if(parts[0]==='mock'){state.testSub='mock';navigateWorkspace('tests',false);state.testSub='mock';renderAll();}
     else if(parts[0]==='thinkers'){state.libSub='thinkers';navigateWorkspace('library');}
-    else if(parts[0]==='library'){state.libSub=['thinkers','theories','ideologies','videos'].includes(parts[1])?parts[1]:'thinkers';navigateWorkspace('library');}
+    else if(parts[0]==='library'){state.libSub=['thinkers','theories','ideologies','videos','dictionary'].includes(parts[1])?parts[1]:'thinkers';navigateWorkspace('library');}
     else if(parts[0]==='timeline')navigateWorkspace('timeline');
     else if(parts[0]==='catalog')openUniversityCatalog(parts[1]||state.selectedUnivId,Number(parts[2])||1);
     else if(parts[0]==='gu-syllabus')openGuSemesterSyllabus(Number(parts[1])||1);
@@ -6037,6 +6095,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   let reader=null,hidden=false,last=0,direction=0,distance=0,frame=0;
   const setChrome=away=>{
     if(hidden===away)return;
+    if(away)closeLibraryIsland();
     hidden=away;
     workspace.classList.toggle('pw-focus-chrome-away',away);
     header.inert=away;
@@ -6056,7 +6115,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   };
   const locked=()=>{
     const focus=document.activeElement;
-    return header.contains(focus)||tabs.contains(focus)||historyNav?.contains(focus)||focus?.matches('input, textarea, select, [contenteditable=true]')||
+    return header.contains(focus)||tabs.contains(focus)||historyNav?.contains(focus)||!document.getElementById('pwLibraryIsland')?.hidden||focus?.matches('input, textarea, select, [contenteditable=true]')||
       (sidebarBackdrop&&!sidebarBackdrop.hidden)||
       Boolean(document.querySelector('#univModal:not(.hidden), #detailModal:not(.hidden), #addEntryModal:not(.hidden)'))||
       window.getSelection()?.isCollapsed===false;

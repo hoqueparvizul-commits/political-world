@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="pw-release" content="99">
+  <meta name="pw-release" content="100">
   <title>Political World — Smart Political Science Learning App</title>
   <link rel="stylesheet" href="./app-shell-v65.css?v=97">
   <script defer src="./study-desk-animation.js?v=81"></script>
   <script defer src="./documentaries.js?v=81"></script>
-  <script defer src="./app-core-v65.js?v=99"></script>
+  <script defer src="./app-core-v65.js?v=100"></script>
   <script async src="./lucide-0.460.0.min.js" onload="window.lucide&&lucide.createIcons()"></script>
   <script>
     try { const saved=JSON.parse(localStorage.getItem('political_world_pw_v6') || '{}'); if (saved.darkMode !== false) document.documentElement.classList.add('dark'); } catch (_) {}
@@ -1154,7 +1154,7 @@ img{max-width:100%}img.pw-img-broken{visibility:hidden}
 }
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 </style><style>.pw-opening{min-height:7rem;border:1px solid var(--pw-stroke);border-radius:1rem;padding:1.2rem;background:var(--pw-panel);color:var(--pw-ink)}.pw-opening>span{font-size:.8rem;color:var(--pw-accent);font-weight:700}.pw-opening h1{font-size:1.35rem;margin-top:.25rem;font-weight:730}</style>
-  <link rel="stylesheet" href="./pw-dashboard-v81.css?v=97">
+  <link rel="stylesheet" href="./pw-dashboard-v81.css?v=100">
   <style id="pw-home-no-banner">
     .pw-home .pw-study-banner-block,.pw-home .pw-desk-mast{display:none!important}
   </style>
@@ -1198,7 +1198,7 @@ img{max-width:100%}img.pw-img-broken{visibility:hidden}
         </button><button data-nav="tests" class="rail-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-[13.5px] font-semibold transition-all">
           <i data-lucide="clipboard-check" class="w-[18px] h-[18px]"></i>
           <span>Practice</span>
-        </button></div><div class="pw-side-section" id="pwReferenceNav">Reference</div><div role="group" aria-labelledby="pwReferenceNav"><button data-nav="library" class="rail-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-[13.5px] font-semibold transition-all">
+        </button></div><div class="pw-side-section" id="pwReferenceNav">Reference</div><div role="group" aria-labelledby="pwReferenceNav"><button data-nav="library" data-library-launch aria-controls="pwLibraryIsland" aria-expanded="false" class="rail-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-[13.5px] font-semibold transition-all">
           <i data-lucide="library" class="w-[18px] h-[18px]"></i>
           <span>Library</span>
         </button><button data-nav="timeline" class="rail-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-[13.5px] font-semibold transition-all">
@@ -1289,11 +1289,20 @@ img{max-width:100%}img.pw-img-broken{visibility:hidden}
       <nav id="sidebarMobileNav" aria-label="Main navigation" class="no-print lg:hidden fixed bottom-0 inset-x-0 z-30 bg-white dark:bg-[#16181E] border-t border-[#E8EAF0] dark:border-[#242731] grid grid-cols-5 px-1">
         <button type="button" data-nav="study" class="mob-nav-btn"><i data-lucide="home" aria-hidden="true"></i><span>Home</span></button>
         <button type="button" data-nav="syllabus" class="mob-nav-btn"><i data-lucide="graduation-cap" aria-hidden="true"></i><span>Learn</span></button>
+        <button type="button" data-nav="library" data-library-launch aria-controls="pwLibraryIsland" aria-expanded="false" class="mob-nav-btn pw-library-launch"><i data-lucide="library" aria-hidden="true"></i><span>Library</span></button>
         <button type="button" data-nav="tests" data-default-pyqs="true" class="mob-nav-btn"><i data-lucide="clipboard-check" aria-hidden="true"></i><span>PYQs</span></button>
         <button type="button" data-nav="upsc" class="mob-nav-btn" aria-label="UPSC PSIR"><i data-lucide="award" aria-hidden="true"></i><span>PSIR</span></button>
-        <button type="button" data-nav="library" class="mob-nav-btn"><i data-lucide="library" aria-hidden="true"></i><span>Library</span></button>
+
       </nav>
     </div>
+  </div>
+
+  <div id="pwLibraryIsland" role="group" aria-label="Library shortcuts" class="no-print" hidden>
+    <button type="button" data-library-go="dictionary" aria-label="Political science dictionary" title="Dictionary"><i data-lucide="book-a" aria-hidden="true"></i></button>
+    <button type="button" data-library-go="timeline" aria-label="Timeline notes" title="Timeline notes"><i data-lucide="history" aria-hidden="true"></i></button>
+    <button type="button" data-library-go="thinkers" aria-label="Thinkers, theories and ideologies" title="Thinkers, theories and ideologies"><i data-lucide="brain" aria-hidden="true"></i></button>
+    <button type="button" data-library-go="universities" aria-label="Universities" title="Universities"><i data-lucide="graduation-cap" aria-hidden="true"></i></button>
+    <button type="button" data-library-go="videos" aria-label="Documentaries and videos" title="Documentaries and videos"><i data-lucide="clapperboard" aria-hidden="true"></i></button>
   </div>
 
   <dialog id="pwWelcome" class="no-print" aria-labelledby="pwWelcomeTitle">
