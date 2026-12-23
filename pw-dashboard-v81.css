@@ -974,3 +974,6 @@ html:not(.dark) [class~="text-[#606778]"]{color:var(--pw-secondary)!important}
 .pw-psir-quick-links{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem .8rem;padding:.3rem 0 .4rem}
 .pw-psir-quick-links button{min-height:44px}
 @media(min-width:768px){.pw-library-shell>.pw-library-switcher{display:none!important}}
+/* PSIR's native reader overlay still needs its header/history clearance. */
+#mainWorkspace.pw-focus-reader #pageContainer:has(>.pw-psir-polish){padding-top:calc(var(--pw-reader-head-height) + 8px)}
+#mainWorkspace.pw-focus-reader:has(#pwScreenHistory:not([hidden])) #pageContainer:has(>.pw-psir-polish){padding-top:calc(var(--pw-reader-head-height) + 46px + 8px)}
