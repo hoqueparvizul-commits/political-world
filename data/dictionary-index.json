@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "batches": [
+    {
+      "file": "dictionary-batch-001.json",
+      "count": 414
+    }
+  ],
+  "source": "dictionary-sources.md"
+}
