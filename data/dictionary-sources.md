@@ -728,3 +728,40 @@ Prior canonical dictionary: 5,989 records inclusive of inline starter and indexe
 - African Union treaty collection: https://au.int/en/treaties
 
 Validation: canonical manifest and inline starter total 6,471. Removed 12 normalized duplicates and 41 additional semantic or low-value candidates, leaving 425. All accepted names and terminal parenthetical aliases unique against canonical and newly accepted entries.
+
+---
+
+## Dictionary batch 015: comparative constitutional institutions, public finance, rights and normative political theory
+
+442 new original educational definitions. Previous total 6,896; new total 7,338. Selected source checks support the thematic coverage, not individual external verification of every entry.
+
+# Dictionary batch 015
+
+442 new concise original entries: Latin American constitutional institutions and political development (104), Pacific constitutional and parliamentary institutions (98), African constitutional accountability and political institutions (77), normative political theory and rights analysis (88), public financial management and institutional accountability (75). The entries use original wording and primary or foundational scholarly references for selected institutional details and thematic checks, not a claim of individual external verification for all entries. Historical institutions are labelled accordingly; rights procedures are summarized, not legal advice.
+
+## Constitutional institutions
+- Peru Congress, constitutional text and electoral institutions: https://www.congreso.gob.pe/Docs/files/constitucionpolitica-27-04-2015.pdf ; https://www3.congreso.gob.pe/Docs/biblioteca/Constitucion/CP-ED-Nov2022/files/basic-html/page106.html ; https://leyes.congreso.gob.pe/Documentos/Leyes/26486.pdf
+- Uruguay's official 1967 constitutional consolidation and administrative courts code: https://www.impo.com.uy/bases/constitucion/1967-1967 ; https://www.impo.com.uy/bases/codigo-contencioso-administrativo/20333-2024
+- Brazil official federal Constitution, including specialized judicial remedies: https://planalto.gov.br/ccivil_03/constituicao/constituicaocompilado.htm ; original text: https://www.planalto.gov.br/ccivil_03/constituicao/douconstituicao88.pdf
+- Argentina official legislation and constitutional texts: https://www.argentina.gob.ar/normativa
+- Chile Biblioteca del Congreso Nacional: https://www.bcn.cl/leychile/
+- South Africa Constitution and Chapter Nine institutions: https://www.justice.gov.za/legislation/constitution/SAConstitution-web-eng.pdf ; judiciary: https://www.justice.gov.za/legislation/constitution/chp08.html ; judicial appointments and accountability: https://www.justice.gov.za/faq/faq-jsc.html
+- South African parliamentary structures and committee roles: https://www.parliament.gov.za/how-parliament-is-structured ; https://www.parliament.gov.za/role-of-parliamentary-committee ; constitutional decisions: https://www.concourt.org.za/
+- Kenya legal texts including Constitution and legislation: https://new.kenyalaw.org/
+- Ghana Parliament institutional and constitutional materials: https://www.parliament.gh/
+- Nigeria electoral institutional mandates: https://www.inecnigeria.org/
+- Australian Commonwealth Constitution: https://www.legislation.gov.au/C2004Q00685/asmade/1901-01-01/text/original/epub/OEBPS/document_1/document_1.html ; section 128 constitutional provisions: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/1/pdf ; legislation database: https://www.legislation.gov.au/ ; High Court judgments: https://www.hcourt.gov.au/
+- New Zealand parliamentary practice and committee scrutiny: https://www.parliament.nz/en/visit-and-learn/how-parliament-works/parliamentary-practice-in-new-zealand-2023-by-chapter/chapter-25-role-and-establishment-of-select-committees/ ; https://www.parliament.nz/en/visit-and-learn/how-parliament-works/fact-sheets/parliament-brief-the-legislative-process/ ; legislation: https://www.legislation.govt.nz/
+- Pacific Island legal information repository providing primary legislation: https://www.paclii.org/
+
+## Public financial management
+- OECD spending reviews and quality budget institutions: https://www.oecd.org/en/topics/sub-issues/spending-reviews.html ; https://www.oecd.org/en/publications/quality-budget-institutions_8e811202-en.html
+- PEFA framework and public finance performance: https://www.pefa.org/resources ; https://www.pefa.org/pfm-tracker-2025/en/report/global-pfm-performance/
+- INTOSAI standards and public sector performance auditing: https://intosai.org/focus-areas/audit-standards.html ; https://www.issai.org/pronouncements/issai-300-performance-audit-principles/
+
+## Normative political theory
+- Stanford Encyclopedia of Philosophy, rights and legal rights: https://plato.stanford.edu/entries/rights/ ; https://plato.stanford.edu/entries/legal-rights/
+- SEP authority, paternalism and coercion: https://plato.stanford.edu/entries/authority/ ; https://plato.stanford.edu/entries/paternalism/ ; https://plato.stanford.edu/entries/coercion/
+- SEP civil disobedience, republicanism and global justice: https://plato.stanford.edu/entries/civil-disobedience/ ; https://plato.stanford.edu/entries/republicanism/ ; https://plato.stanford.edu/entries/justice-global/
+
+The canonical previous count is 6,896, with 38 starter entries and 14 indexed files. All new terms validated for normalized and parenthetical alias uniqueness against the previous dictionary and within this batch. Excluded three exact normalized overlaps and 21 further semantic or weak candidates after cross-review; other initial regional drafting corrections were made before validation.

@@ -993,8 +993,8 @@ jobs:
                 if(viewport.width===390)await draftPreview(page,'library-390');
                 assert.equal(dictRequests.length,0,'Dictionary data must not load before opening it');
                 await libraryChoices.locator('[data-library-go="dictionary"]').click();
-                await page.waitForFunction(()=>document.querySelector('#pwDictionaryCount')?.textContent.includes('6896 total'));
-                assert.ok(dictRequests.some(url=>url.endsWith('dictionary-index.json'))&&dictRequests.some(url=>url.endsWith('dictionary-batch-001.json'))&&dictRequests.some(url=>url.endsWith('dictionary-batch-002.json'))&&dictRequests.some(url=>url.endsWith('dictionary-batch-003.json'))&&dictRequests.some(url=>url.endsWith('dictionary-batch-004.json'))&&dictRequests.some(url=>url.endsWith('dictionary-batch-005.json'))&&dictRequests.some(url=>url.endsWith('dictionary-batch-006.json'))&&dictRequests.some(url=>url.endsWith('dictionary-batch-007.json'))&&dictRequests.some(url=>url.endsWith('dictionary-batch-008.json'))&&dictRequests.some(url=>url.endsWith('dictionary-batch-009.json'))&&dictRequests.some(url=>url.endsWith('dictionary-batch-010.json'))&&dictRequests.some(url=>url.endsWith('dictionary-batch-011.json'))&&dictRequests.some(url=>url.endsWith('dictionary-batch-012.json'))&&dictRequests.some(url=>url.endsWith('dictionary-batch-013.json'))&&dictRequests.some(url=>url.endsWith('dictionary-batch-014.json')));
+                await page.waitForFunction(()=>document.querySelector('#pwDictionaryCount')?.textContent.includes('7338 total'));
+                assert.ok(dictRequests.some(url=>url.endsWith('dictionary-index.json'))&&dictRequests.some(url=>url.endsWith('dictionary-batch-001.json'))&&dictRequests.some(url=>url.endsWith('dictionary-batch-002.json'))&&dictRequests.some(url=>url.endsWith('dictionary-batch-003.json'))&&dictRequests.some(url=>url.endsWith('dictionary-batch-004.json'))&&dictRequests.some(url=>url.endsWith('dictionary-batch-005.json'))&&dictRequests.some(url=>url.endsWith('dictionary-batch-006.json'))&&dictRequests.some(url=>url.endsWith('dictionary-batch-007.json'))&&dictRequests.some(url=>url.endsWith('dictionary-batch-008.json'))&&dictRequests.some(url=>url.endsWith('dictionary-batch-009.json'))&&dictRequests.some(url=>url.endsWith('dictionary-batch-010.json'))&&dictRequests.some(url=>url.endsWith('dictionary-batch-011.json'))&&dictRequests.some(url=>url.endsWith('dictionary-batch-012.json'))&&dictRequests.some(url=>url.endsWith('dictionary-batch-013.json'))&&dictRequests.some(url=>url.endsWith('dictionary-batch-014.json'))&&dictRequests.some(url=>url.endsWith('dictionary-batch-015.json')));
                 assert.equal(await page.locator('#pwDictionaryList article').count(),30,'Bounded dictionary rendering');
                 await page.locator('#pwDictionaryMore').click();
                 assert.equal(await page.locator('#pwDictionaryList article').count(),60);
@@ -1075,6 +1075,12 @@ jobs:
                 await page.locator('#pwDictionaryCategory').selectOption('Indigenous rights, nationality and democratic inclusion');
                 await page.locator('#pwDictionarySearch').fill('CARE Principles for Indigenous Data Governance');
                 await page.locator('#pwDictionaryList').getByRole('heading',{name:'CARE Principles for Indigenous Data Governance',exact:true}).waitFor();
+                await page.locator('#pwDictionaryCategory').selectOption('Public financial management and institutional accountability');
+                await page.locator('#pwDictionarySearch').fill('PEFA framework');
+                await page.locator('#pwDictionaryList').getByRole('heading',{name:'PEFA framework',exact:true}).waitFor();
+                await page.locator('#pwDictionaryCategory').selectOption('Latin American constitutional institutions and political development');
+                await page.locator('#pwDictionarySearch').fill('Peruvian Constitutional Tribunal');
+                await page.locator('#pwDictionaryList').getByRole('heading',{name:'Peruvian Constitutional Tribunal',exact:true}).waitFor();
                 await page.locator('#pwDictionaryCategory').selectOption('Indian political thought and political history');
                 await page.locator('#pwDictionarySearch').fill('Satyagraha');
                 await page.locator('#pwDictionaryList').getByRole('heading',{name:'Satyagraha',exact:true}).waitFor();
@@ -1882,6 +1888,7 @@ jobs:
                 const po419meta=await page.evaluate(()=>{const p=OTHER_UNIV_PAPERS.jnu.find(p=>p.code==='JNU::PO418');return [p.displayCode,p.title,p.sem,p.credits,p.syllabusStatus.includes('Detailed current 2026 syllabus unverified')&&p.syllabusStatus.includes('not official curriculum'),PW_STUDY_BRIDGES.filter(b=>b.code===p.code).map(b=>b.unit)];});
                 assert.deepEqual(po419meta,['PO419','Methods in Social Sciences',3,4,true,[]]);
                 await page.locator('[data-op="JNU::PO418"]').click();
+                assert.equal(await page.getByRole('link',{name:'Official JNU course listing (detailed syllabus unverified)',exact:true}).count(),1,'Correct source label for JNU::PO418');
                 assert.equal(await page.locator('[data-ui]').count(),5,'JNU PO419 five independent study groups');
                 for(const [u,count] of [3,3,5,3,2].entries()){
                   await page.locator('[data-ui="'+u+'"]').click();
@@ -1890,6 +1897,88 @@ jobs:
                   assert.equal(await p.count(),count,'PO419 study theme '+(u+1));
                   await p.last().click();
                   await page.locator('.unit-note-reading a[href*="TT_MS2026.pdf"]').waitFor();
+                  await page.locator('[data-topic-back]').first().click();
+                }
+                await nav('syllabus').click();
+                if(typeof pickNotesCampus==='function'){
+                  await pickNotesCampus('jnu');
+                }else{
+                  await page.locator('#pwNotesUniversity').click();
+                  await page.locator('#univModalGrid [data-picku="jnu"]').click();
+                }
+                const po413meta=await page.evaluate(()=>{const p=OTHER_UNIV_PAPERS.jnu.find(p=>p.code==='JNU::PO413');return [p.displayCode,p.title,p.sem,p.credits,p.syllabusStatus.includes('not verified'),PW_STUDY_BRIDGES.filter(b=>b.code===p.code).map(b=>b.unit)];});
+                assert.deepEqual(po413meta,['PO413','Indian Politics IV: Development and Public Policy',4,4,true,[2]]);
+                await page.locator('[data-op="JNU::PO413"]').click();
+                assert.equal(await page.getByRole('link',{name:'Archived JNU syllabus outline (current detailed syllabus unverified)',exact:true}).count(),1,'Correct source label for JNU::PO413');
+                assert.equal(await page.locator('[data-ui]').count(),5,'JNU PO413 four archived study groups plus supplement');
+                for(const [u,count] of [2,4,4,3,2].entries()){
+                  await page.locator('[data-ui="'+u+'"]').click();
+                  const p=page.locator('nav[aria-label="Topics in this unit"] [data-open-topic]');
+                  await p.last().waitFor();
+                  assert.equal(await p.count(),count,'PO413 study theme '+(u+1));
+                  await p.last().click();
+                  await page.locator('.unit-note-reading a[href*="PO%20413%20Indian%20Politics%20IV.pdf"]').waitFor();
+                  await page.locator('[data-topic-back]').first().click();
+                }
+                await nav('syllabus').click();
+                if(typeof pickNotesCampus==='function'){
+                  await pickNotesCampus('jnu');
+                }else{
+                  await page.locator('#pwNotesUniversity').click();
+                  await page.locator('#univModalGrid [data-picku="jnu"]').click();
+                }
+                const po416meta=await page.evaluate(()=>{const p=OTHER_UNIV_PAPERS.jnu.find(p=>p.code==='JNU::PO416N');return [p.displayCode,p.title,p.sem,p.credits,p.syllabusStatus.includes('not verified'),PW_STUDY_BRIDGES.filter(b=>b.code===p.code).map(b=>b.unit)];});
+                assert.deepEqual(po416meta,['PO416','Readings in Political Thought',4,4,true,[]]);
+                await page.locator('[data-op="JNU::PO416N"]').click();
+                assert.equal(await page.locator('[data-ui]').count(),4,'JNU PO416 three archived study groups plus supplement');
+                for(const [u,count] of [4,4,4,4].entries()){
+                  await page.locator('[data-ui="'+u+'"]').click();
+                  const p=page.locator('nav[aria-label="Topics in this unit"] [data-open-topic]');
+                  await p.last().waitFor();
+                  assert.equal(await p.count(),count,'PO416 study theme '+(u+1));
+                  await p.last().click();
+                  await page.locator('.unit-note-reading a[href*="cps/PO416.pdf"]').waitFor();
+                  await page.locator('[data-topic-back]').first().click();
+                }
+                await nav('syllabus').click();
+                if(typeof pickNotesCampus==='function'){
+                  await pickNotesCampus('jnu');
+                }else{
+                  await page.locator('#pwNotesUniversity').click();
+                  await page.locator('#univModalGrid [data-picku="jnu"]').click();
+                }
+                const po418meta=await page.evaluate(()=>{const p=OTHER_UNIV_PAPERS.jnu.find(p=>p.code==='JNU::PO404');return [p.displayCode,p.title,p.sem,p.credits,p.syllabusStatus.includes('not verified'),PW_STUDY_BRIDGES.filter(b=>b.code===p.code).map(b=>b.unit)];});
+                assert.deepEqual(po418meta,['PO418','International Politics',2,4,true,[1,2]]);
+                await page.locator('[data-op="JNU::PO404"]').click();
+                assert.equal(await page.locator('[data-ui]').count(),7,'JNU PO418 seven archived study groups');
+                for(const [u,count] of [5,1,4,2,3,1,3].entries()){
+                  await page.locator('[data-ui="'+u+'"]').click();
+                  const p=page.locator('nav[aria-label="Topics in this unit"] [data-open-topic]');
+                  await p.last().waitFor();
+                  assert.equal(await p.count(),count,'PO418 study theme '+(u+1));
+                  await p.last().click();
+                  await page.locator('.unit-note-reading a[href*="PO418N%20International%20Politics.pdf"]').waitFor();
+                  await page.locator('[data-topic-back]').first().click();
+                }
+                await nav('syllabus').click();
+                if(typeof pickNotesCampus==='function'){
+                  await pickNotesCampus('jnu');
+                }else{
+                  await page.locator('#pwNotesUniversity').click();
+                  await page.locator('#univModalGrid [data-picku="jnu"]').click();
+                }
+                const po415meta=await page.evaluate(()=>{const p=OTHER_UNIV_PAPERS.jnu.find(p=>p.code==='JNU::PO415');return [p.displayCode,p.title,p.sem,p.credits,p.syllabusStatus.includes('not verified'),PW_STUDY_BRIDGES.filter(b=>b.code===p.code).map(b=>b.unit)];});
+                assert.deepEqual(po415meta,['PO415','Political Philosophy: Key Concepts II',2,4,true,[]]);
+                await page.locator('[data-op="JNU::PO415"]').click();
+                assert.equal(await page.getByRole('link',{name:'Archived JNU syllabus outline (current detailed syllabus unverified)',exact:true}).count(),1);
+                assert.equal(await page.locator('[data-ui]').count(),6,'JNU PO415 six archived study groups');
+                for(const [u,count] of [3,3,3,3,3,3].entries()){
+                  await page.locator('[data-ui="'+u+'"]').click();
+                  const p=page.locator('nav[aria-label="Topics in this unit"] [data-open-topic]');
+                  await p.last().waitFor();
+                  assert.equal(await p.count(),count,'PO415 study theme '+(u+1));
+                  await p.last().click();
+                  await page.locator('.unit-note-reading a[href*="PO415N%20Political%20Philosophy.pdf"]').waitFor();
                   await page.locator('[data-topic-back]').first().click();
                 }
                 await nav('syllabus').click();
@@ -2033,6 +2122,7 @@ jobs:
                 const jmiC151meta=await page.evaluate(()=>{const p=OTHER_UNIV_PAPERS.jmi.find(p=>p.code==='JMI::24-BHP-C-151');return [p.displayCode,p.title,p.sem,p.credits];});
                 assert.deepEqual(jmiC151meta,['24-BHP-C-151','Government and Politics in India – II',2,4]);
                 await page.locator('[data-op="JMI::24-BHP-C-151"]').click();
+                assert.equal(await page.getByRole('link',{name:'Official JMI syllabus',exact:true}).count(),1,'Correct source label for JMI::24-BHP-C-151');
                 assert.equal(await page.locator('[data-ui]').count(),3,'JMI C151 official three units');
                 for(const [u,count] of [3,3,3].entries()){
                   await page.locator('[data-ui="'+u+'"]').click();
@@ -2066,6 +2156,76 @@ jobs:
                   assert.equal(await p.count(),count,'JMI C200 primary unit '+(u+1));
                   await p.last().click();
                   await page.locator('.unit-note-reading a[href*="NEP_FYUP_BAH_Political_Science.pdf#page='+(u===2?'38':'37')+'"]').waitFor();
+                  await page.locator('[data-topic-back]').first().click();
+                }
+                await nav('syllabus').click();
+                if(typeof pickNotesCampus==='function'){
+                  await pickNotesCampus('jmi');
+                }else{
+                  await page.locator('#pwNotesUniversity').click();
+                  await page.locator('#univModalGrid [data-picku="jmi"]').click();
+                }
+                const jmiC201meta=await page.evaluate(()=>{const p=OTHER_UNIV_PAPERS.jmi.find(p=>p.code==='JMI::24-BHP-C-201');return [p.displayCode,p.title,p.sem,p.credits];});
+                assert.deepEqual(jmiC201meta,['24-BHP-C-201','Comparative Politics – I',3,4]);
+                await page.locator('[data-op="JMI::24-BHP-C-201"]').click();
+                assert.equal(await page.locator('[data-ui]').count(),3,'JMI C201 official three units');
+                for(const [u,count] of [3,3,3].entries()){
+                  await page.locator('[data-ui="'+u+'"]').click();
+                  const p=page.locator('nav[aria-label="Topics in this unit"] [data-open-topic]');
+                  await p.last().waitFor();
+                  assert.equal(await p.count(),count,'JMI C201 primary unit '+(u+1));
+                  if(u===0){
+                    const extra=page.locator('.pw-topic-extra');
+                    await extra.locator('summary').click();
+                    await extra.getByText('Comparative Research Methods: Cases, Variables and Rival Explanations',{exact:true}).waitFor();
+                  }
+                  await p.last().click();
+                  await page.locator('.unit-note-reading a[href*="NEP_FYUP_BAH_Political_Science.pdf#page=42"]').waitFor();
+                  await page.locator('[data-topic-back]').first().click();
+                }
+                await nav('syllabus').click();
+                if(typeof pickNotesCampus==='function'){
+                  await pickNotesCampus('jmi');
+                }else{
+                  await page.locator('#pwNotesUniversity').click();
+                  await page.locator('#univModalGrid [data-picku="jmi"]').click();
+                }
+                const jmiC250meta=await page.evaluate(()=>{const p=OTHER_UNIV_PAPERS.jmi.find(p=>p.code==='JMI::24-BHP-C-250');return [p.displayCode,p.title,p.sem,p.credits];});
+                assert.deepEqual(jmiC250meta,['24-BHP-C-250','Contemporary India',4,4]);
+                await page.locator('[data-op="JMI::24-BHP-C-250"]').click();
+                assert.equal(await page.locator('[data-ui]').count(),3,'JMI C250 official three units');
+                for(const [u,count] of [3,3,3].entries()){
+                  await page.locator('[data-ui="'+u+'"]').click();
+                  const p=page.locator('nav[aria-label="Topics in this unit"] [data-open-topic]');
+                  await p.last().waitFor();
+                  assert.equal(await p.count(),count,'JMI C250 primary unit '+(u+1));
+                  await p.last().click();
+                  await page.locator('.unit-note-reading a[href*="NEP_FYUP_BAH_Political_Science.pdf#page=54"]').waitFor();
+                  await page.locator('[data-topic-back]').first().click();
+                }
+                await nav('syllabus').click();
+                if(typeof pickNotesCampus==='function'){
+                  await pickNotesCampus('jmi');
+                }else{
+                  await page.locator('#pwNotesUniversity').click();
+                  await page.locator('#univModalGrid [data-picku="jmi"]').click();
+                }
+                const jmiC251meta=await page.evaluate(()=>{const p=OTHER_UNIV_PAPERS.jmi.find(p=>p.code==='JMI::24-BHP-C-251');return [p.displayCode,p.title,p.sem,p.credits];});
+                assert.deepEqual(jmiC251meta,['24-BHP-C-251','Comparative Politics – II',4,4]);
+                await page.locator('[data-op="JMI::24-BHP-C-251"]').click();
+                assert.equal(await page.locator('[data-ui]').count(),3,'JMI C251 official three units');
+                for(const [u,count] of [3,3,3].entries()){
+                  await page.locator('[data-ui="'+u+'"]').click();
+                  const p=page.locator('nav[aria-label="Topics in this unit"] [data-open-topic]');
+                  await p.last().waitFor();
+                  assert.equal(await p.count(),count,'JMI C251 primary unit '+(u+1));
+                  if(u===0){
+                    const extra=page.locator('.pw-topic-extra');
+                    await extra.locator('summary').click();
+                    await extra.getByText('Electoral Rules, Political Parties and Party Systems',{exact:true}).waitFor();
+                  }
+                  await p.last().click();
+                  await page.locator('.unit-note-reading a[href*="NEP_FYUP_BAH_Political_Science.pdf#page=56"]').waitFor();
                   await page.locator('[data-topic-back]').first().click();
                 }
                 await nav('syllabus').click();
@@ -2184,6 +2344,67 @@ jobs:
                   const p=page.locator('nav[aria-label="Topics in this unit"] [data-open-topic]');
                   await p.last().waitFor();
                   assert.equal(await p.count(),count,'BHU POLMJ42 primary unit '+(u+1));
+                  await p.last().click();
+                  await page.locator('.unit-note-reading a[href*="vkm.ac.in/uploads/college-syllabus"]').waitFor();
+                  await page.locator('[data-topic-back]').first().click();
+                }
+                await nav('syllabus').click();
+                if(typeof pickNotesCampus==='function'){
+                  await pickNotesCampus('bhu');
+                }else{
+                  await page.locator('#pwNotesUniversity').click();
+                  await page.locator('#univModalGrid [data-picku="bhu"]').click();
+                }
+                const bhu51meta=await page.evaluate(()=>{const p=OTHER_UNIV_PAPERS.bhu.find(p=>p.code==='BHU::POLMJ51');return [p.displayCode,p.title,p.sem,p.credits];});
+                assert.deepEqual(bhu51meta,['POLMJ51','Indian Political Thought',5,4]);
+                await page.locator('[data-op="BHU::POLMJ51"]').click();
+                assert.equal(await page.getByRole('link',{name:'Official BHU syllabus',exact:true}).count(),1,'Correct source label for BHU::POLMJ51');
+                assert.equal(await page.locator('[data-ui]').count(),4,'BHU POLMJ51 four official units');
+                for(const [u,count] of [2,3,2,3].entries()){
+                  await page.locator('[data-ui="'+u+'"]').click();
+                  const p=page.locator('nav[aria-label="Topics in this unit"] [data-open-topic]');
+                  await p.last().waitFor();
+                  assert.equal(await p.count(),count,'BHU POLMJ51 primary unit '+(u+1));
+                  await p.last().click();
+                  await page.locator('.unit-note-reading a[href*="vkm.ac.in/uploads/college-syllabus"]').waitFor();
+                  await page.locator('[data-topic-back]').first().click();
+                }
+                await nav('syllabus').click();
+                if(typeof pickNotesCampus==='function'){
+                  await pickNotesCampus('bhu');
+                }else{
+                  await page.locator('#pwNotesUniversity').click();
+                  await page.locator('#univModalGrid [data-picku="bhu"]').click();
+                }
+                const bhu52meta=await page.evaluate(()=>{const p=OTHER_UNIV_PAPERS.bhu.find(p=>p.code==='BHU::POLMJ52');return [p.displayCode,p.title,p.sem,p.credits];});
+                assert.deepEqual(bhu52meta,['POLMJ52','Indian Government and Politics – I',5,4]);
+                await page.locator('[data-op="BHU::POLMJ52"]').click();
+                assert.equal(await page.locator('[data-ui]').count(),4,'BHU POLMJ52 four official units');
+                for(const [u,count] of [1,2,2,1].entries()){
+                  await page.locator('[data-ui="'+u+'"]').click();
+                  const p=page.locator('nav[aria-label="Topics in this unit"] [data-open-topic]');
+                  await p.last().waitFor();
+                  assert.equal(await p.count(),count,'BHU POLMJ52 primary unit '+(u+1));
+                  await p.last().click();
+                  await page.locator('.unit-note-reading a[href*="vkm.ac.in/uploads/college-syllabus"]').waitFor();
+                  await page.locator('[data-topic-back]').first().click();
+                }
+                await nav('syllabus').click();
+                if(typeof pickNotesCampus==='function'){
+                  await pickNotesCampus('bhu');
+                }else{
+                  await page.locator('#pwNotesUniversity').click();
+                  await page.locator('#univModalGrid [data-picku="bhu"]').click();
+                }
+                const bhu53meta=await page.evaluate(()=>{const p=OTHER_UNIV_PAPERS.bhu.find(p=>p.code==='BHU::POLMJ53');return [p.displayCode,p.title,p.sem,p.credits];});
+                assert.deepEqual(bhu53meta,['POLMJ53','Political Sociology – I',5,3]);
+                await page.locator('[data-op="BHU::POLMJ53"]').click();
+                assert.equal(await page.locator('[data-ui]').count(),4,'BHU POLMJ53 four official units');
+                for(const [u,count] of [1,1,1,1].entries()){
+                  await page.locator('[data-ui="'+u+'"]').click();
+                  const p=page.locator('nav[aria-label="Topics in this unit"] [data-open-topic]');
+                  await p.last().waitFor();
+                  assert.equal(await p.count(),count,'BHU POLMJ53 primary unit '+(u+1));
                   await p.last().click();
                   await page.locator('.unit-note-reading a[href*="vkm.ac.in/uploads/college-syllabus"]').waitFor();
                   await page.locator('[data-topic-back]').first().click();

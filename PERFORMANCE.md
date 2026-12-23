@@ -104,3 +104,9 @@ Required shell: **3,662,979 bytes raw** and **836,942 bytes estimated gzip**; v1
 Six new lazy-loaded academic papers across BHU, JNU and JMI add 36,373 words; PO419 independent methodology study support clearly marked, current detailed syllabus unverified. Adds 425 dictionary definitions, 184 original MCQs and ten verified historical Dibrugarh original papers with no fabricated excerpts. Existing GU and DU originals, Dibrugarh uploaded papers and GU7 notes preserved. No new startup dependencies/media.
 
 Required shell: **3,670,840 bytes raw** and **838,673 bytes estimated gzip**; v129: 3,662,979 raw / 836,942 estimated gzip.
+
+## v131 follow-up
+
+Ten additional papers across BHU, JMI and JNU add 61,816 original words in lazy-loaded note chunks. 442 original dictionary terms added. Paper index syllabus links now identify the correct university, distinguish archived JNU syllabi from current course listings, and avoid a misleading GU label. GU7 notes unchanged. No new startup dependencies or media.
+
+Required shell: **3,687,347 bytes raw** and **841,016 bytes estimated gzip**; v130: 3,670,840 raw / 838,673 estimated gzip.
