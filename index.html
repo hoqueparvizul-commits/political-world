@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="pw-release" content="104">
+  <meta name="pw-release" content="105">
   <title>Political World — Smart Political Science Learning App</title>
   <link rel="stylesheet" href="./app-shell-v65.css?v=97">
   <script defer src="./study-desk-animation.js?v=81"></script>
   <script defer src="./documentaries.js?v=81"></script>
-  <script defer src="./app-core-v65.js?v=104"></script>
+  <script defer src="./app-core-v65.js?v=105"></script>
   <script async src="./lucide-0.460.0.min.js" onload="window.lucide&&lucide.createIcons()"></script>
   <script>
     try { const saved=JSON.parse(localStorage.getItem('political_world_pw_v6') || '{}'); if (saved.darkMode !== false) document.documentElement.classList.add('dark'); } catch (_) {}
@@ -1154,7 +1154,7 @@ img{max-width:100%}img.pw-img-broken{visibility:hidden}
 }
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 </style><style>.pw-opening{min-height:7rem;border:1px solid var(--pw-stroke);border-radius:1rem;padding:1.2rem;background:var(--pw-panel);color:var(--pw-ink)}.pw-opening>span{font-size:.8rem;color:var(--pw-accent);font-weight:700}.pw-opening h1{font-size:1.35rem;margin-top:.25rem;font-weight:730}</style>
-  <link rel="stylesheet" href="./pw-dashboard-v81.css?v=104">
+  <link rel="stylesheet" href="./pw-dashboard-v81.css?v=105">
   <style id="pw-home-no-banner">
     .pw-home .pw-study-banner-block,.pw-home .pw-desk-mast{display:none!important}
   </style>
@@ -1256,6 +1256,7 @@ img{max-width:100%}img.pw-img-broken{visibility:hidden}
         <div class="flex items-center gap-1 sm:gap-2 shrink-0">
           <button type="button" id="pwSearchToggle" class="pw-search-toggle" aria-label="Open search" aria-expanded="false" aria-controls="pwHeaderSearch"><i data-lucide="search" class="w-5 h-5" aria-hidden="true"></i></button>
           
+          <button type="button" id="pwNoticeToggle" aria-label="Official university notices" title="Official university notices" aria-haspopup="dialog" aria-expanded="false" aria-controls="pwNoticeDialog"><i data-lucide="bell" aria-hidden="true"></i><span id="pwNoticeBadge" hidden aria-hidden="true"></span></button>
           <button id="pwToolsShortcut" type="button" data-nav="tools" aria-label="Study tools and settings" title="Study tools and settings"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></svg></button>
 
         </div>
@@ -1466,6 +1467,21 @@ img{max-width:100%}img.pw-img-broken{visibility:hidden}
 .pw-fix-actions{display:flex;gap:.55rem;flex-wrap:wrap;margin-top:.7rem}
 
 </style>
+
+  <dialog id="pwNoticeDialog" aria-labelledby="pwNoticeTitle" aria-modal="true">
+    <div class="pw-notice-header">
+      <div class="pw-notice-title-row"><div><h2 id="pwNoticeTitle">University notices</h2><p id="pwNoticeCampus"></p></div><div class="pw-notice-actions">
+        <button type="button" id="pwNoticeRefresh" aria-label="Refresh official notice feed" title="Refresh"><i data-lucide="refresh-cw" aria-hidden="true"></i></button>
+        <button type="button" id="pwNoticeClose" aria-label="Close university notices" title="Close"><i data-lucide="x" aria-hidden="true"></i></button>
+      </div></div>
+      <div class="pw-notice-filters" role="group" aria-label="Notice category">
+        <button type="button" data-notice-category="all" aria-pressed="true">All</button><button type="button" data-notice-category="exam" aria-pressed="false">Exams</button><button type="button" data-notice-category="result" aria-pressed="false">Results</button><button type="button" data-notice-category="academic" aria-pressed="false">Academic</button>
+      </div>
+      <label class="pw-notice-more-filter">More notice types<select id="pwNoticeMoreCategory"><option value="">All or select a type</option><option value="admission">Admissions</option><option value="registration">Registration</option><option value="scholarship">Scholarships</option><option value="holiday">Holidays</option><option value="event">Events</option><option value="administrative">Circulars &amp; administration</option><option value="recruitment">Recruitment &amp; careers</option><option value="procurement">Tenders &amp; procurement</option><option value="other">General notices</option></select></label>
+      <p id="pwNoticeStatus" role="status"></p>
+    </div>
+    <div id="pwNoticeBody"></div>
+  </dialog>
 
 </body>
 </html>

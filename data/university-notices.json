@@ -1,0 +1,291 @@
+{
+  "schema": 1,
+  "checkedOn": "2026-12-23",
+  "universities": {
+    "gu": {
+      "sources": [
+        {
+          "category": "exam",
+          "label": "Exam notifications",
+          "url": "https://gauhati.ac.in/examinations/notifications/"
+        },
+        {
+          "category": "result",
+          "label": "Official results",
+          "url": "https://gauhati.ac.in/results/"
+        },
+        {
+          "category": "exam",
+          "label": "Student examination portal",
+          "url": "https://gauhati.ac.in/examinations/gu-students-portal/"
+        },
+        {
+          "category": "academic",
+          "label": "Academic calendar",
+          "url": "https://gauhati.ac.in/academic-calendar/"
+        },
+        {
+          "category": "other",
+          "label": "All university notices",
+          "url": "https://gauhati.ac.in/notices/"
+        },
+        {
+          "category": "admission",
+          "label": "Admission notifications",
+          "url": "https://gauhati.ac.in/admissions/notifications/"
+        },
+        {
+          "category": "registration",
+          "label": "Admission and registration portal notices",
+          "url": "https://admissions.gauhati.ac.in/notices/"
+        },
+        {
+          "category": "scholarship",
+          "label": "Scholarship information",
+          "url": "https://gauhati.ac.in/scholarships/"
+        },
+        {
+          "category": "holiday",
+          "label": "Official holiday lists",
+          "url": "https://gauhati.ac.in/document/holiday-list/"
+        },
+        {
+          "category": "event",
+          "label": "Official university events",
+          "url": "https://gauhati.ac.in/all-events/"
+        },
+        {
+          "category": "administrative",
+          "label": "University circulars",
+          "url": "https://gauhati.ac.in/notices/circulars/"
+        },
+        {
+          "category": "academic",
+          "label": "Academic notices",
+          "url": "https://gauhati.ac.in/notices/academic/"
+        },
+        {
+          "category": "recruitment",
+          "label": "Recruitment and careers",
+          "url": "https://gauhati.ac.in/notices/recruitment/"
+        },
+        {
+          "category": "procurement",
+          "label": "Tenders and NIQ",
+          "url": "https://gauhati.ac.in/tenders/"
+        }
+      ],
+      "notices": [
+        {
+          "id": "gu-2026-calendar-odd-exam",
+          "kind": "schedule",
+          "category": "exam",
+          "title": "Odd-semester end examinations (UG and PG)",
+          "published": "2026-07-08",
+          "starts": "2026-11-23",
+          "ends": "2026-12-23",
+          "audience": "General UG/PG academic calendar",
+          "description": "University-wide examination window. Check the examination notification directory for the timetable for your own programme and paper.",
+          "url": "https://gauhati.ac.in/academic-calendar/"
+        },
+        {
+          "id": "gu-2026-calendar-result-processing",
+          "kind": "schedule",
+          "category": "academic",
+          "title": "Scheduled processing of odd-semester results",
+          "published": "2026-07-08",
+          "starts": "2026-12-26",
+          "ends": "2026-12-31",
+          "audience": "General UG/PG academic calendar",
+          "description": "This is the planned processing window, not an announcement that results have been declared. Check the official results portal for publication.",
+          "url": "https://gauhati.ac.in/academic-calendar/"
+        }
+      ]
+    },
+    "rtu": {
+      "sources": [
+        {
+          "category": "academic",
+          "label": "Official notice board",
+          "url": "https://www.rtuassam.ac.in/notice.php"
+        },
+        {
+          "category": "result",
+          "label": "Headlines and results",
+          "url": "https://www.rtuassam.ac.in/head-notice.php"
+        },
+        {
+          "category": "other",
+          "label": "University-wide notices portal",
+          "url": "https://www.rtuassam.ac.in/notice.php"
+        }
+      ],
+      "notices": []
+    },
+    "dibrugarh": {
+      "sources": [
+        {
+          "category": "academic",
+          "label": "University notifications and results sections",
+          "url": "https://www.dibru.ac.in/"
+        },
+        {
+          "category": "other",
+          "label": "General university notices",
+          "url": "https://www.dibru.ac.in/categories/notifications"
+        },
+        {
+          "category": "admission",
+          "label": "Admission updates",
+          "url": "https://www.dibru.ac.in/admission-2026"
+        },
+        {
+          "category": "scholarship",
+          "label": "Scholarship information",
+          "url": "https://www.dibru.ac.in/scholarship-information"
+        }
+      ],
+      "notices": []
+    },
+    "du": {
+      "sources": [
+        {
+          "category": "exam",
+          "label": "Examination branch: notices and timetables",
+          "url": "https://www.exam.du.ac.in/"
+        },
+        {
+          "category": "result",
+          "label": "Official examination results portal",
+          "url": "https://www.exam.du.ac.in/"
+        },
+        {
+          "category": "other",
+          "label": "All university notifications",
+          "url": "https://www.du.ac.in/index.php?page=notifications"
+        },
+        {
+          "category": "scholarship",
+          "label": "Scholarships and opportunities",
+          "url": "https://www.du.ac.in/?page=opportunities-scholarships"
+        }
+      ],
+      "notices": [
+        {
+          "id": "du-scholarship-extension-2026-12-16",
+          "kind": "notice",
+          "category": "scholarship",
+          "title": "2026–27 University of Delhi scholarship application deadline extended",
+          "published": "2026-12-16",
+          "ends": "2027-01-15",
+          "audience": "Eligible students applying for University of Delhi scholarships through their college/department",
+          "description": "The Scholarship Cell extended receipt of applications to 15 January 2027. Check the individual award requirements and any earlier college submission deadline; applications must be complete and recommended as required.",
+          "url": "https://www.slc.du.ac.in/uploads/focus/Scholarship.pdf#page=1"
+        }
+      ]
+    },
+    "jnu": {
+      "sources": [
+        {
+          "category": "academic",
+          "label": "Official notices",
+          "url": "https://www.jnu.ac.in/notices"
+        },
+        {
+          "category": "exam",
+          "label": "Academic calendar 2026–27",
+          "url": "https://jnu.ac.in/sites/default/files/inline-files/AcademicCalendar2026-27.pdf"
+        },
+        {
+          "category": "other",
+          "label": "University-wide notices portal",
+          "url": "https://www.jnu.ac.in/notices"
+        }
+      ],
+      "notices": [
+        {
+          "id": "jnu-2026-monsoon-exam-calendar",
+          "kind": "schedule",
+          "category": "exam",
+          "title": "Monsoon end-semester examination window",
+          "published": null,
+          "starts": "2026-12-10",
+          "ends": "2026-12-18",
+          "audience": "General university academic calendar",
+          "description": "General calendar window, not a Centre for Political Studies paper-specific timetable. Confirm your programme's official notices.",
+          "url": "https://jnu.ac.in/sites/default/files/inline-files/AcademicCalendar2026-27.pdf#page=1"
+        }
+      ]
+    },
+    "bhu": {
+      "sources": [
+        {
+          "category": "academic",
+          "label": "Official notification directory",
+          "url": "https://www.bhu.ac.in/notification/"
+        },
+        {
+          "category": "exam",
+          "label": "Controller of Examinations",
+          "url": "https://bhu.ac.in/site/Page/1_3255_6887_7035_Controller-of-Examinations-Controller-of-Examinationbhu"
+        },
+        {
+          "category": "other",
+          "label": "University-wide notices portal",
+          "url": "https://www.bhu.ac.in/notification/"
+        }
+      ],
+      "notices": []
+    },
+    "uoh": {
+      "sources": [
+        {
+          "category": "academic",
+          "label": "Academic office: notices and examination information",
+          "url": "https://acad.uohyd.ac.in/"
+        },
+        {
+          "category": "other",
+          "label": "University-wide notices portal",
+          "url": "https://acad.uohyd.ac.in/"
+        }
+      ],
+      "notices": []
+    },
+    "jmi": {
+      "sources": [
+        {
+          "category": "exam",
+          "label": "Examination notices",
+          "url": "https://www.jmi.ac.in/ACADEMICS/Examinations/Notices"
+        },
+        {
+          "category": "other",
+          "label": "University-wide notices portal",
+          "url": "https://www.jmi.ac.in/ACADEMICS/Examinations/Notices"
+        }
+      ],
+      "notices": []
+    },
+    "amu": {
+      "sources": [
+        {
+          "category": "exam",
+          "label": "Controller of Examinations",
+          "url": "https://www.amucontrollerexams.com/"
+        },
+        {
+          "category": "academic",
+          "label": "Political Science notices and circulars",
+          "url": "https://www.amu.ac.in/department/political-science/notice-and-circular"
+        },
+        {
+          "category": "other",
+          "label": "University-wide notices portal",
+          "url": "https://www.amucontrollerexams.com/"
+        }
+      ],
+      "notices": []
+    }
+  }
+}
