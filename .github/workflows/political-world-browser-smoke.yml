@@ -673,6 +673,23 @@ jobs:
                 }
                 await nav('syllabus').click();
                 await page.locator('#pwNotesUniversity').click();
+                await page.locator('#univModalGrid [data-picku="du"]').click();
+                await page.locator('[data-op="DU::DSC-4"]').click();
+                assert.equal(await page.locator('[data-ui]').count(),4,'DU DSC-4 official four units');
+                const dsc4Last = ['Theorising Public Administration','Ecological approach (Fred Riggs)','Multiple Perspectives on Governance','Gender sensitivity and participation in administration'];
+                for(const [u,count] of [4,5,2,2].entries()){
+                  await page.locator('[data-ui="'+u+'"]').click();
+                  const primaryTopics=page.locator('nav[aria-label="Topics in this unit"] [data-open-topic]');
+                  await primaryTopics.first().waitFor();
+                  assert.equal(await primaryTopics.count(),count,'DSC-4 primary unit '+(u+1));
+                  await primaryTopics.last().getByText(dsc4Last[u],{exact:false}).waitFor();
+                  await primaryTopics.last().click();
+                  await page.locator('.unit-note-reading a[href*="du.ac.in/uploads/new-web/29122022_Appendix-27.pdf"]').waitFor();
+                  if(u===3&&viewport.width===390)await draftPreview(page,'du-dsc4-390');
+                  await page.locator('[data-topic-back]').first().click();
+                }
+                await nav('syllabus').click();
+                await page.locator('#pwNotesUniversity').click();
                 await page.locator('#univModalGrid [data-picku="dibrugarh"]').click();
                 await bell.click();
                 await notices.getByRole('heading',{name:'CDOE semester 1 backlog results including Political Science',exact:true}).waitFor();
