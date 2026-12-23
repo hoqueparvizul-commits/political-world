@@ -2182,6 +2182,38 @@
     }
 
     const PW_DICTIONARY = [["Authority","A recognized right to exercise power or make binding decisions; not identical to the ability to compel obedience."],["Autonomy","The capacity to make meaningful choices and govern oneself without undue interference."],["Behaviouralism","An approach emphasizing systematic evidence about political behaviour, including participation, voting and attitudes."],["Bureaucracy","An administrative organization structured by offices, rules, specialization and responsibility."],["Capability","In Amartya Sen’s approach, the genuine opportunity to achieve valued ways of living, distinct from an achieved functioning."],["Citizenship","Membership in a political community associated with legal status, rights, duties and participation."],["Civil society","The sphere of voluntary associations and organized collective activity outside the formal state and private household, with boundaries that vary by theory."],["Communitarianism","A family of arguments emphasizing how social membership, shared practices and communities shape identity and political values."],["Constitutionalism","The principle that political power is constrained by a constitutional framework, rights and accountable institutions."],["Democracy","A political order in which people participate in public decision-making directly or through accountable representatives."],["Distributive justice","The principles by which social benefits and burdens, such as resources, opportunities and responsibilities, should be distributed."],["Equality","Equal moral or political standing; different theories distinguish equal treatment, opportunity, resources and substantive outcomes."],["Federalism","A constitutional arrangement dividing governing authority between a general government and constituent territorial units."],["Feminism","A diverse family of theories and movements examining gendered power and seeking equality and freedom from oppression."],["Hegemony","A form of leadership or dominance maintained in part through consent, institutions and ideas, particularly in Gramscian analysis."],["Human security","An approach to security focused on protecting people's lives, dignity and livelihoods as well as territorial security."],["Ideology","A system of political ideas and values that interprets society and guides political action."],["Justice","The standards of fairness and rightful treatment used to assess institutions, decisions and social relations."],["Legitimacy","The justified or socially recognized right of an institution or ruler to exercise authority."],["Liberty","Freedom from unjustified restrictions or the effective ability to act, depending on the theory."],["Liberalism","A political tradition emphasizing individual freedom, rights and limits on arbitrary government, with competing accounts of equality and welfare."],["Marxism","A tradition of analysis examining class relations, material production, ideology and historical change."],["Multiculturalism","Approaches to accommodating cultural diversity while considering equal citizenship, recognition and minority rights."],["Nationalism","The principle or movement that identifies a nation as a significant political community and seeks its self-determination or collective interests."],["Political obligation","The moral question of whether and under what conditions citizens ought to obey the laws of their political community."],["Political socialization","The process through which people acquire political values, identities, beliefs and practices."],["Power","The capacity to influence actions, decisions, agendas or social possibilities."],["Public policy","A course of action or inaction adopted by public authorities in response to a collective issue."],["Republican freedom","Freedom understood as non-domination, meaning protection from another's arbitrary power."],["Representation","The process by which people or institutions act on behalf of others, including questions of accountability and inclusion."],["Rule of law","The principle that public power is exercised under publicly known, applicable laws, with legal protections and accountability."],["Secularism","Approaches to regulating the relationship between religion and public authority while protecting freedom of conscience and equality."],["Social contract","A family of theories explaining legitimate political authority through a real or hypothetical agreement among persons."],["Sovereignty","Supreme authority within a political order, or a state's independence in international relations; its practical exercise can be constrained."],["State","An enduring set of public institutions exercising political authority over a defined territory and population."],["Structural inequality","Persistent unequal opportunities or outcomes arising from social arrangements and institutions rather than isolated individual choices."],["Totalitarianism","A form of rule seeking extensive control of political and social life through ideology, repression and monopolization of authority."],["Welfare state","A state that takes substantial responsibility for social protection and public services, such as education, health and income support."]];
+    // Dictionary downloads only on entering its screen; never inflate the startup bundle.
+    let pwDictionaryExtra=null,pwDictionaryLoad=null;
+    const pwDictNorm=value=>String(value||'').normalize('NFKD').replace(/\p{Diacritic}/gu,'').toLocaleLowerCase().trim();
+    const pwDictionaryCore=PW_DICTIONARY.map(row=>[...row,'Core concepts']);
+    function pwDictionaryRows(extra=[]){
+      const seen=new Set();
+      return [...pwDictionaryCore,...extra].filter(row=>{
+        if(!Array.isArray(row)||row.length<3||!row.every(v=>typeof v==='string'&&v.trim()))return false;
+        const key=pwDictNorm(row[0]);if(seen.has(key))return false;seen.add(key);return true;
+      }).sort((a,b)=>a[0].localeCompare(b[0],undefined,{sensitivity:'base'}));
+    }
+    async function loadPoliticalDictionary(){
+      if(pwDictionaryExtra)return {rows:pwDictionaryExtra,partial:false};
+      if(!pwDictionaryLoad){
+        pwDictionaryLoad=(async()=>{
+          const catalog=await pwLoadChunk('data/dictionary-index.json');
+          if(catalog?.schema!==1||!Array.isArray(catalog.batches))throw Error('Dictionary catalog unavailable');
+          const batches=catalog.batches.filter(b=>/^dictionary-batch-\d+\.json$/.test(b.file)&&Number.isInteger(b.count)&&b.count>0);
+          const results=await Promise.allSettled(batches.map(async b=>{
+            const rows=await pwLoadChunk('data/'+b.file);
+            if(!Array.isArray(rows)||rows.length!==b.count)throw Error('Incomplete dictionary batch');
+            return rows;
+          }));
+          const rows=results.filter(r=>r.status==='fulfilled').flatMap(r=>r.value);
+          const partial=results.some(r=>r.status!=='fulfilled')||batches.length!==catalog.batches.length;
+          if(!partial)pwDictionaryExtra=rows;
+          return {rows,partial};
+        })().finally(()=>{pwDictionaryLoad=null;});
+      }
+      return pwDictionaryLoad;
+    }
+
     function renderLibrary(el) {
       const q = state.searchQuery.toLowerCase();
       let content = '';
@@ -2191,8 +2223,9 @@
           <div class="pw-panel p-4"><h2 id="pwDictionaryTitle" class="font-bold text-lg">Find a political term</h2>
           <label class="sr-only" for="pwDictionarySearch">Search definitions</label>
           <input class="pw-dictionary-search mt-3" id="pwDictionarySearch" type="search" autocomplete="off" placeholder="Search terms or definitions">
-          <p class="pw-muted mt-2" id="pwDictionaryCount" role="status"></p></div>
-          <div id="pwDictionaryList" class="pw-dictionary-list"></div></section>`;
+          <div class="pw-dictionary-filters"><label>Category<select id="pwDictionaryCategory"><option value="">All categories</option></select></label><label>First letter<select id="pwDictionaryLetter"><option value="">A–Z</option>${'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').map(c=>`<option value="${c}">${c}</option>`).join('')}</select></label></div>
+          <p class="pw-muted mt-2" id="pwDictionaryCount" role="status"></p><p id="pwDictionaryLoadStatus" class="pw-muted" role="status"></p><button type="button" id="pwDictionaryRetry" class="pw-button" hidden>Retry loading terms</button></div>
+          <div id="pwDictionaryList" class="pw-dictionary-list"></div><button type="button" id="pwDictionaryMore" class="pw-button pw-dictionary-more" hidden>Show more terms</button><a class="pw-muted pw-dictionary-sources" href="./data/dictionary-sources.md" target="_blank" rel="noopener">Dictionary reference sources</a></section>`;
       } else if (state.libSub === 'thinkers') {
         if (state.openThinkerId) {
           const selected=thinkerRecords().find(t=>t.id===state.openThinkerId);
@@ -2263,10 +2296,30 @@
 
       const dictionaryInput=el.querySelector('#pwDictionarySearch');
       if(dictionaryInput){
-        const update=()=>{const q=dictionaryInput.value.trim().toLocaleLowerCase();const matches=PW_DICTIONARY.filter(([term,definition])=>(term+' '+definition).toLocaleLowerCase().includes(q));
-          el.querySelector('#pwDictionaryList').innerHTML=matches.map(([term,definition])=>'<article><h2>'+esc(term)+'</h2><p>'+esc(definition)+'</p></article>').join('')||'<p class="pw-muted">No matching terms. Try a shorter search.</p>';
-          el.querySelector('#pwDictionaryCount').textContent=matches.length+' of '+PW_DICTIONARY.length+' terms';};
-        dictionaryInput.addEventListener('input',update);update();
+        const cat=el.querySelector('#pwDictionaryCategory'),letter=el.querySelector('#pwDictionaryLetter'),list=el.querySelector('#pwDictionaryList'),count=el.querySelector('#pwDictionaryCount'),more=el.querySelector('#pwDictionaryMore'),status=el.querySelector('#pwDictionaryLoadStatus'),retry=el.querySelector('#pwDictionaryRetry');
+        let rows=pwDictionaryRows(pwDictionaryExtra||[]),limit=30;
+        function categories(){
+          const current=cat.value,names=[...new Set(rows.map(r=>r[2]))].sort();
+          cat.innerHTML='<option value="">All categories</option>'+names.map(name=>'<option value="'+esc(name)+'">'+esc(name)+'</option>').join('');
+          if(names.includes(current))cat.value=current;
+        }
+        function update(reset=false){
+          if(reset)limit=30;
+          const query=pwDictNorm(dictionaryInput.value),tokens=query.split(/\s+/).filter(Boolean),category=cat.value,initial=letter.value;
+          let matches=rows.filter(([term,definition,group])=>(!category||group===category)&&(!initial||pwDictNorm(term).startsWith(initial.toLowerCase()))&&tokens.every(token=>pwDictNorm(term+' '+definition).includes(token)));
+          if(query)matches=matches.sort((a,b)=>{const rank=r=>{const t=pwDictNorm(r[0]);return t===query?0:t.startsWith(query)?1:t.includes(query)?2:3};return rank(a)-rank(b)||a[0].localeCompare(b[0]);});
+          const shown=matches.slice(0,limit);
+          list.innerHTML=shown.map(([term,definition,group])=>'<article><span class="pw-dictionary-category">'+esc(group)+'</span><h2>'+esc(term)+'</h2><p>'+esc(definition)+'</p></article>').join('')||'<p class="pw-muted">No matching terms. Try a shorter search or another filter.</p>';
+          count.textContent='Showing '+shown.length+' of '+matches.length+' matching terms · '+rows.length+' total';
+          more.hidden=shown.length>=matches.length;
+        }
+        async function load(){
+          retry.hidden=true;status.textContent=pwDictionaryExtra?'':'Loading the full dictionary…';
+          try{const result=await loadPoliticalDictionary();if(!dictionaryInput.isConnected)return;rows=pwDictionaryRows(result.rows);categories();update();status.textContent=result.partial?'Some terms are unavailable. Showing the terms loaded so far.':'';retry.hidden=!result.partial;}
+          catch(_){if(!dictionaryInput.isConnected)return;status.textContent='Full dictionary unavailable; core terms remain ready.';retry.hidden=false;}
+        }
+        dictionaryInput.addEventListener('input',()=>update(true));cat.addEventListener('change',()=>update(true));letter.addEventListener('change',()=>update(true));more.addEventListener('click',()=>{limit+=30;update();});retry.addEventListener('click',load);
+        categories();update();load();
       }
       el.querySelectorAll('.lib-tab').forEach(b => b.addEventListener('click', () => { state.openThinkerId=null; state.libSub = b.dataset.ls; renderLibrary(el); }));
       el.querySelector('#pwAllVideos')?.addEventListener('click',event=>window.PWOpenStudyVideoLibrary?.(event.currentTarget));
