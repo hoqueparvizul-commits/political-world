@@ -30,6 +30,7 @@ jobs:
           node <<'NODE'
           const {chromium}=require('playwright');
           const assert=require('node:assert/strict');
+          require('fs').mkdirSync('pw-draft',{recursive:true});
           (async()=>{
             const browser=await chromium.launch({headless:true});
             try {
@@ -117,6 +118,7 @@ jobs:
                 assert.equal(await page.evaluate(()=>localStorage.getItem('pw_reader_auto_hide')),'off');
                 await page.locator('#pwReaderAutoHide').check();
                 assert.equal(await page.evaluate(()=>localStorage.getItem('pw_reader_auto_hide')),'on');
+                await page.screenshot({path:'pw-draft/settings-'+viewport.width+'.png'});
                 await page.locator('#pwSettingsUniversity').click();
                 await page.locator('#univModal').waitFor();
                 const cards=await page.locator('#univModalGrid .pick-u').evaluateAll(items=>items.map(e=>{
@@ -297,12 +299,40 @@ jobs:
                 await nav('upsc').click();
                 await page.locator('.pw-psir-polish').first().waitFor();
                 assert.equal(await page.locator('.pw-psir-polish .bg-brand-500').first().evaluate(e=>getComputedStyle(e).backgroundColor),'rgb(23, 104, 206)');
+                await nav('study').click();
+                const island=page.locator('#pwLibraryIsland');
+                assert.deepEqual(await page.locator('#sidebarMobileNav [data-nav]').evaluateAll(items=>items.map(b=>b.dataset.nav)),['study','syllabus','library','tests','upsc']);
                 await nav('library').click();
-                await page.locator('[data-ls="thinkers"]').click();
+                await island.waitFor();
+                assert.equal(await island.locator('button').count(),5);
+                assert.deepEqual(await island.locator('button').evaluateAll(items=>items.map(b=>b.dataset.libraryGo)),['dictionary','timeline','thinkers','universities','videos']);
+                assert.ok(await island.locator('button').evaluateAll(items=>items.every(b=>b.innerText.trim()===''&&b.getAttribute('aria-label')&&b.getBoundingClientRect().width>=44&&b.getBoundingClientRect().height>=44&&b.querySelector('svg'))));
+                assert.ok(await island.evaluate(e=>{const r=e.getBoundingClientRect();return r.left>=0&&r.right<=innerWidth&&r.top>=0&&r.bottom<=innerHeight;}));
+                await page.screenshot({path:'pw-draft/library-'+viewport.width+'.png'});
+                await island.locator('[data-library-go="dictionary"]').click();
+                await page.locator('#pwDictionarySearch').fill('federalism');
+                await page.locator('#pwDictionaryList h2').filter({hasText:'Federalism'}).waitFor();
+                assert.equal(await island.isVisible(),false);
+                await page.screenshot({path:'pw-draft/dictionary-'+viewport.width+'.png'});
+                await nav('library').click();
+                await island.locator('[data-library-go="timeline"]').click();
+                await page.getByRole('heading',{name:'Timeline Notes',exact:true}).waitFor();
+                await nav('library').click();
+                await island.locator('[data-library-go="universities"]').click();
+                await page.locator('#univModal').waitFor();
+                await page.keyboard.press('Escape');
+                await page.locator('#univModal').waitFor({state:'hidden'});
+                await nav('library').click();
+                await page.keyboard.press('Escape');
+                await island.waitFor({state:'hidden'});
+                await nav('library').click();
+                await island.locator('[data-library-go="thinkers"]').click();
+
                 await page.locator('#pwThinkerSearch').fill('Amartya Sen');
                 await page.locator('.open-th').first().click();
                 await page.locator('#pwThinkerTitle').filter({hasText:'Amartya Sen'}).waitFor();
                 await nav('library').click();
+                await island.locator('[data-library-go="thinkers"]').click();
                 await page.locator('[data-ls="theories"]').click();
                 assert.ok(await page.locator('#pageContainer button:not(.lib-tab)').count()>0);
                 const theory=page.locator('#pageContainer .open-ty').first();
@@ -317,7 +347,8 @@ jobs:
                 }
                 await page.locator('[data-ls="ideologies"]').click();
                 assert.ok(await page.locator('#pageContainer button:not(.lib-tab)').count()>0);
-                await page.locator('[data-ls="videos"]').click();
+                await nav('library').click();
+                await island.locator('[data-library-go="videos"]').click();
                 await page.locator('#pwAllVideos').waitFor();
                 assert.equal(await page.locator('[data-video-sem]').count(),8);
                 await page.locator('[data-video-sem="8"]').click();
@@ -448,3 +479,11 @@ jobs:
             } finally {await browser.close();}
           })().catch(e=>{console.error(e);process.exit(1);});
           NODE
+      - name: Upload rendered draft screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: political-world-draft-screens
+          path: pw-draft/
+          retention-days: 3
+          if-no-files-found: warn
