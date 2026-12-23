@@ -610,8 +610,8 @@ jobs:
                 if(viewport.width===390)await draftPreview(page,'library-390');
                 assert.equal(dictRequests.length,0,'Dictionary data must not load before opening it');
                 await island.locator('[data-library-go="dictionary"]').click();
-                await page.waitForFunction(()=>document.querySelector('#pwDictionaryCount')?.textContent.includes('1642 total'));
-                assert.ok(dictRequests.some(url=>url.endsWith('dictionary-index.json'))&&dictRequests.some(url=>url.endsWith('dictionary-batch-001.json'))&&dictRequests.some(url=>url.endsWith('dictionary-batch-002.json'))&&dictRequests.some(url=>url.endsWith('dictionary-batch-003.json')));
+                await page.waitForFunction(()=>document.querySelector('#pwDictionaryCount')?.textContent.includes('2116 total'));
+                assert.ok(dictRequests.some(url=>url.endsWith('dictionary-index.json'))&&dictRequests.some(url=>url.endsWith('dictionary-batch-001.json'))&&dictRequests.some(url=>url.endsWith('dictionary-batch-002.json'))&&dictRequests.some(url=>url.endsWith('dictionary-batch-003.json'))&&dictRequests.some(url=>url.endsWith('dictionary-batch-004.json')));
                 assert.equal(await page.locator('#pwDictionaryList article').count(),30,'Bounded dictionary rendering');
                 await page.locator('#pwDictionaryMore').click();
                 assert.equal(await page.locator('#pwDictionaryList article').count(),60);
@@ -626,6 +626,12 @@ jobs:
                 await page.locator('#pwDictionaryList').getByRole('heading',{name:'Federalism',exact:true}).waitFor();
                 await page.locator('#pwDictionarySearch').fill('Governmentality');
                 await page.locator('#pwDictionaryList').getByRole('heading',{name:'Governmentality',exact:true}).waitFor();
+                await page.locator('#pwDictionaryCategory').selectOption('Research methodology');
+                await page.locator('#pwDictionarySearch').fill('Synthetic control method');
+                await page.locator('#pwDictionaryList').getByRole('heading',{name:'Synthetic control method',exact:true}).waitFor();
+                await page.locator('#pwDictionaryCategory').selectOption('South Asian politics and institutions');
+                await page.locator('#pwDictionarySearch').fill('Loya Jirga');
+                await page.locator('#pwDictionaryList').getByRole('heading',{name:'Loya Jirga',exact:true}).waitFor();
                 await page.locator('#pwDictionaryCategory').selectOption('Indian political thought and political history');
                 await page.locator('#pwDictionarySearch').fill('Satyagraha');
                 await page.locator('#pwDictionaryList').getByRole('heading',{name:'Satyagraha',exact:true}).waitFor();
@@ -675,6 +681,10 @@ jobs:
                 // Search is local, uses real data, and combines with official category metadata.
                 const refSearch=page.locator('#pwReferenceSearch'),refCategory=page.locator('#pwReferenceCategory');
                 await refSearch.waitFor();
+                await refSearch.focus();
+                assert.equal(await refSearch.evaluate(e=>getComputedStyle(e).outlineStyle),'none','Search input uses a single parent focus ring');
+                assert.equal(await refSearch.evaluate(e=>getComputedStyle(e.parentElement).outlineStyle),'solid');
+                assert.equal(await page.locator('.open-ty').evaluateAll(cards=>cards.filter(c=>{const a=c.querySelector('.pw-reference-card-category'),b=c.querySelector('.pw-reference-card-subtitle');return a&&b&&a.textContent.trim().toLowerCase()===b.textContent.trim().toLowerCase();}).length),0,'No duplicate category and subtitle');
                 assert.equal(await page.locator('.open-ty:visible').count(),20);
                 assert.equal(await refCategory.locator('option').count(),6);
                 await refCategory.selectOption('International Relations');
@@ -831,6 +841,11 @@ jobs:
                 await notices.getByText('University of Delhi (DU)',{exact:true}).waitFor();
                 await notices.locator('a[href="https://www.exam.du.ac.in/"]').first().waitFor();
                 assert.equal(await notices.locator('a[href*="gauhati.ac.in"]').count(),0,'Only selected university notices and portals');
+                await notices.locator('#pwNoticeMoreCategory').selectOption('recruitment');
+                await notices.getByRole('heading',{name:'Non-teaching recruitment (R&P/328/2026): application deadline extended',exact:true}).waitFor();
+                await notices.getByRole('heading',{name:'Faculty of Technology non-teaching recruitment (R&P/327/2026): deadline extended',exact:true}).waitFor();
+                assert.ok(await notices.locator('a[href*="cntnt01articleid=19321"]').count());
+                assert.ok(await notices.locator('a[href*="cntnt01articleid=19319"]').count());
                 await notices.locator('#pwNoticeMoreCategory').selectOption('scholarship');
                 await notices.getByRole('heading',{name:'2026–27 University of Delhi scholarship application deadline extended',exact:true}).waitFor();
                 assert.ok(await notices.locator('a[href*="slc.du.ac.in"]').count());
@@ -968,11 +983,29 @@ jobs:
                 }
                 await nav('syllabus').click();
                 await page.locator('#pwNotesUniversity').click();
+                await page.locator('#univModalGrid [data-picku="du"]').click();
+                const dsc8Meta=await page.evaluate(()=>{const p=OTHER_UNIV_PAPERS.du.find(p=>p.code==='DU::DSC-7');return [p.displayCode,p.title,p.subtitle.includes('2322102302')];});
+                assert.deepEqual(dsc8Meta,['DSC-8','Political Theory: Concepts and Debates',true]);
+                await page.locator('[data-op="DU::DSC-7"]').click();
+                assert.equal(await page.locator('[data-ui]').count(),5,'DU DSC-8 official five units');
+                for(const [u,count] of [3,3,3,3,4].entries()){
+                  await page.locator('[data-ui="'+u+'"]').click();
+                  const primaryTopics=page.locator('nav[aria-label="Topics in this unit"] [data-open-topic]');
+                  await primaryTopics.last().getByText('Debate:',{exact:false}).waitFor();
+                  assert.equal(await primaryTopics.count(),count,'DSC-8 primary unit '+(u+1));
+                  await primaryTopics.last().click();
+                  await page.locator('.unit-note-reading a[href*="17022023_Appendix-29.pdf#page=2"]').waitFor();
+                  await page.locator('[data-topic-back]').first().click();
+                }
+                await nav('syllabus').click();
+                await page.locator('#pwNotesUniversity').click();
                 await page.locator('#univModalGrid [data-picku="dibrugarh"]').click();
                 await bell.click();
                 await notices.getByRole('heading',{name:'CDOE semester 1 backlog results including Political Science',exact:true}).waitFor();
                 await notices.locator('[data-notice-category="result"]').click();
-                assert.equal(await notices.locator('.pw-notice-card').count(),1);
+                assert.equal(await notices.locator('.pw-notice-card').count(),3);
+                await notices.getByRole('heading',{name:'CDOE B.A./B.Com. semester 3 regular results published',exact:true}).waitFor();
+                await notices.getByRole('heading',{name:'CDOE B.A./B.Com. semester 3 backlog results published',exact:true}).waitFor();
                 assert.ok(await notices.locator('a[href*="dibru.ac.in/posts/result-of-b-a-b-com"]').count());
                 await notices.locator('#pwNoticeClose').click();
                 await nav('library').click();

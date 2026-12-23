@@ -221,6 +221,46 @@
       ],
       "notices": [
         {
+          "id": "dib-2026-12-23-cdoe-sem3-regular-result",
+          "kind": "notice",
+          "category": "result",
+          "title": "CDOE B.A./B.Com. semester 3 regular results published",
+          "published": "2026-12-23",
+          "audience": "CDOE B.A./B.Com. general and honours, regular semester 3 exams held August–September 2026",
+          "description": "The university posted a result publication for these distance and online education examinations on 23 December. Check the official publication for the relevant course; this is not a regular campus FYUGP result.",
+          "url": "https://www.dibru.ac.in/posts//result-of-babcomgeneralhons-3rd-semester-regular-examinations-under-cdoedu-held-in-august-september2026"
+        },
+        {
+          "id": "dib-2026-12-23-cdoe-sem3-backlog-result",
+          "kind": "notice",
+          "category": "result",
+          "title": "CDOE B.A./B.Com. semester 3 backlog results published",
+          "published": "2026-12-23",
+          "audience": "CDOE B.A./B.Com. semester 3 backlog examinations held August–September 2026",
+          "description": "The university posted the backlog result publication on 23 December. Use the official result source for applicable programme and individual details; no student records are reproduced here.",
+          "url": "https://www.dibru.ac.in/posts//result-of-babcom-3rd-semester-backlog-examinations-under-cdoedu-held-in-august-september2026"
+        },
+        {
+          "id": "dib-2026-12-22-cdoe-sem4-form",
+          "kind": "notice",
+          "category": "exam",
+          "title": "CDOE B.A./B.Com. semester 4 exam form-fill notification",
+          "published": "2026-12-22",
+          "audience": "CDOE fourth-semester B.A./B.Com. regular and backlog students",
+          "description": "The university posted its 2026 fourth-semester examination form-fill notification. Open the official notice and its attached PDF for the applicable deadline, fees and conditions; no unverified date is stated here.",
+          "url": "https://www.dibru.ac.in/posts/form-fill-up-notification-for-babcom-fourth-semester-regularbacklog-examinations-2026-under-cdoe-dibrugarh-university"
+        },
+        {
+          "id": "dib-2026-12-22-cdoe-sem2-backlog-extension",
+          "kind": "notice",
+          "category": "exam",
+          "title": "CDOE semester 2 backlog examination forms and fees: extension notice",
+          "published": "2026-12-22",
+          "audience": "CDOE PG/UG semester 2 backlog examinations, 2026",
+          "description": "The university posted an extension for submission of examination fees and forms. Consult the attached official circular for the revised date and conditions. This is not a regular FYUGP exam notice.",
+          "url": "https://www.dibru.ac.in/posts/extension-notice-for-submission-of-examination-fees-and-forms-for-the-pgug-2nd-semester-examination-2026-backlog-under-cdoe-dibrugarh-university"
+        },
+        {
           "id": "dib-2026-12-09-cdoe-result",
           "kind": "notice",
           "category": "result",
@@ -298,6 +338,28 @@
         }
       ],
       "notices": [
+        {
+          "id": "du-2026-12-22-nonteaching-328-extension",
+          "kind": "notice",
+          "category": "recruitment",
+          "title": "Non-teaching recruitment (R&P/328/2026): application deadline extended",
+          "published": "2026-12-22",
+          "ends": "2027-01-02",
+          "audience": "Eligible applicants for non-teaching positions, not a BA examination notice",
+          "description": "The university's notice for advertisement R&P/328/2026 (2 December) confirms that applications may be received through 2 January 2027. Consult the official advertisement, qualifications, vacancies and application instructions.",
+          "url": "https://www.du.ac.in/index.php?cntnt01articleid=19321&cntnt01returnid=219&mact=News,cntnt01,detail,0"
+        },
+        {
+          "id": "du-2026-12-22-nonteaching-fot-327-extension",
+          "kind": "notice",
+          "category": "recruitment",
+          "title": "Faculty of Technology non-teaching recruitment (R&P/327/2026): deadline extended",
+          "published": "2026-12-22",
+          "ends": "2027-01-02",
+          "audience": "Eligible applicants for Faculty of Technology non-teaching positions",
+          "description": "The university's notice for advertisement R&P/327/2026 (1 December) confirms an extension of the application deadline to 2 January 2027. Check the official vacancies and qualifications; this is a recruitment notice, not a student exam deadline.",
+          "url": "https://www.du.ac.in/index.php?cntnt01articleid=19319&cntnt01returnid=219&mact=News,cntnt01,detail,0"
+        },
         {
           "id": "du-2026-12-21-ge-persian-addition",
           "kind": "notice",

@@ -136,3 +136,47 @@ The expansion emphasizes contemporary theory and the actual student curriculum: 
 - Japan House of Councillors, Constitution and institutions: https://www.sangiin.go.jp/eng/law/tcoj/index.htm ; https://www.sangiin.go.jp/eng/guide/relation/
 - United Nations, Vienna Convention on the Law of Treaties: https://legal.un.org/ilc/texts/instruments/english/conventions/1_1_1969.pdf
 - UNFCCC, Paris Agreement, NDCs and global stocktake: https://unfccc.int/files/meetings/paris_nov_2015/application/pdf/paris_agreement_english_.pdf ; https://unfccc.int/process-and-meetings/the-paris-agreement/nationally-determined-contributions-ndcs ; https://unfccc.int/topics/global-stocktake/about-the-global-stocktake/frequently-asked-questions-about-the-global-stocktake
+
+---
+
+# Political World dictionary expansion 004
+
+Fourth batch: **474 original entries**, 7,281 definition words, 98,604 UTF-8 JSON bytes. SHA-256: f20625d957df73de4eb1550161f0f30667c5ec61a5dcf1b6c047c4875ab304df. Combined count after integration: **2,116**.
+
+## Coverage
+
+- Research methodology: 146
+- Comparative politics and political institutions: 120
+- South Asian politics and institutions: 109
+- Indian polity and constitutional law: 67
+- South Asian regional cooperation and diplomacy: 32
+
+Prior records were read from the v111 preparation checkout based on current published v110 dictionary. The real manifest contained 414, 593 and 597 entries, plus 38 core. Of 554 new candidates, 80 redundant, weak, uncertain-status or article-only duplicates were excluded. Remaining named constitutional provisions carry descriptive concept labels when appropriate. Every new term has an original compact explanation, complete UTF-8 three-string schema, meaningful punctuation and sorted title. Automated normalization and parenthetical alias checks passed against all 1,642 previous rows and within the batch. Topical sources below were consulted to support and verify selected claims; this is not per-term independent external verification. Legal explanations are for academic study, not legal advice, and historical constitutional arrangements are qualified as historical where appropriate.
+
+## References consulted — methods, comparative politics and Indian law
+
+- David Collier, Understanding Process Tracing, original scholarly article: https://www.cambridge.org/core/journals/ps-political-science-and-politics/article/understanding-process-tracing/183A057AD6A36783E678CB37440346D1
+- World Bank, Impact Evaluation in Practice (methodological guide): https://documents1.worldbank.org/curated/en/823791468325239704/pdf/Impact-evaluation-in-practice.pdf
+- World Bank, DIME research guidance on quasi-experimental methods: https://dimewiki.worldbank.org/Quasi-Experimental_Methods
+- American Association for Public Opinion Research, Standard Definitions and response-rate guidance: https://aapor.org/standards-and-ethics/standard-definitions/ ; https://aapor.org/response-rates/
+- NIST and SEMATECH, statistical methods handbook: https://www.itl.nist.gov/div898/handbook/eda/section3/eda356.htm ; https://itl.nist.gov/div898/handbook/quantgal.htm
+- SAGE research methods, scholarly encyclopedia entries on measurement, scales and causal models: https://methods.sagepub.com/ency/edvol/embed/encyclopedia-of-evaluation/chpt/measurement ; https://methods.sagepub.com/ency/edvol/embed/the-sage-encyclopedia-of-social-science-research-methods/chpt/scale ; https://methods.sagepub.com/ency/edvol/the-sage-encyclopedia-of-social-science-research-methods/chpt/causal-modeling
+- International IDEA, official electoral system design handbook and database: https://www.idea.int/publications/catalogue/electoral-system-design-new-international-idea-handbook ; https://www.idea.int/data-tools/data/electoral-system-design-database
+- International IDEA, election administration and electoral justice: https://www.idea.int/data-tools/data/electoral-management-design-database ; https://www.idea.int/data-tools/data/electoral-justice-database ; https://www.idea.int/publications/catalogue/electoral-justice-international-idea-handbook
+- Legislative Department, Government of India, official Constitution text, May 2026 edition: https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf
+- India Code, National Green Tribunal Act: https://www.indiacode.nic.in/indiacode/handle/123456789/2025
+- India Code, Legal Services Authorities Act: https://www.indiacode.nic.in/indiacode/handle/123456789/1925
+- India Code, Right to Information Act: https://www.indiacode.nic.in/indiacode/handle/123456789/17520
+
+# South Asia reference block for dictionary batch 004
+
+141 independently drafted glossary entries (South Asian institutions, constitutional history, diplomacy). Historical constitutions and transitional institutions are specifically marked as such where appropriate; terms are not assertions of present institutional operation. The definitions are academic explanations rather than legal advice. Current officeholders, partisan characterizations, and military operational details are excluded. These sources were consulted for thematic verification; the source list is not an assertion of individual external verification for every term.
+
+- United Nations Peacemaker, Afghanistan Bonn Agreement (original 2001 text): https://peacemaker.un.org/en/documents/agreement-provisional-arrangements-afghanistan-pending-re-establishment-permanent and https://peacemaker.un.org/sites/default/files/document/files/2022/07/afbonnagreementenglish2001.pdf
+- Bangladesh Parliament, institutional history and legislative structure: https://www.parliament.gov.bd/about/history and https://www.parliament.gov.bd/
+- Comparative Constitutions Project, full constitutional texts archived by publication year: Bangladesh (rev. 2018): https://constituteproject.org/constitution/Bangladesh_2018 ; Bhutan (2008): https://www.constituteproject.org/constitution/Bhutan_2008?lang=en ; Nepal (2015): https://www.constituteproject.org/constitution/Nepal_2015?lang=en ; Maldives (2008): https://www.constituteproject.org/constitution/Maldives_2008?lang=en .
+- National Assembly of Pakistan, institutional history and constitutional materials: https://www.na.gov.pk/en/content.php?id=75 and https://www.na.gov.pk/en/downloads.php .
+- Parliament of Sri Lanka, constitutional instruments and amendments: https://www.parliament.lk/en/constitution-main ; https://www.parliament.lk/en/constitution-amendments-upto-the-seventeenth-amendment ; https://www.parliament.lk/en/learn/how-parliament-works/constitutional-council
+- SAARC Secretariat, charter, conventions, agreements (compiled primary treaty texts): https://saarc-sec.org/index.php/resources/publications/65-compilation-of-saarc-charterconventionsagreements-1985-2016/file ; original SAFTA agreement https://www.saarc-sec.org/medias/AgreementOnSouthAsianFree_2026_05_11_03_49_45.pdf ; SARSO founding agreement https://www.saarc-sec.org/index.php/resources/agreements-conventions/37-agreement-on-the-establishment-of-south-asian-regional-standards-organisation/file
+- World Bank, Indus Waters Treaty and Permanent Indus Commission: https://www.worldbank.org/en/brief/2018/07/11/fact-sheet-the-indus-waters-treaty-1960-and-the-world-bank ; World Bank overview of South Asian transboundary river cooperation https://www.worldbank.org/en/events/2023/10/31/flowing-waters-harnessing-transboundary-rivers-in-south-asia
+- Ministry of External Affairs, primary India-Bhutan Friendship Treaty: https://www.mea.gov.in/Images/pdf/india-bhutan-treaty-07.pdf ; India-Pakistan Simla Agreement: https://www.mea.gov.in/Portal/LegalTreatiesDoc/PA72B1578.pdf ; parliamentary answer on India-Bangladesh Land Boundary Agreement: https://www.mea.gov.in/Images/attach/lu2722_new.pdf ; India-Sri Lanka Maritime Agreement signed in 1974: https://www.mea.gov.in/images/pdf/rti_aladigurusamy_80014_v1.pdf
