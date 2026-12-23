@@ -681,6 +681,8 @@ jobs:
                 assert.equal(await officialPanel.getByRole('heading',{name:'Contemporary Political Theory',exact:true}).count(),2);
                 await nav('study').click();
                 await page.locator('[data-select-sem="7"]').click();
+                assert.equal(await page.locator('#pwHomeAllPapers').innerText(),'All 6 papers','Make hidden minor papers discoverable without adding Home clutter');
+                assert.equal(await page.locator('#pwHomeAllPapers').getAttribute('aria-label'),'Open all 6 papers, including 2 minor papers');
                 await page.locator('[data-home-paper]').first().click();
                 await page.locator('[data-open-topic]').first().waitFor();
                 await page.locator('[data-open-topic]').first().click();
@@ -962,8 +964,8 @@ jobs:
                 if(viewport.width===390)await draftPreview(page,'library-390');
                 assert.equal(dictRequests.length,0,'Dictionary data must not load before opening it');
                 await libraryChoices.locator('[data-library-go="dictionary"]').click();
-                await page.waitForFunction(()=>document.querySelector('#pwDictionaryCount')?.textContent.includes('5989 total'));
-                assert.ok(dictRequests.some(url=>url.endsWith('dictionary-index.json'))&&dictRequests.some(url=>url.endsWith('dictionary-batch-001.json'))&&dictRequests.some(url=>url.endsWith('dictionary-batch-002.json'))&&dictRequests.some(url=>url.endsWith('dictionary-batch-003.json'))&&dictRequests.some(url=>url.endsWith('dictionary-batch-004.json'))&&dictRequests.some(url=>url.endsWith('dictionary-batch-005.json'))&&dictRequests.some(url=>url.endsWith('dictionary-batch-006.json'))&&dictRequests.some(url=>url.endsWith('dictionary-batch-007.json'))&&dictRequests.some(url=>url.endsWith('dictionary-batch-008.json'))&&dictRequests.some(url=>url.endsWith('dictionary-batch-009.json'))&&dictRequests.some(url=>url.endsWith('dictionary-batch-010.json'))&&dictRequests.some(url=>url.endsWith('dictionary-batch-011.json'))&&dictRequests.some(url=>url.endsWith('dictionary-batch-012.json')));
+                await page.waitForFunction(()=>document.querySelector('#pwDictionaryCount')?.textContent.includes('6471 total'));
+                assert.ok(dictRequests.some(url=>url.endsWith('dictionary-index.json'))&&dictRequests.some(url=>url.endsWith('dictionary-batch-001.json'))&&dictRequests.some(url=>url.endsWith('dictionary-batch-002.json'))&&dictRequests.some(url=>url.endsWith('dictionary-batch-003.json'))&&dictRequests.some(url=>url.endsWith('dictionary-batch-004.json'))&&dictRequests.some(url=>url.endsWith('dictionary-batch-005.json'))&&dictRequests.some(url=>url.endsWith('dictionary-batch-006.json'))&&dictRequests.some(url=>url.endsWith('dictionary-batch-007.json'))&&dictRequests.some(url=>url.endsWith('dictionary-batch-008.json'))&&dictRequests.some(url=>url.endsWith('dictionary-batch-009.json'))&&dictRequests.some(url=>url.endsWith('dictionary-batch-010.json'))&&dictRequests.some(url=>url.endsWith('dictionary-batch-011.json'))&&dictRequests.some(url=>url.endsWith('dictionary-batch-012.json'))&&dictRequests.some(url=>url.endsWith('dictionary-batch-013.json')));
                 assert.equal(await page.locator('#pwDictionaryList article').count(),30,'Bounded dictionary rendering');
                 await page.locator('#pwDictionaryMore').click();
                 assert.equal(await page.locator('#pwDictionaryList article').count(),60);
@@ -1032,6 +1034,12 @@ jobs:
                 await page.locator('#pwDictionaryCategory').selectOption('Health, education and agricultural governance');
                 await page.locator('#pwDictionarySearch').fill('Health system stewardship');
                 await page.locator('#pwDictionaryList').getByRole('heading',{name:'Health system stewardship',exact:true}).waitFor();
+                await page.locator('#pwDictionaryCategory').selectOption('International monetary governance');
+                await page.locator('#pwDictionarySearch').fill('IMF Article IV consultation');
+                await page.locator('#pwDictionaryList').getByRole('heading',{name:'IMF Article IV consultation',exact:true}).waitFor();
+                await page.locator('#pwDictionaryCategory').selectOption('Asian regional economic cooperation');
+                await page.locator('#pwDictionarySearch').fill('ASEAN Single Window');
+                await page.locator('#pwDictionaryList').getByRole('heading',{name:'ASEAN Single Window',exact:true}).waitFor();
                 await page.locator('#pwDictionaryCategory').selectOption('Indian political thought and political history');
                 await page.locator('#pwDictionarySearch').fill('Satyagraha');
                 await page.locator('#pwDictionaryList').getByRole('heading',{name:'Satyagraha',exact:true}).waitFor();
@@ -1791,6 +1799,26 @@ jobs:
                 }
                 await nav('syllabus').click();
                 if(typeof pickNotesCampus==='function'){
+                  await pickNotesCampus('jnu');
+                }else{
+                  await page.locator('#pwNotesUniversity').click();
+                  await page.locator('#univModalGrid [data-picku="jnu"]').click();
+                }
+                const po410meta=await page.evaluate(()=>{const p=OTHER_UNIV_PAPERS.jnu.find(p=>p.code==='JNU::PO410');return [p.displayCode,p.title,p.sem,p.credits,p.syllabusStatus.includes('not verified'),PW_STUDY_BRIDGES.filter(b=>b.code===p.code).map(b=>b.unit)];});
+                assert.deepEqual(po410meta,['PO410','Indian Politics I: Political Thought in Modern India',1,4,true,[6]]);
+                await page.locator('[data-op="JNU::PO410"]').click();
+                assert.equal(await page.locator('[data-ui]').count(),6,'JNU PO410 five study groups plus supplement');
+                for(const [u,count] of [3,3,3,4,1,4].entries()){
+                  await page.locator('[data-ui="'+u+'"]').click();
+                  const p=page.locator('nav[aria-label="Topics in this unit"] [data-open-topic]');
+                  await p.last().waitFor();
+                  assert.equal(await p.count(),count,'PO410 study theme '+(u+1));
+                  await p.last().click();
+                  await page.locator('.unit-note-reading a[href*="cps/PO410N.pdf"]').waitFor();
+                  await page.locator('[data-topic-back]').first().click();
+                }
+                await nav('syllabus').click();
+                if(typeof pickNotesCampus==='function'){
                   await pickNotesCampus('du');
                 }else{
                   await page.locator('#pwNotesUniversity').click();
@@ -1902,6 +1930,26 @@ jobs:
                 }
                 await nav('syllabus').click();
                 if(typeof pickNotesCampus==='function'){
+                  await pickNotesCampus('jmi');
+                }else{
+                  await page.locator('#pwNotesUniversity').click();
+                  await page.locator('#univModalGrid [data-picku="jmi"]').click();
+                }
+                const jmiC150meta=await page.evaluate(()=>{const p=OTHER_UNIV_PAPERS.jmi.find(p=>p.code==='JMI::24-BHP-C-150');return [p.displayCode,p.title,p.sem,p.credits];});
+                assert.deepEqual(jmiC150meta,['24-BHP-C-150','Political Concepts – II',2,4]);
+                await page.locator('[data-op="JMI::24-BHP-C-150"]').click();
+                assert.equal(await page.locator('[data-ui]').count(),3,'JMI C150 official three units');
+                for(const [u,count] of [3,3,3].entries()){
+                  await page.locator('[data-ui="'+u+'"]').click();
+                  const p=page.locator('nav[aria-label="Topics in this unit"] [data-open-topic]');
+                  await p.last().waitFor();
+                  assert.equal(await p.count(),count,'JMI C150 primary unit '+(u+1));
+                  await p.last().click();
+                  await page.locator('.unit-note-reading a[href*="NEP_FYUP_BAH_Political_Science.pdf#page=24"]').waitFor();
+                  await page.locator('[data-topic-back]').first().click();
+                }
+                await nav('syllabus').click();
+                if(typeof pickNotesCampus==='function'){
                   await pickNotesCampus('bhu');
                 }else{
                   await page.locator('#pwNotesUniversity').click();
@@ -1956,6 +2004,26 @@ jobs:
                   const p=page.locator('nav[aria-label="Topics in this unit"] [data-open-topic]');
                   await p.last().waitFor();
                   assert.equal(await p.count(),count,'BHU POLMJ31 primary unit '+(u+1));
+                  await p.last().click();
+                  await page.locator('.unit-note-reading a[href*="vkm.ac.in/uploads/college-syllabus"]').waitFor();
+                  await page.locator('[data-topic-back]').first().click();
+                }
+                await nav('syllabus').click();
+                if(typeof pickNotesCampus==='function'){
+                  await pickNotesCampus('bhu');
+                }else{
+                  await page.locator('#pwNotesUniversity').click();
+                  await page.locator('#univModalGrid [data-picku="bhu"]').click();
+                }
+                const bhu32meta=await page.evaluate(()=>{const p=OTHER_UNIV_PAPERS.bhu.find(p=>p.code==='BHU::POLMJ32');return [p.displayCode,p.title,p.sem,p.credits];});
+                assert.deepEqual(bhu32meta,['POLMJ32','Comparative Political Institutions – I (U.K. & Canada)',3,4]);
+                await page.locator('[data-op="BHU::POLMJ32"]').click();
+                assert.equal(await page.locator('[data-ui]').count(),4,'BHU POLMJ32 four official units');
+                for(const [u,count] of [2,2,2,1].entries()){
+                  await page.locator('[data-ui="'+u+'"]').click();
+                  const p=page.locator('nav[aria-label="Topics in this unit"] [data-open-topic]');
+                  await p.last().waitFor();
+                  assert.equal(await p.count(),count,'BHU POLMJ32 primary unit '+(u+1));
                   await p.last().click();
                   await page.locator('.unit-note-reading a[href*="vkm.ac.in/uploads/college-syllabus"]').waitFor();
                   await page.locator('[data-topic-back]').first().click();
