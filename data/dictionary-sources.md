@@ -180,3 +180,67 @@ Prior records were read from the v111 preparation checkout based on current publ
 - SAARC Secretariat, charter, conventions, agreements (compiled primary treaty texts): https://saarc-sec.org/index.php/resources/publications/65-compilation-of-saarc-charterconventionsagreements-1985-2016/file ; original SAFTA agreement https://www.saarc-sec.org/medias/AgreementOnSouthAsianFree_2026_05_11_03_49_45.pdf ; SARSO founding agreement https://www.saarc-sec.org/index.php/resources/agreements-conventions/37-agreement-on-the-establishment-of-south-asian-regional-standards-organisation/file
 - World Bank, Indus Waters Treaty and Permanent Indus Commission: https://www.worldbank.org/en/brief/2018/07/11/fact-sheet-the-indus-waters-treaty-1960-and-the-world-bank ; World Bank overview of South Asian transboundary river cooperation https://www.worldbank.org/en/events/2023/10/31/flowing-waters-harnessing-transboundary-rivers-in-south-asia
 - Ministry of External Affairs, primary India-Bhutan Friendship Treaty: https://www.mea.gov.in/Images/pdf/india-bhutan-treaty-07.pdf ; India-Pakistan Simla Agreement: https://www.mea.gov.in/Portal/LegalTreatiesDoc/PA72B1578.pdf ; parliamentary answer on India-Bangladesh Land Boundary Agreement: https://www.mea.gov.in/Images/attach/lu2722_new.pdf ; India-Sri Lanka Maritime Agreement signed in 1974: https://www.mea.gov.in/images/pdf/rti_aladigurusamy_80014_v1.pdf
+
+---
+
+# Political World dictionary expansion batch 005
+
+**507 original new entries**; 7,662 definition words, 109,735 bytes; SHA-256 a08017c0be115593790b4d6686d88fc69e9e4e17ea83e1bb056b9f6877dfb2a6. Projected total 2,623 including all 2,116 existing terms.
+
+## Coverage
+- Political sociology and communication: 119
+- Public administration and governance: 107
+- Human rights and international law: 83
+- African comparative politics and political history: 60
+- Environmental politics and global governance: 48
+- Latin American comparative politics and political history: 43
+- African regional governance: 25
+- Latin American regional governance: 22
+
+Quality review excluded 70 of 577 draft entries, primarily overlaps with existing concepts, weak compound labels, synonyms, and a nonstandard treaty label. The validator compares against the four actual indexed batches plus 38 inline entries, and confirms zero normalized duplicates and zero parenthetical alias collisions. Definitions are original, concise, alphabetized and educational, not legal advice. Treaty descriptions concern their functions, not claims about all countries' membership or present compliance. Historical institutions are dated or identified as historical. The grouped topical references support selected facts and concepts; do not infer that every entry was independently externally verified.
+
+## References consulted
+Political sociology and communication:
+- OpenStax, introductory political science, participation and opinion: https://openstax.org/books/introduction-political-science/pages/5-summary ; political socialization: https://openstax.org/books/introduction-political-science/pages/6-1-political-socialization ; political culture and socialization key terms: https://openstax.org/books/introduction-political-science/pages/6-key-terms
+- OpenStax, Introduction to Sociology, collective behavior and social movements (chapter 21): https://assets.openstax.org/oscms-prodcms/media/documents/IntroductionToSociology2e-OP_tbTLqMj.pdf
+- OpenStax, public opinion: https://openstax.org/books/american-government-4e/pages/6-1-the-nature-of-public-opinion
+
+Public administration:
+- OECD Directorate for Public Governance, procurement, regulation, integrity and digital government: https://www.oecd.org/en/about/directorates/directorate-for-public-governance.html
+- OECD public integrity recommendation (official instrument): https://legalinstruments.oecd.org/en/instruments/OECD-LEGAL-0435
+- OECD Public Integrity Handbook, participation: https://www.oecd.org/en/publications/oecd-public-integrity-handbook_ac8ed8e8-en/full-report/participation_4dc32420.html
+- OECD Open Government for Stronger Democracies, legal and regulatory framework: https://www.oecd.org/en/publications/open-government-for-stronger-democracies_5478db5b-en/full-report/component-6.html
+
+International human rights and labour:
+- UN human rights treaty framework: https://www.un.org/en/global-issues/human-rights
+- OHCHR, UN human rights treaty system and core treaty bodies: https://www.ohchr.org/Documents/Publications/FactSheet30Rev1.pdf
+- UN General Assembly resolution adopting the Convention on the Rights of Persons with Disabilities: https://mandates.un.org/mandate/A/RES/61/106
+- ILO Declaration on Fundamental Principles and Rights at Work: https://www.ilo.org/declaration/thedeclaration/lang--en/index.htm
+- ILO international labour standards conventions, protocols and recommendations: https://www.ilo.org/international-labour-standards/conventions-protocols-and-recommendations
+- ILO social dialogue and tripartism: https://www.ilo.org/socialdialogue
+
+Environmental governance:
+- UNEP global environmental commitments and treaty overview: https://www.unep.org/en/what-we-do/environmental-law-and-governance/global-environmental-commitments
+- UNEP regional seas-related multilateral environmental agreements: https://www.unep.org/en/what-we-do/ocean-seas-and-coasts/regional-seas-programme/regional-seas-related-multilateral
+- UNEP indicator on multilateral environmental agreements (chemical and waste treaties): https://www.unep.org/en/indicator-1241
+- UNFCCC Kyoto Protocol: https://unfccc.int/process-and-meetings/the-kyoto-protocol
+- UNFCCC Adaptation Fund: https://unfccc.int/Adaptation-Fund
+- UNFCCC climate finance arrangements: https://unfccc.int/resource/bigpicture/
+
+# African and Latin American reference block for dictionary batch 005
+
+150 independently drafted political science terms on comparative African and Latin American politics, national constitutional development, regional organizations, political traditions, independence and democratization. Historical terms describe institutions in their named setting and period rather than asserting current institutional operation. The sources below support the thematic and institutional checks; this list does not imply an individual external check for every definition. Contemporary membership counts and officeholders deliberately omitted.
+
+## Africa
+- African Union: foundational act and institutional overview https://www.au.int/en/constitutive-act ; https://au.int/en/overview ; Pan-African Parliament https://www.au.int/en/pap ; Peace and Security Council https://www.au.int/en/psc ; African Peer Review Mechanism https://au.int/en/aprm ; human rights and legal organs https://www.au.int/en/legal-organs
+- African Commission on Human and Peoples' Rights: Charter text https://achpr.au.int/en/charter/african-charter-human-and-peoples-rights ; Maputo Protocol statement and implementation https://achpr.au.int/en/news/press-releases/2026-07-14/press-statement-23rd-anniversary-adoption-maputo-protocol ; AU rights mechanism context https://achpr.au.int/sites/default/files/files/2026-10/eng2nd-joint-forum-special-mechanisms-report.pdf
+- ECOWAS: revised treaty https://www.ecowas.int/wp-content/uploads/2022/08/Revised-treaty.pdf ; institutional mandate https://www.ecowas.int/basic-information/
+- South African Department of Justice: 1996 Constitution and parliamentary chapter https://www.justice.gov.za/legislation/constitution/ ; https://justice.gov.za/legislation/constitution/chp04.html ; Chapter Nine institutional overview https://justice.gov.za/jt/jt-202603.html
+- Kenya Law Reform Commission: constitutional Senate role https://klrc.go.ke/index.php/constitution-of-kenya/121-chapter-eight-the-legislature/122-part-1-establishment-and-role-of-parliament/264-96-role-of-the-senate ; revenue allocation https://klrc.go.ke/index.php/constitution-of-kenya/146-chapter-twelve-public-finance/150-part-4-revenue-allocation/386-217-division-of-revenue
+- Comparative Constitutions Project, archived constitutional text of Nigeria https://www.constituteproject.org/constitution/Nigeria_2023
+- UN General Assembly primary decolonization resolution https://digitallibrary.un.org/record/662085?ln=en ; UN peace operations on Namibia's democratic independence process https://peacekeeping.un.org/en/special-representative-of-the-secretary-general-for-namibia-1978-1989 ; UN historical Namibia mandate https://dppa.un.org/en/united-nations-high-commissioner-for-namibia-1967-1988
+
+## Americas
+- Organization of American States, founding Charter text https://www.oas.org/en/sla/dil/inter_american_treaties_A-41_charter_OAS.asp ; Inter-American Democratic Charter https://www.oas.org/en/democratic-charter/pdf/demcharter_en.pdf ; Commission and Court legal system overview https://www.oas.org/en/iachr/jsForm/?File=%2Fen%2Fiachr%2Fmandate%2Fbasics%2Fintro.asp
+- MERCOSUR: foundational documents and protocols https://www.mercosur.int/en/documents/founding-texts ; institutional structure https://www.mercosur.int/en/about-mercosur/organizational-chart ; official integration objectives https://www.mercosur.int/en/about-mercosur/objectives-of-mercosur ; Ouro Preto Protocol historical overview https://www.mercosur.int/ouro-preto-30-anos-do-marco-historico-que-consolido-al-mercosur
+- Comparative Constitutions Project, archived constitutional texts: Bolivia (2009) https://www.constituteproject.org/constitution/Bolivia_2009 ; Cuba (2019) https://www.constituteproject.org/constitution/Cuba_2019
