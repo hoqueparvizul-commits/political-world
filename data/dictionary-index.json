@@ -4,6 +4,10 @@
     {
       "file": "dictionary-batch-001.json",
       "count": 414
+    },
+    {
+      "file": "dictionary-batch-002.json",
+      "count": 593
     }
   ],
   "source": "dictionary-sources.md"
