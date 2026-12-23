@@ -38,21 +38,29 @@ async function migrateEmbeddedThinkers(keys){
     for(const name of old){
       try{
         const shell=await caches.open(name),requests=await shell.keys();
-        const request=requests.find(r=>new URL(r.url).pathname.endsWith('/app-core-v65.js'));
-        if(!request)continue;
-        const response=await shell.match(request);if(!response)continue;
-        const text=await response.text(),marker='const PW_THINKER_PROFILES = ',start=text.indexOf(marker);
-        if(start<0)continue;
-        const end=text.indexOf(';\n',start+marker.length);
-        if(end<0||end-start>2000000)continue;
-        const original=JSON.parse(text.slice(start+marker.length,end)),profiles=Object.create(null);
-        for(const [id,p] of Object.entries(original)){
-          if(!p||!Array.isArray(p.sections)||!p.sections.length||!p.sections.every(x=>x&&typeof x.title==='string'&&typeof x.body==='string')||!Array.isArray(p.references)||!p.references.every(r=>r&&typeof r.label==='string'&&/^https?:\/\//i.test(r.url)))continue;
-          profiles[id]={sections:p.sections,references:p.references};
+        const release=name.match(/v(\d+)$/)?.[1];
+        // Old workers can fetch the new core into their own old shell before
+        // activation. Prefer the core explicitly tagged for this old release,
+        // then inspect all other same-path cached copies for full dossiers.
+        const candidates=requests.filter(r=>new URL(r.url).pathname.endsWith('/app-core-v65.js'))
+          .sort((a,b)=>Number(new URL(b.url).searchParams.get('v')===release)-Number(new URL(a.url).searchParams.get('v')===release));
+        for(const request of candidates){
+          try{
+            const response=await shell.match(request);if(!response)continue;
+            const text=await response.text(),marker='const PW_THINKER_PROFILES = ',start=text.indexOf(marker);
+            if(start<0)continue;
+            const end=text.indexOf(';\n',start+marker.length);
+            if(end<0||end-start>2000000)continue;
+            const original=JSON.parse(text.slice(start+marker.length,end)),profiles=Object.create(null);
+            for(const [id,p] of Object.entries(original)){
+              if(!p||!Array.isArray(p.sections)||!p.sections.length||!p.sections.every(x=>x&&typeof x.title==='string'&&typeof x.body==='string')||!Array.isArray(p.references)||!p.references.every(r=>r&&typeof r.label==='string'&&/^https?:\/\//i.test(r.url)))continue;
+              profiles[id]={sections:p.sections,references:p.references};
+            }
+            if(!Object.keys(profiles).length)continue;
+            await data.put(target,new Response(JSON.stringify({version:1,profiles}),{headers:{'Content-Type':'application/json; charset=utf-8'}}));
+            return;
+          }catch(_){}
         }
-        if(!Object.keys(profiles).length)continue;
-        await data.put(target,new Response(JSON.stringify({version:1,profiles}),{headers:{'Content-Type':'application/json; charset=utf-8'}}));
-        return;
       }catch(_){}
     }
   }catch(_){}
