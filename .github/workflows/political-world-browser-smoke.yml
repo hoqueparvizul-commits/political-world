@@ -817,7 +817,7 @@ jobs:
                   assert.ok(await libraryPane.locator('button').evaluateAll(items=>items.every(b=>b.innerText.trim()&&b.getBoundingClientRect().height>=44&&b.querySelector('svg'))));
                   assert.ok(await page.locator('#leftRail [data-nav=timeline]').isVisible(),'Timeline remains an independent primary rail action');
                   assert.equal(await libraryPane.locator('[data-library-go=timeline],[data-library-go=upsc]').count(),0);
-                  await page.waitForURL('**/#/library/overview');
+                  await page.waitForFunction(()=>location.hash==='#/library/overview'&&window.PWSmallImprove.currentRoute()==='#/library/overview');
                   const paneFits=()=>page.evaluate(()=>{const rail=document.querySelector('#leftRail').getBoundingClientRect(),pane=document.querySelector('#pwLibraryPane').getBoundingClientRect(),page=document.querySelector('#pageContainer').getBoundingClientRect(),scroll=document.querySelector('#mainScroll');return pane.left>=rail.right-1&&page.left>=pane.right-1&&page.right<=innerWidth+1&&scroll.scrollWidth<=scroll.clientWidth+2;});
                   assert.ok(await paneFits(),'Library pane fits expanded or compact rail');
                   const originalWidth=await rail.evaluate(e=>e.getBoundingClientRect().width);
@@ -892,7 +892,7 @@ jobs:
                 assert.equal(await island.isVisible(),false);
                 if(viewport.width>=768){
                   assert.equal(await libraryPane.locator('[data-library-go=dictionary]').getAttribute('aria-current'),'page');
-                  await page.waitForURL('**/#/library/dictionary');
+                  await page.waitForFunction(()=>location.hash==='#/library/dictionary'&&window.PWSmallImprove.currentRoute()==='#/library/dictionary');
                   await page.goBack();
                   await page.locator('.pw-library-overview').waitFor();
                   assert.ok(await libraryPane.isVisible());
