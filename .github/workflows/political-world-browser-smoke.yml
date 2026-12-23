@@ -524,6 +524,14 @@ jobs:
 
                 await page.locator('#pwScreenBack').waitFor();
                 assert.ok(await page.evaluate(()=>document.querySelector('#pwScreenBack').getBoundingClientRect().bottom<=document.querySelector('#mainScroll').getBoundingClientRect().top+1 || document.querySelector('#mainWorkspace').classList.contains('pw-focus-reader')),'Arrow must not overlap content');
+                const bareHistory=await page.evaluate(()=>{const n=document.querySelector('#pwScreenHistory'),b=document.querySelector('#pwScreenBack'),cs=getComputedStyle(b),pseudo=getComputedStyle(b,'::before'),main=document.querySelector('#mainScroll').getBoundingClientRect(),h=document.querySelector('.pw-app-header').getBoundingClientRect(),r=b.getBoundingClientRect();return {d:getComputedStyle(n).display,background:cs.backgroundColor,border:cs.borderTopWidth,shadow:cs.boxShadow,pseudo:pseudo.content,width:r.width,height:r.height,space:main.top-h.bottom};});
+                assert.equal(bareHistory.d,'contents','No full history row is allocated');
+                assert.equal(bareHistory.background,'rgba(0, 0, 0, 0)');
+                assert.equal(bareHistory.border,'0px');
+                assert.equal(bareHistory.shadow,'none');
+                assert.ok(['none','normal'].includes(bareHistory.pseudo),'No decorative round pseudo-element');
+                assert.ok(bareHistory.width>=44&&bareHistory.height>=24&&bareHistory.height<=28&&bareHistory.space<=33,'Compact but accessible history clearance: '+JSON.stringify(bareHistory));
+
                 await page.locator('#pwScreenBack').click();
                 await page.getByRole('heading',{name:'My Targets'}).waitFor();
                 await page.locator('#pwScreenForward').waitFor();
@@ -535,7 +543,7 @@ jobs:
                 else await page.locator('[data-sem="all"]').click();
                 await page.locator('#pwLearnPaperSearch').waitFor();
                 const compactStart=async selector=>{
-                  const check=sel=>{const title=document.querySelector('#pageContainer>.pw-notes-library>.pw-compact-a11y-title,#pageContainer>.pw-practice-centre>.pw-compact-a11y-title,#pageContainer>.pwtl-page>.pw-compact-a11y-title,#pageContainer>.pw-library-shell>.pw-compact-a11y-title,#pageContainer>.pw-psir-polish>.pw-compact-a11y-title');const target=document.querySelector(sel),main=document.querySelector('#mainScroll'),header=document.querySelector('#mainWorkspace .pw-app-header'),history=document.querySelector('#pwScreenHistory');const base=Math.max(main.getBoundingClientRect().top,header.getBoundingClientRect().bottom,history.hidden?0:history.getBoundingClientRect().bottom);const gap=target?target.getBoundingClientRect().top-base:NaN;return {ok:!!title&&title.getBoundingClientRect().height<=1.1&&!!target&&gap<=18&&gap>=-2,gap,base,titleHeight:title?.getBoundingClientRect().height,scrollTop:main.scrollTop};};
+                  const check=sel=>{const title=document.querySelector('#pageContainer>.pw-notes-library>.pw-compact-a11y-title,#pageContainer>.pw-practice-centre>.pw-compact-a11y-title,#pageContainer>.pwtl-page>.pw-compact-a11y-title,#pageContainer>.pw-library-shell>.pw-compact-a11y-title,#pageContainer>.pw-psir-polish>.pw-compact-a11y-title');const target=document.querySelector(sel),main=document.querySelector('#mainScroll'),header=document.querySelector('#mainWorkspace .pw-app-header'),history=document.querySelector('#pwScreenHistory');const base=Math.max(main.getBoundingClientRect().top,header.getBoundingClientRect().bottom,history.hidden?0:Math.max(...[...history.querySelectorAll('button:not([hidden])')].map(b=>b.getBoundingClientRect().bottom)));const gap=target?target.getBoundingClientRect().top-base:NaN;return {ok:!!title&&title.getBoundingClientRect().height<=1.1&&!!target&&gap<=18&&gap>=-2,gap,base,titleHeight:title?.getBoundingClientRect().height,scrollTop:main.scrollTop};};
                   // Wait for the existing reader chrome mutation/history row to settle, then measure from
                   // the actual bottom edge of whichever header/history controls are visible.
                   for(let i=0;i<12;i++){const measured=await page.evaluate(check,selector);if(measured.ok)return true;await page.waitForTimeout(50);}
@@ -574,7 +582,7 @@ jobs:
                 await page.locator('#mainScroll').evaluate(e=>e.scrollTop=0);
                 if(viewport.width<768){
                   await page.waitForFunction(()=>document.querySelector('#mainScroll').scrollTop<2&&!document.querySelector('#mainWorkspace').classList.contains('pw-focus-chrome-away'));
-                  const gap=await page.evaluate(()=>{const h=document.querySelector('#pwScreenHistory');const bottom=h.hidden?document.querySelector('.pw-app-header').getBoundingClientRect().bottom:h.getBoundingClientRect().bottom;return document.querySelector('.pw-topic-topbar').getBoundingClientRect().top-bottom;});
+                  const gap=await page.evaluate(()=>{const h=document.querySelector('#pwScreenHistory');const bottom=h.hidden?document.querySelector('.pw-app-header').getBoundingClientRect().bottom:Math.max(...[...h.querySelectorAll('button:not([hidden])')].map(b=>b.getBoundingClientRect().bottom));return document.querySelector('.pw-topic-topbar').getBoundingClientRect().top-bottom;});
                   assert.ok(gap>=-1&&gap<=40,'Reader controls follow independent history without blank gap: '+gap);
                 }
                 await draftPreview(page,'reader-course-polish-'+viewport.width);
@@ -1597,6 +1605,27 @@ jobs:
                   assert.equal(await p.count(),count,'DSC-14 primary unit '+(u+1));
                   await p.last().click();
                   await page.locator('.unit-note-reading a[href*="SEM5.pdf#page=4"]').waitFor();
+                  await page.locator('[data-topic-back]').first().click();
+                }
+                await nav('syllabus').click();
+                await page.locator('#pwNotesUniversity').click();
+                await page.locator('#univModalGrid [data-picku="du"]').click();
+                const dsc15meta=await page.evaluate(()=>{const p=OTHER_UNIV_PAPERS.du.find(p=>p.code==='DU::DSC-15');return [p.displayCode,p.title,p.subtitle.includes('2322103503')];});
+                assert.deepEqual(dsc15meta,['DSC-15','Political Process in India',true]);
+                await page.locator('[data-op="DU::DSC-15"]').click();
+                assert.equal(await page.locator('[data-ui]').count(),6,'DU DSC-15 official six units');
+                for(const [u,count] of [2,2,2,3,2,1].entries()){
+                  await page.locator('[data-ui="'+u+'"]').click();
+                  const p=page.locator('nav[aria-label="Topics in this unit"] [data-open-topic]');
+                  await p.last().waitFor();
+                  assert.equal(await p.count(),count,'DSC-15 primary unit '+(u+1));
+                  if(u===4){
+                    const extra=page.locator('.pw-topic-extra');
+                    await extra.locator('summary').click();
+                    await extra.getByText('Fifth Schedule, Sixth Schedule and forest rights: three different legal routes',{exact:true}).waitFor();
+                  }
+                  await p.last().click();
+                  await page.locator('.unit-note-reading a[href*="SEM5.pdf#page=8"]').waitFor();
                   await page.locator('[data-topic-back]').first().click();
                 }
                 await nav('syllabus').click();
