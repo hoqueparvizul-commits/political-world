@@ -857,3 +857,13 @@ html:not(.dark) [class~="text-[#606778]"]{color:var(--pw-secondary)!important}
  .pw-reference-grid{grid-template-columns:minmax(0,1fr)}
  #detailModalBody{scrollbar-gutter:auto}
 }
+
+/* Clear active-campus semester selector only in Library > Videos. */
+.pw-video-semesters header{margin-bottom:.85rem}
+.pw-video-semesters header h2{margin-bottom:.3rem;line-height:1.3;overflow-wrap:anywhere}
+.pw-video-semesters header p{font-size:.88rem;line-height:1.5}
+.pw-video-sem-grid .pw-button{min-width:0;gap:.6rem;align-items:center;text-align:left;padding:.65rem .7rem}
+.pw-video-sem-grid .pw-button svg{flex:none}
+.pw-video-sem-grid .pw-button>span{display:grid;gap:.2rem;min-width:0}
+.pw-video-sem-grid strong{font-size:.92rem;line-height:1.25}
+.pw-video-sem-grid small{font-size:.76rem;color:var(--pw-secondary);font-weight:550;line-height:1.3}
