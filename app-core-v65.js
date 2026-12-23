@@ -1096,7 +1096,8 @@
       pwLibraryAnchor=null;
     }
     // Official university notice feed. No inferred dates or promises of instant results.
-    let pwNoticeFeed=null,pwNoticePromise=null;
+    let pwNoticeFeed=null,pwNoticePromise=null,pwNoticeRevision='',pwNoticeFingerprint='';
+    const pwNoticeValidator=r=>r.headers.get('etag')||r.headers.get('last-modified')||'';
     const PW_NOTICES_SEEN='political_world_notice_seen_v1',PW_NOTICES_SAVED='political_world_notice_saved_v1';
     const PW_NOTICE_CATS={exam:'Examinations',result:'Results',academic:'Academic',admission:'Admissions',registration:'Registration',scholarship:'Scholarships',holiday:'Holidays',event:'Events',administrative:'Circulars & administration',recruitment:'Recruitment & careers',procurement:'Tenders & procurement',other:'General notices'};
     const pwNoticeCampus=()=>state.selectedUnivId==='dibrugarh_archive'?'dibrugarh':(state.selectedUnivId||'gu');
@@ -1141,9 +1142,14 @@
     async function loadNoticeFeed(force=false){
       if(pwNoticeFeed&&!force)return pwNoticeFeed;
       if(!pwNoticePromise){
-        pwNoticePromise=fetch('./data/university-notices.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('Notice feed unavailable');return r.json();}).then(data=>{
+        pwNoticePromise=fetch('./data/university-notices.json',{cache:'no-cache'}).then(async r=>{
+          if(!r.ok)throw Error('Notice feed unavailable');
+          const data=await r.json();
           if(data?.schema!==1||!data.universities||typeof data.universities!=='object')throw Error('Invalid notice feed');
-          pwNoticeFeed=data;updateNoticeBadge();return data;
+          pwNoticeRevision=pwNoticeValidator(r);
+          const fingerprint=JSON.stringify(data);
+          if(fingerprint!==pwNoticeFingerprint){pwNoticeFeed=data;pwNoticeFingerprint=fingerprint;updateNoticeBadge();}
+          return pwNoticeFeed;
         }).finally(()=>{pwNoticePromise=null;});
       }
       return pwNoticePromise;
@@ -1151,16 +1157,11 @@
     function setupUniversityNotices(){
       const trigger=document.getElementById('pwNoticeToggle'),dialog=document.getElementById('pwNoticeDialog'),body=document.getElementById('pwNoticeBody'),status=document.getElementById('pwNoticeStatus'),campus=document.getElementById('pwNoticeCampus'),close=document.getElementById('pwNoticeClose'),refresh=document.getElementById('pwNoticeRefresh');
       if(!trigger||!dialog||!body)return;
-      const search=dialog.querySelector('#pwNoticeSearch'),clearSearch=dialog.querySelector('#pwNoticeClear'),readAll=dialog.querySelector('#pwNoticeReadAll'),unreadCount=dialog.querySelector('#pwNoticeUnreadCount');
-      const campusToggle=dialog.querySelector('#pwNoticeCampusToggle'),campusList=dialog.querySelector('#pwNoticeCampusList'),searchToggle=dialog.querySelector('#pwNoticeSearchToggle');
+      const categorySelect=dialog.querySelector('#pwNoticeMoreCategory'),unreadCount=dialog.querySelector('#pwNoticeUnreadCount');
+      const campusToggle=dialog.querySelector('#pwNoticeCampusToggle'),campusList=dialog.querySelector('#pwNoticeCampusList');
       const noticeUniversities=UNIVERSITIES.filter(u=>u.id!=='dibrugarh_archive');
       let category='all',view='all',token=0,noticeCampusId=null;
       const panelCampus=()=>noticeCampusId||pwNoticeCampus();
-      function setNoticeSearch(open,focus=false,doRender=true){
-        searchToggle.setAttribute('aria-expanded',String(open));dialog.dataset.searchOpen=String(open);
-        if(!open){search.value='';if(doRender)render();}
-        if(open&&focus)search.focus();
-      }
       function closeCampusList(focus=false){
         campusList.hidden=true;campusToggle.setAttribute('aria-expanded','false');
         if(focus)campusToggle.focus({preventScroll:true});
@@ -1175,7 +1176,7 @@
       }
       function selectNoticeCampus(id){
         if(!noticeUniversities.some(u=>u.id===id))return;
-        noticeCampusId=id;category='all';view='all';search.value='';closeCampusList(true);setNoticeSearch(false,false,false);render();
+        noticeCampusId=id;category='all';view='all';closeCampusList(true);render();
         dialog.scrollTop=0;
       }
       campusToggle.addEventListener('click',()=>{
@@ -1190,9 +1191,6 @@
       });
       dialog.addEventListener('keydown',e=>{if(e.key==='Escape'&&!campusList.hidden){e.preventDefault();e.stopPropagation();closeCampusList(true);}});
       dialog.addEventListener('click',e=>{if(!campusList.hidden&&!e.target.closest('.pw-notice-campus-picker'))closeCampusList();});
-      searchToggle.addEventListener('click',()=>{
-        const open=searchToggle.getAttribute('aria-expanded')!=='true';setNoticeSearch(open,open);if(!open)searchToggle.focus();
-      });
       function noticeRelevance(n){
         // Unknown future feed items get a cautious audience-based cue, never an invented date or eligibility.
         const relevance=n.baRelevance;
@@ -1204,23 +1202,21 @@
         campus.textContent=univ?.name||'Selected university';
         campusToggle.setAttribute('aria-label','Choose notice university. Current: '+campus.textContent);
         if(!campusList.hidden)renderCampusList();
-        const {sources,notices}=pwCampusNoticeData(id),seen=pwNoticeIds(PW_NOTICES_SEEN,id),saved=pwNoticeIds(PW_NOTICES_SAVED,id),query=search.value.trim().toLocaleLowerCase();
+        const {sources,notices}=pwCampusNoticeData(id),seen=pwNoticeIds(PW_NOTICES_SEEN,id),saved=pwNoticeIds(PW_NOTICES_SAVED,id);
         const count=notices.filter(n=>isUnreadNotice(n,seen)).length;
         unreadCount.textContent=count?String(count):'';
         unreadCount.parentElement.setAttribute('aria-label','Unread notices'+(count?', '+count+' unread':''));
 
-        readAll.disabled=!count;clearSearch.hidden=!query;
         dialog.querySelectorAll('[data-notice-view]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.noticeView===view)));
-        const filtered=notices.filter(n=>(category==='all'||category===n.category)&&(view==='all'||(view==='unread'&&isUnreadNotice(n,seen))||(view==='saved'&&saved.includes(n.id)))&&(!query||[n.title,n.audience,n.description,PW_NOTICE_CATS[n.category],n.published,n.starts,n.ends].join(' ').toLocaleLowerCase().includes(query))).sort((a,b)=>(b.published||b.starts||'').localeCompare(a.published||a.starts||''));
+        const filtered=notices.filter(n=>(category==='all'||category===n.category)&&(view==='all'||(view==='unread'&&isUnreadNotice(n,seen))||(view==='saved'&&saved.includes(n.id)))).sort((a,b)=>(b.published||b.starts||'').localeCompare(a.published||a.starts||''));
         const sourceList=sources.filter(n=>category==='all'||category===n.category||n.category==='other');
-        const noResults=query?'No matching notices':view==='saved'?'No saved notices yet':view==='unread'?'You’re all caught up':'No individual '+(category==='all'?'notice':PW_NOTICE_CATS[category].toLowerCase()+' notice')+' verified in this feed';
-        const noDetail=query?'Try another search term or category.':view==='saved'?'Bookmark any notice to find it here later.':view==='unread'?'New verified notices will appear here.':'Use the official university portal below for the latest updates.';
+        const noResults=view==='saved'?'No saved notices yet':view==='unread'?'You’re all caught up':'No individual '+(category==='all'?'notice':PW_NOTICE_CATS[category].toLowerCase()+' notice')+' verified in this feed';
+        const noDetail=view==='saved'?'Bookmark any notice to find it here later.':view==='unread'?'New verified notices will appear here.':'Use the official university portal below for the latest updates.';
         body.innerHTML='<div class="pw-notice-cards"><p class="pw-notice-count" aria-live="polite">'+filtered.length+' '+(filtered.length===1?'notice':'notices')+(view==='saved'?' saved':view==='unread'?' unread':'')+'</p>'+(filtered.length?filtered.map(n=>{
           const date=pwNoticeDate(n.published),start=pwNoticeDate(n.starts),end=pwNoticeDate(n.ends),url=pwNoticeUrl(n.url),isSchedule=n.kind==='schedule',isNew=isUnreadNotice(n,seen),isSaved=saved.includes(n.id),key=esc(n.id),relevance=noticeRelevance(n);
           return '<article class="pw-notice-card'+(isNew?' pw-notice-unread':'')+'"><div class="pw-notice-meta"><span class="pw-notice-category">'+esc(isSchedule?'Calendar schedule':PW_NOTICE_CATS[n.category])+'</span>'+(isNew?'<span class="pw-notice-new">New</span>':'')+'<span class="pw-notice-date">'+esc(date?'Issued '+date:'Publication date unverified')+'</span></div><h3>'+esc(n.title)+'</h3>'+(start||end?'<p class="pw-notice-window">'+esc(start?start+(end&&end!==start?' – '+end:''):'Deadline: '+end)+'</p>':'')+'<p class="pw-notice-audience">'+esc(n.audience||'University notice')+'</p><p>'+esc(n.description||'')+'</p><div class="pw-notice-relevance"><span class="pw-notice-relevance-level">'+esc(relevance.level)+'</span><span><strong>BA Political Science:</strong> '+esc(relevance.why)+'</span></div><div class="pw-notice-card-actions"><a data-notice-open="'+key+'" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">Open official source <span aria-hidden="true">↗</span></a>'+(isNew?'<button type="button" data-notice-read="'+key+'" aria-label="Mark notice as read" title="Mark as read"><span aria-hidden="true">✓</span></button>':'')+'<button type="button" data-notice-save="'+key+'" aria-label="'+(isSaved?'Remove saved notice':'Save notice')+'" aria-pressed="'+isSaved+'" title="'+(isSaved?'Remove saved notice':'Save notice')+'"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="'+(isSaved?'currentColor':'none')+'" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M6 4h12v16l-6-4-6 4z"/></svg></button></div></article>';
         }).join(''):'<div class="pw-notice-empty"><span aria-hidden="true">◇</span><h3>'+esc(noResults)+'</h3><p>'+esc(noDetail)+'</p></div>')+'</div><section class="pw-notice-sources"><h3>Official university portals</h3>'+(sourceList.length?sourceList.map(s=>'<a href="'+esc(pwNoticeUrl(s.url))+'" target="_blank" rel="noopener noreferrer"><span>'+esc(s.label)+'</span><span aria-hidden="true">↗</span></a>').join(''):'<p class="pw-muted">No separate portal verified for this category. View All for the university’s official links.</p>')+'</section>';
-        dialog.querySelectorAll('[data-notice-category]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.noticeCategory===category)));
-        const more=dialog.querySelector('#pwNoticeMoreCategory');more.value=['all','exam','result','academic'].includes(category)?'':category;
+        categorySelect.value=category;categorySelect.title='Notice type: '+(PW_NOTICE_CATS[category]||'All');
         updateNoticeBadge();
         if(restoreId&&restoreAction){const btn=[...body.querySelectorAll('[data-notice-'+restoreAction+']')].find(e=>e.getAttribute('data-notice-'+restoreAction)===restoreId);if(btn)btn.focus({preventScroll:true});else dialog.querySelector('[data-notice-view="'+view+'"]')?.focus({preventScroll:true});}
       };
@@ -1231,28 +1227,74 @@
         else if(target.dataset.noticeRead){markNoticeRead(target.dataset.noticeRead);render(target.dataset.noticeRead,'read');}
         else if(target.dataset.noticeOpen){markNoticeRead(target.dataset.noticeOpen);updateNoticeBadge();setTimeout(()=>{if(dialog.open)render();},0);}
       });
-      search.addEventListener('input',()=>render());
-      clearSearch.addEventListener('click',()=>{search.value='';render();search.focus();});
-      dialog.querySelectorAll('[data-notice-view]').forEach(b=>b.addEventListener('click',()=>{view=b.dataset.noticeView;category='all';search.value='';render();}));
-      readAll.addEventListener('click',()=>{const id=panelCampus(),seen=pwNoticeIds(PW_NOTICES_SEEN,id);setNoticeIds(PW_NOTICES_SEEN,id,[...seen,...pwCampusNoticeData(id).notices.filter(n=>n.kind==='notice').map(n=>n.id)]);render();});
+      dialog.querySelectorAll('[data-notice-view]').forEach(b=>b.addEventListener('click',()=>{view=b.dataset.noticeView;category='all';render();}));
+      // Once per second while the panel is visible, check the SAME app feed's
+      // HTTP validator with HEAD, not the nine university websites. Fetch body
+      // only when it changes (or a bounded fallback when validation is missing).
+      // No forced rerender or network requests while closed/hidden/offline.
+      let noticePollTimer=null,noticeProbe=null,noticeRetryAt=0,noticeFullAt=0;
+      const noticeSourceStatus=data=>'Live feed: 1s checks while open · Sources verified '+(pwNoticeDate(data.checkedOn)||'date unavailable')+'.';
+      function stopNoticePolling(){
+        clearInterval(noticePollTimer);noticePollTimer=null;
+        noticeProbe?.abort();noticeProbe=null;
+      }
+      function startNoticePolling(){
+        if(noticePollTimer!==null)return;
+        noticeRetryAt=0;noticeFullAt=Date.now()+30000;
+        noticePollTimer=setInterval(pollNoticeFeed,1000);
+      }
+      async function pollNoticeFeed(){
+        if(!dialog.open||document.hidden||noticeProbe||pwNoticePromise||Date.now()<noticeRetryAt)return;
+        if(navigator.onLine===false){const msg='Offline: showing the latest saved notice feed.';if(status.textContent!==msg)status.textContent=msg;return;}
+        const probe=new AbortController();noticeProbe=probe;
+        const timeout=setTimeout(()=>probe.abort(),5000),generation=token;
+        try{
+          const head=await fetch('./data/university-notices.json',{method:'HEAD',cache:'no-cache',signal:probe.signal});
+          if(!dialog.open||document.hidden||generation!==token||noticeProbe!==probe)return;
+          if(head.status===429||head.status>=500){
+            const after=head.headers.get('retry-after');const seconds=after&&/^\d+$/.test(after)?Number(after)*1000:Date.parse(after||'')-Date.now();
+            noticeRetryAt=Date.now()+Math.max(30000,Number.isFinite(seconds)?seconds:0);throw Error('Feed temporarily unavailable');
+          }
+          const revision=head.ok?pwNoticeValidator(head):'';
+          const needsFull=!pwNoticeFeed||((!revision||!pwNoticeRevision)?Date.now()>=noticeFullAt:revision!==pwNoticeRevision);
+          if(needsFull){
+            noticeFullAt=Date.now()+30000;
+            const previous=pwNoticeFeed,data=await loadNoticeFeed(true);
+            if(!dialog.open||document.hidden||generation!==token||noticeProbe!==probe)return;
+            if(data!==previous){
+              const focused=document.activeElement,action=['save','read','open'].find(x=>focused?.hasAttribute('data-notice-'+x));
+              const focusedId=action?focused.getAttribute('data-notice-'+action):'';
+              const panelScroll=dialog.scrollTop,bodyScroll=body.scrollTop;
+              render(focusedId,action||'');dialog.scrollTop=panelScroll;body.scrollTop=bodyScroll;
+            }else if(revision&&revision!==pwNoticeRevision)noticeRetryAt=Date.now()+15000;
+          }
+          if(pwNoticeFeed){const msg=noticeSourceStatus(pwNoticeFeed);if(status.textContent!==msg)status.textContent=msg;}
+        }catch(_){
+          if(!dialog.open||document.hidden||generation!==token||noticeProbe!==probe)return;
+          noticeRetryAt=Math.max(noticeRetryAt,Date.now()+15000);
+          const msg='Live check temporarily unavailable. Showing the latest verified feed.';if(status.textContent!==msg)status.textContent=msg;
+        }finally{clearTimeout(timeout);if(noticeProbe===probe)noticeProbe=null;}
+      }
+      document.addEventListener('visibilitychange',()=>{if(document.hidden){noticeProbe?.abort();}else if(dialog.open)pollNoticeFeed();});
+      dialog.addEventListener('close',stopNoticePolling);
       async function refreshFeed(force=false){
         const n=++token;
         refresh.disabled=true;status.textContent='Checking official notice feed…';
         try{
           const data=await loadNoticeFeed(force);
           if(n!==token||!dialog.open)return;
-          render();status.textContent='Sources checked '+(pwNoticeDate(data.checkedOn)||'date unavailable')+'. Open the official portal for any newer notice.';
+          render();status.textContent=noticeSourceStatus(data);
         }catch(_){
           if(n!==token||!dialog.open)return;
           render();status.textContent=pwNoticeFeed?'Showing last saved feed. Refresh when online.':'Feed unavailable. Please try again when connected.';
         }finally{if(n===token)refresh.disabled=false;}
       }
       trigger.addEventListener('click',()=>{
-        closeLibraryIsland();category='all';view='all';search.value='';noticeCampusId=pwNoticeCampus();closeCampusList();dialog.showModal();trigger.setAttribute('aria-expanded','true');setNoticeSearch(false,false,false);render();close.focus();refreshFeed();
+        closeLibraryIsland();category='all';view='all';noticeCampusId=pwNoticeCampus();closeCampusList();dialog.showModal();trigger.setAttribute('aria-expanded','true');render();close.focus();refreshFeed();startNoticePolling();
       });
       const dismissNotice=()=>{
         if(!dialog.open)return;
-        token++;
+        token++;stopNoticePolling();
         closeCampusList();noticeCampusId=null;trigger.setAttribute('aria-expanded','false');
         dialog.close();
         trigger.focus({preventScroll:true});
@@ -1262,8 +1304,7 @@
       dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dismissNotice();}});
       dialog.addEventListener('close',()=>{if(!dialog.open&&trigger.getAttribute('aria-expanded')==='true'){token++;trigger.setAttribute('aria-expanded','false');trigger.focus({preventScroll:true});}});
       refresh.addEventListener('click',()=>refreshFeed(true));
-      dialog.querySelectorAll('[data-notice-category]').forEach(b=>b.addEventListener('click',()=>{category=b.dataset.noticeCategory;render();}));
-      dialog.querySelector('#pwNoticeMoreCategory').addEventListener('change',e=>{category=e.target.value||'all';render();});
+      categorySelect.addEventListener('change',e=>{category=e.target.value||'all';render();});
       setTimeout(()=>loadNoticeFeed().catch(()=>{}),1800);
     }
 

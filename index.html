@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="pw-release" content="117">
+  <meta name="pw-release" content="118">
   <title>Political World — Smart Political Science Learning App</title>
   <link rel="stylesheet" href="./app-shell-v65.css?v=97">
   <script defer src="./study-desk-animation.js?v=115"></script>
   <script defer src="./documentaries.js?v=81"></script>
   <script defer src="./pw-study-learning.js?v=1"></script>
   <script defer src="./pw-app-update.js?v=1"></script>
-  <script defer src="./app-core-v65.js?v=117"></script>
+  <script defer src="./app-core-v65.js?v=118"></script>
   <script async src="./lucide-0.460.0.min.js?v=pw2" onload="window.lucide&&lucide.createIcons()"></script>
   <script>
     try { const saved=JSON.parse(localStorage.getItem('political_world_pw_v6') || '{}'); if (saved.darkMode !== false) document.documentElement.classList.add('dark'); } catch (_) {}
@@ -1156,7 +1156,7 @@ img{max-width:100%}img.pw-img-broken{visibility:hidden}
 }
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 </style><style>.pw-opening{min-height:7rem;border:1px solid var(--pw-stroke);border-radius:1rem;padding:1.2rem;background:var(--pw-panel);color:var(--pw-ink)}.pw-opening>span{font-size:.8rem;color:var(--pw-accent);font-weight:700}.pw-opening h1{font-size:1.35rem;margin-top:.25rem;font-weight:730}</style>
-  <link rel="stylesheet" href="./pw-dashboard-v81.css?v=117">
+  <link rel="stylesheet" href="./pw-dashboard-v81.css?v=118">
   <link rel="stylesheet" href="./pw-study-learning.css?v=2">
   <style id="pw-home-no-banner">
     .pw-home .pw-study-banner-block,.pw-home .pw-desk-mast{display:none!important}
@@ -1486,14 +1486,9 @@ img{max-width:100%}img.pw-img-broken{visibility:hidden}
         <button type="button" id="pwNoticeRefresh" aria-label="Refresh official notice feed" title="Refresh"><i data-lucide="refresh-cw" aria-hidden="true"></i></button>
         <button type="button" id="pwNoticeClose" aria-label="Close university notices" title="Close"><i data-lucide="x" aria-hidden="true"></i></button>
       </div></div>
-      <div class="pw-notice-search"><i data-lucide="search" aria-hidden="true"></i><input type="search" id="pwNoticeSearch" placeholder="Search notices…" aria-label="Search university notices" autocomplete="off"><button type="button" id="pwNoticeClear" aria-label="Clear notice search" hidden>×</button></div>
       <div class="pw-notice-inbox-toolbar"><div class="pw-notice-inbox-tabs" role="group" aria-label="Notice inbox">
-        <button type="button" data-notice-view="all" aria-pressed="true" aria-label="Inbox" title="Inbox"><svg class="pw-notice-desktop-icon" aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16l2 12v4H2v-4L4 4Z"/><path d="M2 16h6l2 3h4l2-3h6"/></svg><span class="pw-notice-phone-label">Inbox</span></button><button type="button" data-notice-view="unread" aria-pressed="false" aria-label="Unread notices" title="Unread notices"><svg class="pw-notice-desktop-icon" aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/><circle cx="19" cy="5" r="3" fill="currentColor" stroke="none"/></svg><span class="pw-notice-phone-label">Unread </span><span id="pwNoticeUnreadCount"></span></button><button type="button" data-notice-view="saved" aria-pressed="false" aria-label="Saved notices" title="Saved notices"><svg class="pw-notice-desktop-icon" aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M6 4h12v16l-6-4-6 4z"/></svg><span class="pw-notice-phone-label">Saved</span></button><button type="button" id="pwNoticeSearchToggle" aria-label="Search notices" title="Search" aria-controls="pwNoticeSearch" aria-expanded="false"><svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg></button></div>
-        <button type="button" id="pwNoticeReadAll" title="Mark all as read" aria-label="Mark all university notices as read"><i data-lucide="check-check" aria-hidden="true"></i></button></div>
-      <div class="pw-notice-filters" role="group" aria-label="Notice category">
-        <button type="button" data-notice-category="all" aria-pressed="true">All</button><button type="button" data-notice-category="exam" aria-pressed="false">Exams</button><button type="button" data-notice-category="result" aria-pressed="false">Results</button><button type="button" data-notice-category="academic" aria-pressed="false">Academic</button>
-      </div>
-      <label class="pw-notice-more-filter"><span>More notice types</span><select id="pwNoticeMoreCategory"><option value="">All or select a type</option><option value="admission">Admissions</option><option value="registration">Registration</option><option value="scholarship">Scholarships</option><option value="holiday">Holidays</option><option value="event">Events</option><option value="administrative">Circulars &amp; administration</option><option value="recruitment">Recruitment &amp; careers</option><option value="procurement">Tenders &amp; procurement</option><option value="other">General notices</option></select></label>
+        <button type="button" data-notice-view="all" aria-pressed="true" aria-label="Inbox" title="Inbox"><svg class="pw-notice-desktop-icon" aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16l2 12v4H2v-4L4 4Z"/><path d="M2 16h6l2 3h4l2-3h6"/></svg></button><button type="button" data-notice-view="unread" aria-pressed="false" aria-label="Unread notices" title="Unread notices"><svg class="pw-notice-desktop-icon" aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/><circle cx="19" cy="5" r="3" fill="currentColor" stroke="none"/></svg><span id="pwNoticeUnreadCount"></span></button><button type="button" data-notice-view="saved" aria-pressed="false" aria-label="Saved notices" title="Saved notices"><svg class="pw-notice-desktop-icon" aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M6 4h12v16l-6-4-6 4z"/></svg></button></div>
+        <select id="pwNoticeMoreCategory" class="pw-notice-type-select" aria-label="Filter notice type" title="Filter notice type"><option value="all">All</option><option value="exam">Exams</option><option value="result">Results</option><option value="academic">Academic</option><option value="admission">Admissions</option><option value="registration">Registration</option><option value="scholarship">Scholarships</option><option value="holiday">Holidays</option><option value="event">Events</option><option value="administrative">Circulars &amp; administration</option><option value="recruitment">Recruitment &amp; careers</option><option value="procurement">Tenders &amp; procurement</option><option value="other">General notices</option></select></div>
       <p id="pwNoticeStatus" role="status"></p>
     </div>
     <div id="pwNoticeBody"></div>

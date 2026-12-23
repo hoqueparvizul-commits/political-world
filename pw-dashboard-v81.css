@@ -634,9 +634,6 @@ html:not(.dark) [class~="text-[#606778]"]{color:var(--pw-secondary)!important}
 .pw-notice-actions{display:flex;gap:.25rem}
 .pw-notice-actions button{display:grid;place-items:center;min-width:44px;min-height:44px;background:var(--pw-paper);color:var(--pw-ink);border-radius:.8rem}
 .pw-notice-actions button svg{width:20px;height:20px}
-.pw-notice-filters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.32rem;margin-top:.8rem}
-.pw-notice-filters button{min-height:44px;font-size:.79rem;font-weight:650;border-radius:.7rem;background:var(--pw-paper);color:var(--pw-secondary)}
-.pw-notice-filters button[aria-pressed=true]{background:var(--pw-accent-soft);color:var(--pw-accent)}
 #pwNoticeStatus{color:var(--pw-secondary);font-size:.72rem;margin-top:.65rem;line-height:1.4}
 #pwNoticeBody{padding:.15rem 1rem 1rem;display:grid;gap:1rem}
 .pw-notice-cards{display:grid;gap:.65rem}
@@ -654,22 +651,15 @@ html:not(.dark) [class~="text-[#606778]"]{color:var(--pw-secondary)!important}
 @media(max-width:767px){#pwNoticeDialog{inset:auto 0 0;width:100%;max-width:100%;max-height:min(90dvh,44rem);border-radius:1.35rem 1.35rem 0 0;margin:0 auto;box-shadow:0 -12px 50px #0005;padding-bottom:env(safe-area-inset-bottom)}#brandMobile .pw-header-mark{width:34px;height:34px;flex-basis:34px}#brandMobile{gap:.45rem!important}}
 @media(max-width:360px){#mainWorkspace>.pw-app-header{padding-inline:.55rem!important;gap:.25rem!important}#brandMobile .pw-header-mark{width:30px;height:30px;flex-basis:30px}#brandMobile>div>div:first-child{font-size:.9rem}#brandMobile>div>div:last-child{font-size:.64rem}}
 
-.pw-notice-more-filter{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.55fr);gap:.55rem;align-items:center;margin-top:.5rem;color:var(--pw-secondary);font-size:.75rem;font-weight:650}
-.pw-notice-more-filter select{min-width:0;width:100%;min-height:44px;background:var(--pw-paper);border:1px solid var(--pw-stroke);border-radius:.7rem;padding:.45rem;color:var(--pw-ink)}
 
 /* Notice inbox: compact accessible tools, explicit read/save state, consistent tokens. */
 #pwNoticeDialog{width:min(34rem,calc(100vw - 2rem));max-height:min(92dvh,52rem);scrollbar-width:thin;overscroll-behavior:contain}
-.pw-notice-search{display:flex;align-items:center;gap:.65rem;padding:0 .75rem;border-radius:.8rem;background:var(--pw-paper);border:1px solid var(--pw-stroke);color:var(--pw-secondary);margin-top:.8rem}
-.pw-notice-search>svg{width:18px;height:18px;flex:none}.pw-notice-search input{min-width:0;flex:1;min-height:44px;background:transparent;border:0;color:var(--pw-ink);font-size:.86rem;outline:none}.pw-notice-search:focus-within{outline:2px solid var(--pw-accent);outline-offset:2px}
-#pwNoticeClear{min-width:44px;min-height:44px;color:var(--pw-secondary);font-size:1.35rem}#pwNoticeClear[hidden]{display:none}
 .pw-notice-inbox-toolbar{display:flex;gap:.45rem;align-items:center;margin-top:.6rem;justify-content:space-between}
 .pw-notice-inbox-tabs{display:flex;min-width:0;flex:1;gap:.2rem;background:var(--pw-paper);padding:.18rem;border-radius:.75rem}
 .pw-notice-inbox-tabs button{flex:1;min-width:0;min-height:44px;font-size:.79rem;font-weight:700;color:var(--pw-secondary);border-radius:.6rem}
 .pw-notice-inbox-tabs button[aria-pressed=true]{color:var(--pw-ink);background:var(--pw-panel);box-shadow:0 1px 5px #0002}
 #pwNoticeUnreadCount:not(:empty){display:inline-block;background:var(--pw-accent);color:white;font-size:.64rem;line-height:1.2;border-radius:99px;padding:.1rem .35rem}
-#pwNoticeReadAll,.pw-notice-card-actions button{display:grid;place-items:center;min-width:44px;min-height:44px;border-radius:.72rem;color:var(--pw-accent);background:var(--pw-accent-soft);flex:none}
-#pwNoticeReadAll svg{height:19px;width:19px}#pwNoticeReadAll:disabled{opacity:.38;cursor:default}
-.pw-notice-filters{margin-top:.55rem}.pw-notice-more-filter{margin-top:.4rem}
+.pw-notice-card-actions button{display:grid;place-items:center;min-width:44px;min-height:44px;border-radius:.72rem;color:var(--pw-accent);background:var(--pw-accent-soft);flex:none}
 .pw-notice-count{font-size:.68rem;font-weight:680;color:var(--pw-secondary);margin:.2rem .15rem .05rem}
 .pw-notice-card{padding:.85rem .95rem;border-radius:1rem;position:relative}.pw-notice-card.pw-notice-unread{border-inline-start:3px solid var(--pw-accent)}
 .pw-notice-meta{align-items:center;justify-content:flex-start;gap:.35rem}.pw-notice-category,.pw-notice-new{padding:.2rem .45rem;border-radius:.4rem;background:var(--pw-accent-soft);font-weight:720;color:var(--pw-accent)}
@@ -956,19 +946,8 @@ html:not(.dark) [class~="text-[#606778]"]{color:var(--pw-secondary)!important}
   .pw-notice-inbox-toolbar{order:1;margin-top:.25rem;gap:.4rem;justify-content:flex-start}
   .pw-notice-inbox-tabs{flex:none;gap:.32rem;padding:.22rem;background:var(--pw-paper)}
   .pw-notice-inbox-tabs button{flex:none;display:grid;place-items:center;position:relative;width:46px;height:44px;min-height:44px}
-  .pw-notice-desktop-icon,#pwNoticeSearchToggle{display:block}
-  #pwNoticeSearchToggle{display:grid}
-  #pwNoticeSearchToggle[aria-expanded=true]{background:var(--pw-panel);color:var(--pw-accent)}
-  .pw-notice-phone-label{display:none}
+  .pw-notice-desktop-icon{display:block}
   #pwNoticeUnreadCount:not(:empty){position:absolute;top:1px;right:1px;font-size:.57rem;min-width:15px;line-height:1.15;padding:.13rem .25rem}
-  #pwNoticeReadAll{margin-inline-start:auto;background:transparent;color:var(--pw-secondary)}
-  #pwNoticeReadAll:not(:disabled):hover{background:var(--pw-accent-soft);color:var(--pw-accent)}
-  .pw-notice-search{order:2;margin-top:0}
-  #pwNoticeDialog:not([data-search-open=true]) .pw-notice-search{display:none}
-  .pw-notice-filters{order:3;gap:.4rem;margin-top:.25rem}
-  .pw-notice-filters button{min-height:44px;font-size:.8rem}
-  .pw-notice-more-filter{order:4;display:flex;justify-content:flex-end;gap:.45rem;margin-top:0;font-size:.7rem}
-  .pw-notice-more-filter select{width:auto;max-width:55%;min-height:44px;font-size:.75rem;padding:.25rem .4rem;background:transparent}
   #pwNoticeStatus{order:5;margin-top:0;font-size:.7rem}
   #pwNoticeBody{padding:.15rem 1.15rem 1rem;gap:.7rem}
   .pw-notice-cards{gap:.2rem}
@@ -991,10 +970,16 @@ html:not(.dark) [class~="text-[#606778]"]{color:var(--pw-secondary)!important}
     #pwNoticeCampusToggle{min-height:44px;font-size:.78rem}
     #pwNoticeCampusList{width:min(20rem,calc(100vw - 2rem));max-height:45dvh}
     #pwNoticeBody{padding:0 .85rem .85rem}
-    .pw-notice-filters button{min-height:44px}
-    .pw-notice-more-filter select{min-height:44px;max-width:60%}
     .pw-notice-relevance{font-size:.74rem;gap:.35rem;flex-wrap:wrap}
     .pw-notice-relevance-level{font-size:.66rem}
     .pw-notice-card{padding:.7rem .45rem}
     .pw-notice-card h3{font-size:.95rem}
 }
+
+/* v118: three notice views and one type selector, in a single compact row. */
+.pw-notice-inbox-toolbar{display:flex;align-items:center;flex-wrap:nowrap;justify-content:flex-start;gap:.45rem;min-width:0;margin-top:.12rem}
+.pw-notice-inbox-tabs{flex:none}
+.pw-notice-type-select{min-width:0;width:9rem;max-width:calc(100% - 9.4rem);height:44px;min-height:44px;padding:.35rem .45rem;font-size:.78rem;font-weight:670;border-radius:.68rem;color:var(--pw-ink);background:var(--pw-paper);border:1px solid var(--pw-stroke);appearance:auto;text-overflow:ellipsis;cursor:pointer}
+.pw-notice-type-select:focus-visible{outline:2px solid var(--pw-accent);outline-offset:2px}
+#pwNoticeStatus{order:2}
+@media(max-width:767px){.pw-notice-inbox-toolbar{gap:.35rem}.pw-notice-type-select{width:8.8rem;max-width:calc(100% - 9.3rem);font-size:.75rem}}
