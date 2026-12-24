@@ -109,6 +109,12 @@ jobs:
           assert.ok(expectedPracticeTotal>=4653,'Preserve existing original practice inventory');
           assert.equal(practiceManifest.total,expectedPracticeTotal);
           assert.equal(practiceManifest.indexCount,expectedPracticeTotal);
+          const practiceExpectedRows=practiceManifest.chunks.flatMap(chunk=>chunk.files.flatMap(file=>JSON.parse(fs.readFileSync('data/mcq/'+file,'utf8'))));
+          const practiceExpectedById=new Map(practiceExpectedRows.map(q=>[q.id,q]));
+          const expectedCategoryCount=cat=>practiceExpectedRows.filter(q=>q.cat===cat).length;
+          assert.equal(practiceExpectedById.size,expectedPracticeTotal,'Every original practice ID remains unique');
+          assert.equal(practiceExpectedRows.filter(q=>q.id.startsWith('mcq-du1-03-')&&q.sourceRef.startsWith('Original practice · DU DSC-3,')).length,25,'Retain all 25 DU source-referenced original records');
+          assert.equal(practiceExpectedRows.filter(q=>q.id.startsWith('mcq-rtu1-82-')&&q.sourceRef.startsWith('Original practice · RTU Major 8.2,')).length,28,'Retain all 28 RTU source-referenced original records');
           require('fs').mkdirSync('pw-draft',{recursive:true});
           async function draftPreview(page,label){
             const viewport=page.viewportSize();
@@ -1513,24 +1519,24 @@ jobs:
                 await page.locator('#pwDashboardQuiz').click();
                 // Real DU source-referenced original question bank, never presented as past papers.
                 await page.locator('#mqScope').waitFor();
-                assert.ok(await page.locator('#mqScope option').filter({hasText:'Colonialism & Nationalism (25)'}).count(),'DU practice category exposed');
+                assert.equal(await page.locator('#mqScope option[value="cat:Colonialism & Nationalism"]').textContent(),'Colonialism & Nationalism ('+expectedCategoryCount('Colonialism & Nationalism')+')','Practice category spans all contributing universities');
                 await page.locator('#mqScope').selectOption('cat:Colonialism & Nationalism');
                 await page.locator('[data-diff="mixed"]').click();
                 await page.locator('#mqStart').click();
                 await page.locator('.mq-q').waitFor();
                 const authoredDU=await page.evaluate(()=>JSON.parse(localStorage.getItem('pwMcqSessionV1')).items);
-                assert.ok(authoredDU.length>0&&authoredDU.every(q=>q.id.startsWith('mcq-du1-03-')&&q.sourceRef.startsWith('Original practice · DU DSC-3,')),'Real DU authored practice records loaded');
+                assert.ok(authoredDU.length>0&&authoredDU.every(q=>{const expected=practiceExpectedById.get(q.id);return expected?.cat==='Colonialism & Nationalism'&&expected.sourceRef===q.sourceRef&&q.sourceRef.startsWith('Original practice · ')}),'Every selected question matches the original source-referenced category record, across DU, BHU and Dibrugarh');
                 assert.equal(new Set(authoredDU.map(q=>q.id)).size,authoredDU.length);
                 await page.locator('#mqQuit').click();
                 page.once('dialog',dialog=>dialog.accept());
                 await page.locator('#mqDiscard').click();
                 await page.locator('#mqResume').waitFor({state:'hidden'});
-                assert.ok(await page.locator('#mqScope option').filter({hasText:'Digital Social Sciences (28)'}).count(),'RTU practice category exposed');
+                assert.equal(await page.locator('#mqScope option[value="cat:Digital Social Sciences"]').textContent(),'Digital Social Sciences ('+expectedCategoryCount('Digital Social Sciences')+')','RTU practice category exposed');
                 await page.locator('#mqScope').selectOption('cat:Digital Social Sciences');
                 await page.locator('#mqStart').click();
                 await page.locator('.mq-q').waitFor();
                 const authoredRTU=await page.evaluate(()=>JSON.parse(localStorage.getItem('pwMcqSessionV1')).items);
-                assert.ok(authoredRTU.length>0&&authoredRTU.every(q=>q.id.startsWith('mcq-rtu1-82-')&&q.sourceRef.startsWith('Original practice · RTU Major 8.2,')),'RTU authored practice records loaded');
+                assert.ok(authoredRTU.length>0&&authoredRTU.every(q=>{const expected=practiceExpectedById.get(q.id);return expected?.cat==='Digital Social Sciences'&&expected.sourceRef===q.sourceRef&&q.sourceRef.startsWith('Original practice · ')}),'Real source-referenced RTU practice records loaded');
                 assert.equal(new Set(authoredRTU.map(q=>q.id)).size,authoredRTU.length);
                 await page.locator('#mqQuit').click();
                 page.once('dialog',dialog=>dialog.accept());
