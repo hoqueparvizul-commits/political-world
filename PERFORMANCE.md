@@ -136,3 +136,8 @@ PYQ search now distinguishes full paper codes and exact exam years from partial 
 ## v135 preparation
 
 Adds eight paper collections (34 native reader records), 60 dictionary terms and 40 original practice questions, all lazy-loaded. Timeline jump navigation scrolls the full era section into view, preserving keyboard focus and preventing the era date range from being clipped. Startup shell: **3,666,309 bytes raw / 798,858 estimated gzip**; prior v134: 3,645,714 raw / 795,450 gzip. Browser CI and actual publication pending.
+
+
+## v136 preparation
+
+Four new paper collections, 17 reader descriptors, 120 distinct dictionary terms and 40 original practice questions; no upfront body downloads. Thinker dossiers now have a unique history route, so back, forward and refresh preserve the correct reader. Required initial shell: **3,679,215 bytes raw / 801,348 bytes estimated gzip**; verified v135: 3,666,309 raw / 798,858 gzip. Browser CI and Pages verification pending.
