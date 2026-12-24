@@ -1069,3 +1069,91 @@ Term-level references:
 - Polish regional assembly (sejmik): L p94
 - Polish local self-government referendum: C Art 170
 - Polish regional chambers of audit: C Art 171.2
+
+## Batch 032 — Austrian federal constitutional institutions and participatory governance (30)
+Original comparative government definitions based on primary constitutional and institutional sources. Excluded generic overlapping administrative complaint, initiative motion and revenue sharing.
+- C: https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=bundesnormen&Gesetzesnummer=10000138
+- NC: https://www.parlament.gv.at/en/explore/members-and-entities/the-national-council
+- FC: https://www.parlament.gv.at/en/explore/members-and-entities/the-federal-council/index.html
+- FA: https://www.parlament.gv.at/en/explore/members-and-entities/federal-assembly/index.html
+- F: https://www.parlament.gv.at/en/explore/political-system/the-federal-state-of-austria/index.html
+- G: https://www.parlament.gv.at/verstehen/politisches-system/bund-laender/landesregierungen/index.html
+- L: https://www.parlament.gv.at/en/explore/making-laws/how-laws-are-made
+- D: https://www.parlament.gv.at/en/explore/democracy-and-elections/parliament-and-elections/index.html ; https://www.parlament.gv.at/beteiligen/hilfe/haeufige-fragen
+- P: https://www.parlament.gv.at/en/explore/political-system/the-federal-president
+- Q: https://www.parlament.gv.at/en/explore/exercising-control/political-control/right-of-interpellation
+- I: https://www.parlament.gv.at/en/explore/exercising-control/political-control/investigating-committees/index.html
+- EU: https://www.parlament.gv.at/verstehen/politisches-system/bund-laender/prinzip
+- J: https://www.vfgh.gv.at/kompetenzen-und-verfahren/functions.en.html
+- A: https://www.rechnungshof.gv.at/rh/home/wer-wir-sind/RechnungshofOesterreich/Austrian_Court_of_Audit.html
+- O: https://volksanwaltschaft.gv.at/en/for-human-rights/
+Term-level references:
+- Austrian National Council: C Arts 24,26,74;NC
+- Austrian Federal Council: C Arts 34–37;FC
+- Austrian Federal Assembly: C Arts 38–40;FA
+- Austrian provincial diet: C Arts 34–35,95;F
+- Austrian provincial governor: C Arts 101–103;G
+- Austrian indirect federal administration: C Arts 102–103;G
+- Austrian residual provincial competence: C Art 15.1;F
+- Austrian Article 15a agreement: C Art 15a;https://ris.bka.gv.at/eli/bgbl/1930/1/A15a/NOR40045742
+- Austrian federal council suspensive objection: C Art 42;FC
+- Austrian federal council absolute veto: C Art 44.2;L
+- Austrian constitutional total revision: C Art 44.3
+- Austrian constitutional partial revision referendum: C Art 44.3
+- Austrian popular initiative (Volksbegehren): C Art 41.2;D
+- Austrian binding referendum (Volksabstimmung): C Arts 43–45;D
+- Austrian public consultation (Volksbefragung): C Art 49b;D
+- Austrian presidential recall referendum: C Art 60.6;P
+- Austrian presidential constitutional impeachment: C Arts 68,142;FA
+- Austrian National Council individual ministerial no confidence: C Art 74;NC
+- Austrian parliamentary right of citation: C Art 75;https://www.parlament.gv.at/en/services/inquiry-service/faq/parliament
+- Austrian parliamentary minority inquiry committee: C Art 53;I
+- Austrian parliamentary urgent question: Q
+- Austrian provincial common EU position: C Art 23d;EU
+- Austrian Constitutional Court individual application: J;C Arts 139–140
+- Austrian Constitutional Court party application: J;C Arts 139–140
+- Austrian Court of Audit: C Arts 121–128;A
+- Austrian Ombudsman Board: C Arts 148a–148j;O
+- Austrian municipal own sphere of competence: C Arts 116,118
+- Austrian municipal delegated sphere of competence: C Art 119
+- Austrian Vienna dual municipal-provincial status: C Arts 108–112;G
+- Austrian federal constitutional supermajority: C Art 44.1
+
+## Batch 033 — Romanian constitutional and parliamentary governance (30)
+Original comparative-political definitions based on official consolidated constitutional provisions (not the pre-2003 text) and primary institutional sources. Four generic or overlapping candidates excluded.
+- C: https://avp.ro/wp-content/uploads/2020/08/constitutioneng.pdf
+- P: https://www.cdep.ro/ords/pls/dic/site.page?id=371&idl=2&par1=3
+- J: https://www.cdep.ro/ords/pls/dic/site.page?id=339&idl=2&par1=5
+- O: https://avp.ro/index.php/en/contact-the-ombudsperson/atributiile-avocatului-poporului-engl/
+- E: https://avp.ro/index.php/en/area-of-activity/constitutional-and-administrative-litigation-service/overview/
+Term-level references:
+- Romanian Chamber of Deputies: C Arts 61–62,75;P
+- Romanian Senate: C Arts 61–62,75;P
+- Romanian first-notified chamber: C Art 75;P
+- Romanian decision-making chamber: C Art 75;P
+- Romanian minority parliamentary representation: C Art 62.2
+- Romanian citizens' legislative initiative: C Art 74
+- Romanian presidential legislative reconsideration: C Art 77;P
+- Romanian presidential dissolution of Parliament: C Art 89;P
+- Romanian presidential suspension referendum: C Art 95;P
+- Romanian presidential high-treason procedure: C Art 96
+- Romanian presidential interim succession: C Art 98
+- Romanian motion of censure: C Art 113
+- Romanian government assumption of responsibility: C Art 114;P
+- Romanian legislative delegation: C Art 115.1–3
+- Romanian emergency ordinance: C Art 115.4–8
+- Romanian Legislative Council: C Art 79
+- Romanian Constitutional Court: C Arts 142–146;J
+- Romanian exception of unconstitutionality: C Art 146(d);E
+- Romanian constitutional conflict jurisdiction: C Art 146(e);J
+- Romanian constitutional 45-day cure period: C Art 147.1;J
+- Romanian People's Advocate: C Arts 58–60;O
+- Romanian Superior Council of Magistracy: C Arts 133–134
+- Romanian Court of Accounts: C Art 140
+- Romanian Economic and Social Council: C Art 141
+- Romanian constitutional citizens' revision initiative: C Art 150
+- Romanian constitutional revision referendum: C Art 151.3
+- Romanian constitutional limits on revision: C Art 152
+- Romanian county council: C Art 122
+- Romanian prefect: C Art 123.1–2
+- Romanian prefectural judicial challenge: C Art 123.5
