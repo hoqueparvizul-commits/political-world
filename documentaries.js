@@ -1,135 +1,61 @@
-/* Political Science Documentaries — lazy-loaded reference tool (v71).
-   Data lives in data/documentaries.json and is fetched ONLY when the
-   Documentaries tab is opened. The YouTube iframe is created ONLY when
-   a student taps "Watch in app", so first-load size/speed are unchanged
-   and videos play inline inside the app (iPad Safari included). */
-(function () {
-  'use strict';
-  var cache = null, loading = null, lastFocus = null;
-  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
-  function validId(id) { return typeof id === 'string' && /^[A-Za-z0-9_-]{11}$/.test(id); }
-  function loadData() {
-    if (cache) return Promise.resolve(cache);
-    if (!loading) loading = fetch('data/documentaries.json?v=71').then(function (r) {
-      if (!r.ok) throw new Error('load failed');
-      return r.json();
-    }).then(function (d) { cache = d; return d; });
-    return loading;
-  }
-  function typeLabel(f) {
-    if (f.youtubeType === 'trailer') return 'Official trailer';
-    if (f.youtubeType === 'episode') return 'Watch episode in app';
-    return 'Watch in app';
-  }
-  function card(f) {
-    var meta = [f.year, f.director, f.duration].filter(Boolean).join(' · ');
-    var actions = '';
-    if (validId(f.youtubeId)) {
-      actions += '<button type="button" data-pw-play="' + esc(f.youtubeId) + '" data-pw-title="' + esc(f.title) + '"' +
-        ' data-pw-channel="' + esc(f.youtubeChannel || '') + '" data-pw-type="' + esc(f.youtubeType || 'full') + '"' +
-        ' style="display:inline-block;background:#6d28d9;color:#fff;padding:10px 18px;border:0;border-radius:999px;font-weight:700;font-size:.92rem;cursor:pointer;min-height:44px">▶ ' + esc(typeLabel(f)) + '</button> ';
-      if (f.link) actions += '<a href="' + esc(f.link) + '" target="_blank" rel="noopener noreferrer" style="display:inline-block;color:#6d28d9;padding:10px 8px;font-weight:600;text-decoration:none;font-size:.9rem">Details ↗</a>';
-      if (f.youtubeChannel) actions += '<span style="display:block;margin-top:6px;color:#6b5b95;font-size:.82rem">Plays inside the app · ' + esc(f.youtubeChannel) + ' on YouTube</span>';
-    } else {
-      if (f.link) actions += '<a href="' + esc(f.link) + '" target="_blank" rel="noopener noreferrer" style="display:inline-block;background:#6d28d9;color:#fff;padding:10px 18px;border-radius:999px;font-weight:700;text-decoration:none;font-size:.92rem;min-height:44px;box-sizing:border-box">▶ Watch / details</a>';
-      actions += '<span style="display:block;margin-top:6px;color:#6b5b95;font-size:.82rem">In-app video is not available for this title yet — the link opens its official/reference page.</span>';
-    }
-    return '<article style="background:#fff;border:1px solid #e7e2f5;border-radius:14px;padding:16px 18px;box-shadow:0 1px 4px rgba(60,40,120,.06)">' +
-      '<h3 style="margin:0 0 4px;font-size:1.05rem;color:#241b3a">' + esc(f.title) + '</h3>' +
-      (meta ? '<p style="margin:0 0 8px;color:#6b5b95;font-size:.85rem;font-weight:600">' + esc(meta) + '</p>' : '') +
-      '<p style="margin:0 0 8px;color:#3c3550;line-height:1.55">' + esc(f.about) + '</p>' +
-      '<p style="margin:0 0 6px;color:#3c3550;line-height:1.55"><strong>Why watch:</strong> ' + esc(f.why) + '</p>' +
-      '<p style="margin:0 0 10px;color:#6b5b95;font-size:.85rem"><strong>Syllabus link:</strong> ' + esc(f.syllabus) + '</p>' +
-      actions +
-      '</article>';
-  }
-  function closePlayer() {
-    var old = document.getElementById('pwDocPlayer');
-    if (old) old.remove(); /* removing the iframe stops playback */
-    document.removeEventListener('keydown', onKey, true);
-    if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
-  }
-  function onKey(e) { if (e.key === 'Escape') { e.preventDefault(); closePlayer(); } }
-  function openPlayer(id, title, channel, type) {
-    if (!validId(id)) return;
-    closePlayer();
-    lastFocus = document.activeElement;
-    var overlay = document.createElement('div');
-    overlay.id = 'pwDocPlayer';
-    overlay.setAttribute('role', 'dialog');
-    overlay.setAttribute('aria-modal', 'true');
-    overlay.setAttribute('aria-label', title);
-    overlay.style.cssText = 'position:fixed;inset:0;z-index:9999;background:rgba(18,12,34,.88);display:flex;align-items:center;justify-content:center;padding:16px;box-sizing:border-box';
-    var note = type === 'trailer' ? 'Official trailer — full film availability can differ by country/platform.'
-      : type === 'episode' ? 'Episode plays inside the app. More episodes may be on the channel.'
-      : 'Playing inside the app.';
-    overlay.innerHTML =
-      '<div style="width:min(960px,100%);max-height:100%;overflow:auto;background:#17102b;border-radius:16px;padding:14px;box-sizing:border-box;box-shadow:0 18px 60px rgba(0,0,0,.5)">' +
-        '<div style="display:flex;align-items:flex-start;gap:12px;margin:0 0 10px">' +
-          '<div style="flex:1;min-width:0"><h2 style="margin:0;color:#fff;font-size:1.05rem;line-height:1.35">' + esc(title) + '</h2>' +
-          '<p style="margin:3px 0 0;color:#c4b5fd;font-size:.85rem">' + esc(note) + (channel ? ' · ' + esc(channel) : '') + '</p></div>' +
-          '<button type="button" id="pwDocPlayerClose" aria-label="Close video" style="flex:0 0 auto;width:44px;height:44px;border:0;border-radius:999px;background:#6d28d9;color:#fff;font-size:1.15rem;font-weight:700;cursor:pointer">✕</button>' +
-        '</div>' +
-        '<div style="position:relative;width:100%;aspect-ratio:16/9;background:#000;border-radius:10px;overflow:hidden">' +
-          '<iframe id="pwDocPlayerFrame" title="' + esc(title) + '" src="https://www.youtube-nocookie.com/embed/' + esc(id) + '?playsinline=1&rel=0&autoplay=1"' +
-          ' style="position:absolute;inset:0;width:100%;height:100%;border:0" loading="lazy"' +
-          ' allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"' +
-          ' allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>' +
-        '</div>' +
-        '<p style="margin:10px 2px 2px;color:#c4b5fd;font-size:.85rem">If the video does not start, tap the play button inside the player. ' +
-        '<a href="https://www.youtube.com/watch?v=' + esc(id) + '" target="_blank" rel="noopener noreferrer" style="color:#fff;font-weight:700">Open on YouTube ↗</a></p>' +
-      '</div>';
-    overlay.addEventListener('click', function (e) { if (e.target === overlay) closePlayer(); });
-    document.body.appendChild(overlay);
-    document.addEventListener('keydown', onKey, true);
-    var close = document.getElementById('pwDocPlayerClose');
-    if (close) { close.onclick = closePlayer; close.focus({ preventScroll: true }); }
-  }
-  function render(data) {
-    var el = document.getElementById('pageContainer');
-    if (!el) return;
-    var total = 0, playable = 0;
-    data.eras.forEach(function (e) { e.films.forEach(function (f) { total++; if (validId(f.youtubeId)) playable++; }); });
-    var html = '<div class="pw-workspace pw-stack">' +
-      '<header class="pw-head"><div><p class="pw-kicker">Reference tools</p>' +
-      '<h1 tabindex="-1" id="pwDocHeading">Political Science Documentaries</h1>' +
-      '<p class="pw-muted">' + total + ' documentaries arranged as a timeline — from ancient Greece to AI and climate politics. ' +
-      playable + ' can be watched directly inside the app; tap “Watch in app” to open the embedded player. Watch in order to see how political ideas grew, or jump to the era you are studying.</p></div></header>' +
-      '<button type="button" id="pwDocBack" class="pw-button" style="align-self:flex-start">← Back to Videos</button>' +
-      '<section class="pw-panel pw-stack" aria-labelledby="pwDocLibraryTitle"><h2 id="pwDocLibraryTitle">Browse by political science subject</h2>' +
-      '<p class="pw-muted">Find animated explainers and documentaries on political thought, Indian politics, international relations, public administration, and more.</p>' +
-      '<button type="button" id="pwDocOpenLibrary" class="pw-button" style="align-self:flex-start">Open video library</button></section>';
-    data.eras.forEach(function (era) {
-      html += '<section aria-label="' + esc(era.title) + '" style="border-left:3px solid #c4b5fd;padding-left:18px;margin-left:6px">' +
-        '<h2 style="color:#4c1d95;margin:18px 0 2px">' + esc(era.period) + ' — ' + esc(era.title) + '</h2>' +
-        '<p class="pw-muted" style="margin:0 0 14px;line-height:1.55">' + esc(era.intro) + '</p>' +
-        '<div style="display:grid;gap:14px">' + era.films.map(card).join('') + '</div></section>';
-    });
-    html += '<p class="pw-muted" style="margin-top:20px">In-app videos stream from YouTube only after you tap Watch, so the app stays light. Other links open the official page or a reference page for each film. Availability can differ by country and platform.</p></div>';
-    el.innerHTML = html;
-    var back = document.getElementById('pwDocBack');
-    if (back) back.onclick = function () { closePlayer(); if(window.PWReturnToVideos)window.PWReturnToVideos();else history.back(); };
-    var library = el.querySelector('#pwDocOpenLibrary');
-    if (library && typeof window.PWOpenStudyVideoLibrary === 'function') {
-      library.onclick = function () { window.PWOpenStudyVideoLibrary(library); };
-    } else if (library) {
-      library.closest('section').remove();
-    }
-    el.querySelectorAll('[data-pw-play]').forEach(function (b) {
-      b.onclick = function () { openPlayer(b.getAttribute('data-pw-play'), b.getAttribute('data-pw-title'), b.getAttribute('data-pw-channel'), b.getAttribute('data-pw-type')); };
-    });
-    var h = document.getElementById('pwDocHeading');
-    if (h) h.focus({ preventScroll: true });
-    var sc = document.getElementById('mainScroll');
-    if (sc) sc.scrollTop = 0;
-    if (window.lucide) lucide.createIcons();
-  }
-  function open() {
-    var el = document.getElementById('pageContainer');
-    if (el) el.innerHTML = '<div class="pw-workspace"><p class="pw-muted" role="status">Loading documentaries…</p></div>';
-    loadData().then(render).catch(function () {
-      if (el) el.innerHTML = '<div class="pw-workspace"><h1>Political Science Documentaries</h1><p class="pw-muted">The list could not load. Check your connection and try again.</p><button type="button" class="pw-button" onclick="if(window.PWReturnToVideos)window.PWReturnToVideos();else history.back()">← Back</button></div>';
-    });
-  }
-  window.PWDocumentaries = { open: open, closePlayer: closePlayer };
+/* Political World: lazy, theme-aware documentary catalogue. */
+(function(){
+'use strict';
+let cache=null,loading=null,lastFocus=null;
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const validId=s=>typeof s==='string'&&/^[A-Za-z0-9_-]{11}$/.test(s);
+const linkOK=s=>{try{return /^https?:$/.test(new URL(s).protocol);}catch(_){return false;}};
+const norm=v=>String(v??'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+function loadData(){
+ if(cache)return Promise.resolve(cache);
+ if(!loading)loading=fetch('data/documentaries.json?v=71').then(r=>{if(!r.ok)throw Error('load failed');return r.json();}).then(d=>{if(!d||!Array.isArray(d.eras)||!d.eras.every(e=>e&&Array.isArray(e.films)&&e.films.every(f=>f&&typeof f.title==='string')))throw Error('Invalid catalogue');cache=d;return d;}).finally(()=>{loading=null;});
+ return loading;
+}
+function installStyle(){
+ if(document.getElementById('pwDocumentariesStyle'))return;
+ const s=document.createElement('style');s.id='pwDocumentariesStyle';s.textContent=`
+.pw-doc-workspace{display:grid;gap:1rem;min-width:0;max-width:100%}
+.pw-doc-top{display:flex;align-items:center;justify-content:space-between;gap:.55rem;flex-wrap:wrap}.pw-doc-top h1{font-size:clamp(1.35rem,3vw,2rem);line-height:1.2;letter-spacing:-.025em;font-weight:780;margin:0;color:var(--pw-ink)}
+.pw-doc-tool-actions,.pw-doc-actions{display:flex;align-items:center;gap:.45rem;flex-wrap:wrap}.pw-doc-tool-actions .pw-button,.pw-doc-actions .pw-button,.pw-doc-reset{min-height:44px;line-height:1.25;padding:.55rem .8rem;font-size:.82rem;white-space:normal;display:inline-flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;color:var(--pw-ink);background:var(--pw-panel);border:1px solid var(--pw-stroke);border-radius:.7rem;cursor:pointer}.pw-doc-actions .pw-button-primary{color:#fff;background:var(--brand-action)}
+.pw-doc-controls{display:grid;gap:.65rem;padding:clamp(.75rem,2vw,1rem);background:var(--pw-panel);border:1px solid var(--pw-stroke);border-radius:var(--pw-radius);min-width:0}.pw-doc-fields{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr) auto;align-items:end;gap:.6rem;min-width:0}.pw-doc-fields label{display:grid;gap:.25rem;min-width:0;color:var(--pw-ink);font-size:.79rem;font-weight:670}.pw-doc-fields :is(input,select){width:100%;max-width:100%;min-width:0;min-height:44px;padding:.58rem .68rem;font-size:.88rem;box-sizing:border-box;color:var(--pw-ink);background:var(--pw-canvas);border:1px solid var(--pw-stroke);border-radius:.7rem}
+.pw-doc-meta,.pw-doc-note,.pw-doc-count{font-size:.8rem;line-height:1.45;color:var(--pw-secondary);margin:0;overflow-wrap:anywhere}.pw-doc-count{font-weight:650}.pw-doc-results{display:grid;gap:1.2rem;min-width:0}.pw-doc-era{display:grid;gap:.55rem;min-width:0}.pw-doc-era-title{font-size:1.03rem;line-height:1.3;color:var(--pw-ink);font-weight:730;margin:0;overflow-wrap:anywhere}.pw-doc-era-period{font-size:.76rem;letter-spacing:.035em;font-weight:680;color:var(--pw-accent);margin:0}.pw-doc-era-intro{font-size:.82rem;line-height:1.5;color:var(--pw-secondary);margin:0}
+.pw-doc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:.7rem;align-items:start;min-width:0}.pw-doc-card{display:grid;align-content:start;gap:.48rem;padding:clamp(.8rem,2vw,1rem);min-width:0;background:var(--pw-panel);border:1px solid var(--pw-stroke);border-radius:var(--pw-radius);overflow-wrap:anywhere}.pw-doc-card h3{font-size:1.01rem;line-height:1.35;font-weight:730;color:var(--pw-ink);margin:0}.pw-doc-card p{margin:0}.pw-doc-about{font-size:.88rem;line-height:1.5;color:var(--pw-ink)}.pw-doc-badge{justify-self:start;padding:.23rem .5rem;border-radius:.45rem;background:var(--pw-accent-soft);color:var(--pw-accent);font-weight:720;font-size:.7rem;line-height:1.4;max-width:100%}.pw-doc-badge-reference{background:var(--pw-canvas);color:var(--pw-secondary);border:1px solid var(--pw-stroke)}
+.pw-doc-relevance{border-top:1px solid var(--pw-stroke);margin-top:.08rem}.pw-doc-relevance summary{min-height:44px;display:flex;align-items:center;gap:.4rem;cursor:pointer;font-size:.8rem;font-weight:680;color:var(--pw-accent);list-style:none}.pw-doc-relevance summary::-webkit-details-marker{display:none}.pw-doc-relevance summary::before{content:'›';font-size:1.3rem;line-height:1}.pw-doc-relevance[open] summary::before{transform:rotate(90deg)}.pw-doc-relevance p{font-size:.82rem;color:var(--pw-ink);line-height:1.5;margin:0 0 .42rem}.pw-doc-empty{padding:1rem;background:var(--pw-panel);border:1px solid var(--pw-stroke);border-radius:var(--pw-radius);color:var(--pw-secondary)}
+#pwDocPlayer{color:var(--pw-ink);background:var(--pw-panel);border:1px solid var(--pw-stroke);border-radius:var(--pw-radius);box-sizing:border-box;width:min(900px,calc(100% - 2rem));max-width:calc(100% - 2rem);max-height:calc(100% - 2rem);padding:0;overflow:auto;margin:auto;inset:0;z-index:10000}#pwDocPlayer[open]{display:block;position:fixed}#pwDocPlayer::backdrop{background:rgba(10,14,20,.78)}.pw-doc-dialog-shell{display:grid;gap:.7rem;padding:clamp(.75rem,2vw,1rem);min-width:0}.pw-doc-dialog-head{display:flex;align-items:start;justify-content:space-between;gap:.6rem;min-width:0}.pw-doc-dialog-head h2{font-size:1.05rem;line-height:1.35;font-weight:750;margin:0;color:var(--pw-ink);overflow-wrap:anywhere}.pw-doc-close{flex:0 0 44px;width:44px;height:44px;border-radius:.7rem;background:var(--pw-canvas);color:var(--pw-accent);border:1px solid var(--pw-stroke);cursor:pointer;font-size:1.3rem;font-weight:700;display:grid;place-items:center}.pw-doc-frame{width:100%;aspect-ratio:16/9;background:#000;border-radius:.7rem;overflow:hidden}.pw-doc-frame iframe{width:100%;height:100%;border:0;display:block}#pwDocPlayer a{color:var(--pw-accent);font-weight:680;text-decoration:underline}
+.pw-doc-workspace :is(button,a,input,select,summary):focus-visible,#pwDocPlayer :is(button,a,iframe):focus-visible{outline:2px solid var(--pw-accent);outline-offset:2px}
+@media(max-width:550px){.pw-doc-top{display:grid;justify-content:initial}.pw-doc-tool-actions .pw-button{flex:1 1 8rem}.pw-doc-fields{grid-template-columns:minmax(0,1fr) auto}.pw-doc-fields label:first-child{grid-column:1/-1}.pw-doc-grid{grid-template-columns:minmax(0,1fr)}#pwDocPlayer{width:calc(100% - 1rem);max-width:calc(100% - 1rem)}}
+`;document.head.appendChild(s);
+}
+function badge(f){return !validId(f.youtubeId)?'Reference only':f.youtubeType==='trailer'?'Official trailer':f.youtubeType==='episode'?'Episode':'Full video';}
+function watchLabel(f){return f.youtubeType==='trailer'?'Watch trailer':f.youtubeType==='episode'?'Watch episode':'Watch in app';}
+function card(f){
+ const playable=validId(f.youtubeId),meta=[f.year,f.director,f.duration].filter(Boolean).join(' · ');
+ const actions=(playable?'<button type="button" class="pw-button pw-button-primary" data-pw-play="'+esc(f.youtubeId)+'" data-pw-title="'+esc(f.title)+'" data-pw-channel="'+esc(f.youtubeChannel||'')+'" data-pw-type="'+esc(f.youtubeType||'full')+'">▶ '+esc(watchLabel(f))+'</button>':'')+(linkOK(f.link)?'<a class="pw-button" href="'+esc(f.link)+'" target="_blank" rel="noopener noreferrer">'+(playable?'Details ↗':'Open reference ↗')+'</a>':'');
+ return '<article class="pw-doc-card"><span class="pw-doc-badge'+(playable?'':' pw-doc-badge-reference')+'">'+badge(f)+'</span><h3>'+esc(f.title)+'</h3><p class="pw-doc-meta">'+esc(meta)+'</p><p class="pw-doc-about">'+esc(f.about)+'</p><div class="pw-doc-actions">'+actions+'</div>'+(playable&&f.youtubeChannel?'<p class="pw-doc-note">YouTube · '+esc(f.youtubeChannel)+'</p>':'')+'<details class="pw-doc-relevance"><summary>Study relevance</summary><p><strong>Why watch:</strong> '+esc(f.why)+'</p><p><strong>Syllabus:</strong> '+esc(f.syllabus)+'</p></details></article>';
+}
+function closePlayer(){const old=document.getElementById('pwDocPlayer');if(!old)return;document.removeEventListener('keydown',onKey,true);if(typeof old.close==='function'&&old.open)old.close();old.remove();const focus=lastFocus;lastFocus=null;if(focus?.isConnected&&focus.focus)focus.focus({preventScroll:true});}
+function onKey(e){const d=document.getElementById('pwDocPlayer');if(!d)return;if(e.key==='Escape'){e.preventDefault();e.stopPropagation();closePlayer();return;}if(e.key==='Tab'){const list=Array.from(d.querySelectorAll('button:not([disabled]),a[href],iframe,[tabindex="0"]'));if(!list.length)return;const first=list[0],last=list[list.length-1],active=document.activeElement;if(e.shiftKey&&(active===first||!d.contains(active))){e.preventDefault();last.focus();}else if(!e.shiftKey&&(active===last||!d.contains(active))){e.preventDefault();first.focus();}}}
+function openPlayer(id,title,channel,type){
+ if(!validId(id))return;closePlayer();lastFocus=document.activeElement;
+ const d=document.createElement('dialog');d.id='pwDocPlayer';d.setAttribute('aria-labelledby','pwDocPlayerTitle');d.setAttribute('aria-describedby','pwDocPlayerNote');d.setAttribute('aria-modal','true');
+ const note=type==='trailer'?'Official trailer; full-film availability varies by country and platform.':type==='episode'?'Selected episode; other episodes may be available on the channel.':'Tap Play inside the player to watch.';
+ d.innerHTML='<div class="pw-doc-dialog-shell"><div class="pw-doc-dialog-head"><div><h2 id="pwDocPlayerTitle">'+esc(title)+'</h2><p class="pw-doc-note" id="pwDocPlayerNote">'+esc(note)+(channel?' · '+esc(channel):'')+'</p></div><button type="button" class="pw-doc-close" id="pwDocPlayerClose" aria-label="Close video">×</button></div><div class="pw-doc-frame"><iframe title="'+esc(title)+'" src="https://www.youtube-nocookie.com/embed/'+esc(id)+'?playsinline=1&amp;rel=0&amp;autoplay=0" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div><p class="pw-doc-note">If the embedded player is unavailable, <a href="https://www.youtube.com/watch?v='+esc(id)+'" target="_blank" rel="noopener noreferrer">open on YouTube ↗</a>.</p></div>';
+ document.body.appendChild(d);if(typeof d.showModal==='function')d.showModal();else{d.setAttribute('open','');d.setAttribute('role','dialog');}
+ d.addEventListener('cancel',e=>{e.preventDefault();closePlayer();});d.addEventListener('click',e=>{if(e.target===d){const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closePlayer();}});document.addEventListener('keydown',onKey,true);
+ const close=d.querySelector('#pwDocPlayerClose');close.addEventListener('click',closePlayer);close.focus({preventScroll:true});
+}
+function returnToVideos(){closePlayer();if(typeof window.PWReturnToVideos==='function')window.PWReturnToVideos();else history.back();}
+function render(data,mount){
+ if(!mount.isConnected)return;const total=data.eras.reduce((n,e)=>n+e.films.length,0),playable=data.eras.reduce((n,e)=>n+e.films.filter(f=>validId(f.youtubeId)).length,0);
+ mount.innerHTML='<header class="pw-doc-top"><div><h1 id="pwDocHeading" tabindex="-1">Documentaries</h1><p class="pw-doc-meta">Political science · '+total+' titles · '+data.eras.length+' eras</p></div><div class="pw-doc-tool-actions"><button type="button" class="pw-button" id="pwDocBack">← Videos</button>'+(typeof window.PWOpenStudyVideoLibrary==='function'?'<button type="button" class="pw-button" id="pwDocOpenLibrary">Topic video library</button>':'')+'</div></header><section class="pw-doc-controls" aria-label="Find documentaries"><div class="pw-doc-fields"><label for="pwDocSearch">Search<input type="search" id="pwDocSearch" placeholder="Title, topic, thinker…" autocomplete="off"></label><label for="pwDocEra">Era<select id="pwDocEra"><option value="all">All eras</option>'+data.eras.map((e,i)=>'<option value="'+i+'">'+esc(e.title)+'</option>').join('')+'</select></label><button type="button" class="pw-doc-reset" id="pwDocClear">Clear</button></div><p class="pw-doc-count" id="pwDocCount" role="status" aria-live="polite" aria-atomic="true"></p></section><div class="pw-doc-results" id="pwDocResults"></div><p class="pw-doc-note">'+playable+' titles have an in-app video, trailer or episode. Streaming only begins when you choose Watch and play the video. Reference links may not contain a complete film.</p>';
+ const search=mount.querySelector('#pwDocSearch'),era=mount.querySelector('#pwDocEra'),results=mount.querySelector('#pwDocResults'),status=mount.querySelector('#pwDocCount');
+ function update(){const needles=norm(search.value).trim().split(/\s+/).filter(Boolean),selected=era.value;let n=0,available=0;const body=data.eras.map((e,i)=>{if(selected!=='all'&&String(i)!==selected)return '';const films=e.films.filter(f=>{const hay=norm([e.title,e.period,e.intro,f.title,f.year,f.director,f.duration,f.about,f.syllabus,f.youtubeChannel,badge(f)].join(' '));return needles.every(q=>hay.includes(q));});if(!films.length)return '';n+=films.length;available+=films.filter(f=>validId(f.youtubeId)).length;return '<section class="pw-doc-era" aria-labelledby="pwDocEraTitle'+i+'"><p class="pw-doc-era-period">'+esc(e.period)+'</p><h2 class="pw-doc-era-title" id="pwDocEraTitle'+i+'">'+esc(e.title)+'</h2><p class="pw-doc-era-intro">'+esc(e.intro)+'</p><div class="pw-doc-grid">'+films.map(card).join('')+'</div></section>';}).join('');status.textContent=n+' of '+total+' titles · '+available+' available in app';results.innerHTML=body||'<p class="pw-doc-empty">No matching documentary. Try a different topic or clear the filters.</p>';}
+ search.addEventListener('input',update);era.addEventListener('change',update);mount.querySelector('#pwDocClear').addEventListener('click',()=>{search.value='';era.value='all';update();search.focus();});
+ results.addEventListener('click',e=>{const b=e.target.closest('button[data-pw-play]');if(b&&results.contains(b))openPlayer(b.dataset.pwPlay,b.dataset.pwTitle,b.dataset.pwChannel,b.dataset.pwType);});
+ mount.querySelector('#pwDocBack').addEventListener('click',returnToVideos);const library=mount.querySelector('#pwDocOpenLibrary');if(library)library.addEventListener('click',()=>window.PWOpenStudyVideoLibrary(library));
+ update();mount.querySelector('#pwDocHeading').focus({preventScroll:true});const sc=document.getElementById('mainScroll');if(sc)sc.scrollTop=0;
+}
+function open(){const el=document.getElementById('pageContainer');if(!el)return;closePlayer();installStyle();const mount=document.createElement('div');mount.className='pw-workspace pw-doc-workspace';el.replaceChildren(mount);mount.innerHTML='<p class="pw-doc-note" role="status">Loading documentaries…</p>';loadData().then(d=>{if(mount.isConnected)render(d,mount);}).catch(()=>{if(!mount.isConnected)return;mount.innerHTML='<h1>Documentaries</h1><p class="pw-doc-empty" role="alert">The catalogue could not load. Check your connection and try again.</p><div class="pw-doc-tool-actions"><button type="button" class="pw-button pw-button-primary" id="pwDocRetry">Retry</button><button type="button" class="pw-button" id="pwDocBack">← Videos</button></div>';mount.querySelector('#pwDocRetry').addEventListener('click',open);mount.querySelector('#pwDocBack').addEventListener('click',returnToVideos);});}
+window.addEventListener('popstate',closePlayer);window.addEventListener('hashchange',closePlayer);
+window.PWDocumentaries={open,closePlayer};
 })();

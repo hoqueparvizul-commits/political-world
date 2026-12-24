@@ -59,10 +59,22 @@
     const stableIds=new Set(stable.map(x=>x.id));
     return {selected,days,remaining:remaining.length,needed,count,todayItems:[...stable,...remaining.filter(t=>!stableIds.has(t.id))].slice(0,Math.max(count,stable.length))};
   }
+  // A native dialog makes background controls inert; explicitly wrap Tab at both ends
+  // so keyboard and switch users do not lose focus to browser chrome.
+  function trapCardTab(dialog,event){
+    if(event.key!=='Tab')return;
+    const controls=Array.from(dialog.querySelectorAll('button:not([disabled]),textarea:not([disabled]),input:not([disabled]),select:not([disabled]),[href]')).filter(el=>!el.hidden&&el.tabIndex>=0&&el.getClientRects().length);
+    if(!controls.length){event.preventDefault();return;}
+    const first=controls[0],last=controls[controls.length-1],active=dialog.ownerDocument.activeElement;
+    if((event.shiftKey&&(active===first||!controls.includes(active)))||(!event.shiftKey&&(active===last||!controls.includes(active)))){
+      event.preventDefault();(event.shiftKey?last:first).focus();
+    }
+  }
   function openCardEditor({campus,question='',answer='',source=null,editing=null,onSave=()=>{}}){
     const dialog=document.createElement('dialog');dialog.className='pw-learning-dialog';dialog.setAttribute('aria-label',editing?'Edit revision card':'Create revision card');
     dialog.innerHTML='<form><div class="pw-learning-head"><h2>'+ (editing?'Edit flashcard':'New flashcard') +'</h2><button type="button" class="pw-button" data-lc-cancel aria-label="Close flashcard editor">×</button></div><label>Question<textarea data-lc-question maxlength="500" rows="3" required></textarea></label><label>Answer<textarea data-lc-answer maxlength="2000" rows="5" required></textarea></label>'+(source?'<p class="pw-muted">Linked to '+esc(source.topic)+'. Edit the answer into a concise recall cue before saving.</p>':'<p class="pw-muted">Use one fact or concept per card.</p>')+'<p data-lc-message role="status"></p><div class="pw-learning-actions"><button type="button" class="pw-button" data-lc-cancel>Cancel</button><button type="submit" class="pw-button pw-button-primary">Save flashcard</button></div></form>';
     const q=dialog.querySelector('[data-lc-question]'),a=dialog.querySelector('[data-lc-answer]');q.value=question;a.value=answer;
+    dialog.addEventListener('keydown',event=>trapCardTab(dialog,event));
     dialog.querySelectorAll('[data-lc-cancel]').forEach(b=>b.onclick=()=>dialog.close());
     dialog.querySelector('form').onsubmit=e=>{e.preventDefault();const data=load();const question=q.value.trim(),answer=a.value.trim(),message=dialog.querySelector('[data-lc-message]');
       if(!question||!answer){message.textContent='Enter both a question and an answer.';return;}
@@ -106,8 +118,8 @@
         for(const c of glossaryCards(papers,semester,campus)){const key=JSON.stringify([c.question.toLowerCase(),c.answer.toLowerCase()]);if(known.has(key)||data.cards.length>=MAX_CARDS)continue;known.add(key);data.cards.push(newCard(campus,c.question,c.answer,c.source));added++;}
         if(added&&!save(data)){host.querySelector('.pw-learning-status').textContent='Could not save imported cards.';return;}paint();host.querySelector('.pw-learning-status').textContent=added?added+' existing glossary cards added to your review deck.':'No additional glossary cards are available for this semester.';};
       host.querySelector('[data-lc-more]')?.addEventListener('click',()=>{deckLimit+=30;paint();});
-      host.querySelectorAll('[data-lc-edit]').forEach(b=>b.onclick=()=>{const card=mine.find(c=>c.id===b.dataset.lcEdit);if(card)openCardEditor({campus,question:card.question,answer:card.answer,source:card.source,editing:card,onSave:paint});});
-      host.querySelector('[data-lc-add]').onclick=()=>openCardEditor({campus,onSave:()=>{paint();notify?.('Flashcard saved');}});
+      host.querySelectorAll('[data-lc-edit]').forEach(b=>b.onclick=()=>{const card=mine.find(c=>c.id===b.dataset.lcEdit);if(card)openCardEditor({campus,question:card.question,answer:card.answer,source:card.source,editing:card,onSave:()=>{paint();(Array.from(host.querySelectorAll('[data-lc-edit]')).find(el=>el.dataset.lcEdit===card.id)||host.querySelector('[data-lc-add]'))?.focus({preventScroll:true});}});});
+      host.querySelector('[data-lc-add]').onclick=()=>openCardEditor({campus,onSave:()=>{paint();host.querySelector('[data-lc-add]')?.focus({preventScroll:true});notify?.('Flashcard saved');}});
       host.querySelectorAll('[data-lc-mode]').forEach(b=>b.onclick=()=>{mode=b.dataset.lcMode;reveal=false;paint();host.querySelector('[data-lc-mode="'+mode+'"]')?.focus();});
       host.querySelector('[data-lc-reveal]')?.addEventListener('click',()=>{reveal=true;paint();host.querySelector('[data-lc-rating]')?.focus();});
       host.querySelectorAll('[data-lc-rating]').forEach(b=>b.onclick=()=>{const next=schedule(card,b.dataset.lcRating);data.cards=data.cards.map(c=>c.id===card.id?next:c);if(!save(data)){host.querySelector('.pw-learning-status').textContent='Could not save your review.';return;}reveal=false;cursorId=null;paint();host.querySelector('.pw-learning-status').textContent='Next review: '+dayLabel(next.due)+'.';(host.querySelector('[data-lc-reveal]')||host.querySelector('[data-lc-mode="review"]'))?.focus();});

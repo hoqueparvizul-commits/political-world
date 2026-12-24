@@ -124,3 +124,11 @@ Eight new paper note sets add 44,914 original words in 32 indexed reader documen
 Required shell: **3,476,555 bytes raw** and **766,959 bytes estimated gzip**; v132: 3,714,100 raw / 844,344 estimated gzip.
 
 The initial bundle no longer includes the full text of 188 verified GU question excerpts, 88 separately labeled uploaded excerpts, or 68 supplementary readings. Their full data are retained byte-for-byte in two on-demand JSON resources; the prior installed worker migrates embedded content to reading cache without network requests. No data is removed. Fresh Home loads neither resource. This is a download estimate, not a device-specific speed promise.
+
+## v134 preparation
+
+Fifty-two further paper-level native study collections, 218 additional reader records, about 273,430 original body words per preparation ledgers. Added 781 dictionary entries and 641 original practice MCQs. Preserve existing note IDs and label unverified detailed syllabi as independent study support. No additional academic bodies in startup cache. Runtime shell remains within the original 4 MB raw / 950 KB gzip budgets; the final measured release figures are recalculated after any remaining UI changes.
+
+Final candidate before browser CI: **3,645,714 bytes raw** and **795,450 bytes estimated gzip**; verified v133: 3,481,246 raw / 768,564 estimated gzip. Documentary library now uses existing app palette and 58 unchanged catalogue records with search, era filters, accurate video-type badges and a single accessible playback dialog. No additional media assets, and no autoplay. Browser CI and deployment pending.
+
+PYQ search now distinguishes full paper codes and exact exam years from partial code or session-year matches; all original source records remain unchanged.

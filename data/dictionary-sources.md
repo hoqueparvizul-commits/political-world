@@ -796,3 +796,276 @@ Original glossary definitions, based on the institutional frameworks and constit
 - [Spanish Congress Constitution](https://www.congreso.es/en/normas/constitucion), [English text](https://www.congreso.es/constitucion/ficheros/c78/cons_ingl.pdf), [constitutional organs](https://constitucion.congreso.es/organos-constitucionales).
 - [Italian Senate Constitution](https://www.senato.it/en/constitution), [official English text](https://www.senato.it/sites/default/files/media-documents/Costituzione_INGLESE_2023.pdf), [Parliament and Senate powers](https://www.senato.it/en/parliamentary-business/powers-senate).
 - [Portugal Assembly Constitution, English](https://www.parlamento.pt/Legislacao/Documents/Constitution7thRev2010EN.pdf).
+
+### Batch 018 – policy evaluation, implementation, appraisal and foresight
+Original definitions based on the following methodological sources, with general research-method terms included where they directly support public policy analysis.
+- [UK Magenta Book evaluation guidance](https://www.gov.uk/government/publications/the-magenta-book/magenta-book-central-government-guidance-on-evaluation-html), [analytical methods annex](https://www.gov.uk/government/publications/the-magenta-book/magenta-book-annex-a-analytical-methods-for-use-within-an-evaluation-html), [realist evaluation guide](https://www.gov.uk/government/publications/the-magenta-book/supplementary-guide-realist-evaluation-html).
+- [CDC evaluation framework](https://www.cdc.gov/evaluation/php/evaluation-framework/), [evaluation standards](https://www.cdc.gov/evaluation/php/evaluation-framework/about-evaluation-standards.html).
+- [OECD evaluation glossary](https://www.oecd.org/content/dam/oecd/en/publications/reports/2023/06/glossary-of-key-terms-in-evaluation-and-results-based-management-for-sustainable-development-second-edition_2767e14e/632da462-en-fr-es.pdf).
+- [Proctor et al., implementation outcomes taxonomy](https://pmc.ncbi.nlm.nih.gov/articles/PMC3068522/), [National Implementation Research Network](https://implementation.fpg.unc.edu/wp-content/uploads/Active-Implementation-Frameworks-One-pager.pdf).
+- [HM Treasury Green Book 2026](https://www.gov.uk/government/publications/the-green-book--2/the-green-book-2026), [discount rate review](https://www.gov.uk/government/publications/green-book-discount-rate-review-2026/review-of-discounting-in-the-green-book-terms-of-reference).
+- [UK Futures Toolkit](https://www.gov.uk/government/publications/futures-toolkit-for-policy-makers-and-analysts/the-futures-toolkit-html), [OECD strategic foresight](https://www.oecd.org/en/about/programmes/strategic-foresight.html), [anticipatory innovation governance](https://www.oecd.org/en/publications/anticipatory-innovation-governance_cce14d80-en.html).
+
+### Batch 019 – Comparative constitutional law, European rights oversight, and official statistics
+Original explanatory definitions following primary treaty/institutional sources. No copied legal passages, no generated aliases counted.
+- EU Treaty (TEU), https://eur-lex.europa.eu/eli/treaty/teu_2016/2024-09-01 ; TFEU, https://eur-lex.europa.eu/eli/treaty/tfeu_2016/2024-09-01 ; CJEU fundamental cases https://curia.europa.eu/site/jcms/qua1_5960/en/fundamental-cases-at-the-court-of-justice ; EU legal instrument types https://commission.europa.eu/law/law-making-process/types-eu-law_en ; comitology https://commission.europa.eu/law/law-making-process/adopting-eu-law/implementing-and-delegated-acts/comitology_en ; Council voting https://www.consilium.europa.eu/en/council-eu/how-does-the-council-vote/qualified-majority/ ; COREPER https://www.consilium.europa.eu/en/council-eu/how-the-work-in-the-council-is-organised/what-is-coreper/ ; European Parliament oversight https://research.europarl.europa.eu/EPRS_STU%282025%29765768?locale=EN .
+- ECHR official convention/protocols https://www.echr.coe.int/en/european-convention-on-human-rights ; admissibility guide https://www.echr.coe.int/documents/604084/839313/Admissibility_guide_ENG.pdf ; Court formations https://www.echr.coe.int/en/judicial-formations ; practice directions https://www.echr.coe.int/practice-directions ; CoE execution supervision https://www.coe.int/en/web/execution/the-supervision-process ; execution glossary https://www.coe.int/en/web/execution/glossary ; monitoring bodies https://www.coe.int/en/web/portal/monitoring-bodies ; social charter procedures https://www.coe.int/en/web/european-social-charter/implementing-the-european-social-charter .
+- UN Fundamental Principles of Official Statistics https://unstats.un.org/fpos/ ; National Statistical System handbook https://unstats.un.org/capacity-development/handbook/chapters/Ch3_Handbook_20230417.pdf ; NQAF https://unstats.un.org/UNSDWebsite/nqaf/Attachment%20B-UNNAQF%20Manual%20in%20PDF.pdf ; census registers handbook https://unstats.un.org/unsd/demographic-social/publication/handbook-registers-phc.pdf ; UN CRVS https://unstats.un.org/unsd/demographic/standmeth/principles/m19rev3en.pdf ; UN Legal Identity Agenda https://unstats.un.org/legal-identity-agenda ; World Bank ID4D https://id4d.worldbank.org/guide/glossary ; US Census coverage https://www.census.gov/newsroom/blogs/random-samplings/2021/12/post-enumeration-measuring-coverage-error.html ; apportionment https://www.census.gov/data/tables/2020/dec/2020-apportionment-data.html .
+Specific authorities per raw term in block1.txt, block2.txt, block3.txt. The EU procedural autonomy source correction is C-289/21, not C-291/21, and Rewe 33/76. EU direct effect and procedural autonomy differ from previously indexed research-method and political theory meanings. European Parliament censure is a specific treaty instrument and distinct from Indian censure motion. Exclusions for overlapping or peripheral concepts: EU double majority voting (existing qualified majority voting), EU accession criteria (existing Copenhagen criteria), statistical interoperability (existing interoperability), administrative record linkage (existing data linkage), statistical dissemination embargo, census synthetic data and verbal autopsy (scope). The 233 raw candidate lines are screened for exact normalized aliases, with these seven exclusions.
+
+### Batch020 UK territorial constitutional institutions and devolved finance
+Original definitions; source references verified in primary statutes and official parliamentary/government materials. Scotland Act (SA) https://www.legislation.gov.uk/ukpga/1998/46 ; Government of Wales Act (GOWA) https://www.legislation.gov.uk/ukpga/2006/32 ; Northern Ireland Act (NIA) https://www.legislation.gov.uk/ukpga/1998/47 ; reserved matters Commons Library https://commonslibrary.parliament.uk/research-briefings/CBP-8544/ ; Commons legislative consent https://commonslibrary.parliament.uk/research-briefings/CBP-8883/ ; NI Assembly procedure https://www.niassembly.gov.uk/news-and-media/assembly-explained/guide-to-procedure/plenary-a-to-z/ ; UK intergovernmental review https://www.gov.uk/government/publications/the-review-of-intergovernmental-relations/review-of-intergovernmental-relations-html ; Belfast Agreement https://www.gov.uk/government/publications/the-belfast-agreement ; UK funding policy https://assets.publishing.service.gov.uk/media/684859e3d0ca5d7801e4e6f6/Statement_of_Funding_Policy.pdf ; Scottish fiscal framework https://www.gov.scot/publications/fiscal-framework-review-independent-report/pages/5/ ; Welsh fiscal framework https://www.gov.wales/fiscal-framework-welsh-government-agreed ; NI interim fiscal framework update https://www.gov.uk/government/publications/northern-ireland-interim-fiscal-framework-implementation-update-relative-funding-methodology/northern-ireland-interim-fiscal-framework-implementation-update .
+Explicit source references per row in terms.txt. 75 candidates, one synonym ('Northern Ireland petition of concern', existing 'Petition of concern') excluded; generic D'Hondt seat method is distinct from the statutory ministerial allocation mechanism. All 74 actual retained terms screened against 8,434 previous terms; no source or code overwritten. Section 75 phrasing distinguishes equality due regard from regard to desirability of good relations. No current officeholder claims.
+
+### Batch 021: Australian federal elections and constitutional administration
+34 independent definitions verified against official sources; two otherwise useful candidates (collective Cabinet solidarity and caretaker conventions) omitted because the bank already covers collective responsibility and caretaker government. Australian legal rules are jurisdiction-specific, not universal. Sources correspond to each line of the batch's term ledger.
+- AEC-TCP: Australian Electoral Commission, https://results.aec.gov.au/17496/website/HouseStateTppFlow-17496-NAT.htm
+- AEC-DECL: AEC, https://www.aec.gov.au/FAQs/voter-information-letters.htm
+- AEC-GLOSS: AEC, https://emailfooter.aec.gov.au/footer/glossary.htm
+- AEC-COUNT: AEC, https://www.aec.gov.au/Voting/counting/election_night.htm and https://www.aec.gov.au/elections/federal_elections/1998/report/scrutiny.htm
+- AEC-SEN: AEC, https://www.aec.gov.au/voting/how_to_vote/practice/practice-senate.htm
+- AEC-REDIST: AEC, https://www.aec.gov.au/Electorates/Redistributions/steps.htm and https://www.aec.gov.au/redistributions/2025/act/final-redistribution.html
+- CONST: Federal Register of Legislation, https://www.legislation.gov.au/constitution; PEO constitutional overview https://peo.gov.au/understand-our-parliament/how-parliament-works/the-australian-constitution/the-australian-constitution-online/overview
+- PEO: Parliamentary Education Office glossary https://peo.gov.au/understand-our-parliament/glossary
+- PMC-ORG: PM&C Cabinet Handbook 16th edition, https://www.pmc.gov.au/resources/cabinet-handbook/organisation
+- PMC-FORM: https://www.pmc.gov.au/resources/cabinet-handbook/forms-cabinet-business
+- PMC-SUB: https://www.pmc.gov.au/resources/cabinet-handbook/cabinet-submission-process
+- PMC-COM: https://www.pmc.gov.au/resources/cabinet-handbook/annexa
+- PMC-CONV: https://www.pmc.gov.au/resources/cabinet-handbook/cabinet-conventions
+
+### Batch 022: New Zealand elections, parliamentary procedure and Treaty governance
+31 independently written, source-checked definitions. Generic election count omitted as insufficiently distinctive. Jurisdiction-specific legal provisions should be read with applicable statutory exceptions.
+- NZ-MMP: Elections NZ https://elections.nz/democracy-in-nz/what-is-new-zealands-system-of-government/what-is-mmp and https://elections.nz/democracy-in-nz/what-is-new-zealands-system-of-government/how-are-mps-elected
+- NZ-COUNT: https://elections.nz/democracy-in-nz/about-elections/how-are-general-election-votes-counted
+- NZ-INTEGRITY: https://elections.nz/democracy-in-nz/about-elections/election-integrity
+- NZ-ELECT: Electoral Act 1993 s268 https://www.legislation.govt.nz/act/public/1993/0087/latest/DLM310495.html ; https://elections.nz/democracy-in-nz/what-are-electorates/who-reviews-electorate-boundaries
+- NZ-BILLS: New Zealand Parliament https://www.parliament.nz/en/visit-and-learn/how-parliament-works/fact-sheets/parliament-brief-the-legislative-process
+- NZ-FIN: https://www.parliament.nz/en/pb/parliamentary-rules/standing-orders-2026-by-chapter/chapter-6-financial-procedures/
+- NZ-URG: https://www.parliament.nz/en/visit-and-learn/how-parliament-works/fact-sheets/what-is-urgency
+- NZ-PROC: https://www.parliament.nz/en/pb/parliamentary-rules/standing-orders-2026-by-chapter/chapter-3-general-procedures/
+- NZ-FORM: DPMC Cabinet Manual https://www.dpmc.govt.nz/our-business-units/cabinet-office/supporting-work-cabinet/cabinet-manual/6-elections-transitions-and-government-formation/government-formation
+- NZ-CAB: https://www.dpmc.govt.nz/our-business-units/cabinet-office/supporting-work-cabinet/cabinet-manual/5-cabinet-decision-making/principles-cabinet-decision-making
+- NZ-MAND: Te Tari Whakatau Red Book https://www.whakatau.govt.nz/te-tira-kurapounamu-treaty-settlements/the-red-book/large-natural-groups
+- NZ-REDRESS: https://whakatau.govt.nz/te-tira-kurapounamu-treaty-settlements/find-a-treaty-settlement/ngai-tai-ki-tamaki and https://www.whakatau.govt.nz/te-tira-kurapounamu-treaty-settlements/find-a-treaty-settlement/maniapoto
+- NZ-DIST: Waitangi Tribunal https://www.waitangitribunal.govt.nz/en/inquiries/district-inquiries/what-is-a-district-inquiry
+- NZ-KAU: https://www.waitangitribunal.govt.nz/en/inquiries/kaupapa-inquiries/kaupapa-inquiries
+
+### Batch 023: German constitutional adjudication and parliamentary oversight
+32 original, jurisdiction-specific terms; case descriptions are historical holdings rather than representations of all subsequent legal developments. German Basic Law reference reflects official English text amended through March 2025; current constitutional jurisdiction Article 94, not the pre-amendment numbering. Parenthetical case dates removed as alias keys; dates retained in text or title.
+- DE-ORG: Federal Constitutional Court https://www.bundesverfassungsgericht.de/EN/TheFederalConstitutionalCourt/TypesOfProceedings/OrganstreitProceedings/organstreitproceedings_node.html
+- DE-ABSTRACT: https://www.bundesverfassungsgericht.de/EN/TheFederalConstitutionalCourt/TypesOfProceedings/AbstractJudicialReviewProceedings/abstractjudicialreviewproceedings_node.html
+- DE-REF: https://www.gesetze-im-internet.de/englisch_gg/englisch_gg.html Article 100; https://www.bundesverfassungsgericht.de/EN/TheFederalConstitutionalCourt/TypesOfProceedings/SpecificJudicialReviewProceedings/specificjudicialreviewproceedings_node.html
+- DE-FED: https://www.bundesverfassungsgericht.de/EN/TheFederalConstitutionalCourt/TypesOfProceedings/DisputesBetweenTheFederationAndTheLaender/disputesbetweenthefederationandthelaender.html
+- DE-GG: https://www.gesetze-im-internet.de/englisch_gg/englisch_gg.html
+- DE-ELECT: https://www.bundesverfassungsgericht.de/EN/TheFederalConstitutionalCourt/TypesOfProceedings/ElectoralComplaints/electoralcomplaints_node.html
+- DE-FUND: https://www.bundesverfassungsgericht.de/SharedDocs/Pressemitteilungen/EN/2024/bvg24-009.html
+- DE-HISTORY: https://www.bundesverfassungsgericht.de/EN/TheFederalConstitutionalCourt/History/history_node.html and https://www.bundesverfassungsgericht.de/EN/Decisions/DecisionsPublishedInTheOfficialDigest/_functions/akkordeon_band1-9.html
+- DE-CENSUS: https://www.bundesverfassungsgericht.de/SharedDocs/Entscheidungen/EN/1983/12/rs19831215_1bvr020983en.html
+- DE-SOLANGE: https://www.bundesverfassungsgericht.de/SharedDocs/Entscheidungen/EN/2000/06/ls20000607_2bvl000197en.html
+- DE-LISBON: https://www.bundesverfassungsgericht.de/SharedDocs/Entscheidungen/EN/2009/06/es20090630_2bve000208en.html
+- DE-PSPP: https://www.bundesverfassungsgericht.de/SharedDocs/Pressemitteilungen/EN/2020/bvg20-032.html
+- DE-CLIMATE: https://www.bundesverfassungsgericht.de/e/rs20210324_1bvr265618en.html
+- DE-BUDGET: https://www.bundesverfassungsgericht.de/SharedDocs/Entscheidungen/EN/2023/11/fs20231115_2bvf000122en.html
+- DE-FORGOTTEN1: https://www.bundesverfassungsgericht.de/SharedDocs/Pressemitteilungen/EN/2019/bvg19-083.html
+- DE-FORGOTTEN2: https://www.bundesverfassungsgericht.de/SharedDocs/Pressemitteilungen/EN/2019/bvg19-084.html
+- DE-REFORM: https://www.bundesverfassungsgericht.de/SharedDocs/Pressemitteilungen/EN/2024/bvg24-064.html
+- DE-SCRUT: German Bundestag https://www.bundestag.de/en/parliament/function/scrutiny/instruments_scrutiny-245710
+- DE-ELDERS: https://www.bundestag.de/en/parliament/elders/815058-815058
+- DE-INQUIRY: https://www.bundestag.de/en/committees/bodies/inquiry
+
+### Batch 024: Swiss federalism, direct democracy and parliamentary procedure
+27 original jurisdiction-specific definitions. Federal mandatory referendum requirements distinguish constitutional amendments and supranational accession from other constitutional referendum classes. Generic double majority excluded because existing entry explicitly covers Switzerland. Sources checked 24 December 2026.
+- CH-CONST: https://www.parlament.ch/centers/documents/en/20240301_BV-en.pdf (Federal Constitution, arts. 140, 142, 149–150; Parliament Act)
+- CH-STATES: https://www.parlament.ch/en/organe/council-of-states
+- CH-JOINT: https://www.parlament.ch/en/organe/united-federal-assembly
+- CH-MAJ: https://www.ch.ch/en/votes-and-elections/votes/popular-majority-and-majority-of-the-cantons/
+- CH-INIT: https://www.ch.ch/fr/systeme-politique/droits-politiques/initiatives/initiative-federale/
+- CH-INSTR: https://www.parlament.ch/fr/%C3%BCber-das-parlament/portrait-du-parlement/objets-soumis-deliberation-et-procedure-parlementaire/initiative-parlementaires-initiatives-deposees-par-des-cantons-et-interventions/ and https://www.parlament.ch/fr/%C3%BCber-das-parlament/portrait-du-parlement/statut-assemblee-federale/assemblee-federale-et-le-conseil-federal/interventions-parlementaires
+- CH-OFFICE: https://www.parlament.ch/en/organe/national-council/office-national-council
+- CH-COMMON: https://www.parlament.ch/fr/%C3%BCber-das-parlament/portrait-du-parlement/organisation-assemblee-federale/organes-communs-aux-deux-conseils
+- CH-DRAFT: https://www.parlament.ch/en/organe/committees/other-committees/committee-drc
+- CH-FINDEL: https://www.parlament.ch/en/organe/Pages/Finanzdelegation.aspx
+- CH-FIN: https://www.parlament.ch/en/organe/committees/supervisory-committees/committees-fc
+- CH-CONTROL: https://www.parlament.ch/en/organe/committees/supervisory-committees/control-committees-cc/sachbereiche
+- CH-SERV: https://www.parlament.ch/en/%C3%BCber-das-parlament/parliamentary-services
+- CH-CURIA: https://www.parlament.ch/en/ratsbetrieb/curia-vista/
+- CH-CANTG: https://www.ch.ch/en/political-system/cantons/cantonal-government-role-and-composition/
+- CH-CANTP: https://www.ch.ch/en/political-system/cantons/cantonal-parliament-role-and-composition/
+- CH-EQ: https://www.efv.admin.ch/dam/efv/en/dokumente/finanzausgleich/dokumentation/finanzausgleich-2020.pdf.download.pdf/Finanzausgleich-2020-e.pdf
+- CH-EQR: https://www.estv.admin.ch/en/fiscal-equalization-nfe
+
+### Batch 025: Dutch constitutional institutions and parliamentary governance
+Original definitions, source identifiers per row in terms.txt:
+- NL-CONST: https://open.overheid.nl/documenten/oep-94525e126947fe282e35bda581b3d76e644f2793/stb-2023-105
+- NL-PAR: https://www.government.nl/themes/government-and-democracy/parliament/senate-and-house-of-representatives
+- NL-FORM: https://www.government.nl/government/about-the-government/forming-a-new-government
+- NL-CONF: https://www.government.nl/themes/government-and-democracy/parliament/relationship-between-government-and-parliament
+- NL-GOV: https://www.government.nl/government/about-the-government
+- NL-SEN: https://www.senate.nl/9370000/1/j9vvkfvj6b325az/vkqidrcykkun/f%3D/vkqidruoyfo3.pdf
+- NL-QUEST: https://www.houseofrepresentatives.nl/how-parliament-works/democracy-netherlands/duties-and-rights/right-question-cabinet
+- NL-PET: https://www.houseofrepresentatives.nl/members_of_parliament/committees/verz
+- NL-INQ: https://www.houseofrepresentatives.nl/how-parliament-works/democracy-netherlands/duties-and-rights/right-investigation-and-inquiry
+- NL-RVS: https://www.raadvanstate.nl/talen/en/
+- NL-EL: https://english.kiesraad.nl/elections/elections-of-the-house-of-representatives
+- NL-SE: https://english.kiesraad.nl/elections/elections-of-the-senate
+- NL-COL: https://english.kiesraad.nl/elections/electoral-colleges-for-the-senate
+- NL-TERR: https://www.government.nl/themes/government-and-democracy/public-administration/provinces-municipalities-and-water-authorities
+- NL-BES: https://www.government.nl/themes/government-and-democracy/caribbean-parts-of-the-kingdom/governance-of-bonaire-st-eustatius-and-saba
+- NL-KING: https://www.government.nl/themes/government-and-democracy/caribbean-parts-of-the-kingdom/governance-of-aruba-curacao-and-st-maarten
+- NL-BUD: https://www.government.nl/themes/economy/budget-day/budget-process
+- NL-KING-RVS: https://www.raadvanstate.nl/publicaties/toespraken-vice-president/70-years-charter-for-the-kingdom/
+- NL-CENTRAL: https://www.government.nl/themes/government-and-democracy/public-administration/organisation-of-central-government
+- NL-COMM: https://www.government.nl/themes/government-and-democracy/provinces/king%E2%80%99s-commissioner
+- NL-JOINT: https://www.government.nl/themes/government-and-democracy/provinces/provincial-executive-members/the-tasks-of-provincial-executive-members
+- NL-MAYOR: https://www.government.nl/themes/government-and-democracy/municipalities/mayors/selection-appointment-dismissal-and-resignation
+- NL-ALDER: https://www.government.nl/themes/government-and-democracy/municipalities/portfolio-holders/tasks-of-portfolio-holders
+- NL-AFFAIRS: https://www.government.nl/themes/government-and-democracy/caribbean-parts-of-the-kingdom/responsibilities-of-the-netherlands-aruba-curacao-and-st-maarten
+- NL-FISCAL: https://www.raadvanstate.nl/fiscalmonitoring/arrangements-finance/
+
+### Batch 026: Japanese constitutional institutions and parliamentary procedure
+Original study definitions based on the following official sources. Article references are recorded in terms.txt.
+- JP-CONST: Constitution of Japan, House of Councillors https://www.sangiin.go.jp/eng/law/tcoj/index.htm
+- JP-SESS: House of Councillors guide to Diet sessions https://www.sangiin.go.jp/eng/guide/activi/index2.htm
+- JP-REL: House of Councillors relationship to other bodies https://www.sangiin.go.jp/eng/guide/relation/index.htm
+- JP-COM: House of Representatives committee functions https://www.shugiin.go.jp/internet/itdb_english.nsf/html/statics/guide/committee.htm
+- JP-PAMP: House of Councillors official National Diet guide https://www.sangiin.go.jp/eng/pamphlet/pdf/202207-all-english.pdf
+- JP-LEG: House of Councillors legislative procedure https://www.sangiin.go.jp/eng/guide/legi/
+- JP-TYPES: House of Representatives committee types https://www.shugiin.go.jp/internet/itdb_english.nsf/html/statics/guide/types.htm
+
+### Batch 027: Belgian federalism and constitutional institutions
+Original definitions verified against Belgian official institutions.
+- B: Constitution (2025 consolidated): https://www.senate.be/doc/20250625_CONSTITUTION.pdf
+- C: https://chancellery.belgium.be/en/directorate-general-secretariats-and-coordination/
+- S: https://www.senate.be/english/SenateCompetencesEN.html and https://www.senate.be/english/ParlRelationEN.html
+- P: https://www.dekamer.be/kvvcr/pdf_sections/pri/fiche/en_11_06.pdf
+- R: https://www.vlaanderen.be/en/finance-flanders/discover-flanders/flanders-part-of-a-federal-state/the-political-structure
+- F: https://budget-finances.cfwb.be/en/about-us/belgian-institutions/q/2025/ and https://pdg.be/en/desktopdefault.aspx/tabid-3989/7169_read-41453/desktopdefault.aspx
+- T: https://diplomatie.belgium.be/en/treaties/how-does-treaty-come-about
+- E: https://diplomatie.belgium.be/en/policy/coordination-european-affairs/directorate-general-european-affairs/coordination
+- J: https://en.const-court.be/court/presentation/jurisdiction
+- V: https://www.dekamer.be/kvvcr/pdf_sections/pri/fiche/en_04_00.pdf
+
+### Batch 028 — South Korean constitutional and parliamentary governance
+31 original definitions; checked against authoritative constitutional, parliamentary, judicial and local-government sources. Source codes in terms.txt.
+- C: Constitution, https://elaw.klri.re.kr/eng_service/lawViewContent.do?hseq=1
+- N: National Assembly Act, https://elaw.klri.re.kr/eng_mobile/ganadaDetail.do?hseq=75207&key=NATIONAL+ASSEMBLY+ACT&param=N&type=abc
+- J: Constitutional Court, https://www.ccourt.go.kr/site/eng/ex/bbs/List.do?cbIdx=1081
+- J1: https://www.ccourt.go.kr/site/eng/03/10301020000002020081101.jsp
+- J2: https://english.ccourt.go.kr/site/eng/03/10301030000002020081101.jsp
+- J3: https://ccourt.go.kr/site/eng/03/10301050000002020081101.jsp
+- J4: https://ccourt.go.kr/site/eng/03/10302030000002020081101.jsp
+- L: Local Autonomy Act https://elaw.klri.re.kr/eng_mobile/viewer.do?hseq=74756&key=&type=new
+- L1: Resident Ordinance Initiative https://elaw.klri.re.kr/eng_mobile/viewer.do?hseq=63862&key=10&type=part
+- L2: Recall of Elected Officials Act https://elaw.klri.re.kr/eng_mobile/ganadaDetail.do?hseq=63960&key=RECALL+OF+ELECTED+OFFICIALS+ACT&param=R&type=abc
+- A: https://www.acrc.go.kr/menu.es?mid=a20102000000
+- H: https://www.humanrights.go.kr/eng/contents/view?contentsNo=137&menuLevel=3&menuNo=132
+
+### Batch 029 — French Fifth Republic constitutional and parliamentary governance
+32 original definitions, terminology checked against the Constitution and official parliamentary/government resources.
+C: https://qpc360.conseil-constitutionnel.fr/constitution-4-octobre-1958 ; English constitutional block https://qpc360.conseil-constitutionnel.fr/constitutional-block
+S: https://www.senat.fr/lng/en/the-senates-role/the-legislative-process.html ; https://www.senat.fr/connaitre-le-senat/role-et-fonctionnement/la-navette-parlementaire.html
+A: https://www.assemblee-nationale.fr/dyn/synthese/fonctionnement-assemblee-nationale/travail-legislatif/la-procedure-legislative
+O: https://questions.assemblee-nationale.fr/synthese/deputes-groupes-parlementaires/la-place-des-groupes-d-opposition-et-des-groupes-minoritaires
+V: https://www.vie-publique.fr/fiches/19523-quest-ce-quune-motion-de-censure-lassemblee-nationale
+B: https://www.vie-publique.fr/fiches/288583-quest-ce-que-le-vote-bloque
+R: https://vie-publique.fr/fiches/23968-en-quoi-consiste-le-referendum-dinitiative-partagee
+J: https://qpc360.conseil-constitutionnel.fr/commentaire-decision-2010-617-dc-0
+G: https://www.vie-publique.fr/files/collection_number/portrait/photo/9782111455788.pdf pp336–358
+
+## Batch 030 — Czech constitutional institutions and democratic governance (30)
+Original concise definitions for comparative politics; sources verified against official primary materials. Source codes:
+- C: https://pspen.psp.cz/chamber-members/legal-framework/ ; https://www.psp.cz/docs/laws/constitution.html
+- L: https://pspen.psp.cz/chamber-members/legal-framework/legislative-activity/
+- S: https://www.senat.cz/informace/pro_verejnost/infocentrum/19_0049_brozura_senat_vse_en.pdf
+- J: https://usoud.cz/en/competences
+- K: https://www.usoud.cz/en/legal-basis
+- CH: https://www.usoud.cz/fileadmin/user_upload/ustavni_soud_www/Pravni_uprava/AJ/Charter_of_Fundamental_Rights_and_Freedoms.pdf
+- LIS: https://usoud.cz/en/decisions/2008-11-26-pl-us-19-08-treaty-of-lisbon-i
+- SA: https://www.nssoud.cz/en/about-the-court/general-information
+- EL: https://www.nssoud.cz/en/administrative-justice/the-procedural-guide/justice-in-electoral-matters-and-local-and-regional-referdum
+- PP: https://www.nssoud.cz/en/administrative-justice/the-procedural-guide/justice-in-matters-concerning-political-parties-or-political-movements
+- AUD: https://nkuweb.nku.cz/en/about-us/
+- O: https://www.ochrance.cz/en/o-nas/
+- G: https://vlada.gov.cz/en/ppov/lrv/uvod-en-24877/
+- E: https://pspen.psp.cz/chamber-members/eu-international-cooperation/
+- M: https://vlada.gov.cz/en/jednani-vlady/policy-statement/policy-statement-of-the-government-193762/
+Term-level references:
+- Czech Charter of Fundamental Rights and Freedoms: CH;K
+- Czech constitutional material core: C Art 9;LIS
+- Czech constitutional order: C Art 112;K
+- Czech constitutional amendment supermajority: C Art 39.4;L
+- Czech constitutional transfer of powers: C Arts 10a,39.4
+- Czech international treaty precedence: C Art 10
+- Czech Chamber of Deputies: C Arts 15–18,42,68,72
+- Czech Senate: C Arts 15–18,40;S
+- Czech Senate statutory measures: C Art 33;S
+- Czech Article 40 mandatory Senate consent: C Art 40;L
+- Czech lower-house override of Senate: C Arts 47–48;L
+- Czech presidential legislative veto: C Art 50
+- Czech regional legislative initiative: C Art 41.2
+- Czech exclusive lower-house budget authority: C Art 42
+- Czech parliamentary no-confidence procedure: C Art 72
+- Czech three-attempt government formation: C Art 68
+- Czech Chamber self-dissolution: C Art 35
+- Czech presidential constitutional charge: C Art 65;K
+- Czech Article 66 presidential incapacity: C Art 66
+- Czech Constitutional Court: C Arts 83–87;J
+- Czech treaty pre-ratification review: C Art 87.2;J;LIS
+- Czech municipal constitutional complaint: C Art 87.1(c);J
+- Czech Supreme Administrative Court: SA;C Art 91
+- Czech electoral judicial review: EL
+- Czech political party dissolution jurisdiction: PP;J
+- Czech Supreme Audit Office: C Art 97;AUD
+- Czech Public Defender of Rights: O
+- Czech Government Legislative Council: G
+- Czech parliamentary EU scrutiny reserve: E
+- Czech mixed model of public administration: C Art 105;M
+
+## Batch 031 — Polish democratic and constitutional governance (35)
+Original definitions of comparative-political institutions and procedures; constitutional design, not a claim that every institution's current practice conforms to that design. Three overlapping terms excluded: constitutional complaint, Council of Ministers, investigative committee. Primary sources:
+- C: https://www.sejm.gov.pl/prawo/konst/angielski/konse.htm
+- S: https://www.senat.gov.pl/en/about-the-upper-house/
+- X: https://www.senat.gov.pl/en/about-the-senate/konstytucja/chapter-x/
+- R: https://www.senat.gov.pl/en/about-the-senate/konstytucja/chapter-xii/
+- I: https://api.sejm.gov.pl/eli/acts/DU/2018/2120/text.html
+- T: https://bip.brpo.gov.pl/en/content/constitution-republic-poland
+- A: https://www.nik.gov.pl/en/about-us/
+- H: https://bip.brpo.gov.pl/en/content/about-commissioner-human-rights
+- L: https://www.gov.pl/web/civilservice/basic-information-about-poland ; https://www.gov.pl/attachment/81791d32-d898-47f0-86a5-1f6fd2f2c2bb (p94)
+- V: https://www.paih.gov.pl/en/polish-regions/voivodships/
+Term-level references:
+- Polish Senate: C Arts 95–97;S
+- Polish National Assembly: C Arts 114,130,145
+- Marshal of the Sejm: C Arts 110,131
+- Polish parliamentary citizens' legislative initiative: C Art 118.2;I
+- Polish Senate legislative reconsideration: C Art 121;S
+- Polish presidential statutory veto: C Art 122
+- Polish urgent legislative procedure: C Art 123
+- Polish constitutional confirmatory referendum: C Art 235.6;R
+- Polish national referendum: C Art 125
+- Polish constitutional transfer of competences: C Art 90
+- Polish presidential constitutional accountability: C Art 145
+- Polish presidential incapacity procedure: C Art 131
+- Polish three-stage government formation: C Arts 154–155
+- Polish constructive vote of no confidence: C Art 158
+- Polish individual ministerial censure: C Art 159
+- Polish State Tribunal: C Arts 198–201
+- Polish Constitutional Tribunal: C Arts 188–197;T
+- Polish constitutional question of law: C Art 193
+- Polish National Council of the Judiciary: C Arts 179,186–187
+- Polish Supreme Audit Office (NIK): C Arts 202–207;A
+- Polish Commissioner for Human Rights: C Arts 208–212;H
+- Polish Commissioner for Children's Rights: C Art 72.4
+- Polish National Broadcasting Council: C Arts 213–215
+- Polish Monetary Policy Council: C Art 227;X
+- Polish budget initiative monopoly: C Art 221;X
+- Polish budgetary dissolution power: C Art 225;X
+- Polish constitutional public debt ceiling: C Art 216.5;X
+- Polish gmina: C Art 164;L
+- Polish powiat: L;V
+- Polish voivodeship: L;V
+- Polish voivode: C Arts 152,171;V
+- Polish voivodeship marshal: L p94
+- Polish regional assembly (sejmik): L p94
+- Polish local self-government referendum: C Art 170
+- Polish regional chambers of audit: C Art 171.2

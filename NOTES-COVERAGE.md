@@ -93,3 +93,82 @@ The counts above measure **existing app entries**, not the official full course 
 - UOH, current Semester 1, PS406, Political Economy — [official course source](https://acad.uohyd.ac.in/downloads/syllabus/Course_Structure_Prg._Wise.pdf#page=44); 5 independent study groups / 14 lessons, 4,909 reconstructed original words. Current identity confirmed, detailed current syllabus unverified; distinct new entry outside baseline, archived PS574 not used as substitute.
 
 Of the original 102 overview-only papers, 63 now have substantive primary readers (39 remain); newly indexed PO415, PS454, PS405 and PS406 are outside that baseline. This is a coverage milestone, not a claim that every note meets the final long-form depth goal. All 20 conventional BHU core paper records are already indexed; POLMJ44 (official pp36–37) and POLMJ54 (pp46–47) still need primary notes. Sixteen honours electives (VII POLMJ73–79/710; VIII POLMJ83–89/810) and separate research-track core/electives/dissertation are not yet indexed; their official selection rules and exact pages must be verified before treating them as requirements. JMI C352, C353, C400, C401 remain overview-only. Current UoH course identities and archived/independent study groups are distinguished. AMU official detail remains inaccessible. GU7 prior notes unchanged.
+
+## v134 coverage update
+
+As prepared for this release: 52 further paper-level study collections, 218 new primary/independent reader records, approximately 273,430 original body words per individual preparation ledgers. Every newly indexed reader resolves to a real unit and a verified, decompressed native note; every pre-existing reader ID remains present. Current course identity is distinct from detailed syllabus verification. The latter is not claimed for independent study editions.
+
+| Campus | Paper / course | Semester | Readers | Study provenance |
+|---|---|---:|---:|---|
+| BHU | POLMJ44 — Introduction to International Relations | 4 | 4 | BHU NEP 2020 primary study notes |
+| BHU | POLMJ54 — International Relations: Concepts and Issues – I | 5 | 4 | BHU NEP 2020 primary study notes |
+| BHU | POLMJ73 — Contemporary Political Theories – I | 7 | 4 | BHU NEP 2020 optional honours elective |
+| BHU | POLMJ74 — Theory of International Relations – I | 7 | 4 | BHU NEP 2020 optional honours elective |
+| JMI | 24-BHP-C-352 — Environmental Politics in India | 6 | 3 | JMI FYUP 2024 primary study notes |
+| JMI | 24-BHP-C-353 — Disaster Management | 6 | 3 | JMI FYUP 2024 primary study notes |
+| JMI | 24-BHP-C-400 — Introduction to Peace and Conflict | 7 | 3 | Independent study support · JMI course identity verified, units unverified |
+| JMI | 24-BHP-C-401 — India and World Affairs | 7 | 3 | Independent study support · JMI course identity verified, units unverified |
+| UOH | PS421 — Contemporary Political Theory | 2 | 5 | UoH 2026 identity / independent study themes |
+| UOH | PS470 — Academic Writing and Publishing | 2 | 5 | UoH 2026 identity / independent study themes |
+| UOH | PS469 — Research Methods in Politics | 2 | 5 | UoH 2026 identity / independent study themes |
+| UOH | PS502 — Theories of International Relations | 3 | 5 | UoH 2026 identity / independent study themes |
+| UOH | PS501 — Advanced Political Theory | 3 | 5 | UoH 2026 identity / independent study themes |
+| UOH | PS569 — Concepts, Theories and Measuring of Governance | 4 | 5 | UoH 2026 identity / independent study themes |
+| AMU | PLBOMJ1001 — Principles of Political Science | 1 | 4 | Independent study support · AMU course identity verified, units unverified |
+| AMU | PLBOMJ1002 — Modern Governments: Concepts & Classification | 1 | 3 | Independent study support · AMU course identity verified, units unverified |
+| AMU | PLBOMJ1003 — Introduction to the Constitution of India | 1 | 3 | Independent study support · AMU course identity verified, units unverified |
+| AMU | PLBOMJ2001 — Contemporary Models of Government: UK, US, France and Switzerland | 2 | 4 | Independent study support · AMU course identity verified, units unverified |
+| AMU | PLBOMJ2002 — Understanding Political Ideologies | 2 | 3 | Independent study support · AMU course identity verified, units unverified |
+| AMU | PLBOMJ2003 — Modern Political Concepts | 2 | 3 | Independent study support · AMU course identity verified, units unverified |
+| DIB26 | PSCC20 — Social Movements in India | 8 | 5 | Dibrugarh FYUGP 2026–27 primary study notes |
+| DIB26 | MINPSC8 — Nationalism in India | 8 | 5 | Dibrugarh FYUGP 2026–27 primary study notes |
+| DIB26 | PSCC19 — Modern Indian Political Thought | 8 | 5 | Dibrugarh FYUGP 2026–27 primary study notes |
+| DIB26 | PSCC17 — Society and Politics in Northeast India | 7 | 5 | Dibrugarh FYUGP 2026–27 primary study notes |
+| DIB26 | PSCC18 — India’s Foreign Policy in a Globalizing World | 7 | 5 | Dibrugarh FYUGP 2026–27 primary study notes |
+| AMU | PLBOMJ3001 — Western Political Thought (Ancient & Medieval) | 3 | 4 | Independent study support · AMU course identity verified, units unverified |
+| DIB26 | PSCC15 — Feminism: Theory and Practice | 6 | 5 | Dibrugarh FYUGP 2026–27 primary study notes |
+| UOH | PS570 — Advanced Study in Politics: Major Issues and Debates | 4 | 5 | UoH 2026 identity / independent study themes |
+| BHU | POLMJ75 — India’s Foreign Policy – I | 7 | 4 | BHU NEP 2020 optional honours elective |
+| DIB26 | PSCC16 — Ancient and Medieval Indian Political Thought | 7 | 5 | Dibrugarh FYUGP 2026–27 primary study notes |
+| AMU | PLBOMJ3002 — Indian Political Structure | 3 | 4 | Independent study support · AMU course identity verified, units unverified |
+| DIB26 | PSCC14 — Human Rights in Contemporary Perspective | 6 | 5 | Dibrugarh FYUGP 2026–27 primary study notes |
+| BHU | POLMJ76 — Major Issues of Indian Politics – I | 7 | 4 | BHU NEP 2020 optional honours elective |
+| AMU | PLBOMJ3003 — Ancient Indian Political Thought | 3 | 3 | Independent study support · AMU course identity verified, units unverified |
+| BHU | POLMJ77 — India and the World – I | 7 | 4 | BHU NEP 2020 optional honours elective |
+| DIB26 | PSCC13 — Contemporary Political Economy | 6 | 5 | Dibrugarh FYUGP 2026–27 primary study notes |
+| AMU | PLBOMJ4001 — Modern Western Political Thought | 4 | 4 | Independent study support · AMU course identity verified, units unverified |
+| BHU | POLMJ78 — Major Powers and World Politics | 7 | 4 | BHU NEP 2020 optional honours elective |
+| DIB26 | PSCC12 — Public Policy and Analysis in India | 6 | 5 | Dibrugarh FYUGP 2026–27 primary study notes |
+| AMU | PLBOMJ4002 — Issues in Indian Politics | 4 | 3 | Independent study support · AMU course identity verified, units unverified |
+| BHU | POLMJ79 — Public Policy and Governance – I | 7 | 4 | BHU NEP 2020 optional honours elective |
+| DIB26 | PSCC11 — Modern Political Philosophy | 5 | 5 | Dibrugarh FYUGP 2026–27 primary study notes |
+| AMU | PLBOMJ4003 — Electoral Politics in India | 4 | 3 | Independent study support · AMU course identity verified, units unverified |
+| BHU | POLMJ710 — Normative Political Theories | 7 | 4 | BHU NEP 2020 optional honours elective |
+| DIB26 | PSCC10 — Global Politics | 5 | 5 | Dibrugarh FYUGP 2026–27 primary study notes |
+| AMU | PLBOMJ5001 — Empirical Political Theory | 5 | 4 | Independent study support · AMU course identity verified, units unverified |
+| BHU | POLMJ83 — Contemporary Political Theories – II | 8 | 4 | BHU NEP 2020 optional honours elective |
+| DIB26 | PSCC9 — Political Processes and Institutions in Comparative Perspectives | 5 | 5 | Dibrugarh FYUGP 2026–27 primary study notes |
+| AMU | PLBOMJ5002 — Principles of Public Administration | 5 | 4 | Independent study support · AMU course identity verified, units unverified |
+| BHU | POLMJ84 — Theory of International Relations – II | 8 | 4 | BHU NEP 2020 optional honours elective |
+| DIB26 | PSCC8 — Political Theory: Concepts and Debates | 4 | 5 | Dibrugarh FYUGP 2026–27 primary study notes |
+| AMU | PLBOMJ5003 — Introduction to Human Rights | 5 | 4 | Independent study support · AMU course identity verified, units unverified |
+
+### Current indexed-paper reader coverage
+
+Counts include direct reader descriptors and the app’s explicitly linked `altPaperCodes` aliases. They measure reader availability, not final depth or official syllabus alignment. RTU Min 3.2 resolves four shared units (200 pages, 17,810 words); no new duplicated content is needed. UoH legacy archive entries and Dibrugarh historical programme are shown separately; independent study supports remain marked explicitly.
+
+| Catalog key | Indexed papers | Dedicated reader present | No dedicated reader descriptor |
+|---|---:|---:|---|
+| du | 20 | 20 | None |
+| jnu | 13 | 10 | PO501, PO502, PO503 |
+| bhu | 30 | 30 | None |
+| uoh | 22 | 12 | PS-401, PS-403, PS-404, Legacy theory, PS-455, PS-457, Legacy foreign policy, Legacy human rights, PS-551, PS-552 |
+| jmi | 18 | 18 | None |
+| amu | 21 | 15 | PLBOMJ6001, PLBOMJ6002, PLBOMJ6003, PLBOMJ7101, PLBOMJ7103, PLBOMJ8101 |
+| dibrugarh | 26 | 14 | PSCC1, PSCC2, PSCC3, PSCC4, PSCC5, PSCC6, PSCC7, RMC1, DSE1, DSE2, DSE3, DSE4 |
+| dibrugarh_archive | 16 | 0 | PSCC1, PSCC2, PSCC3, PSCC4, PSCC5, PSCC6, PSCC7, PSCC8, PSCC9, PSCC10, PSCC11, PSCC12, PSCC13, PSCC14, PSCC15, PSCC16 |
+| rtu | 41 | 41 | None |
+
+This is a reader-coverage ledger, not a claim that every listed course has its full official syllabus available. Priority is remaining current major/minor courses and verification of uncertain legacy identifiers; preserve older archive content.
+
+JNU PO501, PO502 and PO503 retain their earlier study text and stable navigation IDs but are now explicitly labeled **independent legacy study collections**. The 2026 signed Monsoon timetable, 2026 Winter draft and 2025 Monsoon timetable did not establish those exact identities; related PO522 and PO532 are not equivalent. The academic titles, semester and credit fields remain solely as previous navigation metadata, with a visible unverified caveat.
