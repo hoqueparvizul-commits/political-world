@@ -1157,3 +1157,202 @@ Term-level references:
 - Romanian county council: C Art 122
 - Romanian prefect: C Art 123.1–2
 - Romanian prefectural judicial challenge: C Art 123.5
+
+## Batch 034 — Slovenian constitutional and parliamentary governance (30)
+Original comparative-political definitions referencing the independent Constitutional Court's current English consolidated constitution, rather than inferring current rules from original text or older constitutional amendments. The National Council is not treated as an equal parliamentary chamber; the 2013 amendment removed its former power to demand legislative referendums. Definitions concern constitutional design, not claims about institutional effectiveness.
+- C: https://www.us-rs.si/en/legal-basis/constitution (Official Gazette RS through No. 98/25)
+- J: https://www.us-rs.si/en/case-law/decisions/u-i-47418 (Constitutional Court decision explains National Council's special position)
+- N: https://www.ds-rs.si/en/about-national-council (official composition and indirect electoral design)
+- F: https://www.us-rs.si/en/information-center/frequently-asked-questions?lang=en (Constitutional Court jurisdiction)
+- Cross-check for Articles 90 and 96–97, 116–118, 168–171: https://www.us-rs.si/wp-content/uploads/2021/07/CONSTITUTION-2021-precisceni-dokument-dodan-62a-clen.pdf
+Term-level references:
+- Slovenian National Assembly: C Arts 80, 87, 111
+- Slovenian National Council: C Arts 96–97;J;N
+- Slovenian reserved national-community deputies: C Art 80
+- Slovenian National Assembly electoral threshold: C Art 80
+- Slovenian electoral-law supermajority: C Art 80
+- Slovenian National Council functional representation: C Art 96;J;N
+- Slovenian National Council suspensive veto: C Arts 91,97;J
+- Slovenian National Council legislative initiative: C Art 97;J;N
+- Slovenian citizens' legislative initiative: C Art 88
+- Slovenian legislative referendum: C Art 90
+- Slovenian legislative referendum exclusions: C Art 90
+- Slovenian mandatory parliamentary inquiry: C Art 93
+- Slovenian presidential promulgation deadline: C Art 91
+- Slovenian parliamentary extraordinary session: C Art 85
+- Slovenian presidential deputisation: C Art 106
+- Slovenian presidential emergency decrees: C Art 108
+- Slovenian presidential constitutional impeachment: C Art 109
+- Slovenian three-stage prime-ministerial investiture: C Art 111
+- Slovenian parliamentary appointment of ministers: C Art 112
+- Slovenian constructive vote of no confidence: C Art 116
+- Slovenian government confidence procedure: C Art 117
+- Slovenian ministerial interpellation: C Art 118
+- Slovenian government constitutional impeachment: C Art 119
+- Slovenian delegated public authority: C Art 121
+- Slovenian administrative open competition: C Art 122
+- Slovenian Court of Audit: C Arts 150–151
+- Slovenian medium-term budget balance rule: C Art 148
+- Slovenian constitutional amendment initiative: C Art 168
+- Slovenian constitutional amendment referendum: C Arts 169–170
+- Slovenian constitutional complaint: C Art 160;F
+
+## Batch 035 — Croatian constitutional and parliamentary governance (30)
+Original comparative institutional definitions about Croatia, distinguishing historical changes from current procedures, generic concepts from jurisdiction-specific implementation, and separate minority, diaspora and territorial representation channels. The existing term Croatian Sabor is deliberately excluded.
+- C: https://www.sabor.hr/en/information-access/important-legislation/constitution-republic-croatia-consolidated-text
+- H: https://www.sabor.hr/en/about-parliament
+- E: https://www.sabor.hr/en/press/news/law-constituencies-passed-opposition-warns-gerrymandering (2023 constituency reform; representation model)
+- ED: https://www.sabor.hr/index.php/en/constituency/11th-constituency-11-term (nonresident electoral constituency)
+- JH: https://www.usud.hr/en/history-and-development-croatian-constitutional-judicature
+- J: https://www.usud.hr/en/jurisdiction
+- CC: https://www.sabor.hr/en/information-access/important-legislation/constitutional-act-constitutional-court-republic-croatia (constitutional complaint jurisdiction)
+- G: https://mpudt.gov.hr/oministarstvu/ustrojstvo/uprava-za-politickisustav-i-opcu-upravu/lokalna-i-podrucnaregionalna-samouprava/popis-zupanija-gradova-iopcina/22319?big=1&lang=fi (Ministry territorial register)
+- L: https://www.sabor.hr/en/about-parliament/legislative-procedure
+- A: https://sabor.hr/index.php/en/committees/national-council-monitoring-anti-corruption-strategy-implementation-11-term
+- O: https://www.sabor.hr/en/committees/council-civilian-oversight-security-and-intelligence-agencies-7-term (legal framework, not historical membership)
+- B: https://www.ombudsman.hr/en/about-us/
+- BF: https://www.ombudsman.hr/en/frequently-asked-questions/
+- EU: https://sabor.hr/en/information-access/important-legislation/act-co-operation-croatian-parliament-and-government
+Term-level references:
+- Croatian Chamber of Counties: H
+- Croatian parliamentary transition of 2000: H
+- Croatian territorial constituency model: E
+- Croatian diaspora parliamentary constituency: E; ED
+- Croatian minority parliamentary representation: E
+- Croatian minority organic-law threshold: C Art 83
+- Croatian citizen-triggered referendum: C Art 87
+- Croatian decree delegation: C Art 88
+- Croatian opposition-led inquiry commission: C Art 92
+- Croatian presidential party resignation: C Art 96
+- Croatian presidential impeachment procedure: C Art 105
+- Croatian non-partisan interim government: C Arts 110–112
+- Croatian Constitutional Court Act’s constitutional status: JH
+- Croatian constitutional complaint: CC
+- Croatian constitutional review of expired legislation: J
+- Croatian referendum constitutionality review: J
+- Croatian Zagreb dual local-regional status: G
+- Croatian Narodne novine: L; C Art 90
+- Croatian P.Z.E. bill designation: L
+- Croatian bill constitutional-ground review: L
+- Croatian National Council for Anti-Corruption Strategy Monitoring: A
+- Croatian Council for Civilian Oversight of Security and Intelligence Agencies: O
+- Croatian Ombudswoman's equality mandate: B; BF
+- Croatian Ombudswoman's external whistleblower channel: B
+- Croatian National Preventive Mechanism: BF; B
+- Croatian EU Base (EU baza): EU Art 2, 6
+- Croatian EU scrutiny annual work programme: EU Art 5
+- Croatian EU subsidiarity reasoned opinion: EU Art 13
+- Croatian EU passerelle opposition procedure: EU Art 12
+- Croatian EU nominee scrutiny: EU Art 15
+
+## Batch 036 — Estonian representative and digital governance (30)
+Original comparative political-science definitions distinguish electoral mandate tiers, electoral supervision and administration, non-partisan constitutional review and parliamentary or digital public-accountability institutions. No existing Singing Revolution term is repeated. The e-Residency status is expressly not political citizenship or a residence permit.
+- C: https://www.riigiteataja.ee/en/akt/521052015001?leiaKehtiv= (current consolidated constitution; 2025 revisions cross-check https://www.riigiteataja.ee/akt/523042025002)
+- P: https://www.riigikogu.ee/en/introduction-and-history/introduction/what-does-riigikogu/
+- E: https://www.valimised.ee/en/estonian-elections-nutshell/ascertaining-results/ascertaining-election-results-riigikogu-elections
+- SEO: https://www.valimised.ee/en/electoral-organizers/state-electoral-office/state-electoral-office-estonia
+- NEC: https://www.valimised.ee/en/electoral-organizers/national-electoral-committee/composition-competence-and-functions-national
+- IV: https://www.valimised.ee/en/internet-voting/more-about-i-voting/introduction-i-voting
+- IPC: https://www.valimised.ee/en/internet-voting/more-about-i-voting/activities-i-voting-and-voting-paper-compared
+- VER: https://www.valimised.ee/en/internet-voting/guidelines/checking-i-vote
+- PR: https://www.valimised.ee/en/estonian-elections-nutshell/president-republic-estonia-elections
+- PA: https://president.ee/en/president/legal-authority/
+- JH: https://www.oiguskantsler.ee/en/about-us/history-institution
+- J: https://www.oiguskantsler.ee/en/areas-activity/constitutional-review
+- JA: https://www.oiguskantsler.ee/en/contacts/application-chancellor-justice
+- JC: https://www.oiguskantsler.ee/en/areas-activity/protection-rights-children-and-youth
+- CA: https://www.riigiteataja.ee/en/akt/507042014003 (submission of collective addresses; cross-check current text https://www.riigiteataja.ee/public-api/api/v1/en/akt/529122024003/blob-html)
+- CP: https://www.riigikogu.ee/en/parliament-of-estonia/have-your-say/submit-collective-proposal/
+- PS: https://www.riigikogu.ee/en/introduction-and-history/introduction/parliamentary-supervision/
+- SB: https://www.riigikogu.ee/en/riigikogu/committees/state-budget-control-select-committee/
+- AC: https://www.riigikogu.ee/en/riigikogu/committees/anti-corruption-select-committee/
+- FD: https://www.riigikogu.ee/en/parliament-of-estonia/chancellery-riigikogu/board-and-departments/
+- XT: https://www.ria.ee/en/state-information-system/data-exchange-platforms/data-exchange-layer-x-tee
+- DT: https://ria.ee/en/state-information-system/people-centred-data-exchange/data-tracker
+- ER: https://learn.e-resident.gov.ee/hc/en-gb/articles/360000711978-What-is-e-Residency?mobile_site=false
+- MA: https://www.riigiteataja.ee/en/akt/504042019005
+Term-level references:
+- Estonian Riigikogu: P; E
+- Estonian personal electoral mandate: E
+- Estonian district electoral mandate: E
+- Estonian compensation mandate: E
+- Estonian modified d’Hondt formula: E
+- Estonian State Electoral Office: SEO
+- Estonian National Electoral Committee: NEC
+- Estonian internet voting (i-voting): IV
+- Estonian individual i-vote verification: VER
+- Estonian paper-ballot precedence: IPC
+- Estonian presidential electoral body: PR
+- Estonian presidential party-membership suspension: PA
+- Estonian presidential legislative reconsideration: C §107
+- Estonian referendum defeat dissolution: C §105
+- Estonian restricted referendum subjects: C §106
+- Estonian consecutive-parliaments amendment procedure: C §165
+- Estonian entrenched referendum chapters: C §162
+- Estonian Chancellor of Justice (Õiguskantsler): JH; J
+- Estonian Chancellor's twenty-day conformity request: C §142; J
+- Estonian Chancellor's discrimination conciliation: JA
+- Estonian Ombudsman for Children mandate: JC
+- Estonian collective address: CA; CP
+- Estonian significant national importance deliberation: PS
+- Estonian State Budget Control Select Committee: SB
+- Estonian Anti-Corruption Select Committee: AC
+- Estonian parliamentary Foresight Centre: FD
+- Estonian X-tee: XT
+- Estonian Data Tracker: DT
+- Estonian e-Residency: ER
+- Estonian minority cultural autonomy: MA; C §50
+
+## Batch 037 — Latvian constitutional and electoral governance (30)
+Original country-specific political-science entries distinguish the two separate routes to parliamentary dissolution or recall, popular petitions from binding legislative initiatives, and nationwide list eligibility from constituency seat distribution and candidate preference ordering. Current 2026 election authority guidance confirms separate support and opposition markings, instead of assuming historic plus/strike-out ballot layout from older English translation. The existing Baltic Way entry is not repeated.
+- C: https://likumi.lv/ta/en/id/57980-the-constitution-of-the-republic-of-latvia (official constitutional text; recent open-ballot and recall amendments included)
+- H: https://www.saeima.lv/en/about-saeima/centenary-of-the-saeima
+- S: https://www.saeima.lv/en/about-saeima/the-functions-of-the-saeima/ ; https://www.saeima.lv/en/14th-saeima/organisacional-chart-14
+- P: https://www.saeima.lv/en/14th-saeima/the-presidium-14
+- G: https://www.saeima.lv/en/13th-saeima/parliamentary-groups-en/
+- R: https://www.saeima.lv/en/about-saeima/work-of-the-saeima/rules-of-procedure/
+- F: https://m.saeima.lv/faktulapas/Iesniegums_Saeima_EN.pdf (2026 parliamentary information sheet)
+- I: https://www.saeima.lv/en/14th-saeima/committees-and-subcommittees
+- L: https://www.saeima.lv/en/legislative-process/con-
+- E: https://likumi.lv/ta/en/en/id/35261-the-saeima-election-law
+- EN: https://m.likumi.lv/ta/id/35261-saeimas-velesanu-likums ; https://arhivs.cvk.lv/lv/biezak-uzdotie-jautajumi-par-15-saeimas-velesanam/ (2026 ballot guidance)
+- K: https://www.knab.gov.lv/en/about-us
+- KF: https://www.knab.gov.lv/en/financing-political-organisations-parties
+- A: https://www.lrvk.gov.lv/en/about-us/sao-of-latvia/about-sao-of-latvia
+- AP: https://www.lrvk.gov.lv/en/news/a-new-recommendations-platform-everyone-can-track-the-implementation-of-recommendations-and-the-changes-achieved
+- CL: https://likumi.lv/ta/en/en/id/63354-constitutional-court-law
+- O: https://www.tiesibsargs.lv/en/about-us/about-ombudsmans-office/
+- D: https://www.saeima.lv/en/aktualitates/saeimas-zinas/32319-saeima-to-hold-/34604-35-years-since-the-restoration-of-the-independence-of-latvia-to-be-celebrated-with-a-rich-programme-of-events
+- NC: https://likumi.lv/ta/en/en/id/77481-on-the-status-of-those-former-ussr-citizens-who-do-not-have-the-citizenship-of-latvia-or-that-of-any-other-state (1995 law; legal origins, not current child nationality policy)
+- ST: https://likumi.lv/ta/en/en/id/69512-law-on-the-statehood-of-the-republic-of-latvia
+Term-level references:
+- Latvian Satversme: H; C
+- Latvian Saeima: S
+- Latvian Saeima Presidium: P
+- Latvian Council of Parliamentary Groups: G
+- Latvian Mandate, Ethics and Submissions Committee: R; F
+- Latvian parliamentary group non-transfer rule: G
+- Latvian parliamentary inquiry request: I
+- Latvian collective submission: F
+- Latvian fully elaborated popular bill initiative: C Art 78; L
+- Latvian voter-initiated parliamentary recall: C Art 14
+- Latvian non-citizen legal status: NC
+- Latvian presidential dissolution referendum: C Arts 48–50
+- Latvian presidential open-ballot election: C Art 36
+- Latvian presidential law suspension: C Art 72
+- Latvian urgent-law procedure: C Art 75
+- Latvian core constitutional articles referendum: C Art 77; S
+- Latvian EU membership terms referendum: C Art 68
+- Latvian national electoral threshold: E §38
+- Latvian overseas vote allocation to Rīga: EN §44
+- Latvian candidate preference scoring: E §39; EN
+- Latvian parliamentary list deposit: EN §12
+- Latvian parliamentary list vacancy succession: EN
+- Latvian Corruption Prevention and Combating Bureau (KNAB): K
+- Latvian political donations disclosure system: KF
+- Latvian State Audit Office: A; C Arts 87–88
+- Latvian audit recommendation outcomes platform: AP
+- Latvian constitutional review of suspended local decisions: CL §16
+- Latvian Ombudsman legislative correction referral: O; CL §17
+- Latvian 4 May Independence Restoration Declaration: D
+- Latvian 1991 Law on Statehood: ST

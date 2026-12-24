@@ -132,6 +132,22 @@
     {
       "file": "dictionary-batch-033.json",
       "count": 30
+    },
+    {
+      "file": "dictionary-batch-034.json",
+      "count": 30
+    },
+    {
+      "file": "dictionary-batch-035.json",
+      "count": 30
+    },
+    {
+      "file": "dictionary-batch-036.json",
+      "count": 30
+    },
+    {
+      "file": "dictionary-batch-037.json",
+      "count": 30
     }
   ],
   "source": "dictionary-sources.md"

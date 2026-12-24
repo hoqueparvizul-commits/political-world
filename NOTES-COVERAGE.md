@@ -176,3 +176,8 @@ JNU PO501, PO502 and PO503 retain their earlier study text and stable navigation
 ## v135 prepared additions (not published until verified CI)
 
 Eight substantial academic collections, 34 native reader records, 41,818 original body words per preparation ledgers. BHU POLMJ85 (4,552 words, optional Sem VIII, official pp107–108) and POLMJ86 (4,577, optional Sem VIII, official pp109–110). Dibrugarh revised FYUGP 2026 Sem IV PSCC6 (5,069, official pp63–64) and PSCC7 (4,690, official pp68–69). AMU Sem VI PLBOMJ6001 (6,576) and 6002 (5,586): current paper identities verified in Controller register p4 rows34–35, independent study support because detailed official outlines unavailable. JNU Sem III elective PO540 (5,557) and PO524 (5,211): current signed Monsoon 2026 identities and archived detailed 2020 outlines, not claimed as current detailed outline. All 1,116 previous reader metadata records preserved exactly.
+
+
+## v136 paper-wise additions
+
+Four further native paper collections, 17 reader documents, 26,099 original body words. Dibrugarh revised FYUGP PSCC5, Semester IV, 6,013 words (official physical pp59–60, 12 topics). BHU POLMJ87, India and the World – II, Semester VIII optional honours major elective, 5,939 words (physical pp111–112, 8 topic groups); POLMJ88, South Asia and the World, 6,266 words (physical pp113–114, 7 topic groups). AMU PLBOMJ6003, Human Rights and Environment, Semester VI, 7,881 words (Controller register p4 row36 verifies identity; 4 independent study groups, detailed current unit outline unverified). Prior readers preserved; original PYQs unchanged.
