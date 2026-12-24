@@ -99,14 +99,14 @@ jobs:
             assert.equal(rows.length,batch.count,'Dictionary batch manifest count: '+batch.file);
             return total+rows.length;
           },0);
-          assert.ok(expectedDictionaryTotal>=9044,'Preserve already prepared dictionary inventory');
+          assert.ok(expectedDictionaryTotal>=9119,'Preserve already prepared dictionary inventory');
           const practiceManifest=JSON.parse(fs.readFileSync('data/mcq/manifest.json','utf8'));
           const expectedPracticeTotal=practiceManifest.chunks.reduce((total,chunk)=>{
             const rows=chunk.files.flatMap(file=>JSON.parse(fs.readFileSync('data/mcq/'+file,'utf8')));
             assert.equal(rows.length,chunk.count,'Practice chunk manifest count: '+chunk.file);
             return total+rows.length;
           },0);
-          assert.ok(expectedPracticeTotal>=5374,'Preserve existing original practice inventory');
+          assert.ok(expectedPracticeTotal>=5434,'Preserve existing original practice inventory');
           assert.equal(practiceManifest.total,expectedPracticeTotal);
           assert.equal(practiceManifest.indexCount,expectedPracticeTotal);
           const practiceExpectedRows=practiceManifest.chunks.flatMap(chunk=>chunk.files.flatMap(file=>JSON.parse(fs.readFileSync('data/mcq/'+file,'utf8'))));
@@ -2912,6 +2912,11 @@ jobs:
                 const amu1001meta=await page.evaluate(()=>{const p=OTHER_UNIV_PAPERS.amu.find(p=>p.code==='AMU::PLBOMJ1001');return [p.displayCode,p.title,p.sem,p.credits];});
                 assert.deepEqual(amu1001meta,['PLBOMJ1001','Principles of Political Science',1,4]);
                 await page.locator('[data-op="AMU::PLBOMJ1001"]').click();
+                const independentAmuProvenance=await page.evaluate(()=>OTHER_UNIV_PAPERS.amu.filter(p=>p.subtitle?.includes('Independent study support (official units unverified)')).map(p=>({code:p.code,syllabus:p.officialSyllabus||null,source:p.courseSource||null})));
+                assert.ok(independentAmuProvenance.length>=20);
+                assert.ok(independentAmuProvenance.every(p=>!p.syllabus&&p.source?.startsWith('https://results.amucontrollerexams.com/')),'AMU independent-study papers must not label course register as official unit syllabus');
+                await page.locator('.pw-reader-paper-head').getByRole('link',{name:'Official AMU course listing (detailed syllabus unverified)',exact:true}).waitFor({state:'attached'});
+                assert.equal(await page.locator('.pw-reader-paper-head').getByRole('link',{name:'Official AMU syllabus',exact:true}).count(),0);
                 assert.equal(await page.locator('[data-ui]').count(),4,'AMU 1001 four independent study groups');
                 for(const [u,count] of [2,2,2,2].entries()){
                   await page.locator('[data-ui="'+u+'"]').click();
@@ -3366,6 +3371,30 @@ jobs:
                 }
                 await nav('syllabus').click();
                 if(typeof pickNotesCampus==='function'){
+                  await pickNotesCampus('amu');
+                }else{
+                  await page.locator('#pwNotesUniversity').click();
+                  await page.locator('#univModalGrid [data-picku="amu"]').click();
+                }
+                const amu7102meta=await page.evaluate(()=>{const p=OTHER_UNIV_PAPERS.amu.find(p=>p.code==='AMU::PLBOMJ7102');return [p.displayCode,p.title,p.sem,p.credits];});
+                assert.deepEqual(amu7102meta,['PLBOMJ7102','Comparative Political Analysis',7,4]);
+                await page.locator('[data-op="AMU::PLBOMJ7102"]').click();
+                assert.equal(await page.locator('[data-ui]').count(),4,'AMU 7102 four independent study groups');
+                for(const [u,count] of [3,3,3,3].entries()){
+                  await page.locator('[data-ui="'+u+'"]').click();
+                  const p=page.locator('nav[aria-label="Topics in this unit"] [data-open-topic]');
+                  await p.last().waitFor();
+                  assert.equal(await p.count(),count,'AMU 7102 primary unit '+(u+1));
+                  for(let t=0;t<count;t++){
+                    await p.nth(t).click();
+                    await page.locator('.unit-note-reading a[href*="Curriculum%20Political%20Science%20.pdf#page=4"]').waitFor();
+                    await page.locator('.unit-note-reading').getByText('Independent study support — not a verified official unit outline.',{exact:true}).waitFor();
+                    await page.locator('[data-topic-back]').first().click();
+                    await p.nth(t).waitFor();
+                  }
+                }
+                await nav('syllabus').click();
+                if(typeof pickNotesCampus==='function'){
                   await pickNotesCampus('bhu');
                 }else{
                   await page.locator('#pwNotesUniversity').click();
@@ -3374,6 +3403,7 @@ jobs:
                 const bhumeta=await page.evaluate(()=>{const p=OTHER_UNIV_PAPERS.bhu.find(p=>p.code==='BHU::POLMJ11');return [p.displayCode,p.title,p.sem,p.credits];});
                 assert.deepEqual(bhumeta,['POLMJ11','Principles of Political Science-I',1,4]);
                 await page.locator('[data-op="BHU::POLMJ11"]').click();
+                await page.locator('.pw-reader-paper-head').getByRole('link',{name:'Official BHU syllabus',exact:true}).waitFor({state:'attached'});
                 assert.equal(await page.locator('[data-ui]').count(),4,'BHU POLMJ11 four official units');
                 for(const [u,count] of [2,2,2,3].entries()){
                   await page.locator('[data-ui="'+u+'"]').click();
