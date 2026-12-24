@@ -141,6 +141,8 @@ jobs:
                 page.on('request',r=>{const path=new URL(r.url()).pathname;if(path.endsWith('/data/pyq-details.json'))pyqPayloadRequests.push(path);if(path.endsWith('/data/notes/bridge-bodies.json'))bridgePayloadRequests.push(path);});
                 page.on('pageerror',e=>errors.push(e.message));
                 await page.addInitScript(()=>{
+                  // Seed only the app's top document, not blocked third-party player frames.
+                  if(window!==window.top||location.origin!=='http://127.0.0.1:8765')return;
                   localStorage.setItem('political_world_welcome_seen_v1','yes');
                   localStorage.setItem('pw-christmas-flyover-2026-fullscreen','yes');
                 });
