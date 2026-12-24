@@ -1,13 +1,13 @@
 /* Versioned app shell, responsive repeat opens, and offline notes. */
-const SHELL = 'political-world-shell-v132';
+const SHELL = 'political-world-shell-v133';
 const DATA = 'political-world-readings-v1';
 const OLD = 'political-world-shell-v66';
-const SHELL_FILES = ['./', './app-shell-v65.css?v=97', './pw-dashboard-v81.css?v=132', './app-core-v65.js?v=132',
+const SHELL_FILES = ['./', './app-shell-v65.css?v=97', './pw-dashboard-v81.css?v=133', './app-core-v65.js?v=133',
   './study-desk-animation.js?v=115', './documentaries.js?v=81', './lucide-0.460.0.min.js?v=pw2', './manifest.json',
   './political-world-header-logo.webp', './pencil-figure-192.png', './pw-study-learning.js?v=1', './pw-study-learning.css?v=2', './pw-app-update.js?v=2'];
 // Removed Home-banner preview posters stay available on demand; they are not part of initial shell.
 const versioned = /\/(app-shell-v65\.css|app-core-v65\.js|lucide-0\.460\.0\.min\.js)$/;
-const reading = /\/data\/(notes|psir|mcq)\/|\/fallback-psir-|\/data\/(documentaries|university-notices|dictionary-index|dictionary-batch-\d+|thinker-profiles)\.json$/;
+const reading = /\/data\/(notes|psir|mcq)\/|\/fallback-psir-|\/data\/(documentaries|university-notices|dictionary-index|dictionary-batch-\d+|thinker-profiles|pyq-details)\.json$/;
 const offline = () => new Response('This resource is not available offline.', {
   status: 503, headers: {'Content-Type':'text/plain; charset=utf-8'}
 });
@@ -65,9 +65,51 @@ async function migrateEmbeddedThinkers(keys){
     }
   }catch(_){}
 }
+// Retain offline access to the old embedded question and bridge text across this shell change.
+async function migrateEmbeddedStudyPayloads(keys){
+  try{
+    const data=await caches.open(DATA);
+    const pyqUrl=new URL('./data/pyq-details.json',self.registration.scope).href;
+    const bridgeUrl=new URL('./data/notes/bridge-bodies.json',self.registration.scope).href;
+    let needPyq=!await data.match(pyqUrl),needBridge=!await data.match(bridgeUrl);
+    if(!needPyq&&!needBridge)return;
+    const old=keys.filter(n=>n.startsWith('political-world-shell-')&&n!==SHELL).sort((a,b)=>(Number(b.match(/v(\d+)$/)?.[1])||0)-(Number(a.match(/v(\d+)$/)?.[1])||0));
+    const readJson=(text,name)=>{
+      const marker='const '+name+' = ',start=text.indexOf(marker);
+      if(start<0)return null;
+      const end=text.indexOf(';\n',start+marker.length);
+      if(end<0||end-start>2000000)return null;
+      return JSON.parse(text.slice(start+marker.length,end));
+    };
+    const put=(url,x)=>data.put(url,new Response(JSON.stringify(x),{headers:{'Content-Type':'application/json; charset=utf-8'}}));
+    for(const name of old){
+      const cache=await caches.open(name),release=name.match(/v(\d+)$/)?.[1];
+      const requests=(await cache.keys()).filter(r=>new URL(r.url).pathname.endsWith('/app-core-v65.js')).sort((a,b)=>Number(new URL(b.url).searchParams.get('v')===release)-Number(new URL(a.url).searchParams.get('v')===release));
+      for(const request of requests){
+        try{
+          const response=await cache.match(request);if(!response)continue;
+          const text=await response.text();
+          if(needPyq){
+            const v=readJson(text,'GU_VERIFIED_PYQS'),u=readJson(text,'UPLOADED_PYQ_SETS');
+            const valid=rows=>Array.isArray(rows)&&rows.length&&rows.every(x=>x&&typeof x.q==='string'&&typeof x.code==='string');
+            if(valid(v?.questions)&&valid(u)){await put(pyqUrl,{schema:1,verified:v.questions,uploaded:u});needPyq=false;}
+          }
+          if(needBridge){
+            const rows=readJson(text,'PW_STUDY_BRIDGES');
+            if(Array.isArray(rows)&&rows.length&&rows.every(x=>x&&typeof x.code==='string'&&typeof x.title==='string'&&typeof x.body==='string')){
+              await put(bridgeUrl,{schema:1,bodies:Object.fromEntries(rows.map(b=>[b.code+'␟'+b.title,b.body]))});needBridge=false;
+            }
+          }
+        }catch(_){}
+        if(!needPyq&&!needBridge)return;
+      }
+    }
+  }catch(_){}
+}
 self.addEventListener('activate', event => {
   event.waitUntil(caches.keys().then(async keys=>{
     await migrateEmbeddedThinkers(keys);
+    await migrateEmbeddedStudyPayloads(keys);
     await Promise.all(keys.filter(name=>name.startsWith('political-world-shell-')&&name!==SHELL&&name!==OLD).map(name=>caches.delete(name)));
   }).then(()=>self.clients.claim()));
 });

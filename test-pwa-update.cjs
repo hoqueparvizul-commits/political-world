@@ -184,6 +184,21 @@ const server=http.createServer((req,res)=>{
     const reopened=await prior.newPage();await reopened.goto(origin+'/#/home');await reopened.locator('#pwHomeCalendar').waitFor();
     await reopened.waitForFunction(n=>document.querySelector('meta[name="pw-release"]')?.content===String(n),current,{timeout:45000});
     assert.equal(await reopened.evaluate(()=>localStorage.getItem('pw-upgrade-preservation-test')),'keep','Installing current release from exact v128 preserves device storage');
+    // Both payloads were embedded in v128. The new worker must retain them locally
+    // on upgrade, without a fresh question/bridge download or lost offline access.
+    await reopened.waitForFunction(async()=>{
+      const c=await caches.open('political-world-readings-v1');
+      return !!await c.match(new URL('./data/pyq-details.json',location.href).href)&&!!await c.match(new URL('./data/notes/bridge-bodies.json',location.href).href);
+    },null,{timeout:45000});
+    await prior.setOffline(true);
+    const migrated=await reopened.evaluate(async()=>{
+      const a=await fetch('./data/pyq-details.json'),b=await fetch('./data/notes/bridge-bodies.json');
+      const qa=await a.json(),br=await b.json();
+      return [a.status,b.status,qa.verified.length,qa.uploaded.length,Object.keys(br.bodies).length];
+    });
+    assert.equal(migrated[0],200);assert.equal(migrated[1],200);
+    assert.ok(migrated[2]>0&&migrated[3]>0&&migrated[4]>0,'Embedded previous PYQs and supplemental readings survive offline upgrade');
+    await prior.setOffline(false);
     console.log('PASS previous installed v128 → current after close/reopen, without Settings.');
     await prior.close();
   }finally{await browser.close();server.close();}
