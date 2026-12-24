@@ -68,6 +68,62 @@
     {
       "file": "dictionary-batch-017.json",
       "count": 321
+    },
+    {
+      "file": "dictionary-batch-018.json",
+      "count": 125
+    },
+    {
+      "file": "dictionary-batch-019.json",
+      "count": 226
+    },
+    {
+      "file": "dictionary-batch-020.json",
+      "count": 74
+    },
+    {
+      "file": "dictionary-batch-021.json",
+      "count": 34
+    },
+    {
+      "file": "dictionary-batch-022.json",
+      "count": 31
+    },
+    {
+      "file": "dictionary-batch-023.json",
+      "count": 32
+    },
+    {
+      "file": "dictionary-batch-024.json",
+      "count": 27
+    },
+    {
+      "file": "dictionary-batch-025.json",
+      "count": 45
+    },
+    {
+      "file": "dictionary-batch-026.json",
+      "count": 26
+    },
+    {
+      "file": "dictionary-batch-027.json",
+      "count": 33
+    },
+    {
+      "file": "dictionary-batch-028.json",
+      "count": 31
+    },
+    {
+      "file": "dictionary-batch-029.json",
+      "count": 32
+    },
+    {
+      "file": "dictionary-batch-030.json",
+      "count": 30
+    },
+    {
+      "file": "dictionary-batch-031.json",
+      "count": 35
     }
   ],
   "source": "dictionary-sources.md"
