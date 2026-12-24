@@ -99,14 +99,14 @@ jobs:
             assert.equal(rows.length,batch.count,'Dictionary batch manifest count: '+batch.file);
             return total+rows.length;
           },0);
-          assert.ok(expectedDictionaryTotal>=8083,'Preserve already prepared dictionary inventory');
+          assert.ok(expectedDictionaryTotal>=9044,'Preserve already prepared dictionary inventory');
           const practiceManifest=JSON.parse(fs.readFileSync('data/mcq/manifest.json','utf8'));
           const expectedPracticeTotal=practiceManifest.chunks.reduce((total,chunk)=>{
             const rows=chunk.files.flatMap(file=>JSON.parse(fs.readFileSync('data/mcq/'+file,'utf8')));
             assert.equal(rows.length,chunk.count,'Practice chunk manifest count: '+chunk.file);
             return total+rows.length;
           },0);
-          assert.ok(expectedPracticeTotal>=4653,'Preserve existing original practice inventory');
+          assert.ok(expectedPracticeTotal>=5374,'Preserve existing original practice inventory');
           assert.equal(practiceManifest.total,expectedPracticeTotal);
           assert.equal(practiceManifest.indexCount,expectedPracticeTotal);
           const practiceExpectedRows=practiceManifest.chunks.flatMap(chunk=>chunk.files.flatMap(file=>JSON.parse(fs.readFileSync('data/mcq/'+file,'utf8'))));
@@ -1294,6 +1294,14 @@ jobs:
                 await page.locator('#pwThinkerSearch').fill('Hannah Arendt');
                 await page.locator('.open-th[data-thid="arendt"]').click();
                 await page.locator('#pwThinkerTitle').filter({hasText:'Hannah Arendt'}).waitFor();
+                await page.waitForFunction(()=>location.hash==='#/thinker/arendt'&&window.PWSmallImprove.currentRoute()==='#/thinker/arendt');
+                // A full thinker profile is history-addressable, not the same route as its catalogue.
+                await page.goBack();
+                await page.locator('#pwThinkerSearch').waitFor();
+                await page.waitForFunction(()=>location.hash==='#/thinkers'&&window.PWSmallImprove.currentRoute()==='#/thinkers');
+                await page.goForward();
+                await page.locator('#pwThinkerTitle').filter({hasText:'Hannah Arendt'}).waitFor();
+                await page.waitForFunction(()=>location.hash==='#/thinker/arendt'&&window.PWSmallImprove.currentRoute()==='#/thinker/arendt');
                 const arendt=page.locator('.pw-thinker-prose');
                 await arendt.locator('h2[id^="pw-thinker-section-"]').first().waitFor();
                 assert.equal(thinkerRequests.length,2,'Second dossier reuses the exact loaded chunk');
@@ -3269,6 +3277,27 @@ jobs:
                 }
                 await nav('syllabus').click();
                 if(typeof pickNotesCampus==='function'){
+                  await pickNotesCampus('amu');
+                }else{
+                  await page.locator('#pwNotesUniversity').click();
+                  await page.locator('#univModalGrid [data-picku="amu"]').click();
+                }
+                const amu6003meta=await page.evaluate(()=>{const p=OTHER_UNIV_PAPERS.amu.find(p=>p.code==='AMU::PLBOMJ6003');return [p.displayCode,p.title,p.sem,p.credits];});
+                assert.deepEqual(amu6003meta,['PLBOMJ6003','Human Rights and Environment',6,4]);
+                await page.locator('[data-op="AMU::PLBOMJ6003"]').click();
+                assert.equal(await page.locator('[data-ui]').count(),4,'AMU 6003 four independent study groups');
+                for(const [u,count] of [1,1,1,1].entries()){
+                  await page.locator('[data-ui="'+u+'"]').click();
+                  const p=page.locator('nav[aria-label="Topics in this unit"] [data-open-topic]');
+                  await p.last().waitFor();
+                  assert.equal(await p.count(),count,'AMU 6003 primary unit '+(u+1));
+                  await p.last().click();
+                  await page.locator('.unit-note-reading a[href*="Curriculum%20Political%20Science%20.pdf#page=4"]').waitFor();
+                  await page.locator('.unit-note-reading').getByText('Independent study support — not a verified official unit outline.',{exact:true}).waitFor();
+                  await page.locator('[data-topic-back]').first().click();
+                }
+                await nav('syllabus').click();
+                if(typeof pickNotesCampus==='function'){
                   await pickNotesCampus('bhu');
                 }else{
                   await page.locator('#pwNotesUniversity').click();
@@ -3616,6 +3645,36 @@ jobs:
                 assert.match(await page.locator('[data-ui="4"] .pw-unit-tab-label').innerText(),/^Unit 1/);
                 assert.match(await page.locator('[data-ui="0"] .pw-unit-tab-label').innerText(),/^Study extension 1/);
                 for(let i=4;i<8;i++){await page.locator('[data-ui="'+i+'"]').click();const p=page.locator('nav[aria-label="Topics in this unit"] [data-open-topic]');await p.last().waitFor();assert.equal(await p.count(),2);await p.last().click();await page.locator('.unit-note-reading a[href*="vkm.ac.in/uploads/college-syllabus"]').waitFor();await page.locator('[data-topic-back]').first().click();}
+                for(const [code,title,counts,pageNo] of [['POLMJ87','India and the World – II',[2,2,2,2],111],['POLMJ88','South Asia and the World',[2,2,2,1],113]]){
+                  await nav('syllabus').click();
+                  await pickNotesCampus('bhu');
+                  const meta=await page.evaluate(c=>{const p=OTHER_UNIV_PAPERS.bhu.find(p=>p.code==='BHU::'+c);return [p.displayCode,p.title,p.sem,p.credits,p.track];},code);
+                  assert.deepEqual(meta,[code,title,8,4,'Major Elective (Honours, Option List II)']);
+                  await page.locator('[data-op="BHU::'+code+'"]').click();
+                  assert.equal(await page.locator('[data-ui]').count(),4);
+                  for(const [u,count] of counts.entries()){
+                    if(viewport.width<768&&u>0)break;
+                    await page.locator('[data-ui="'+u+'"]').click();
+                    const topics=page.locator('nav[aria-label="Topics in this unit"] [data-open-topic]');
+                    await topics.last().waitFor();assert.equal(await topics.count(),count);
+                    await topics.last().click();
+                    await page.locator('.unit-note-reading a[href*="#page='+pageNo+'"]').waitFor();
+                    await page.locator('[data-topic-back]').first().click();
+                  }
+                }
+                await nav('syllabus').click();
+                await pickNotesCampus('dibrugarh');
+                await page.locator('[data-op="DIB26::PSCC5"]').click();
+                assert.equal(await page.locator('[data-ui]').count(),5);
+                for(const [u,count] of [2,3,2,2,3].entries()){
+                  if(viewport.width<768&&u>0)break;
+                  await page.locator('[data-ui="'+u+'"]').click();
+                  const topics=page.locator('nav[aria-label="Topics in this unit"] [data-open-topic]');
+                  await topics.last().waitFor();assert.equal(await topics.count(),count);
+                  await topics.last().click();
+                  await page.locator('.unit-note-reading a[href*="feO9QSTLB6BOxwJYGn5lezxvJhdyKzoJ4aLJ618Z.pdf#page=59"]').waitFor();
+                  await page.locator('[data-topic-back]').first().click();
+                }
                 await nav('syllabus').click();
                 await pickNotesCampus('dibrugarh');
                 await page.locator('[data-op="DIB26::PSCC8"]').click();
