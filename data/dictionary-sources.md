@@ -1423,3 +1423,79 @@ Term-level references:
 - Lithuanian expanded meeting of elders: LG; LGC
 - Lithuanian anti-corruption assessment of legislation: STL
 - Lithuanian Legislative Information System: LI
+
+## Batch 039 — International ocean and fisheries governance (40)
+Original definitions emphasize international relations, treaty regimes and institutional cooperation, rather than biological or nautical trivia. Existing continental shelf, high seas freedoms, flag state, port state, ISA, IMO, MARPOL, and generic genetic resource benefit-sharing entries are excluded. Distinguish BBNJ treaty design from operational implementation: the UN's December 2026 notices show temporary batch references pending an operational clearing-house mechanism. No speculative treaty ratification numbers or deep-seabed mining authorization are claimed.
+- UN: https://www.un.org/en/global-issues/oceans-and-the-law-of-the-sea
+- BB: https://www.un.org/bbnjagreement/en
+- BT: https://treaties.un.org/doc/Treaties/2023/06/20230620%2004-28%20PM/Ch_XXI_10.pdf (certified treaty text); https://www.un.org/bbnjagreement/en/bbnj-agreement/text-bbnj-agreement
+- BR: https://treaties.un.org/doc/Treaties/2023/06/20230620%2004-28%20PM/Ch_XXI_10.pdf#page=86
+- CH: https://www.un.org/bbnjagreement/sites/default/files/2025-07/20250718BBNJCHMFlowChart_0.pdf
+- BN: https://www.un.org/bbnjagreement/en/notification-2026-004
+- BC: https://www.un.org/bbnjagreement/en/Information-sharing/CBTMT
+- IT: https://www.itlos.org/en/main/the-tribunal/the-tribunal/
+- IJ: https://www.itlos.org/en/main/jurisdiction/competence/
+- IH: https://www.itlos.org/en/main/jurisdiction/how-to-submit-a-case/
+- U: https://www.un.org/depts/los/convention_agreements/texts/unclos/part15.htm
+- UC: https://www.un.org/depts/los/settlement_of_disputes/choice_procedure.htm
+- UD: https://www.un.org/Depts/los/convention_agreements/convention_declarations.htm
+- CL: https://www.un.org/depts/los/clcs_new/commission_purpose.htm
+- CD: https://www.un.org/Depts/los/convention_agreements/texts/unclos/part6.htm
+- CG: https://static.un.org/Depts/los/clcs_new/documents/Guidelines/CLCS_11A1.htm
+- A: https://www.un.org/depts/los/convention_agreements/texts/unclos/part11-2.htm
+- LTC: https://isa.org.jm/organs/the-legal-and-technical-commission/
+- IO: https://isa.org.jm/Organs/
+- FS: https://www.un.org/depts/los/convention_agreements/texts/fish_stocks_agreement/CONF164_37.htm
+- FC: https://static.un.org/Depts/los/LEGISLATIONANDTREATIES/losic/losic2e.pdf#page=10
+- RM: https://www.fao.org/iuu-fishing/international-framework/regional-mechanisms/en/
+- IUU: https://www.fao.org/iuu-fishing/background
+- PS: https://www.fao.org/port-state-measures/background/overview/en
+- FG: https://www.fao.org/iuu-fishing/international-framework/voluntary-guidelines-for-flag-state-performance/en/
+- CS: https://www.fao.org/iuu-fishing/international-framework/voluntary-guidelines-for-catch-documentation-schemes/en/
+- GR: https://www.fao.org/global-record/background/about/en
+- UV: https://www.fao.org/global-record/background/unique-vessel-identifier/en/
+- W: https://www.wto.org/english/news_e/news25_e/fish_15sep25_e.htm ; https://www.wto.org/english/docs_e/legal_e/fish_e.htm
+- PSSA: https://www.imo.org/en/ourwork/environment/pages/pssas.aspx
+- MS: https://www.imo.org/en/ourwork/environment/pages/special-areas-marpol.aspx
+- RS: https://www.unep.org/en/what-we-do/ocean-seas-and-coasts/unep-regional-seas-programme
+Term-level references:
+- Areas beyond national jurisdiction (ABNJ): UN
+- BBNJ Agreement: BB
+- BBNJ Conference of the Parties: BT Art 47; BR
+- BBNJ Scientific and Technical Body: BR; BT Art 49
+- BBNJ Clearing-House Mechanism: CH; BT Art 51
+- BBNJ standardized batch identifier: BN; BT Art 12
+- BBNJ pre-collection notification: BN
+- BBNJ area-based management tools: BB; BR
+- BBNJ traditional knowledge access safeguard: BT Art 13
+- BBNJ capacity-building and marine technology transfer: BC; UN
+- International Tribunal for the Law of the Sea (ITLOS): IT
+- Seabed Disputes Chamber: IJ
+- UNCLOS Article 287 choice of forum: U; UC
+- UNCLOS Annex VII arbitration: U Art 287
+- UNCLOS Annex VIII special arbitration: U Art 287
+- UNCLOS provisional measures pending arbitration: IJ; U Art 290
+- UNCLOS prompt release procedure: IH; U Art 292
+- UNCLOS optional dispute-settlement exceptions: UC; UD
+- Commission on the Limits of the Continental Shelf (CLCS): CL
+- Continental shelf delineation versus delimitation: CD; CG
+- International seabed Area: A
+- ISA Legal and Technical Commission: LTC
+- ISA Council: IO
+- ISA Enterprise: IO
+- United Nations Fish Stocks Agreement (UNFSA): FS
+- Straddling fish stocks: FS Art 7
+- Highly migratory fish stocks: FS Art 7
+- Fisheries conservation-measure compatibility: FC
+- Regional Fisheries Management Organization (RFMO): RM
+- Illegal, unreported and unregulated fishing (IUU fishing): IUU
+- Agreement on Port State Measures (PSMA): PS
+- Voluntary Guidelines for Flag State Performance: FG
+- Catch documentation scheme (CDS): CS
+- FAO Global Record of Fishing Vessels: GR
+- Unique Vessel Identifier (UVI): UV
+- WTO Agreement on Fisheries Subsidies: W
+- WTO Fish Fund: W
+- Particularly Sensitive Sea Area (PSSA): PSSA
+- MARPOL Special Area: MS
+- UNEP Regional Seas Programme: RS
