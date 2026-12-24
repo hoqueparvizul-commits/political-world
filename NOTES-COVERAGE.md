@@ -181,3 +181,8 @@ Eight substantial academic collections, 34 native reader records, 41,818 origina
 ## v136 paper-wise additions
 
 Four further native paper collections, 17 reader documents, 26,099 original body words. Dibrugarh revised FYUGP PSCC5, Semester IV, 6,013 words (official physical pp59–60, 12 topics). BHU POLMJ87, India and the World – II, Semester VIII optional honours major elective, 5,939 words (physical pp111–112, 8 topic groups); POLMJ88, South Asia and the World, 6,266 words (physical pp113–114, 7 topic groups). AMU PLBOMJ6003, Human Rights and Environment, Semester VI, 7,881 words (Controller register p4 row36 verifies identity; 4 independent study groups, detailed current unit outline unverified). Prior readers preserved; original PYQs unchanged.
+
+
+## v137 paper-wise additions
+
+Four native collections, 16 new reader records, 28,509 original body words. BHU POLMJ89 Public Policy and Governance II (5,796 words, official optional Semester VIII physical pp115–116) and POLMJ810 Critical Traditions in Political Theory (6,960 words, official optional Semester VIII pp117–118). AMU PLBOMJ7101 Theories of International Relations (7,991 words) and PLBOMJ7103 Foreign Policy of India (7,762 words), Semester VII major core, course identity verified Controller p4 rows41/43; detailed units unverified and clearly labeled independent study support. Prior readers retained. 40 original Dibrugarh practice questions (PSCC9 and PSCC4), and 35 distinct Lithuanian governance terms. No fabricated previous-year papers.

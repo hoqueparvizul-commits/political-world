@@ -1356,3 +1356,70 @@ Term-level references:
 - Latvian Ombudsman legislative correction referral: O; CL §17
 - Latvian 4 May Independence Restoration Declaration: D
 - Latvian 1991 Law on Statehood: ST
+
+## Batch 038 — Lithuanian constitutional and accountability institutions (35)
+Original comparative institutional definitions use Lithuania's current electoral code, parliamentary procedural sources and official authorities. Existing Lithuanian Act of Re-establishment of Independence and Baltic Way entries are deliberately excluded. Historical local self-government procedural translations are checked against current practice where relevant; current fiscal roles distinguish the 2026 Fiscal Monitoring Centre from audit activities.
+- EL: https://e-seimas.lrs.lt/portal/legalActPrint/lt?category=TAD&csrt=16254273843012006717&documentId=28a7cbf395fb11ef955ff95815eb5ce5&jfwid=10r5fz8nol
+- EN: https://e-seimas.lrs.lt/portal/legalActPrint/lt?actualEditionId=MmTkNhIWKT&category=TAD&csrt=445877406739026010&documentId=44e06821075711edbfe9c72e552dd5bd&jfwid=11h1g6wgej
+- EV: https://pre-prod.vrk.lt/en/information-in-easy-to-understand-language (electoral commission public explanation)
+- B: https://www.lrs.lt/sip/portal.show?p_k=2&p_r=35300
+- CH: https://www.lrs.lt/sip/portal.show?p_k=2&p_r=38252
+- SR: https://e-seimas.lrs.lt/portal/legalActPrint/lt?category=TAD&csrt=4176281480698090820&documentId=eac9d4424d0b11f0a19dcea0bcc863ad&jfwid=qwqyq44si
+- LP: https://www.lrs.lt/sip/portal.show?p_k=2&p_r=35365&p_t=161668&printVersion=1
+- C: https://e-seimas.lrs.lt/portal/legalActPrint/lt?category=TAD&documentId=TAIS.275302&jfwid=-1ac9ufbrh2
+- C1: https://www.lrs.lt/home/Konstitucija/Constitution.htm
+- C2: https://e-seimas.lrs.lt/portal/legalActPrint/lt?category=TAD&documentId=TAIS.211295&jfwid=rivwzvpvg
+- Constitutional cross-check: https://e-seimas.lrs.lt/rs/actualedition/TAIS.1890/zYKbdHruYC/ ; https://www.lrs.lt/home/Konstitucija/Konstitucija20220522.htm
+- O: https://www.lrski.lt/en/about-ombudspersons-office/
+- NH: https://www.lrski.lt/en/veiklos-sritys/nacionaline-zmogaus-teisiu-institucija/
+- EC: https://vtek.lt/en/about-us/who-we-are/
+- EW: https://vtek.lt/en/about-us/what-we-do/
+- LO: https://e-seimas.lrs.lt/rs/actualedition/TAIS.104674/UKDHiXlkww/
+- PI: https://vtek.lt/daznai-uzduodami-klausimai/
+- ST: https://www.stt.lt/en/about-stt/4965
+- SA: https://www.stt.lt/en/analytical-anti-corruption-intelligence/4977
+- AU: https://www.valstybeskontrole.lt/EN/post/15576/about-the-national-audit-office
+- AC: https://www.valstybeskontrole.lt/EN/post/15583
+- FM: https://www.valstybeskontrole.lt/EN/Post/18796/the-national-audit-office-is-strengthening-fiscal-oversight-the-fiscal-monitoring-centre-begins-to-operate
+- FY: https://www.valstybeskontrole.lt/EN/FiscalMonitoring
+- PA: https://e-seimas.lrs.lt/rs/legalact/TAD/af632a7051bd11e78869ae36ddd5784f/
+- LG: https://e-seimas.lrs.lt/rs/legalact/TAD/f126d4114f9311e78869ae36ddd5784f/
+- STL: https://stt.lt/en/corruption-prevention/anti-corruption-assessment-of-legislation/4984
+- LI: https://e-seimas.lrs.lt/rs/legalact/TAD/77c4cbf2a04c11f09f0b91920886a0ad/
+- LGC: https://e-seimas.lrs.lt/portal/legalActPrint/lt?actualEditionId=TMUxYpWlhP&category=TAD&documentId=TAIS.5884&jfwid=-oc9ydz4g4
+Term-level references:
+- Lithuanian Seimas: EL
+- Lithuanian mixed parallel electoral system: EL; EN
+- Lithuanian overseas single-member constituency: EL
+- Lithuanian joint-list electoral threshold: EN
+- Lithuanian nationwide preferential ballot: EV
+- Lithuanian Seimas Board: B
+- Lithuanian Conference of Chairs: CH
+- Lithuanian committee leadership cross-party allocation: SR
+- Lithuanian committee substitute member mechanism: SR
+- Lithuanian citizens' legislative initiative: LP
+- Lithuanian citizen-triggered referendum: C Art 9
+- Lithuanian constitutional-law amendment threshold: C2 Art 69
+- Lithuanian parliamentary presidential-veto override: C2 Art 72
+- Lithuanian legislative promulgation fallback: C2 Arts 71–72
+- Lithuanian reciprocal early presidential election: C Art 87
+- Lithuanian presidential nomination signature threshold: C Art 79
+- Lithuanian constitutional impeachment: C Art 74
+- Lithuanian entrenched independent republic clause: C Art 148
+- Lithuanian constitutional complaint reopening effect: C1 Art 107
+- Lithuanian Seimas Ombudspersons: O
+- Lithuanian Ombudspersons' national trafficking rapporteur: O
+- Lithuanian Ombudspersons' NHRI mandate: NH
+- Lithuanian Chief Official Ethics Commission (COEC): EC; EW
+- Lithuanian transparent legislative process information system: LO
+- Lithuanian lobbied-official declaration duty: LO
+- Lithuanian PINREG private-interest register: PI
+- Lithuanian Special Investigation Service (STT): ST
+- Lithuanian analytical anti-corruption intelligence: SA
+- Lithuanian National Audit Office: AU; AC
+- Lithuanian Fiscal Monitoring Centre: FM; FY
+- Lithuanian public-service administration separation: PA
+- Lithuanian elected community elders: LG; LGC
+- Lithuanian expanded meeting of elders: LG; LGC
+- Lithuanian anti-corruption assessment of legislation: STL
+- Lithuanian Legislative Information System: LI

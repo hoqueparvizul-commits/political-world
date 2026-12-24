@@ -141,3 +141,8 @@ Adds eight paper collections (34 native reader records), 60 dictionary terms and
 ## v136 preparation
 
 Four new paper collections, 17 reader descriptors, 120 distinct dictionary terms and 40 original practice questions; no upfront body downloads. Thinker dossiers now have a unique history route, so back, forward and refresh preserve the correct reader. Required initial shell: **3,679,215 bytes raw / 801,348 bytes estimated gzip**; verified v135: 3,666,309 raw / 798,858 gzip. Browser CI and Pages verification pending.
+
+
+## v137 preparation
+
+Four additional academic collections, 16 new on-demand reader records, 28,509 original words; 35 dictionary terms and 40 original MCQs. Required startup shell: **3,688,187 bytes raw / 803,260 bytes estimated gzip**; prior v136: 3,679,215 raw / 801,348 gzip. PYQ navigation restores selected campus, paper, year and filters through Back/Forward/reload using bounded history state; no academic or personal data changes. No new startup dependency. Browser CI and live deployment pending.
