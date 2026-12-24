@@ -982,6 +982,32 @@ jobs:
                 assert.equal(await page.locator('#pyqScope').inputValue(),'bhu');
                 assert.equal(await page.locator('#pyqPaperSel').inputValue(),'BSO-326');
                 assert.equal(await page.locator('[data-pyq-paper]:not([hidden])').count(),1);
+                if([390,768].includes(viewport.width)){
+                  await page.waitForFunction(()=>location.hash==='#/pyq'&&history.state?.pwPyqContext?.pyqUniversity==='bhu');
+                  await page.locator('#pyqLocalSearch').fill('BSO-326 2015');
+                  if(!await page.locator('#pyqRefine').evaluate(e=>e.open))await page.locator('#pyqRefine > summary').click();
+                  await page.locator('#pyqYearSel').selectOption('2015');
+                  await page.waitForFunction(()=>history.state?.pwPyqContext?.pyqYearFilter==='2015');
+                  const checkPyqVisit=async()=>{
+                    await page.waitForFunction(()=>location.hash==='#/pyq'&&window.PWSmallImprove.currentRoute()==='#/pyq');
+                    await page.locator('#pyqScope').waitFor();
+                    // Wait for restored form values, rather than the initial query bootstrap on reload.
+                    await page.waitForFunction(()=>document.querySelector('#pyqYearSel')?.value==='2015'&&document.querySelector('#pyqLocalSearch')?.value==='BSO-326 2015');
+                    assert.equal(await page.locator('#pyqScope').inputValue(),'bhu');
+                    assert.equal(await page.locator('#pyqSemSel').inputValue(),'6');
+                    assert.equal(await page.locator('#pyqPaperSel').inputValue(),'BSO-326');
+                    assert.equal(await page.locator('#pyqYearSel').inputValue(),'2015');
+                    assert.equal(await page.locator('#pyqLocalSearch').inputValue(),'BSO-326 2015');
+                    assert.equal(await page.locator('[data-pyq-paper]:not([hidden])').count(),1);
+                  };
+                  await nav('study').click();
+                  await page.waitForFunction(()=>location.hash==='#/home'&&window.PWSmallImprove.currentRoute()==='#/home');
+                  await page.goBack();await checkPyqVisit();
+                  await page.goForward();
+                  await page.waitForFunction(()=>location.hash==='#/home'&&window.PWSmallImprove.currentRoute()==='#/home');
+                  await page.goBack();await checkPyqVisit();
+                  if(viewport.width===390){await page.reload();await checkPyqVisit();}
+                }
                 // Source-only original papers render without loading excerpt body data.
                 const paperOnlyPage=await page.context().newPage();
                 let sourceOnlyBytes=0;
@@ -3291,6 +3317,48 @@ jobs:
                   const p=page.locator('nav[aria-label="Topics in this unit"] [data-open-topic]');
                   await p.last().waitFor();
                   assert.equal(await p.count(),count,'AMU 6003 primary unit '+(u+1));
+                  await p.last().click();
+                  await page.locator('.unit-note-reading a[href*="Curriculum%20Political%20Science%20.pdf#page=4"]').waitFor();
+                  await page.locator('.unit-note-reading').getByText('Independent study support — not a verified official unit outline.',{exact:true}).waitFor();
+                  await page.locator('[data-topic-back]').first().click();
+                }
+                await nav('syllabus').click();
+                if(typeof pickNotesCampus==='function'){
+                  await pickNotesCampus('amu');
+                }else{
+                  await page.locator('#pwNotesUniversity').click();
+                  await page.locator('#univModalGrid [data-picku="amu"]').click();
+                }
+                const amu7101meta=await page.evaluate(()=>{const p=OTHER_UNIV_PAPERS.amu.find(p=>p.code==='AMU::PLBOMJ7101');return [p.displayCode,p.title,p.sem,p.credits];});
+                assert.deepEqual(amu7101meta,['PLBOMJ7101','Theories of International Relations',7,4]);
+                await page.locator('[data-op="AMU::PLBOMJ7101"]').click();
+                assert.equal(await page.locator('[data-ui]').count(),4,'AMU 7101 four independent study groups');
+                for(const [u,count] of [1,1,1,1].entries()){
+                  await page.locator('[data-ui="'+u+'"]').click();
+                  const p=page.locator('nav[aria-label="Topics in this unit"] [data-open-topic]');
+                  await p.last().waitFor();
+                  assert.equal(await p.count(),count,'AMU 7101 primary unit '+(u+1));
+                  await p.last().click();
+                  await page.locator('.unit-note-reading a[href*="Curriculum%20Political%20Science%20.pdf#page=4"]').waitFor();
+                  await page.locator('.unit-note-reading').getByText('Independent study support — not a verified official unit outline.',{exact:true}).waitFor();
+                  await page.locator('[data-topic-back]').first().click();
+                }
+                await nav('syllabus').click();
+                if(typeof pickNotesCampus==='function'){
+                  await pickNotesCampus('amu');
+                }else{
+                  await page.locator('#pwNotesUniversity').click();
+                  await page.locator('#univModalGrid [data-picku="amu"]').click();
+                }
+                const amu7103meta=await page.evaluate(()=>{const p=OTHER_UNIV_PAPERS.amu.find(p=>p.code==='AMU::PLBOMJ7103');return [p.displayCode,p.title,p.sem,p.credits];});
+                assert.deepEqual(amu7103meta,['PLBOMJ7103','Foreign Policy of India',7,4]);
+                await page.locator('[data-op="AMU::PLBOMJ7103"]').click();
+                assert.equal(await page.locator('[data-ui]').count(),4,'AMU 7103 four independent study groups');
+                for(const [u,count] of [1,1,1,1].entries()){
+                  await page.locator('[data-ui="'+u+'"]').click();
+                  const p=page.locator('nav[aria-label="Topics in this unit"] [data-open-topic]');
+                  await p.last().waitFor();
+                  assert.equal(await p.count(),count,'AMU 7103 primary unit '+(u+1));
                   await p.last().click();
                   await page.locator('.unit-note-reading a[href*="Curriculum%20Political%20Science%20.pdf#page=4"]').waitFor();
                   await page.locator('.unit-note-reading').getByText('Independent study support — not a verified official unit outline.',{exact:true}).waitFor();
