@@ -5954,11 +5954,36 @@
       document.getElementById('mainScroll').scrollTop=0;
       el.querySelector('#pwLearningTitle').focus({preventScroll:true});
     }
+    const PW_SHARE_APP_URL='https://hoqueparvizul-commits.github.io/political-world/';
+    const PW_SHARE_QR_ROWS='1fc5f727f 1045e0b41 174ebd65d 1744f575d 17494c25d 105a36941 1fd55557f 00063fe00 12d2c29a0 118d911e3 0bddc2035 12b2b2d1b 0be95994b 1420ebd5f 1676b57fe 022f1df72 07723ae5a 0abf90fa8 05ddc1c87 1e933aae2 14c367b81 0a39e1943 1e5d9a89d 083126bdb 13f8dabf0 001603919 1fc58155e 1057fed11 174765df9 1758b9b50 1749b1a11 104d4df08 1fd6b291a'.split(' ');
+    function pwShareQrMarkup(){
+      let path='';PW_SHARE_QR_ROWS.forEach((hex,y)=>{const row=Number.parseInt(hex,16).toString(2).padStart(33,'0');let x=0;while(x<33){if(row[x]!=='1'){x++;continue;}let end=x+1;while(end<33&&row[end]==='1')end++;const n=end-x;path+='M'+(x+4)+' '+(y+4)+'h'+n+'v1h-'+n+'z';x=end;}});
+      return '<svg class="pw-share-qr" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 41 41" width="164" height="164" role="img" aria-label="QR code to open Political World" shape-rendering="crispEdges"><rect width="41" height="41" fill="#fff"/><path d="'+path+'" fill="#000"/></svg>';
+    }
+    function wireShareApp(el){
+      const status=el.querySelector('#pwShareStatus'),input=el.querySelector('#pwShareUrl'),button=el.querySelector('#pwShareNative'),copy=el.querySelector('#pwShareCopy');if(!status||!input||!button||!copy)return;
+      async function copyLink(){
+        let copied=false;try{if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(PW_SHARE_APP_URL);copied=true;}}catch(_){}
+        if(!copied){const previous=document.activeElement;input.focus({preventScroll:true});input.select();try{copied=document.execCommand('copy')===true;}catch(_){}if(copied&&previous?.isConnected&&previous.focus)previous.focus({preventScroll:true});}
+        status.textContent=copied?'App link copied.':'Select and copy the address shown above.';
+      }
+      copy.onclick=copyLink;
+      button.onclick=async()=>{status.textContent='';if(typeof navigator.share==='function'){try{await navigator.share({title:'Political World',url:PW_SHARE_APP_URL});return;}catch(error){if(error?.name==='AbortError'){status.textContent='Sharing cancelled.';return;}}}await copyLink();};
+    }
+
     function renderTools(el) {
       el.innerHTML = `
         <div class="pw-workspace pw-stack pw-more-polish">
           <header class="pw-head pw-settings-head"><div><h1 id="toolsHeading" tabindex="-1">Settings</h1></div></header>
           <section class="pw-panel pw-tools-card pw-settings-update" id="pwAppUpdateSettings" aria-labelledby="pwAppVersionTitle"></section>
+          <section class="pw-panel pw-tools-card pw-share-card" aria-labelledby="pwShareTitle">
+            <h2 id="pwShareTitle">Share Political World</h2>
+            <div class="pw-share-layout">
+              <div class="pw-share-code">${pwShareQrMarkup()}<p class="pw-muted">Scan to open the app</p></div>
+              <div class="pw-share-info"><p class="pw-muted">Open the same free study app on any phone, tablet or computer.</p><label for="pwShareUrl">App link</label><input id="pwShareUrl" type="url" readonly value="${PW_SHARE_APP_URL}" spellcheck="false"><div class="pw-share-actions"><button id="pwShareNative" type="button" class="pw-button pw-button-primary"><i data-lucide="share-2" aria-hidden="true"></i> Share app</button><button id="pwShareCopy" type="button" class="pw-button"><i data-lucide="copy" aria-hidden="true"></i> Copy link</button></div><p id="pwShareStatus" class="pw-muted" role="status" aria-live="polite" aria-atomic="true"></p></div>
+            </div>
+          </section>
+
           <div class="pw-settings-top">              <section class="pw-panel pw-tools-card pw-settings-appearance" aria-labelledby="appearanceTitle">
                 <h2 id="appearanceTitle">Appearance</h2>
                 <div class="pw-row mt-3" role="group" aria-label="Color theme">
@@ -6049,6 +6074,7 @@
           </div>
         </div>`;
       window.PWAppUpdate?.mount(el.querySelector('#pwAppUpdateSettings'));
+      wireShareApp(el);
       el.querySelector('#pwSettingsLearning').onclick = ()=>renderLearningWorkspace(el);
       el.querySelector('#pwSettingsUniversity').onclick = openUnivModal;
       el.querySelector('#openInstallGuide').onclick = () => openWelcome('install');
