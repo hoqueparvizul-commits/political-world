@@ -146,3 +146,7 @@ Four new paper collections, 17 reader descriptors, 120 distinct dictionary terms
 ## v137 preparation
 
 Four additional academic collections, 16 new on-demand reader records, 28,509 original words; 35 dictionary terms and 40 original MCQs. Required startup shell: **3,688,187 bytes raw / 803,260 bytes estimated gzip**; prior v136: 3,679,215 raw / 801,348 gzip. PYQ navigation restores selected campus, paper, year and filters through Back/Forward/reload using bounded history state; no academic or personal data changes. No new startup dependency. Browser CI and live deployment pending.
+
+## v138 preparation
+
+Adds AMU PLBOMJ7102 (four lazy native readers, 12 independent lessons, 7,699 original words), 40 distinct dictionary terms and 20 original practice questions. Corrects 20 AMU course-register links to explicitly say detailed syllabus unverified; no reader text, existing URLs or other official syllabus claims changed. Required startup shell: **3,692,909 bytes raw / 803,955 bytes estimated gzip**; prior v137: 3,688,187 raw / 803,260 gzip. No new startup dependency. Browser CI and Pages verification pending.
