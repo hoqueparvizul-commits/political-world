@@ -132,3 +132,7 @@ Fifty-two further paper-level native study collections, 218 additional reader re
 Final candidate before browser CI: **3,645,714 bytes raw** and **795,450 bytes estimated gzip**; verified v133: 3,481,246 raw / 768,564 estimated gzip. Documentary library now uses existing app palette and 58 unchanged catalogue records with search, era filters, accurate video-type badges and a single accessible playback dialog. No additional media assets, and no autoplay. Browser CI and deployment pending.
 
 PYQ search now distinguishes full paper codes and exact exam years from partial code or session-year matches; all original source records remain unchanged.
+
+## v135 preparation
+
+Adds eight paper collections (34 native reader records), 60 dictionary terms and 40 original practice questions, all lazy-loaded. Timeline jump navigation scrolls the full era section into view, preserving keyboard focus and preventing the era date range from being clipped. Startup shell: **3,666,309 bytes raw / 798,858 estimated gzip**; prior v134: 3,645,714 raw / 795,450 gzip. Browser CI and actual publication pending.

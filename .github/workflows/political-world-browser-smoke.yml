@@ -1252,6 +1252,11 @@ jobs:
                 assert.ok(await compactStart('.pwtl-controls'),'Timeline opens directly to filters');
                 if(viewport.width>=768)await draftPreview(page,'compact-timeline-'+viewport.width);
                 assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Timeline is not wider than viewport');
+                const jumpEra=page.locator('[data-jump-era="current"]');
+                await jumpEra.click();
+                await page.waitForFunction(()=>{const era=document.querySelector('#pwtl-era-current'),main=document.querySelector('#mainScroll');if(!era||!main)return false;const rect=era.querySelector('.pwtl-era-head p').getBoundingClientRect();return rect.top>=main.getBoundingClientRect().top-1&&rect.bottom<=main.getBoundingClientRect().bottom;});
+                assert.equal(await page.evaluate(()=>document.activeElement.id),'pwtl-title-current','Era jump retains keyboard heading focus and exposes the full date range');
+                await page.locator('#mainScroll').evaluate(e=>e.scrollTop=0);
                 await openUniversityChooser();
                 await page.locator('#univModal').waitFor();
                 await page.keyboard.press('Escape');
@@ -2886,6 +2891,48 @@ jobs:
                 }
                 await nav('syllabus').click();
                 if(typeof pickNotesCampus==='function'){
+                  await pickNotesCampus('jnu');
+                }else{
+                  await page.locator('#pwNotesUniversity').click();
+                  await page.locator('#univModalGrid [data-picku="jnu"]').click();
+                }
+                const jnuPO540meta=await page.evaluate(()=>{const p=OTHER_UNIV_PAPERS.jnu.find(p=>p.code==='JNU::PO540');return [p.displayCode,p.title,p.sem,p.credits];});
+                assert.deepEqual(jnuPO540meta,['PO540','Classical Political Philosophy',3,4]);
+                await page.locator('[data-op="JNU::PO540"]').click();
+                assert.equal(await page.locator('[data-ui]').count(),4,'JNU PO540 four archived course groups');
+                for(const [u,count] of [1,1,3,3].entries()){
+                  await page.locator('[data-ui="'+u+'"]').click();
+                  const p=page.locator('nav[aria-label="Topics in this unit"] [data-open-topic]');
+                  await p.last().waitFor();
+                  assert.equal(await p.count(),count,'JNU PO540 primary unit '+(u+1));
+                  await p.last().click();
+                  await page.locator('.unit-note-reading a[href*="Classical%20Political%20Philosophy_Course%20contents.pdf#page=1"]').waitFor();
+                  await page.locator('.unit-note-reading').getByText('Archived-outline study support.',{exact:true}).waitFor();
+                  await page.locator('[data-topic-back]').first().click();
+                }
+                await nav('syllabus').click();
+                if(typeof pickNotesCampus==='function'){
+                  await pickNotesCampus('jnu');
+                }else{
+                  await page.locator('#pwNotesUniversity').click();
+                  await page.locator('#univModalGrid [data-picku="jnu"]').click();
+                }
+                const jnuPO524meta=await page.evaluate(()=>{const p=OTHER_UNIV_PAPERS.jnu.find(p=>p.code==='JNU::PO524');return [p.displayCode,p.title,p.sem,p.credits];});
+                assert.deepEqual(jnuPO524meta,['PO524','Ideas and Issues in Public Administration',3,4]);
+                await page.locator('[data-op="JNU::PO524"]').click();
+                assert.equal(await page.locator('[data-ui]').count(),4,'JNU PO524 four archived course groups');
+                for(const [u,count] of [4,5,3,3].entries()){
+                  await page.locator('[data-ui="'+u+'"]').click();
+                  const p=page.locator('nav[aria-label="Topics in this unit"] [data-open-topic]');
+                  await p.last().waitFor();
+                  assert.equal(await p.count(),count,'JNU PO524 primary unit '+(u+1));
+                  await p.last().click();
+                  await page.locator('.unit-note-reading a[href*="Ideas%20and%20Issues%20in%20Public%20Administration%20PO524.pdf"]').waitFor();
+                  await page.locator('.unit-note-reading').getByText('Archived-outline study support.',{exact:true}).waitFor();
+                  await page.locator('[data-topic-back]').first().click();
+                }
+                await nav('syllabus').click();
+                if(typeof pickNotesCampus==='function'){
                   await pickNotesCampus('amu');
                 }else{
                   await page.locator('#pwNotesUniversity').click();
@@ -3175,6 +3222,48 @@ jobs:
                   assert.equal(await p.count(),count,'AMU 5003 primary unit '+(u+1));
                   await p.last().click();
                   await page.locator('.unit-note-reading a[href*="Curriculum%20Political%20Science%20.pdf#page=3"]').waitFor();
+                  await page.locator('.unit-note-reading').getByText('Independent study support — not a verified official unit outline.',{exact:true}).waitFor();
+                  await page.locator('[data-topic-back]').first().click();
+                }
+                await nav('syllabus').click();
+                if(typeof pickNotesCampus==='function'){
+                  await pickNotesCampus('amu');
+                }else{
+                  await page.locator('#pwNotesUniversity').click();
+                  await page.locator('#univModalGrid [data-picku="amu"]').click();
+                }
+                const amu6001meta=await page.evaluate(()=>{const p=OTHER_UNIV_PAPERS.amu.find(p=>p.code==='AMU::PLBOMJ6001');return [p.displayCode,p.title,p.sem,p.credits];});
+                assert.deepEqual(amu6001meta,['PLBOMJ6001','Introduction to International Relations',6,4]);
+                await page.locator('[data-op="AMU::PLBOMJ6001"]').click();
+                assert.equal(await page.locator('[data-ui]').count(),4,'AMU 6001 four independent study groups');
+                for(const [u,count] of [1,1,1,1].entries()){
+                  await page.locator('[data-ui="'+u+'"]').click();
+                  const p=page.locator('nav[aria-label="Topics in this unit"] [data-open-topic]');
+                  await p.last().waitFor();
+                  assert.equal(await p.count(),count,'AMU 6001 primary unit '+(u+1));
+                  await p.last().click();
+                  await page.locator('.unit-note-reading a[href*="Curriculum%20Political%20Science%20.pdf#page=4"]').waitFor();
+                  await page.locator('.unit-note-reading').getByText('Independent study support — not a verified official unit outline.',{exact:true}).waitFor();
+                  await page.locator('[data-topic-back]').first().click();
+                }
+                await nav('syllabus').click();
+                if(typeof pickNotesCampus==='function'){
+                  await pickNotesCampus('amu');
+                }else{
+                  await page.locator('#pwNotesUniversity').click();
+                  await page.locator('#univModalGrid [data-picku="amu"]').click();
+                }
+                const amu6002meta=await page.evaluate(()=>{const p=OTHER_UNIV_PAPERS.amu.find(p=>p.code==='AMU::PLBOMJ6002');return [p.displayCode,p.title,p.sem,p.credits];});
+                assert.deepEqual(amu6002meta,['PLBOMJ6002','Public Administration in India',6,4]);
+                await page.locator('[data-op="AMU::PLBOMJ6002"]').click();
+                assert.equal(await page.locator('[data-ui]').count(),4,'AMU 6002 four independent study groups');
+                for(const [u,count] of [1,1,1,1].entries()){
+                  await page.locator('[data-ui="'+u+'"]').click();
+                  const p=page.locator('nav[aria-label="Topics in this unit"] [data-open-topic]');
+                  await p.last().waitFor();
+                  assert.equal(await p.count(),count,'AMU 6002 primary unit '+(u+1));
+                  await p.last().click();
+                  await page.locator('.unit-note-reading a[href*="Curriculum%20Political%20Science%20.pdf#page=4"]').waitFor();
                   await page.locator('.unit-note-reading').getByText('Independent study support — not a verified official unit outline.',{exact:true}).waitFor();
                   await page.locator('[data-topic-back]').first().click();
                 }
