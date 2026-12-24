@@ -5311,14 +5311,20 @@
         const query=pyqTextKey([search.value,state.searchQuery].filter(Boolean).join(' '));
         const terms=query.split(' ').filter(Boolean);
         const cards=[...el.querySelectorAll('[data-pyq-paper]')];
+        // When a complete indexed paper code is typed, do not let substring
+        // matches mix distinct codes (for example BSO-111 and BSOA-111).
+        const padded=' '+query+' ';
+        const exactCodes=new Set(model.map(p=>pyqTextKey(p.code||'')).filter(k=>k&&/\d/.test(k)&&padded.includes(' '+k+' ')));
+        const exactYears=new Set(terms.filter(t=>/^\d{4}$/.test(t)&&model.some(p=>String(p.year)===t)));
         const match=text=>{const k=pyqTextKey(text); return terms.every(t=>k.includes(t));};
         let visible=0;
         cards.forEach((card,i)=>{
           const p=model[i],meta=[p.title,p.code,p.year,p.scheme,'semester '+p.sem,'sem '+p.sem,p.examSession,p.fullMarks?p.fullMarks+' full marks':'',p.examDuration].join(' ');
-          const groupHit=match(meta);
+          const codeHit=(!exactCodes.size||exactCodes.has(pyqTextKey(p.code||'')))&&(!exactYears.size||exactYears.has(String(p.year)));
+          const groupHit=codeHit&&match(meta);
           let count=0;
           card.querySelectorAll('[data-pyq-row]').forEach(row=>{
-            const q=index[+row.dataset.pyqRow];const yes=groupHit||match([meta,q.q,q.number,q.marks+' marks'].join(' '));
+            const q=index[+row.dataset.pyqRow];const yes=codeHit&&(groupHit||match([meta,q.q,q.number,q.marks+' marks'].join(' ')));
             row.hidden=!yes;if(yes)count++;
           });
           card.hidden=!groupHit&&!count;
