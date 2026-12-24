@@ -121,4 +121,6 @@ Required shell: **3,714,100 bytes raw** and **844,344 bytes estimated gzip**; v1
 
 Eight new paper note sets add 44,914 original words in 32 indexed reader documents. The two BHU papers with retained legacy study extensions now open their actual syllabus groups first and label earlier units separately, without changing saved routes. Batch 017 adds 321 distinct dictionary terms, batch009 adds 149 original MCQs, and Dibrugarh adds 13 authentic source-linked PYQ scans (23 total). All earlier reader documents and GU7 preserved; no extra startup dependency or video downloads.
 
-Required shell: **3,745,593 bytes raw** and **848,790 bytes estimated gzip**; v132: 3,714,100 raw / 844,344 estimated gzip.
+Required shell: **3,476,555 bytes raw** and **766,959 bytes estimated gzip**; v132: 3,714,100 raw / 844,344 estimated gzip.
+
+The initial bundle no longer includes the full text of 188 verified GU question excerpts, 88 separately labeled uploaded excerpts, or 68 supplementary readings. Their full data are retained byte-for-byte in two on-demand JSON resources; the prior installed worker migrates embedded content to reading cache without network requests. No data is removed. Fresh Home loads neither resource. This is a download estimate, not a device-specific speed promise.
