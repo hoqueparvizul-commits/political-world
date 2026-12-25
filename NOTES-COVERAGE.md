@@ -167,7 +167,7 @@ Counts include direct reader descriptors and the app’s explicitly linked `altP
 | amu | 40 | 40 | None |
 | dibrugarh | 39 | 39 | None |
 | dibrugarh_archive | 16 | 0 | PSCC1, PSCC2, PSCC3, PSCC4, PSCC5, PSCC6, PSCC7, PSCC8, PSCC9, PSCC10, PSCC11, PSCC12, PSCC13, PSCC14, PSCC15, PSCC16 |
-| rtu | 41 | 41 | None |
+| rtu | 42 | 42 | None |
 
 This is a reader-coverage ledger, not a claim that every listed course has its full official syllabus available. Priority is remaining current major/minor courses and verification of uncertain legacy identifiers; preserve older archive content.
 
@@ -250,3 +250,7 @@ Eight distinct BHU Honours with Research pathway Major Core papers POLMJ7R1–7R
 ## v153 additions
 
 Five verified BHU equivalent Minor pathways POLMN11, 21, 41, 71, 81 share the exact official canonical Major units and immutable lazy revision summaries, with twenty separate original Minor supplements (8,568 authored words). Three distinct vocational Minor papers POLMV31 (3 credits), POLMV51 and POLMV61 (4 credits each) add twelve native readers and 15,521 original words. Official syllabus edition undated; present cohort applicability unverified. All prior note IDs and official-unit indices preserved, including POLMN81 optional legacy extensions. 180 additional original practice MCQs, total 6,074; dictionary unchanged at 10,000. RTU factual provenance corrected in ten existing catalogue/syllabus rows only; new provisional revised SEC paper deferred to retain startup budget.
+
+## v154 additions
+
+Ten exact GU II Minor stream course identities and 40 original Minor companions (18,755 authored words), with 131 navigable verified shared official topics; prior canonical content byte-preserved and only 36 previous descriptors receive 40 exact aliases. The 2026 POL4600804MN Political Processes in India edition has a distinct internal key from the earlier Feminism study collection. Existing major assessment and current Minor study outlines remain separate; 12 source-aligned original Minor summary fields added to the three relevant new course rows only. Explicit Minor companions remain visible as Extra reading; previous primary-only GU and GU7 readers unchanged. RTU SEC-PSC-2.1@2026-02 provisional published revised edition, 3 credits/3 readers/12 topics/5,037 original words, Academic Council approval unverified; earlier SEC2.1 retained exactly. Dictionary 10,000 unchanged; 180 new original practice questions, total 6,254.

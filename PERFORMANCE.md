@@ -210,3 +210,7 @@ Eight BHU Research pathway official-syllabus course identities, 32 new native st
 ## v153 preparation
 
 Eight BHU verified Minor/vocational identities and 32 original supplemental or native readers. Shared official equivalent units retain immutable canonical lazy revision summaries and both offline paths; no duplicate summary download or duplicated full-course note bodies. 180 original practice questions remain lazy. Dictionary unchanged. RTU revised SEC paper deferred for startup budget; factual metadata-only correction retained. Required startup shell **3,994,850 bytes raw / 853,729 bytes estimated gzip**, compared with v152 3,935,604 / 844,497. Hosted verification pending.
+
+## v154 preparation
+
+Ten new GU II Minor identities and forty original companions (18,755 words), 131 shared exact topic routes with old canonical bodies unchanged, and revised provisional RTU SEC study collection (5,037 words). 180 new practice questions remain lazy; dictionary unchanged. Three Minor-specific inline study summaries avoid incorrectly importing major assessment material. Required startup shell **4,075,503 bytes raw / 862,938 bytes estimated gzip**, versus v153 3,994,850 / 853,729. Necessary catalogue increase for distinct identities; no new media or dependencies. Hosted verification pending.
