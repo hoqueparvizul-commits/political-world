@@ -4725,8 +4725,31 @@ jobs:
           NODE
       - name: Verify lazy exam blueprint integrity, retries, copy, print and offline migration
         run: node blueprint-browser-smoke.cjs
+      - name: Verify GU semester 7 actual practice, PDF and offline resume
+        run: |
+          command -v pdftotext || (sudo apt-get update && sudo apt-get install -y poppler-utils)
+          node gu-practice-browser-smoke.cjs
       - name: Verify installed app version migration and saved data
         run: node test-pwa-update.cjs
+      - name: Verify liquid navigation and capture actual before and after preview
+        run: |
+          BASELINE=$(mktemp -d)
+          export BASELINE
+          python3 - <<'NAVPY'
+          import hashlib, os, shutil
+          from pathlib import Path
+          root=Path('.')
+          baseline=Path(os.environ['BASELINE'])
+          shutil.copytree(root,baseline,dirs_exist_ok=True,ignore=shutil.ignore_patterns('.git','node_modules','pw-draft'))
+          p=baseline/'pw-dashboard-v81.css'
+          data=p.read_bytes()
+          assert hashlib.sha256(data).hexdigest()=='2adfb462baa4abbbe66e3e1ff014b5f5ea0a6de2026dc5de077e75cce7c10b31'
+          old=data[:-2574]
+          assert hashlib.sha256(old).hexdigest()=='4634b17830fb141a7626475b73ec296e2c5cebd50d85bb9632c8e54841c99623'
+          p.write_bytes(old)
+          NAVPY
+          PW_NAV_WIDTHS=360,390,430,767,820,1366 node nav-preview-smoke.cjs "$BASELINE" . pw-draft/liquid-nav
+          rm -rf "$BASELINE"
       - name: Upload rendered draft screenshots
         if: always()
         uses: actions/upload-artifact@v4
