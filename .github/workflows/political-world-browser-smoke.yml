@@ -4731,6 +4731,44 @@ jobs:
           node gu-practice-browser-smoke.cjs
       - name: Verify installed app version migration and saved data
         run: node test-pwa-update.cjs
+      - name: Verify directional fluid navigation and capture actual animation frames
+        run: |
+          BASELINE=$(mktemp -d)
+          export BASELINE
+          python3 - <<'NAVPY'
+          import hashlib, os, shutil
+          from pathlib import Path
+          root=Path('.')
+          baseline=Path(os.environ['BASELINE'])
+          shutil.copytree(root,baseline,dirs_exist_ok=True,ignore=shutil.ignore_patterns('.git','node_modules','pw-draft'))
+          variants={'app-core-v65.js':('01a013a51c5215909712d0f309630e758f213a05ec698ebcc28959662c49c0c8','83524f5262b0bd9edfddb5596d90e3138a23f5be4cda1d71a584ff30c61c8ec9',3318),'pw-dashboard-v81.css':('6c82c4c418fc7d7c578a2c00d1d5b5027e37fbb2347ea086173456e112370baf','4634b17830fb141a7626475b73ec296e2c5cebd50d85bb9632c8e54841c99623',2380)}
+          for f,(candidate,base,delta) in variants.items():
+              p=baseline/f; data=p.read_bytes()
+              assert hashlib.sha256(data).hexdigest()==candidate
+              old=data[:-delta]; assert hashlib.sha256(old).hexdigest()==base
+              p.write_bytes(old)
+          NAVPY
+          PW_NAV_WIDTHS=360,390,430,767,820,1366 node nav-preview-smoke.cjs "$BASELINE" . pw-draft/fluid-nav
+          rm -rf "$BASELINE"
+          # Actual captured frames only; optional looping preview if ffmpeg is installed.
+          if command -v ffmpeg >/dev/null; then
+            for theme in light dark; do
+              for dir in forward reverse; do
+                ffmpeg -hide_banner -loglevel error -y -framerate 20 -pattern_type glob -i "pw-draft/fluid-nav/after-390-$theme-$dir-*.png" -loop 0 "pw-draft/fluid-nav/actual-390-$theme-$dir.gif" || echo "Optional GIF encoder unavailable; all verified PNG frames retained"
+              done
+            done
+          fi
+          # Actual captured frames as a fallback for artifact download unavailable.
+          python3 - <<'PREVIEWPY'
+          import base64, hashlib
+          from pathlib import Path
+          root=Path('pw-draft/fluid-nav')
+          for theme in ('light','dark'):
+              for direction in ('forward','reverse'):
+                  for t in ('182','379'):
+                      p=root/f'after-390-{theme}-{direction}-{t}.png'; data=p.read_bytes(); coded=base64.b64encode(data).decode(); print(f'PW_ACTUAL_PREVIEW {p.name} {len(data)} {hashlib.sha256(data).hexdigest()}')
+                      for i in range(0,len(coded),2400):print(f'PW_ACTUAL_PREVIEW_DATA {p.name} {i//2400:04d} {coded[i:i+2400]}')
+          PREVIEWPY
       - name: Upload rendered draft screenshots
         if: always()
         uses: actions/upload-artifact@v4
