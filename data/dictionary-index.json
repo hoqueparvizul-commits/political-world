@@ -224,6 +224,26 @@
     {
       "file": "dictionary-batch-056.json",
       "count": 40
+    },
+    {
+      "file": "dictionary-batch-057.json",
+      "count": 40
+    },
+    {
+      "file": "dictionary-batch-058.json",
+      "count": 40
+    },
+    {
+      "file": "dictionary-batch-059.json",
+      "count": 40
+    },
+    {
+      "file": "dictionary-batch-060.json",
+      "count": 40
+    },
+    {
+      "file": "dictionary-batch-061.json",
+      "count": 41
     }
   ],
   "source": "dictionary-sources.md"

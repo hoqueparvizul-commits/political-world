@@ -202,3 +202,7 @@ Lazy loading preserves all 761 original examBlueprint fields in ten verified imm
 ## v151 preparation
 
 Eight signed-current JNU course identities, 32 new native study readers, 96 independent topic pages and 46,454 original words. 80 dictionary terms and 40 original practice questions are lazy. Prior blueprint groups, old saved routes and university notes retained; no new media/dependencies. Required startup shell: **3,887,332 bytes raw / 837,818 bytes estimated gzip**, compared to v150 3,838,992 / 831,290. Hosted browser and deployment verification pending.
+
+## v152 preparation
+
+Eight BHU Research pathway official-syllabus course identities, 32 new native study readers, 96 topic pages and 42,126 original words. 201 new dictionary terms (exact 10,000 total) and 120 original practice questions (5,894 total) are lazy. Prior blueprint groups, old saved routes and university notes retained; no new media/dependencies. Required startup shell: **3,935,604 bytes raw / 844,497 bytes estimated gzip**, compared to v151 3,887,332 / 837,818. Hosted browser and deployment verification pending.
