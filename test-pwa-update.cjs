@@ -5,6 +5,7 @@
 const {chromium}=require('playwright');
 const assert=require('node:assert/strict');
 const fs=require('node:fs'),path=require('node:path'),http=require('node:http'),{execFileSync}=require('node:child_process');
+const {createHash}=require('node:crypto');
 const root=process.cwd(),oldCommits={108:'3a3fe1d740e0aef248ee73723f8ee8cb145511cb',109:'219d664dde398357543fce6b431e3e8d3dd1154b',128:'de6849ce3df7aa3c252a7c8efd9b1e13ce30bc54'};
 const shellFiles=['index.html','sw.js','app-core-v65.js','pw-dashboard-v81.css','app-shell-v65.css','pw-study-learning.js','pw-study-learning.css'];
 const mime={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'application/javascript; charset=utf-8','.json':'application/json; charset=utf-8','.png':'image/png','.webp':'image/webp','.svg':'image/svg+xml','.ico':'image/x-icon'};
@@ -18,9 +19,10 @@ for(const [release,commit] of Object.entries(oldCommits)){
 const current=Number(fs.readFileSync(path.join(root,'index.html'),'utf8').match(/name="pw-release" content="(\d+)"/)?.[1]);
 assert.ok(current>109,'Run on v110 or later candidate.');
 const future=current+1;
-let phase=108,slowNavigation=false,thinkerNetworkRequests=0,blockThinkerNetwork=false,holdWorker=false,automaticUpdateRequests=0;
+let phase=108,slowNavigation=false,thinkerNetworkRequests=0,blueprintNetworkRequests=0,blockBlueprintPath='',blockThinkerNetwork=false,holdWorker=false,automaticUpdateRequests=0;
 const server=http.createServer((req,res)=>{
   const url=new URL(req.url,'http://localhost'),file=decodeURIComponent(url.pathname).replace(/^\/+|\/+$/g,'')||'index.html';
+  if(file.startsWith('data/notes/blueprints/')){blueprintNetworkRequests++;if(file===blockBlueprintPath){res.writeHead(503).end('Offline summary test');return;}}
   if(file==='data/thinker-profiles.json'){thinkerNetworkRequests++;if(blockThinkerNetwork){res.writeHead(503).end('Offline test');return;}}
   if(file==='index.html'&&url.searchParams.has('pw-update'))automaticUpdateRequests++;
   const location=path.resolve(root,file);
@@ -102,20 +104,50 @@ const server=http.createServer((req,res)=>{
     // The network-loaded document may precede worker installation. Explicitly
     // start an update and await activation/migration by observing cache state.
     await page.evaluate(async()=>{const r=await navigator.serviceWorker.ready;await r.update();});
-    const migration=await poll('Offline dossier migration and modern worker activation',()=>page.evaluate(async ({url,release})=>{
+    // v109 is an exact historical but incompatible source: 198 embedded blueprint
+    // papers, of which only 60 are byte-exact with the current immutable groups.
+    // Do not delete the old shell until every old value is safely recovered.
+    const oldCoreSha=createHash('sha256').update(fixture[109].get('app-core-v65.js')).digest('hex');
+    const currentCore=fs.readFileSync(path.join(root,'app-core-v65.js'),'utf8'),marker='const PW_BLUEPRINT_INDEX = ',start=currentCore.indexOf(marker);
+    assert.ok(start>=0,'Current immutable blueprint directory is present');
+    const index=JSON.parse(currentCore.slice(start+marker.length,currentCore.indexOf(';\n',start+marker.length)));
+    const compatible=['gu','du','rtu'].map(name=>({name,sha:index[name][0]}));
+    const migration=await poll('Offline dossier migration and modern worker activation',()=>page.evaluate(async ({url,release,oldCoreSha,compatible})=>{
       const keys=await caches.keys(),data=keys.includes('political-world-readings-v1')?await caches.open('political-world-readings-v1'):null;
       const response=await data?.match(url);
       let profile=null,error=null;
       if(response)try{profile=(await response.json()).profiles.arendt;}catch(e){error=String(e);}
       const registration=await navigator.serviceWorker.getRegistration();
       const states={active:registration?.active?.state,waiting:registration?.waiting?.state,installing:registration?.installing?.state,controller:navigator.serviceWorker.controller?.state};
-      const ready=keys.includes('political-world-shell-v'+release)&&!keys.includes('political-world-shell-v109')&&!!profile?.sections?.length&&profile.references?.some(r=>r.url.includes('loc.gov'))&&states.controller==='activated';
-      return {ready,keys,states,profile:ready?profile:null,responseFound:!!response,error};
-    },{url:migrationTarget,release:current}));
+      const digest=async response=>response?.ok?Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',await response.arrayBuffer())),b=>b.toString(16).padStart(2,'0')).join(''):null;
+      const historical=keys.includes('political-world-shell-v109')?await caches.open('political-world-shell-v109'):null;
+      const retained=await digest(await historical?.match(new URL('app-core-v65.js?v=109',location.href).href));
+      const migratedGroups=await Promise.all(compatible.map(async group=>({name:group.name,sha:await digest(await data?.match(new URL('data/notes/blueprints/'+group.sha+'.json',location.href).href))})));
+      const ready=keys.includes('political-world-shell-v'+release)&&keys.includes('political-world-shell-v109')&&retained===oldCoreSha&&migratedGroups.every((group,i)=>group.sha===compatible[i].sha)&&!!profile?.sections?.length&&profile.references?.some(r=>r.url.includes('loc.gov'))&&states.controller==='activated';
+      return {ready,keys,states,profile:ready?profile:null,responseFound:!!response,error,retained,migratedGroups};
+    },{url:migrationTarget,release:current,oldCoreSha,compatible}));
+    assert.equal(migration.retained,oldCoreSha,'Exact incompatible historical core is retained, never discarded');
+    assert.deepEqual(migration.migratedGroups,compatible,'Compatible historical GU, DU and RTU summary groups migrated byte-exactly');
+    assert.equal(blueprintNetworkRequests,0,'Historical compatible summaries migrated locally without a new startup download');
     assert.equal(thinkerNetworkRequests,0,'Old embedded offline dossiers migrated locally without new startup download');
     assert.ok(migration.profile.sections.length>0&&migration.profile.references.some(r=>r.url.includes('loc.gov')),'Exact old profile content migrated');
     await page.reload();await expectVersion(current);await page.locator('#pwHomeCalendar').waitFor();
     assert.equal(thinkerNetworkRequests,0,'Reopened updated Home still has no dossier network request');
+    // An incompatible historical JNU group must not silently supply stale or
+    // truncated summaries. Block its exact current chunk, then retry online.
+    blockBlueprintPath='data/notes/blueprints/'+index.jnu[0]+'.json';
+    const expectedSummary=JSON.parse(fs.readFileSync(path.join(root,blockBlueprintPath),'utf8')).papers.find(([code])=>code==='JNU::PO501')[1].find(([i])=>i===0)[1];
+    await page.evaluate(()=>{activateCampusFromPicker('jnu');openPaper('JNU::PO501',0);});
+    const details=page.locator('.pw-reader-utilities');if(await details.getAttribute('open')===null)await details.locator('summary').click();
+    await page.getByText('Revision summary unavailable. Reconnect or retry.',{exact:true}).waitFor();
+    assert.ok(await page.locator('#copyNoteBtn').isDisabled(),'Incompatible old summary cannot produce a partial copy');
+    assert.ok(await page.locator('#printNoteBtn').isDisabled(),'Incompatible old summary cannot produce a partial print');
+    assert.equal(await page.evaluate(()=>Object.hasOwn(pwReaderPaper('JNU::PO501').units[0],'examBlueprint')),false,'Stale cached summary never substituted');
+    blockBlueprintPath='';
+    await page.getByRole('button',{name:'Retry revision summary',exact:true}).click();
+    await page.waitForFunction(()=>!document.querySelector('#copyNoteBtn')?.disabled&&!document.querySelector('#printNoteBtn')?.disabled);
+    assert.equal(await page.evaluate(()=>pwReaderPaper('JNU::PO501').units[0].examBlueprint),expectedSummary,'Retry loads exact current immutable summary');
+    await page.locator('[data-nav="study"]:visible').first().click();await page.locator('#pwHomeCalendar').waitFor();
     blockThinkerNetwork=true;
     await page.evaluate(()=>openThinkerModal('arendt'));
     await page.locator('.pw-thinker-prose[data-pw-dossier-ready="true"]').waitFor();

@@ -160,9 +160,9 @@ Counts include direct reader descriptors and the app’s explicitly linked `altP
 | Catalog key | Indexed papers | Dedicated reader present | No dedicated reader descriptor |
 |---|---:|---:|---|
 | du | 20 | 20 | None |
-| jnu | 16 | 13 | PO501, PO502, PO503 |
+| jnu | 19 | 16 | PO501, PO502, PO503 |
 | bhu | 36 | 36 | None |
-| uoh | 22 | 12 | PS-401, PS-403, PS-404, Legacy theory, PS-455, PS-457, Legacy foreign policy, Legacy human rights, PS-551, PS-552 |
+| uoh | 27 | 17 | PS-401, PS-403, PS-404, Legacy theory, PS-455, PS-457, Legacy foreign policy, Legacy human rights, PS-551, PS-552 |
 | jmi | 18 | 18 | None |
 | amu | 40 | 40 | None |
 | dibrugarh | 39 | 39 | None |
@@ -234,3 +234,7 @@ Dibrugarh revised FYUGP 2026–27 SEC307 E-Governance in India, Semester III thr
 ## v149 paper-wise additions
 
 AMU official BA Semester VIII Research pathway (distinct from Honours): PLBOMJ8110 Contemporary Political Philosophy (4 credits, 14 newly authored topic/supplement pages, 7,256 original words); PLBOMJ8111 Global Peace and Security (4 credits, 4 newly authored topic/supplement pages, 1,893 original words, exact shared core PLBOMJ8102); PLBOMJ8112 Electoral Analysis (2 credits, 8 newly authored topic/supplement pages, 6,185 original words); PLBOMJ8113 Diplomacy: Themes and Concerns (4 credits, 4 newly authored topic/supplement pages, 2,368 original words, exact shared core PLBOMJ8104); PLBOMJ8114 South Asia: Governance and Politics (4 credits, 4 newly authored topic/supplement pages, 1,897 original words, exact shared core PLBOMJ8105); PLBOMJ8115 West Asia in World Affairs (4 credits, 13 newly authored topic/supplement pages, 6,852 original words); PLBOMJ8116 Citizenship: Theory and Practice (4 credits, 4 newly authored topic/supplement pages, 2,413 original words, exact shared core PLBOMJ8107); PLBOMJ8117 Constitutional and Practical Dimension of Local Self-Government in India (4 credits, 4 newly authored topic/supplement pages, 1,923 original words, exact shared core PLBOMJ8108); PLBOMJ8118 Rights of Minorities: National and International Perspectives (4 credits, 4 newly authored topic/supplement pages, 1,859 original words, exact shared core PLBOMJ8109). Eight are supported by the dated 2025–26 detailed outline; PLBOMJ8111 uses the verified 2026–27 detailed outline and identical PLBOMJ8102 shared core. Six exact equivalents use only 24 canonical descriptor altPaperCodes extensions, not duplicate notes. Each has four new research supplements clearly in Extra reading, not additional official syllabus units. All nine research course identities remain distinct; 32,646 newly authored words. JNU PO527 Theories of Social Stratification is a 4-credit Semester III optional in the signed Monsoon 2026 timetable, supported by the archived October 2020 description. Twelve original lessons organised into four study themes, not official numbered units; 6,031 words. Together 40 new native reader descriptors / 71 new topic or supplement pages / 38,677 original words; canonical shared text counted once. All prior paper IDs and academic payload bytes preserved, except explicitly authorized altPaperCodes metadata; AMU 40 indexed course identities now have native readers; this is not a claim of every unverified course or detailed syllabus.
+
+## v150 paper-wise additions
+
+Eight verified course identities, 32 reader descriptors, 102 topic pages and 49,211 original words. JNU PO531 follows the official undated four-part outline (current detailed teaching unverified); PO419 and PO414 are independent study support for exact signed 2026 identities, retaining related legacy PO418/PO401. PO414 is not an additional required paper. UOH PS526, PS528, PS539, PS582 and PS522 are verified Semester III electives in the signed 2026 programme structure, with independent study themes and current detailed syllabus unverified. Prior paper identities and academic content remain unchanged.
