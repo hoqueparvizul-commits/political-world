@@ -1455,6 +1455,17 @@ jobs:
                 assert.equal(await page.locator('.pw-doc-card').count(),1);
                 await page.locator('#pwDocClear').click();
                 assert.equal(await page.locator('.pw-doc-card').count(),58);
+                // Search newly distinct study questions, including vocabulary absent from title/synopsis.
+                await page.locator('#pwDocSearch').fill('informational self-determination');
+                assert.equal(await page.locator('.pw-doc-card').count(),1);
+                const relevanceCard=page.locator('.pw-doc-card');
+                assert.equal(await relevanceCard.locator('h3').innerText(),'The Great Hack');
+                await relevanceCard.locator('summary').click();
+                assert.match(await relevanceCard.locator('.pw-doc-relevance').innerText(),/informational self-determination/);
+                assert.equal(await page.locator('#pwDocPlayer iframe').count(),0);
+                await page.locator('#pwDocClear').click();
+                const relevanceCues=await page.locator('.pw-doc-relevance p:first-of-type').allTextContents();
+                assert.equal(relevanceCues.length,58);assert.equal(new Set(relevanceCues).size,58,'Distinct academic study relevance for every title');
                 await page.locator('#pwDocSearch').fill('reference only');
                 assert.equal(await page.locator('.pw-doc-card').count(),22);
                 assert.equal(await page.locator('[data-pw-play]').count(),0);
@@ -3924,6 +3935,40 @@ jobs:
                     await topics.nth(t).click();
                     await page.locator('.unit-note-reading a[href*="feO9QSTLB6BOxwJYGn5lezxvJhdyKzoJ4aLJ618Z.pdf#page=39"]').waitFor();
                     assert.ok((await page.locator('.unit-note-reading').innerText()).includes('Official syllabus (revised FYUGP 2026–27, Major)'));
+                    await page.locator('[data-topic-back]').first().click();
+                    await topics.nth(t).waitFor();
+                  }
+                }
+                await nav('syllabus').click();
+                await pickNotesCampus('dibrugarh');
+                await page.locator('[data-op="DIB26::PSCC4"]').click();
+                assert.equal(await page.locator('[data-ui]').count(),5,'DIB26 PSCC4 five official units');
+                for(const [u,count] of [3,3,2,2,2].entries()){
+                  if(viewport.width!==390&&u>0)break;
+                  await page.locator('[data-ui="'+u+'"]').click();
+                  const topics=page.locator('nav[aria-label="Topics in this unit"] [data-open-topic]');
+                  await topics.last().waitFor();assert.equal(await topics.count(),count);
+                  for(let t=0;t<(viewport.width===390?count:1);t++){
+                    await topics.nth(t).click();
+                    await page.locator('.unit-note-reading a[href*="feO9QSTLB6BOxwJYGn5lezxvJhdyKzoJ4aLJ618Z.pdf#page=45"]').waitFor();
+                    assert.ok((await page.locator('.unit-note-reading').innerText()).includes('Official syllabus (revised FYUGP 2026–27, Major)'));
+                    await page.locator('[data-topic-back]').first().click();
+                    await topics.nth(t).waitFor();
+                  }
+                }
+                await nav('syllabus').click();
+                await pickNotesCampus('dibrugarh');
+                await page.locator('[data-op="DIB26::DSE3"]').click();
+                assert.equal(await page.locator('[data-ui]').count(),5,'DIB26 DSE3 five official units');
+                for(const [u,count] of [2,2,2,2,2].entries()){
+                  if(viewport.width!==390&&u>0)break;
+                  await page.locator('[data-ui="'+u+'"]').click();
+                  const topics=page.locator('nav[aria-label="Topics in this unit"] [data-open-topic]');
+                  await topics.last().waitFor();assert.equal(await topics.count(),count);
+                  for(let t=0;t<(viewport.width===390?count:1);t++){
+                    await topics.nth(t).click();
+                    await page.locator('.unit-note-reading a[href*="feO9QSTLB6BOxwJYGn5lezxvJhdyKzoJ4aLJ618Z.pdf#page=153"]').waitFor();
+                    assert.ok((await page.locator('.unit-note-reading').innerText()).includes('Official syllabus (revised FYUGP 2026–27, Elective)'));
                     await page.locator('[data-topic-back]').first().click();
                     await topics.nth(t).waitFor();
                   }
