@@ -160,12 +160,12 @@ Counts include direct reader descriptors and the app’s explicitly linked `altP
 | Catalog key | Indexed papers | Dedicated reader present | No dedicated reader descriptor |
 |---|---:|---:|---|
 | du | 20 | 20 | None |
-| jnu | 13 | 10 | PO501, PO502, PO503 |
-| bhu | 30 | 30 | None |
+| jnu | 15 | 12 | PO501, PO502, PO503 |
+| bhu | 36 | 36 | None |
 | uoh | 22 | 12 | PS-401, PS-403, PS-404, Legacy theory, PS-455, PS-457, Legacy foreign policy, Legacy human rights, PS-551, PS-552 |
 | jmi | 18 | 18 | None |
-| amu | 21 | 15 | PLBOMJ6001, PLBOMJ6002, PLBOMJ6003, PLBOMJ7101, PLBOMJ7103, PLBOMJ8101 |
-| dibrugarh | 26 | 14 | PSCC1, PSCC2, PSCC3, PSCC4, PSCC5, PSCC6, PSCC7, RMC1, DSE1, DSE2, DSE3, DSE4 |
+| amu | 24 | 24 | None |
+| dibrugarh | 26 | 20 | PSCC4, RMC1, DSE1, DSE2, DSE3, DSE4 |
 | dibrugarh_archive | 16 | 0 | PSCC1, PSCC2, PSCC3, PSCC4, PSCC5, PSCC6, PSCC7, PSCC8, PSCC9, PSCC10, PSCC11, PSCC12, PSCC13, PSCC14, PSCC15, PSCC16 |
 | rtu | 41 | 41 | None |
 
@@ -198,3 +198,7 @@ Dibrugarh revised FYUGP 2026–27 PSCC1 Understanding Political Theory, Sem I ma
 ## v140 paper-wise additions
 
 Dibrugarh revised FYUGP 2026–27 PSCC2 Indian Government and Politics, Semester II major, four credits (official physical pp27–29), five units and 11 topic groups, 7,611 original words. AMU PLBOMJ8103 Electoral Process and Analysis, Semester VIII (Honours) major, four credits (official Controller course register physical p5 row53, detailed official syllabus physical p8 / printed p89/139, Academic Session 2025–26; 2026–27 detailed outline unverified), four units and 12 topics, 7,824 original words. Distinct Research-track PLBOMJ8112 not merged. Nine new reader descriptors; all prior records preserved. MCQ032–033 add 40 original Dibrugarh questions, dictionary041–043 add 120 distinct terms; original PYQs and university notices untouched.
+
+## v141 paper-wise additions
+
+Dibrugarh revised FYUGP 2026–27 PSCC3 Perspectives on International Relations and World History, Semester III Major, four credits, official physical pp39–44, five units, 15 topics, 8,681 original words. AMU PLBOMJ8101 Contemporary Political Theory, Semester VIII Honours, four credits, detailed official 2025–26 syllabus physical p5/printed p86; 2026–27 detailed outline unverified, four units, 12 topics, 8,162 original words. Existing supplementary PSIR bridge identity and location preserved for saved references. Nine new native readers, 20 original practice questions and 40 distinct dictionary terms. Prior reader content and official notice feed untouched.

@@ -158,3 +158,7 @@ Adds two paper-level native study collections, nine reader records, 25 topics an
 ## v140 preparation
 
 Adds two native paper collections, nine reader records, 23 topic pages and 15,435 original words, 120 distinct dictionary terms and 40 original practice questions. The AMU 8103 course identity is verified; the detailed official syllabus explicitly covers the 2025–26 cohort, not a verified 2026–27 outline. Existing reader records, theme, notices and Learn search behavior unchanged. Required startup shell: **3,708,442 bytes raw / 806,622 bytes estimated gzip**; prior v139: 3,700,715 raw / 805,329 gzip. No additional startup dependency or media. Browser CI and deployed Pages verification pending.
+
+## v141 preparation
+
+Adds two paper-level native collections, nine reader records, 27 topics and 16,843 original words, 40 dictionary terms and 20 original practice questions. A transient note failure now shows an accessible in-place retry without offering annotation/copy/save tools or changing resume until the note loads. No homepage, previous reader or feed content changes. Required startup shell: **3,711,945 bytes raw / 806,960 bytes estimated gzip**; prior v140: 3,708,442 raw / 806,622 gzip. No new startup dependency. Full browser CI and Pages verification pending.

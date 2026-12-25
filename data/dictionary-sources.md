@@ -1789,3 +1789,60 @@ Term-level references:
 - International Fund for Cultural Diversity (IFCD): DF
 - Cultural Expressions Convention quadrennial periodic reports: DQ
 - UNESCO Memory of the World Programme: MW
+
+### Batch 044 — Transboundary water governance (40 original definitions)
+Sources (official primary texts and implementing institutions):
+- WC: [UN Convention on the Law of the Non-navigational Uses of International Watercourses, 1997](https://legal.un.org/ilc/texts/instruments/english/conventions/8_3_1997.pdf), articles 5–7, 10–19, 20, 25–26, 33.
+- UNECE: [Convention on the Protection and Use of Transboundary Watercourses and International Lakes, 1992](https://unece.org/fileadmin/DAM/env/water/pdf/watercon.pdf), articles 2, 9; [UNECE official overview](https://www.unece.org/fileadmin/DAM/env/water/publications/brochure/Brochures_Leaflets/A4_trifold_en_web_2018.pdf).
+- AQ: [International Law Commission, Draft Articles on the Law of Transboundary Aquifers, 2008](https://legal.un.org/ilc/texts/instruments/english/draft_articles/8_5_2008.pdf), articles 3–6, 10–13.
+- IC: [UNECE Water Convention Implementation Committee](https://unece.org/environment-policy/water/about-the-convention/convention-bodies/implementation-committee).
+- SDG: [UN-Water SDG 6.5.2 indicator methodology](https://www.unwater.org/our-work/sdg-6-integrated-monitoring-initiative/indicator-652-proportion-transboundary-basin-area).
+- BWT: [Boundary Waters Treaty, 1909](https://ijc.org/en/who/mission/bwt), articles II, III, VIII.
+- IJC: [International Joint Commission role and authority](https://www.ijc.org/en/who/role).
+- DRPC: [Danube River Protection Convention](https://www.icpdr.org/about-icpdr/framework/convention).
+- ICPDR: [International Commission for the Protection of the Danube River](https://www.icpdr.org/about-icpdr/framework/about-us).
+- RHINE: [Convention on the Protection of the Rhine](https://www.iksr.org/en/icpr/legal-basis/convention/).
+- EU: [EU Water Framework Directive, consolidated 10 May 2026](https://eur-lex.europa.eu/eli/dir/2000/60/2026-05-10), articles 2, 3, 4, 9, 11, 13–14.
+- PH: [UNECE Protocol on Water and Health reporting and targets](https://unece.org/environmental-policy/conventions-and-protocols/sixth-reporting-exercise-under-protocol-water-and); [Protocol obligations and framework](https://unece.org/faqs-becoming-party).
+
+Term-level references:
+- UN Watercourses Convention of 1997 — WC
+- UNECE Water Convention of 1992 — UNECE
+- Equitable and reasonable utilization of shared waters — WC
+- Equitable participation in watercourse governance — WC
+- Watercourse significant-harm obligation — WC
+- Watercourse planned-measures notification — WC
+- Watercourse notification reply period — WC
+- Watercourse emergency implementation exception — WC
+- Vital human needs priority in shared water uses — WC
+- Impartial watercourse fact-finding commission — WC
+- Joint watercourse ecosystem protection — WC
+- Shared watercourse regulation cooperation — WC
+- Watercourse installation protection duty — WC
+- Draft Articles on the Law of Transboundary Aquifers — AQ
+- Transboundary aquifer sovereignty — AQ
+- Transboundary aquifer utilization plan — AQ
+- Aquifer recharge and discharge zone protection — AQ
+- Transboundary aquifer monitoring harmonization — AQ
+- Water Convention Implementation Committee — IC
+- Water Convention advisory procedure — IC
+- Water Convention public information submissions — IC
+- Operational transboundary water cooperation arrangement — SDG
+- SDG indicator 6.5.2 — SDG
+- Joint transboundary water quality objectives — UNECE
+- Reciprocal equal access to water injury remedies — BWT
+- Boundary Waters Treaty of 1909 — BWT
+- International Joint Commission (IJC) — IJC
+- International Joint Commission order of approval — IJC
+- International Joint Commission reference — IJC
+- Boundary Waters Treaty order of precedence — BWT
+- Great Lakes Water Quality Agreement — IJC
+- Danube River Protection Convention — DRPC
+- International Commission for the Protection of the Danube River (ICPDR) — ICPDR
+- Rhine Protection Convention of 1999 — RHINE
+- EU Water Framework Directive — EU
+- River basin district — EU
+- Water services cost recovery principle — EU
+- Water Framework Directive programme of measures — EU
+- Protocol on Water and Health — PH
+- Water and Health Protocol intersectoral targets — PH

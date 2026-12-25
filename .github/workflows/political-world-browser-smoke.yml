@@ -3460,9 +3460,51 @@ jobs:
                   const p=page.locator('nav[aria-label="Topics in this unit"] [data-open-topic]');
                   await p.last().waitFor();
                   assert.equal(await p.count(),count,'AMU 8103 primary unit '+(u+1));
+                  if(u===0){
+                    // A transient offline response must not expose tools for a missing note.
+                    const failedNote='**/data/notes/AMU-PLBOMJ8103-study.json';
+                    const failRoute=r=>r.fulfill({status:503,contentType:'text/plain',body:'Temporarily unavailable'});
+                    await page.route(failedNote,failRoute);
+                    const resumeBefore=await page.evaluate(()=>JSON.stringify(state.lastReadByPaper));
+                    await p.first().click();
+                    const retry=page.locator('[data-topic-retry]');
+                    await retry.waitFor({state:'visible'});
+                    assert.equal(await page.locator('[data-pw-save-topic],[data-unit-copy],[data-note-highlight]').count(),0,'Missing note must not expose reader tools');
+                    assert.equal(await page.evaluate(()=>JSON.stringify(state.lastReadByPaper)),resumeBefore,'Failed reading must not replace saved resume');
+                    assert.equal(await retry.evaluate(e=>e===document.activeElement),true,'Retry receives focus');
+                    await page.unroute(failedNote,failRoute);
+                    await retry.click();
+                    await page.locator('.unit-note-reading a[href*="nep-10-12-22%2004%3A42%3A1098.pdf#page=8"]').waitFor();
+                    await page.locator('[data-topic-back]').first().click();
+                    await p.first().waitFor();
+                  }
                   for(let t=0;t<count;t++){
                     await p.nth(t).click();
                     await page.locator('.unit-note-reading a[href*="nep-10-12-22%2004%3A42%3A1098.pdf#page=8"]').waitFor();
+                    await page.locator('.unit-note-reading').getByText('Original study notes aligned to the published AMU 2025–26 syllabus.',{exact:true}).waitFor();
+                    await page.locator('[data-topic-back]').first().click();
+                    await p.nth(t).waitFor();
+                  }
+                }
+                await nav('syllabus').click();
+                if(typeof pickNotesCampus==='function'){
+                  await pickNotesCampus('amu');
+                }else{
+                  await page.locator('#pwNotesUniversity').click();
+                  await page.locator('#univModalGrid [data-picku="amu"]').click();
+                }
+                const amu8101meta=await page.evaluate(()=>{const p=OTHER_UNIV_PAPERS.amu.find(p=>p.code==='AMU::PLBOMJ8101');return [p.displayCode,p.title,p.sem,p.credits];});
+                assert.deepEqual(amu8101meta,['PLBOMJ8101','Contemporary Political Theory',8,4]);
+                await page.locator('[data-op="AMU::PLBOMJ8101"]').click();
+                assert.equal(await page.locator('[data-ui]').count(),4,'AMU 8101 four syllabus-aligned units');
+                for(const [u,count] of [3,3,3,3].entries()){
+                  await page.locator('[data-ui="'+u+'"]').click();
+                  const p=page.locator('nav[aria-label="Topics in this unit"] [data-open-topic]');
+                  await p.last().waitFor();
+                  assert.equal(await p.count(),count,'AMU 8101 primary unit '+(u+1));
+                  for(let t=0;t<count;t++){
+                    await p.nth(t).click();
+                    await page.locator('.unit-note-reading a[href*="nep-10-12-22%2004%3A42%3A1098.pdf#page=5"]').waitFor();
                     await page.locator('.unit-note-reading').getByText('Original study notes aligned to the published AMU 2025–26 syllabus.',{exact:true}).waitFor();
                     await page.locator('[data-topic-back]').first().click();
                     await p.nth(t).waitFor();
@@ -3864,6 +3906,23 @@ jobs:
                   for(let t=0;t<(viewport.width===390?count:1);t++){
                     await topics.nth(t).click();
                     await page.locator('.unit-note-reading a[href*="feO9QSTLB6BOxwJYGn5lezxvJhdyKzoJ4aLJ618Z.pdf#page=27"]').waitFor();
+                    assert.ok((await page.locator('.unit-note-reading').innerText()).includes('Official syllabus (revised FYUGP 2026–27, Major)'));
+                    await page.locator('[data-topic-back]').first().click();
+                    await topics.nth(t).waitFor();
+                  }
+                }
+                await nav('syllabus').click();
+                await pickNotesCampus('dibrugarh');
+                await page.locator('[data-op="DIB26::PSCC3"]').click();
+                assert.equal(await page.locator('[data-ui]').count(),5,'DIB26 PSCC3 five official units');
+                for(const [u,count] of [2,2,4,3,4].entries()){
+                  if(viewport.width!==390&&u>0)break;
+                  await page.locator('[data-ui="'+u+'"]').click();
+                  const topics=page.locator('nav[aria-label="Topics in this unit"] [data-open-topic]');
+                  await topics.last().waitFor();assert.equal(await topics.count(),count);
+                  for(let t=0;t<(viewport.width===390?count:1);t++){
+                    await topics.nth(t).click();
+                    await page.locator('.unit-note-reading a[href*="feO9QSTLB6BOxwJYGn5lezxvJhdyKzoJ4aLJ618Z.pdf#page=39"]').waitFor();
                     assert.ok((await page.locator('.unit-note-reading').innerText()).includes('Official syllabus (revised FYUGP 2026–27, Major)'));
                     await page.locator('[data-topic-back]').first().click();
                     await topics.nth(t).waitFor();
