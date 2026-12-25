@@ -1,0 +1,35 @@
+.pw-account-entry{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.pw-account-entry h2{margin:0;font-size:1rem;font-weight:750}
+.pw-account-entry p{color:var(--pw-secondary);font-size:.83rem;margin:.25rem 0 0}
+.pw-account-entry button{min-height:44px;white-space:nowrap}
+#pwAccountDialog{box-sizing:border-box;border:1px solid color-mix(in srgb,var(--pw-stroke) 65%,var(--pw-accent) 15%);border-radius:30px;padding:0;width:min(440px,calc(100vw - 28px));max-height:calc(100dvh - 36px);overflow:auto;color:var(--pw-ink);background:var(--pw-panel);background:color-mix(in srgb,var(--pw-panel) 94%,transparent);box-shadow:0 24px 85px #0005,inset 0 1px 0 #ffffff24;backdrop-filter:blur(22px) saturate(1.18)}
+#pwAccountDialog::backdrop{background:#10172080;backdrop-filter:blur(8px)}
+.pw-account-inner{position:relative;padding:clamp(22px,5vw,36px);text-align:center}
+.pw-account-close{border:0;background:transparent;color:var(--pw-secondary);position:absolute;top:10px;right:10px;width:44px;height:44px;cursor:pointer;font-size:28px;line-height:1}
+.pw-account-logo{width:74px;height:74px;border-radius:50%;margin:12px auto 14px;box-shadow:0 6px 20px #0002}
+.pw-account-kicker{font-size:.77rem;letter-spacing:.04em;font-weight:700;color:var(--pw-accent)}
+.pw-account-inner h1{font-size:clamp(1.65rem,7vw,2.15rem);font-weight:800;letter-spacing:-.04em;line-height:1.14;margin:10px 0 12px}
+.pw-account-inner p{font-size:.91rem;line-height:1.58;color:var(--pw-secondary);margin:10px 0}
+.pw-account-google{min-height:48px;background:transparent;border:0;cursor:pointer;max-width:100%;margin:14px auto 6px;display:block;padding:0}
+.pw-account-google img{max-width:100%;height:44px;object-fit:contain}
+.pw-account-google:disabled{opacity:.52;cursor:not-allowed}
+.pw-account-guest,.pw-account-signout{display:block;width:100%;min-height:48px;border-radius:16px;border:1px solid var(--pw-stroke);background:var(--pw-accent-soft);color:var(--pw-accent);font-weight:700;margin:10px auto;cursor:pointer}
+.pw-account-status{min-height:1.3rem;overflow-wrap:anywhere}
+.pw-account-profile{padding:16px;background:var(--pw-accent-soft);border-radius:20px;overflow-wrap:anywhere}
+.pw-account-sync{padding:12px 0;text-align:left;font-size:.85rem}
+.pw-account-sync summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:700;color:var(--pw-accent)}
+.pw-account-sync ul{padding-inline-start:1.3rem;color:var(--pw-secondary);line-height:1.8}
+#pwAccountDialog [hidden]{display:none!important}
+#pwAccountDialog :focus-visible,.pw-account-entry button:focus-visible{outline:2px solid var(--pw-accent);outline-offset:4px}
+@media(prefers-reduced-transparency:reduce){#pwAccountDialog{background:var(--pw-panel);backdrop-filter:none}#pwAccountDialog::backdrop{backdrop-filter:none}}
+@media(max-width:360px){.pw-account-entry{align-items:start;flex-wrap:wrap}}
+
+/* Full dedicated account landing, not a small settings modal; app remains mounted
+   behind native inert top-layer so guest navigation is retained without a reload. */
+#pwAccountDialog{position:fixed;inset:0;margin:0;border:0;border-radius:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:var(--pw-canvas);box-shadow:none;overflow:auto}
+.pw-account-page{box-sizing:border-box;min-height:100%;display:grid;align-items:center;justify-content:center;padding:clamp(16px,5vw,70px);gap:clamp(25px,7vw,100px);background:radial-gradient(ellipse at 18% 15%,var(--pw-accent-soft) 0,transparent 48%),radial-gradient(ellipse at 82% 88%,var(--pw-paper) 0,transparent 54%)}
+.pw-account-brand{display:none}
+.pw-account-inner{box-sizing:border-box;width:min(100%,460px);margin:auto;border:1px solid color-mix(in srgb,var(--pw-stroke) 75%,transparent);border-radius:32px;background:color-mix(in srgb,var(--pw-panel) 94%,transparent);box-shadow:0 24px 72px #0002,inset 0 1px 0 #ffffff20}
+@media(min-width:768px){.pw-account-page{grid-template-columns:minmax(250px,340px) minmax(0,460px)}.pw-account-brand{display:flex;flex-direction:column;align-items:flex-start;color:var(--pw-ink);gap:8px}.pw-account-brand img{border-radius:50%;box-shadow:0 20px 55px #0002;margin-bottom:12px}.pw-account-brand span{font-size:clamp(2rem,4.2vw,3rem);font-weight:850;letter-spacing:-.055em}.pw-account-brand small{font-weight:650;color:var(--pw-accent);font-size:1rem}.pw-account-brand p{font-size:1rem;color:var(--pw-secondary);line-height:1.55}.pw-account-inner .pw-account-logo{display:none}.pw-account-inner h1{margin-top:20px}}
+@media(max-width:767px){.pw-account-page{align-items:center;grid-template-columns:minmax(0,440px)}.pw-account-inner{padding:clamp(22px,7vw,36px)}}
+@media(prefers-reduced-transparency:reduce){.pw-account-inner{background:var(--pw-panel)}}
