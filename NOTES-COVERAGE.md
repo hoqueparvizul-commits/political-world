@@ -165,7 +165,7 @@ Counts include direct reader descriptors and the app’s explicitly linked `altP
 | uoh | 22 | 12 | PS-401, PS-403, PS-404, Legacy theory, PS-455, PS-457, Legacy foreign policy, Legacy human rights, PS-551, PS-552 |
 | jmi | 18 | 18 | None |
 | amu | 24 | 24 | None |
-| dibrugarh | 36 | 36 | None |
+| dibrugarh | 38 | 38 | None |
 | dibrugarh_archive | 16 | 0 | PSCC1, PSCC2, PSCC3, PSCC4, PSCC5, PSCC6, PSCC7, PSCC8, PSCC9, PSCC10, PSCC11, PSCC12, PSCC13, PSCC14, PSCC15, PSCC16 |
 | rtu | 41 | 41 | None |
 
@@ -222,3 +222,7 @@ New distinct Dibrugarh revised FYUGP 2026–27 course entries: MINPSC5 Understan
 ## v146 paper-wise additions
 
 New distinct Dibrugarh revised FYUGP 2026–27 course entries: GECPSC2 Understanding Gandhi and Ambedkar, Semester 2 Generic elective, official physical pp33–35, 12 topics/7,474 original words; SEC107 Legal Literacy, Semester 1 Skill enhancement, official physical pp22–23 (readings pp23–26), 15 topics/6,396 original words. Both are three-credit courses, distinct Generic elective and Skill enhancement tracks, neither is Major or Minor. Together 8 native reader documents, 27 topics and 13,870 original words. All 36 currently indexed current DIB26 courses have dedicated readers for every indexed unit; this is not a claim of complete unindexed GEC, SEC, or historical pathways. Existing catalogue, official outline, saved IDs and readers retained.
+
+## v147 paper-wise additions
+
+New distinct Dibrugarh revised FYUGP 2026–27 course entries: GECPSC3 Public Policy in India, Semester 3 Generic elective, official physical pp53–55, 10 topics/6,679 original words; SEC207 Legislative Procedures in India, Semester 2 Skill enhancement, official physical pp36–37 (readings pp37–38), 12 topics/7,015 original words. Both are three-credit courses, distinct Generic elective and Skill enhancement tracks, neither is Major or Minor. Together 8 native reader documents, 22 topics and 13,694 original words. All 38 currently indexed current DIB26 courses have dedicated readers for every indexed unit; this is not a claim of complete unindexed GEC, SEC, or historical pathways. Existing catalogue, official outline, saved IDs and readers retained.

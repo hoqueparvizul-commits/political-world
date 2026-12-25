@@ -2212,3 +2212,60 @@ Term-level references:
 - Knowledge and Innovation Exchange (KIX) — GPE
 - Programme for International Student Assessment (PISA) — OECD
 - Indicators of Education Systems (INES) — OECD
+
+### Batch 051 — Competition governance (40 original definitions)
+Primary/institutional authorities:
+- CCI: [Competition Commission of India: antitrust mandate](https://www.cci.gov.in/antitrust/); [combination review](https://www.cci.gov.in/regulation-of-combination); [official legal framework and Act](https://www.cci.gov.in/combination/legal-framwork/act); [CCI official FAQs](https://www.cci.gov.in/faqs).
+- AMEND: [Competition (Amendment) Act 2023, Gazette](https://www.cci.gov.in/public/images/legalframeworkact/en/the-competition-amendment-act-20231681363446.pdf); [CCI explanatory booklet](https://cci.gov.in/images/publications_booklet/en/competition-amendment-act-2023-salient-features1684831868.pdf); [CCI annual report 2024–25, combination framework](https://cci.gov.in/images/annualreport/en/annual-report-2024-251765448016.pdf#page=47).
+- OECD: [Competition assessment](https://www.oecd.org/en/topics/sub-issues/competitive-and-fair-markets/competition-assessment.html); [Competition Assessment Toolkit Volume I, principles](https://www.oecd.org/content/dam/oecd/en/publications/reports/2019/01/competition-assessment-toolkit-principles-version-4-0-volume-i_931b4e2c/5f9fa6ca-en.pdf#page=51).
+- NEUT: [OECD Competitive Neutrality Toolkit](https://www.oecd.org/en/publications/competitive-neutrality-toolkit_3247ba44-en.html); [Regulatory framework](https://www.oecd.org/en/publications/competitive-neutrality-toolkit_3247ba44-en/full-report/component-6.html).
+- ICN: [International Competition Network overview](https://www.internationalcompetitionnetwork.org/about/); [working group mandates](https://www.internationalcompetitionnetwork.org/working-groups/).
+- OECD2: [OECD Recommendation on Fighting Bid Rigging in Public Procurement](https://legalinstruments.oecd.org/public/doc/284/body-text.en.html); [2025 guidelines on bid rigging](https://www.oecd.org/en/publications/oecd-guidelines-for-fighting-bid-rigging-in-public-procurement-2025-update_cbe05a56-en/full-report/component-3.html).
+- EU: [European Commission antitrust overview](https://competition-policy.ec.europa.eu/antitrust-and-cartels/overview_en); [Article 101 investigation decisions](https://competition-policy.ec.europa.eu/antitrust-and-cartels/procedures/article-101-investigations_en); [cartel settlement](https://competition-policy.ec.europa.eu/antitrust-and-cartels/procedures/settlement_en).
+- DAMAGE: [EC antitrust damages actions](https://competition-policy.ec.europa.eu/antitrust-and-cartels/actions-damages_en).
+- MERGER: [EC merger policy](https://competition-policy.ec.europa.eu/mergers_en); [ICN Recommended Practices for Merger Analysis 2025](https://www.internationalcompetitionnetwork.org/wp-content/uploads/2025/06/MWG-RPs-Merger-Analysis-2025.pdf); [ICN self-assessment, countervailing power](https://www.internationalcompetitionnetwork.org/wp-content/uploads/2018/05/MWG_MergerAnalysisRPSelfAssessmentTool.pdf#page=32).
+- GREEN: [CCI Green Channel](https://www.cci.gov.in/public/combination/green-channel-view); [CCI annual report 2024–25](https://cci.gov.in/images/annualreport/en/annual-report-2024-251765448016.pdf#page=47).
+- REMEDY: [EC study on structural and behavioural remedies, Articles 7 and 9](https://competition-policy.ec.europa.eu/document/download/d04025e4-fd50-4ac4-8336-01a7bdf92713_en?filename=2025_ex-post_evaluation_antitrust_remedies_study_Factsheet.pdf#page=10).
+- AID: [EC state aid overview](https://competition-policy.ec.europa.eu/state-aid/overview_en); [state aid procedures](https://competition-policy.ec.europa.eu/state-aid/procedures_en).
+
+Definitions are original explanatory summaries, not legal advice; jurisdiction-specific rules are explicitly marked and variable deadlines or thresholds are not stated. Term-to-source mapping (same order as the authoring data):
+- Competition policy — OECD
+- Competition Commission of India (CCI) — CCI
+- Indian Competition Act 2002 — CCI
+- Indian Competition Amendment Act 2023 — AMEND
+- Appreciable adverse effect on competition (AAEC) — CCI
+- Competitive neutrality — NEUT
+- Competition assessment of regulation — OECD
+- Competition advocacy — ICN
+- Competition for the market — OECD
+- Regulatory competition exemption — NEUT
+- International Competition Network (ICN) — ICN
+- ICN Advocacy Working Group — ICN
+- ICN Cartel Working Group — ICN
+- ICN Merger Working Group — ICN
+- ICN Unilateral Conduct Working Group — ICN
+- Hard-core cartel — OECD2
+- Bid rigging — OECD2
+- Cartel leniency programme — EU
+- Abuse of dominant position — EU
+- Horizontal anti-competitive agreement — CCI
+- Vertical restraint — CCI
+- Hub-and-spoke arrangement — AMEND
+- Antitrust prohibition decision — EU
+- Antitrust commitment decision — EU
+- Cartel settlement procedure — EU
+- Private antitrust damages action — DAMAGE
+- Merger control — MERGER
+- Merger notification threshold — CCI
+- Indian combination deal-value threshold — AMEND
+- Indian Green Channel combination approval — GREEN
+- Merger standstill obligation — CCI
+- Merger unilateral effects — MERGER
+- Merger coordinated effects — MERGER
+- Countervailing buyer power — MERGER
+- Structural competition remedy — REMEDY
+- Behavioural competition remedy — REMEDY
+- EU State aid control — AID
+- EU State aid scoreboard — AID
+- EU State aid recovery — AID
+- EU State aid sector inquiry — AID

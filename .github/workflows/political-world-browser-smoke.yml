@@ -529,6 +529,33 @@ jobs:
                 assert.equal(await agenda.getByText('Next month exam; Paper 2',{exact:true}).count(),1);
                 await agenda.locator('[data-cal-day-key="'+nextDate+'"][data-cal-remove="0"]').click();
                 assert.equal(await agenda.getByText('Next month exam; Paper 2',{exact:true}).count(),0);
+                // Two already-open same-origin Home pages must not overwrite each other's calendar pins.
+                if(viewport.width===390){
+                  const otherCalendarPage=await ctx.newPage();
+                  await otherCalendarPage.goto('http://127.0.0.1:8765/#/home');
+                  const otherCalendar=otherCalendarPage.locator('#pwHomeCalendar');
+                  await otherCalendar.waitFor();
+                  await cal.locator('[data-cal-today]').click();
+                  await cal.locator('[data-cal-move="1"]').click();
+                  await otherCalendar.locator('[data-cal-today]').click();
+                  await otherCalendar.locator('[data-cal-move="1"]').click();
+                  const sharedDate=await cal.locator('[data-cal-day][aria-pressed="true"]').getAttribute('data-cal-day');
+                  assert.equal(await otherCalendar.locator('[data-cal-day][aria-pressed="true"]').getAttribute('data-cal-day'),sharedDate);
+                  const add=async(calendar,task)=>{await calendar.locator('input').fill(task);await calendar.locator('form button').click();await calendar.getByText(task,{exact:true}).waitFor();};
+                  await add(cal,'Tab A task 1');
+                  await add(cal,'Tab A task 2');
+                  await add(otherCalendar,'Tab B task 3');
+                  const sharedPins=()=>page.evaluate(date=>JSON.parse(localStorage.getItem('pw_study_calendar_pins_v1'))[date]||[],sharedDate);
+                  assert.deepEqual(await sharedPins(),['Tab A task 1','Tab A task 2','Tab B task 3'],'Already-open second tab adds only its task, retaining both first-tab pins');
+                  await otherCalendar.getByRole('button',{name:'Remove pin: Tab A task 1'}).click();
+                  assert.deepEqual(await sharedPins(),['Tab A task 2','Tab B task 3']);
+                  await cal.getByRole('button',{name:'Remove pin: Tab A task 2'}).click();
+                  assert.deepEqual(await sharedPins(),['Tab B task 3'],'A stale rendered remove index deletes its own task, not another tab’s task');
+                  await cal.getByRole('button',{name:'Remove pin: Tab B task 3'}).click();
+                  assert.deepEqual(await sharedPins(),[]);
+                  await otherCalendarPage.close();
+                  await cal.locator('[data-cal-today]').click();
+                }
                 const nav=key=>page.locator((viewport.width<768?'#sidebarMobileNav ':'#leftRail ')+'[data-nav="'+key+'"]');
                 const pickNotesCampus=async id=>{
                   if(await page.evaluate(id=>state.selectedUnivId===id,id)){await page.locator('#pwNotesSemester').selectOption('all');return;}
@@ -4108,6 +4135,31 @@ jobs:
                 }
                 // New Dibrugarh Generic elective and Skill enhancement identities.
                 for(const [code,sourcePage,headings,track] of [["GECPSC2", 33, [["1.1.1 The ethical foundations of Gandhian politics", "1.2.1 The relationship between wealth and social responsibility", "1.3.1 Gandhi's opposition to untouchability"], ["2.1.1 Hind Swaraj and the problem of progress", "2.2.1 Swaraj beyond national independence", "2.3.1 State power and decentralized self-government"], ["3.1.1 Ambedkar's intellectual context", "3.2.1 Religion, morality and social order", "3.3.1 Political safeguards and substantive citizenship"], ["4.1.1 Common opposition, distinct approaches", "4.2.1 Political representation under colonial rule", "4.3.1 Competing diagnoses of modernity"]], "Generic elective"], ["SEC107", 22, [["A. Why legal literacy matters", "A. Structure of the judiciary", "A. Constitutional remedies", "A. Different forms of dispute resolution"], ["A. Information, complaint and investigation", "A. Arrest and constitutional protection", "A. Bail and judicial discretion"], ["A. Dowry prohibition", "A. Workplace protection and constitutional background", "A. Consumer rights and institutions", "A. Legal protection in digital environments"], ["A. A general framework for responding to legal problems", "A. Constitutional protections and statutory remedies", "A. Public versus private legal claims", "A. Structured classroom template"]], "Skill enhancement"]]){
+                  await nav('syllabus').click();
+                  await pickNotesCampus('dibrugarh');
+                  const card=page.locator('[data-op="DIB26::'+code+'"]');
+                  assert.equal(await card.count(),1,'Exact independent GEC/SEC course identity');
+                  await card.click();
+                  await page.locator('.pw-reader-paper-head a[href*="feO9QSTLB6BOxwJYGn5lezxvJhdyKzoJ4aLJ618Z.pdf#page='+sourcePage+'"]').waitFor();
+                  const meta=await page.locator('.pw-reader-meta').innerText();
+                  assert.ok(meta.includes('2026–27')&&meta.includes(track),'Correct official educational track');
+                  assert.equal(await page.locator('[data-ui]').count(),headings.length);
+                  for(const [u,expected] of headings.entries()){
+                    if(viewport.width!==390&&u>0)break;
+                    await page.locator('[data-ui="'+u+'"]').click();
+                    const topics=page.locator('nav[aria-label="Topics in this unit"] [data-open-topic]');
+                    await topics.last().waitFor();assert.equal(await topics.count(),expected.length);
+                    for(let t=0;t<(viewport.width===390?expected.length:1);t++){
+                      await topics.nth(t).click();
+                      await page.locator('.unit-note-reading').getByText(expected[t],{exact:true}).waitFor();
+                      assert.ok((await page.locator('.unit-note-reading').innerText()).length>500,'Actual original GEC/SEC reader body');
+                      await page.locator('[data-topic-back]').first().click();
+                      await topics.nth(t).waitFor();
+                    }
+                  }
+                }
+                // New Semester III GEC and Semester II SEC identities.
+                for(const [code,sourcePage,headings,track] of [["GECPSC3", 53, [["1.1.1 Public policy as authoritative choice", "1.2.1 Rational and incremental models"], ["2.1.1 State authority, legitimacy and public responsibility", "2.2.1 Pre-1991 planning and the mixed economy"], ["3.1.1 Political economy and external influences", "3.2.1 Organized interests and unequal access"], ["4.1.1 From public problems to authoritative decisions", "4.2.1 Problem definition and evidence", "4.3.1 Developmental objectives in the Nehruvian period", "4.4.1 Comparative historical method"]], "Generic elective"], ["SEC207", 36, [["A. Constitutional position and democratic representation", "A. Law-making within constitutional competence", "A. Session and sitting", "A. Parliamentary questions as oversight"], ["A. Motions and parliamentary devices", "A. A proposed law and its stages", "A. Why committees exist"], ["A. Constitutional and economic significance", "A. Preparation within the executive", "A. Estimates Committee"], ["A. Purpose and preparation", "A. Preparing the written record"]], "Skill enhancement"]]){
                   await nav('syllabus').click();
                   await pickNotesCampus('dibrugarh');
                   const card=page.locator('[data-op="DIB26::'+code+'"]');
