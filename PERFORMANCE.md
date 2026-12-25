@@ -154,3 +154,7 @@ Adds AMU PLBOMJ7102 (four lazy native readers, 12 independent lessons, 7,699 ori
 ## v139 preparation
 
 Adds two paper-level native study collections, nine reader records, 25 topics and 13,876 original words, 40 distinct dictionary terms and 40 original practice questions. Learn’s visible paper search and semester controls now remain independent of the header’s topic suggestions, preventing hidden filters from discarding cards. All previous notes and source attribution retained. Required startup shell: **3,700,715 bytes raw / 805,329 bytes estimated gzip**; prior v138: 3,692,909 raw / 803,955 gzip. No additional startup dependency or media. Browser CI and deployed Pages verification pending.
+
+## v140 preparation
+
+Adds two native paper collections, nine reader records, 23 topic pages and 15,435 original words, 120 distinct dictionary terms and 40 original practice questions. The AMU 8103 course identity is verified; the detailed official syllabus explicitly covers the 2025–26 cohort, not a verified 2026–27 outline. Existing reader records, theme, notices and Learn search behavior unchanged. Required startup shell: **3,708,442 bytes raw / 806,622 bytes estimated gzip**; prior v139: 3,700,715 raw / 805,329 gzip. No additional startup dependency or media. Browser CI and deployed Pages verification pending.
