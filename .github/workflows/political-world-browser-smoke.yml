@@ -4725,6 +4725,10 @@ jobs:
           NODE
       - name: Verify lazy exam blueprint integrity, retries, copy, print and offline migration
         run: node blueprint-browser-smoke.cjs
+      - name: Verify GU semester 7 actual practice, PDF and offline resume
+        run: |
+          command -v pdftotext || (sudo apt-get update && sudo apt-get install -y poppler-utils)
+          node gu-practice-browser-smoke.cjs
       - name: Verify installed app version migration and saved data
         run: node test-pwa-update.cjs
       - name: Upload rendered draft screenshots

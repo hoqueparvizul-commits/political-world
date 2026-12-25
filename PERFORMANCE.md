@@ -214,3 +214,7 @@ Eight BHU verified Minor/vocational identities and 32 original supplemental or n
 ## v154 preparation
 
 Ten new GU II Minor identities and forty original companions (18,755 words), 131 shared exact topic routes with old canonical bodies unchanged, and revised provisional RTU SEC study collection (5,037 words). 180 new practice questions remain lazy; dictionary unchanged. Three Minor-specific inline study summaries avoid incorrectly importing major assessment material. Required startup shell **4,075,503 bytes raw / 862,938 bytes estimated gzip**, versus v153 3,994,850 / 853,729. Necessary catalogue increase for distinct identities; no new media or dependencies. Hosted verification pending.
+
+## v155 preparation
+
+GU Semester 7 has 501 exact original-practice MCQs (184 newly authored, 317 retained mappings) and 400 new original written questions across four major papers; 6,438 global MCQs total. Practice resources are on demand, with written self-assessment, question-only print/PDF and separate post-submit review. Existing navigation is intentionally unchanged while a separate visual redesign is reviewed. No content or personal state is removed. Required startup shell: **4,077,030 bytes raw / 863,358 bytes estimated gzip**, versus v154 4,075,503 / 862,938 (+1,527/+420). Hosted browser, PDF, migration and deployment verification pending.
