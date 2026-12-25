@@ -4744,8 +4744,15 @@ jobs:
           variants={'app-core-v65.js':('01a013a51c5215909712d0f309630e758f213a05ec698ebcc28959662c49c0c8','83524f5262b0bd9edfddb5596d90e3138a23f5be4cda1d71a584ff30c61c8ec9',3318),'pw-dashboard-v81.css':('6c82c4c418fc7d7c578a2c00d1d5b5027e37fbb2347ea086173456e112370baf','4634b17830fb141a7626475b73ec296e2c5cebd50d85bb9632c8e54841c99623',2380)}
           for f,(candidate,base,delta) in variants.items():
               p=baseline/f; data=p.read_bytes()
+              # The independent first-launch account guard is not part of v156 motion.
+              original=b'      if (!shouldOfferWelcome()) return;'
+              guarded=b'      if (window.PWAccountLandingPending || !shouldOfferWelcome()) return;'
+              if f=='app-core-v65.js':
+                  assert data.count(guarded)==1 and data.count(original)==0
+                  data=data.replace(guarded,original,1)
               assert hashlib.sha256(data).hexdigest()==candidate
               old=data[:-delta]; assert hashlib.sha256(old).hexdigest()==base
+              if f=='app-core-v65.js': old=old.replace(original,guarded,1)
               p.write_bytes(old)
           NAVPY
           PW_NAV_WIDTHS=360,390,430,767,820,1366 node nav-preview-smoke.cjs "$BASELINE" . pw-draft/fluid-nav
@@ -4769,6 +4776,14 @@ jobs:
                       p=root/f'after-390-{theme}-{direction}-{t}.png'; data=p.read_bytes(); coded=base64.b64encode(data).decode(); print(f'PW_ACTUAL_PREVIEW {p.name} {len(data)} {hashlib.sha256(data).hexdigest()}')
                       for i in range(0,len(coded),2400):print(f'PW_ACTUAL_PREVIEW_DATA {p.name} {i//2400:04d} {coded[i:i+2400]}')
           PREVIEWPY
+      - name: Verify full-app glass and optional account landing with actual screenshots
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/pw-glass-server.log 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true' EXIT
+          for attempt in $(seq 1 30); do curl -fsS http://localhost:8765/ >/dev/null && break; sleep 1; done
+          node glass-browser-smoke.cjs http://localhost:8765 pw-draft/glass
+          node auth-browser-smoke.cjs http://localhost:8765 pw-draft/account
       - name: Upload rendered draft screenshots
         if: always()
         uses: actions/upload-artifact@v4
