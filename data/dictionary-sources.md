@@ -1901,3 +1901,63 @@ Term-level references:
 - CORSIA emissions unit cancellation report — COR
 - CORSIA Central Registry (CCR) — CCR
 - Independent airport slot coordinator — SLOT
+
+### Batch 046 — International telecommunications governance (40 original definitions)
+Official primary treaty texts and institutional references:
+- CON: [ITU Constitution and Convention collection](https://www.itu.int/en/history/Pages/ConstitutionAndConventionExpanded.aspx); [ITU Constitution, Basic Texts 2023](https://www.itu.int/en/council/Documents/basic-texts-2023/Constitution-E.pdf).
+- GOV: [ITU institutional governance](https://www.itu.int/hub/membership/how-we-are-governed/); [Guide to conferences, assemblies and events](https://www.itu.int/en/history/Documents/GuideToConferencesAssembliesEvents.pdf); [2026 governing body elections](https://pp.itu.int/2026/en/newsroom/highlights/itu-council-and-radio-regulations-board-elected/).
+- MEM: [ITU-R membership and preparatory work](https://www.itu.int/itu-r-membership/).
+- STUDY: [ITU study groups and recommendation governance](https://www.itu.int/en/mediacentre/backgrounders/Pages/itu-study-groups.aspx).
+- COUNCIL: [ITU Council, 2026 session](https://council.itu.int/2026/en/about/).
+- APP: [ITU-T delegate guide, 2025](https://www.itu.int/en/ITU-T/info/Documents/ITU-T_delegate_guide_202501-E.pdf).
+- ITR: [ITU international telecommunication regulations overview](https://www.itu.int/en/wcit-12/Pages/itrs.aspx); [ITU regulations collection](https://www.itu.int/en/history/Pages/RegulationsCollection.aspx); [WCIT final acts, 2012](https://www.itu.int/wftp3/Public/epub_shared/GS/WCIT-12/E/web/WCIT-12-FIN-ACT-E_opf_files/pdfs/_WCIT-12-FIN-ACT-E_.pdf).
+- REG: [ITU Master International Frequency Register](https://www.itu.int/en/ITU-R/terrestrial/broadcast/Pages/MIFR.aspx).
+- BC: [ITU-UNESCO Broadband Commission 2010–2025 historical summary](https://broadband.itu.int/expiration-of-broadband-advocacy-targets/).
+- WTO: [WTO telecommunications services and applicable agreements](https://www.wto.org/englIsh/tratop_e/serv_e/telecom_e/telecom_e.htm).
+- RP: [WTO Telecommunications Reference Paper, 1996](https://www.wto.org/english/tratoP_e/serv_e/telecom_e/tel23_e.htm).
+- UMC: [ITU universal and meaningful connectivity framework](https://www.itu.int/itu-d/sites/projectumc/aboutumc/).
+- DBN: [India Digital Bharat Nidhi Rules 2024](https://preprodeservices.dot.gov.in/sites/default/files/circular-notifications/Digital%20Bharat%20Nidhi%20Rules%2C%202024.pdf).
+- ROW: [India Telecommunications Right of Way Rules 2024](https://www.eservices.dot.gov.in/sites/default/files/circular-notifications/telecommunications-right-of-way-rules-2024.pdf).
+- MNP: [Telecom Regulatory Authority of India: Mobile Number Portability](https://www.trai.gov.in/faqcategory/mobile-number-portability).
+
+Term-level references:
+- ITU Constitution and Convention — CON
+- ITU Plenipotentiary Conference — GOV
+- ITU Council — GOV
+- ITU Radio Regulations Board — GOV
+- ITU Radiocommunication Sector (ITU-R) — GOV
+- ITU Telecommunication Standardization Sector (ITU-T) — GOV
+- ITU Telecommunication Development Sector (ITU-D) — GOV
+- World Radiocommunication Conference (WRC) — GOV
+- Regional Radiocommunication Conference — GOV
+- Radiocommunication Assembly — GOV
+- World Telecommunication Standardization Assembly (WTSA) — GOV
+- World Telecommunication Development Conference (WTDC) — GOV
+- Conference Preparatory Meeting for radiocommunication — MEM
+- ITU sector membership — CON
+- ITU study group — STUDY
+- ITU Council Independent Management Advisory Committee — COUNCIL
+- ITU-T traditional approval process — APP
+- ITU-T alternative approval process — APP
+- ITU recommendations incorporated by reference — STUDY
+- International Telecommunication Regulations (ITRs) — ITR
+- World Conference on International Telecommunications (WCIT) — ITR
+- World Administrative Telegraph and Telephone Conference of 1988 — ITR
+- ITU optional protocol on compulsory dispute settlement — CON
+- ITU-UNESCO Broadband Commission for Sustainable Development — BC
+- Formal international recognition of frequency assignments — REG
+- Telecommunication Annex to GATS — WTO
+- WTO Telecommunications Reference Paper — WTO
+- Major supplier in basic telecommunications — RP
+- Essential telecommunications facility — RP
+- Telecommunications interconnection — RP
+- Telecommunications cost-oriented interconnection rates — RP
+- Telecommunications interconnection dispute resolution — RP
+- Telecommunication competitive safeguards — RP
+- Telecommunication licence transparency — RP
+- Independent telecommunications regulator — RP
+- Telecommunications scarce resource allocation — RP
+- Universal and meaningful connectivity (UMC) — UMC
+- Digital Bharat Nidhi — DBN
+- Telecommunications right of way — ROW
+- Mobile number portability — MNP
