@@ -2332,3 +2332,65 @@ Term-level references:
 - Accessible India Campaign — AIC
 - Unique Disability ID (UDID) scheme — UDID
 - Rehabilitation Council of India (RCI) — RCI
+
+### Batch 053 — Transnational civil justice governance (40 original definitions)
+Primary institutional authorities:
+- HCCH: [Hague Conference institutional overview and purpose](https://www.hcch.net/en/about/).
+- STAT: [Hague Conference statute](https://www.hcch.net/en/instruments/conventions/full-text/?cid=98).
+- HIST: [HCCH history, including international judicial network](https://www.hcch.net/en/about/history).
+- AUTHOR: [HCCH official directory of designated authorities by treaty](https://www.hcch.net/en/instruments/authorities2/).
+- APOST: [HCCH Apostille Convention and e-APP](https://www.hcch.net/en/instruments/specialised-sections/apostille).
+- EAPP: [HCCH background note on electronic Apostille Programme](https://assets.hcch.net/docs/764f82b4-a8d6-4073-8e1b-4db0f12c880e.pdf).
+- ACCESS: [1980 International Access to Justice Convention text](https://www.hcch.net/en/instruments/conventions/full-text/?cid=91).
+- SERVICE: [1965 Service Convention text](https://www.hcch.net/en/instruments/conventions/full-text/?cid=17).
+- EVID: [1970 Evidence Convention text](https://www.hcch.net/en/instruments/conventions/full-text/?cid=82).
+- CHOICE: [2015 HCCH choice of law principles and commentary](https://www.hcch.net/en/instruments/conventions/full-text/?cid=135).
+- ABDUCT: [1980 Child Abduction Convention, arts 3, 13, 16](https://www.hcch.net/en/instruments/conventions/full-text/?cid=24).
+- ADOPT: [1993 Intercountry Adoption Convention, arts 4, 10–11, 23](https://www.hcch.net/en/instruments/conventions/full-text/?cid=69).
+- CHILD: [1996 Child Protection Convention](https://www.hcch.net/en/instruments/conventions/full-text/?cid=70).
+- TRANSFER: [HCCH Practical Handbook on 1996 Child Protection Convention, chapter 5](https://assets.hcch.net/docs/eca03d40-29c6-4cc4-ae52-edad337b6b86.pdf#page=59).
+- ADULT: [2000 Protection of Adults Convention](https://www.hcch.net/en/instruments/conventions/full-text/?cid=71).
+- MAINT: [2007 Child Support Convention](https://www.hcch.net/en/instruments/conventions/full-text/?cid=131).
+- MPROT: [2007 Maintenance Obligations Protocol](https://www.hcch.net/en/instruments/conventions/full-text/?cid=133).
+
+Term-level references:
+- Private international law — HCCH
+- Hague Conference on Private International Law (HCCH) — HCCH
+- HCCH Council on General Affairs and Policy (CGAP) — STAT
+- HCCH Permanent Bureau — STAT
+- HCCH Council of Diplomatic Representatives — STAT
+- HCCH Special Commission — HCCH
+- HCCH national organ — STAT
+- International Hague Network of Judges (IHNJ) — HIST
+- Central authority under Hague conventions — AUTHOR
+- Hague Apostille Convention of 1961 — APOST
+- Document legalization — APOST
+- Apostille certificate — APOST
+- Electronic Apostille Programme (e-APP) — APOST
+- Apostille electronic register — EAPP
+- Apostille competent authority — APOST
+- Hague Access to Justice Convention of 1980 — ACCESS
+- Cross-border legal aid equality — ACCESS
+- Security for costs nationality exemption — ACCESS
+- Cross-border service of process — SERVICE
+- Hague Service Convention forwarding authority — SERVICE
+- Hague Service Convention certificate of service — SERVICE
+- Letter of request for foreign evidence — EVID
+- Hague Evidence Convention Article 23 declaration — EVID
+- Hague Choice of Law Principles of 2015 — CHOICE
+- Party autonomy in choice of law — CHOICE
+- Overriding mandatory provisions — CHOICE
+- Ordre public in choice of law — CHOICE
+- Hague Child Abduction Convention of 1980 — ABDUCT
+- Wrongful removal or retention under the Hague Convention — ABDUCT
+- Grave risk exception to child return — ABDUCT
+- Custody merits separation in child-return proceedings — ABDUCT
+- Hague Intercountry Adoption Convention of 1993 — ADOPT
+- Intercountry adoption subsidiarity principle — ADOPT
+- Intercountry adoption accredited body — ADOPT
+- Hague adoption Article 23 certificate — ADOPT
+- Hague Child Protection Convention of 1996 — CHILD
+- Cross-border transfer of child-protection jurisdiction — TRANSFER
+- Hague Protection of Adults Convention of 2000 — ADULT
+- Hague Child Support Convention of 2007 — MAINT
+- Hague Maintenance Obligations Protocol of 2007 — MPROT
