@@ -218,3 +218,7 @@ Ten new GU II Minor identities and forty original companions (18,755 words), 131
 ## v155 preparation
 
 GU Semester 7 has 501 exact original-practice MCQs (184 newly authored, 317 retained mappings) and 400 new original written questions across four major papers; 6,438 global MCQs total. Practice resources are on demand, with written self-assessment, question-only print/PDF and separate post-submit review. Existing navigation is intentionally unchanged while a separate visual redesign is reviewed. No content or personal state is removed. Required startup shell: **4,077,030 bytes raw / 863,358 bytes estimated gzip**, versus v154 4,075,503 / 862,938 (+1,527/+420). Hosted browser, PDF, migration and deployment verification pending.
+
+## v156 visual review proposal (not published)
+
+Direction-sensitive fluid-glass active navigation uses the existing five accessible mobile buttons, current colors, a noninteractive capsule and small native Web Animations keyframes with stretch, squash, overshoot, rebound and interruption continuity. Reduced motion snaps; desktop rail and existing reading/popup behavior are intended unchanged. No added dependency, media or academic data. Required startup shell: **4,082,728 bytes raw / 865,140 bytes estimated gzip** versus v155 4,077,030 / 863,358 (+5,698/+1,782). Hosted actual six-width light/dark frame capture, previous browser and GU practice/PDF/offline tests and owner visual approval required before publication.
