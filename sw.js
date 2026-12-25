@@ -1,10 +1,10 @@
 /* Versioned app shell, responsive repeat opens, and offline notes. */
-const SHELL = 'political-world-shell-v157';
+const SHELL = 'political-world-shell-v158';
 const DATA = 'political-world-readings-v1';
 const OLD = 'political-world-shell-v66';
-const SHELL_FILES = ['./', './app-shell-v65.css?v=97', './pw-dashboard-v81.css?v=157', './app-core-v65.js?v=157',
-  './study-desk-animation.js?v=115', './documentaries.js?v=157', './lucide-0.460.0.min.js?v=pw2', './manifest.json',
-  './political-world-header-logo.webp', './pencil-figure-192.png', './pw-study-learning.js?v=157', './pw-study-learning.css?v=2', './pw-app-update.js?v=2'];
+const SHELL_FILES = ['./', './app-shell-v65.css?v=97', './pw-dashboard-v81.css?v=158', './app-core-v65.js?v=158',
+  './study-desk-animation.js?v=115', './documentaries.js?v=158', './lucide-0.460.0.min.js?v=pw2', './manifest.json',
+  './political-world-header-logo.webp', './pencil-figure-192.png', './pw-study-learning.js?v=158', './pw-study-learning.css?v=2', './pw-app-update.js?v=2', './pw-glass-v1.css?v=1', './auth/landing-check.js'];
 // Removed Home-banner preview posters stay available on demand; they are not part of initial shell.
 const versioned = /\/(app-shell-v65\.css|app-core-v65\.js|lucide-0\.460\.0\.min\.js)$/;
 const reading = /\/data\/(notes|psir|mcq)\/|\/fallback-psir-|\/data\/(documentaries|university-notices|dictionary-index|dictionary-batch-\d+|thinker-profiles|pyq-details)\.json$/;
