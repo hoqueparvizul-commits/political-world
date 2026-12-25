@@ -1541,7 +1541,11 @@ jobs:
                 await scopedVideo.waitFor();
                 assert.match(await scopedVideo.locator('#pw-reel-title').innerText(),/Dibrugarh.*Semester 1 videos/i);
                 await scopedVideo.locator('[data-video-id="H0CTHVCkm90"]').waitFor();
-                assert.equal(await scopedVideo.locator('[data-video-id]').count(),5,'Dibrugarh Semester 1 matches actual indexed political theory topics');
+                const dibSemesterOneVideos=['qz2-X1LrOPg','crBi4dPUFQc','3imIf8NAcWQ','1mVuM6OeT7w','s_iwrt7D5OA','H0CTHVCkm90'].sort();
+                const actualDibSemesterOneVideos=()=>scopedVideo.locator('[data-video-id]').evaluateAll(nodes=>nodes.map(node=>node.dataset.videoId).sort());
+                assert.deepEqual(await actualDibSemesterOneVideos(),dibSemesterOneVideos,'Dibrugarh Semester 1 includes five existing major-relevant videos and one new official minor-relevant video');
+                assert.match(await scopedVideo.locator('[data-video-id="s_iwrt7D5OA"] .pw-video-match').innerText(),/Concepts and Debates in Political Theory.*Equal and Universal Citizenship; Globalization/i);
+                assert.match(await scopedVideo.locator('[data-video-id="H0CTHVCkm90"] .pw-video-match').innerText(),/Understanding Political Theory.*distributive justice/i);
                 assert.equal(await scopedVideo.locator('[data-video-id="qz2-X1LrOPg"]').count(),1);
                 assert.match(await scopedVideo.locator('[data-video-id="qz2-X1LrOPg"] .pw-video-match').innerText(),/Understanding Political Theory.*democracy/i);
                 assert.equal(await scopedVideo.locator('[data-video-id="2K9GsKHczZs"],[data-video-id="J0gosGXSgsI"],[data-video-id="_URf07Rb_EU"]').count(),0,'No irrelevant GU or foreign-specific clips leak into this semester');
@@ -1570,7 +1574,7 @@ jobs:
                 await scopedVideo.locator('[data-clear-search]').click();
                 assert.equal(await scopedVideo.locator('[data-clear-search]').isVisible(),false);
                 assert.equal(await page.evaluate(()=>document.activeElement.id),'pwVideoSearch');
-                assert.equal(await scopedVideo.locator('[data-video-id]').count(),5);
+                assert.deepEqual(await actualDibSemesterOneVideos(),dibSemesterOneVideos,'All six exact semester matches restored');
                 // Keep playback/back behavior and focus; no need to depend on remote streaming uptime.
                 await scopedVideo.locator('[data-video-id="qz2-X1LrOPg"]').click();
                 await scopedVideo.locator('[data-episode-back]').waitFor();
@@ -1578,7 +1582,7 @@ jobs:
                 assert.ok(await scopedVideo.evaluate(e=>e.hasAttribute('data-watching')));
                 await scopedVideo.locator('[data-episode-back]').click();
                 assert.equal(await scopedVideo.locator('.pw-episode-screen iframe').count(),0);
-                assert.equal(await scopedVideo.locator('[data-video-id]').count(),5);
+                assert.deepEqual(await actualDibSemesterOneVideos(),dibSemesterOneVideos,'All six exact semester matches restored');
                 assert.equal(await page.evaluate(()=>document.activeElement.dataset.videoId),'qz2-X1LrOPg');
                 await scopedVideo.locator('[data-close]').click();
                 await scopedVideo.waitFor({state:'detached'});
