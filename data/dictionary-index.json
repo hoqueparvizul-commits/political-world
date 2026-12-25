@@ -208,6 +208,10 @@
     {
       "file": "dictionary-batch-052.json",
       "count": 40
+    },
+    {
+      "file": "dictionary-batch-053.json",
+      "count": 40
     }
   ],
   "source": "dictionary-sources.md"
