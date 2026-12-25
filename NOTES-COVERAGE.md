@@ -161,7 +161,7 @@ Counts include direct reader descriptors and the app’s explicitly linked `altP
 |---|---:|---:|---|
 | du | 20 | 20 | None |
 | jnu | 27 | 24 | PO501, PO502, PO503 |
-| bhu | 44 | 44 | None |
+| bhu | 52 | 52 | None |
 | uoh | 27 | 17 | PS-401, PS-403, PS-404, Legacy theory, PS-455, PS-457, Legacy foreign policy, Legacy human rights, PS-551, PS-552 |
 | jmi | 18 | 18 | None |
 | amu | 40 | 40 | None |
@@ -246,3 +246,7 @@ Eight separately verified signed Monsoon 2026 JNU identities, 32 native reader d
 ## v152 paper-wise additions
 
 Eight distinct BHU Honours with Research pathway Major Core papers POLMJ7R1–7R7 and POLMJ8R1, 32 native reader descriptors, 96 original topic pages, 42,126 original words. Their detailed syllabus is verified against the official undated BHU NEP syllabus; applicability to the current cohort remains unverified. All 44 currently indexed BHU identities now have native notes. This is not a claim of full coverage of every BHU pathway. The political dictionary milestone is exactly 10,000 unique published entries; original practice bank 5,894 questions, including practice for all 39 DIB26 taught identities.
+
+## v153 additions
+
+Five verified BHU equivalent Minor pathways POLMN11, 21, 41, 71, 81 share the exact official canonical Major units and immutable lazy revision summaries, with twenty separate original Minor supplements (8,568 authored words). Three distinct vocational Minor papers POLMV31 (3 credits), POLMV51 and POLMV61 (4 credits each) add twelve native readers and 15,521 original words. Official syllabus edition undated; present cohort applicability unverified. All prior note IDs and official-unit indices preserved, including POLMN81 optional legacy extensions. 180 additional original practice MCQs, total 6,074; dictionary unchanged at 10,000. RTU factual provenance corrected in ten existing catalogue/syllabus rows only; new provisional revised SEC paper deferred to retain startup budget.

@@ -206,3 +206,7 @@ Eight signed-current JNU course identities, 32 new native study readers, 96 inde
 ## v152 preparation
 
 Eight BHU Research pathway official-syllabus course identities, 32 new native study readers, 96 topic pages and 42,126 original words. 201 new dictionary terms (exact 10,000 total) and 120 original practice questions (5,894 total) are lazy. Prior blueprint groups, old saved routes and university notes retained; no new media/dependencies. Required startup shell: **3,935,604 bytes raw / 844,497 bytes estimated gzip**, compared to v151 3,887,332 / 837,818. Hosted browser and deployment verification pending.
+
+## v153 preparation
+
+Eight BHU verified Minor/vocational identities and 32 original supplemental or native readers. Shared official equivalent units retain immutable canonical lazy revision summaries and both offline paths; no duplicate summary download or duplicated full-course note bodies. 180 original practice questions remain lazy. Dictionary unchanged. RTU revised SEC paper deferred for startup budget; factual metadata-only correction retained. Required startup shell **3,994,850 bytes raw / 853,729 bytes estimated gzip**, compared with v152 3,935,604 / 844,497. Hosted verification pending.
