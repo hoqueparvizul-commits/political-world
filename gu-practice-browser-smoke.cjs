@@ -27,7 +27,7 @@ const pdfText=async p=>normalized(execFileSync('pdftotext',['-','-'],{input:awai
  const mcq=items.find(q=>q.kind==='mcq'),written=items.filter(q=>q.kind==='written'),wi=items.indexOf(written[0]);
  assert(mcq&&written.length>=8);assert.equal(items[0].kind,'written'); // stable guw IDs precede mcq IDs
  const mi=items.indexOf(mcq);for(const m of [1,2,5,10])assert(written.some(q=>q.marks===m));
- await new Promise(r=>server.listen(0,'127.0.0.1',r));const base='http://127.0.0.1:'+server.address().port;
+ await new Promise(r=>server.listen(0,'127.0.0.1',r));const base='http://localhost:'+server.address().port;
  const launch={headless:true};if(process.env.PW_CHROMIUM)launch.executablePath=process.env.PW_CHROMIUM;
  const browser=await chromium.launch(launch);
  const context=async (width,workers='block')=>{const c=await browser.newContext({viewport:{width,height:900},serviceWorkers:workers,reducedMotion:'reduce'});await c.route('**/*',r=>r.request().url().startsWith(base+'/')?r.continue():r.abort());await c.addInitScript(()=>{window.print=()=>{};if(location.origin==='null')return;localStorage.setItem('political_world_welcome_seen_v1','yes');localStorage.setItem('pw-christmas-flyover-2026-fullscreen','yes');});return c;};
