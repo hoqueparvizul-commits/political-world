@@ -165,7 +165,7 @@ Counts include direct reader descriptors and the app’s explicitly linked `altP
 | uoh | 22 | 12 | PS-401, PS-403, PS-404, Legacy theory, PS-455, PS-457, Legacy foreign policy, Legacy human rights, PS-551, PS-552 |
 | jmi | 18 | 18 | None |
 | amu | 24 | 24 | None |
-| dibrugarh | 26 | 26 | None |
+| dibrugarh | 30 | 30 | None |
 | dibrugarh_archive | 16 | 0 | PSCC1, PSCC2, PSCC3, PSCC4, PSCC5, PSCC6, PSCC7, PSCC8, PSCC9, PSCC10, PSCC11, PSCC12, PSCC13, PSCC14, PSCC15, PSCC16 |
 | rtu | 41 | 41 | None |
 
@@ -210,3 +210,7 @@ Dibrugarh revised FYUGP 2026–27 PSCC4 Western Political Philosophy, Semester I
 ## v143 paper-wise additions
 
 Dibrugarh revised FYUGP 2026–27: RMC1 Research Methodology, Semester VII compulsory (official pp129–131), 9,549 original words / 15 topic groups; DSE1 Peace and Conflict Resolution, Semester VIII elective (pp145–148), 8,023 words / 11 topics; DSE2 Rural Development in India, Semester VIII elective (pp149–152), 8,031 words / 10 topics; DSE4 Women, Society and Politics in India, Semester VIII elective (pp157–161), 7,897 words / 11 topics. Four credits each. Twenty new native readers, 47 indexed topics and 33,500 original authored words; all 26 currently indexed current DIB26 papers now have dedicated native readers for every indexed unit. This does not establish coverage of every unindexed minor or elective pathway or earlier archive course, nor uniform depth. Adds 20 original practice questions and 40 distinct dictionary terms. No prior notes, notice data or authenticated PYQs changed.
+
+## v144 paper-wise additions
+
+New distinct current Dibrugarh revised FYUGP 2026–27 Minor path entries: MINPSC1 Concepts and Debates in Political Theory, Semester 1 Minor, official physical pp17–19, 11 topics/8,438 original words; MINPSC2 Introduction to Indian Politics, Semester 2 Minor, official physical pp30–32, 12 topics/6,570 original words; MINPSC4 Comparative Government and Politics, Semester 4 Minor, official physical pp75–78, 12 topics/5,938 original words; MINPSC3 Development Processes and Social Movement in Contemporary India, Semester 3 Minor, official physical pp48–52, 10 topics/6,381 original words. Four credits each; not replacement major courses. 19 new native readers, 45 topic pages and 27,327 original body words. Prior catalog records, reader IDs, bridges and original PYQ records unchanged. All 30 currently indexed DIB26 courses now have dedicated notes for each indexed unit; other unindexed minor/elective pathways and historical archive still separate. 40 original practice questions and 80 distinct dictionary terms added.
