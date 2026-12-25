@@ -4183,6 +4183,39 @@ jobs:
                     }
                   }
                 }
+                // New exact SEC and AMU dated GNE elective courses; all topic bodies at phone width.
+                for(const course of [{"code":"DIB26::SEC307","campus":"dibrugarh","displayCode":"SEC307","title":"E-Governance in India","semester":3,"credits":3,"track":"Skill enhancement","words":6384,"topics":12,"headings":[["A. From digitisation to institutional transformation","A. Digital governance and normative standards"],["A. Historical development of NeGP","A. Network and computing foundations","A. Skills and organisational capability"],["A. Improving administrative workflows","A. Grievance redressal","A. Digital land records","A. Public procurement as a governance function","A. Identity and authentication"],["A. Legal recognition of electronic transactions","A. Public access and administrative responsibility"]],"officialSyllabus":"https://dibru-files.sgp1.cdn.digitaloceanspaces.com/website/feO9QSTLB6BOxwJYGn5lezxvJhdyKzoJ4aLJ618Z.pdf#page=56","courseSource":null,"unitTitles":["E-Governance","E-Governance in India","Role of ICT in Administration and Public Utility Services","E-Governance under the Information Technology Act"]},{"code":"AMU::PLBOMJ8104","campus":"amu","displayCode":"PLBOMJ8104","title":"Diplomacy: Theory and Practice","semester":8,"credits":4,"track":"Elective (Honours, GNE)","words":7030,"topics":11,"headings":[["1.1.1 Concept and scope","1.2.1 Bilateral and traditional forms","1.3.1 Foreign policy as objectives and choices"],["2.1.1 Codification of diplomatic relations","2.2.1 Historical classification and precedence","2.3.1 Functional necessity and inviolability"],["3.1.1 Negotiation as peaceful political communication","3.2.1 Distinct types of international actors","3.3.1 Environmental diplomacy"],["4.1.1 Diverse historical traditions","4.2.1 Constitutional and institutional responsibilities"]],"officialSyllabus":"https://results.amucontrollerexams.com/result/nep/nep-10-12-22%2004%3A42%3A1098.pdf#page=10","courseSource":"https://results.amucontrollerexams.com/display/nep2020/nep20/Curriculum%20Political%20Science%20.pdf#page=5","unitTitles":["Unit I: Introduction","Unit II: Legal Framework and Practices","Unit III: Diplomatic Practices and Emerging Trends","Unit IV: Indian Diplomatic System"]},{"code":"AMU::PLBOMJ8105","campus":"amu","displayCode":"PLBOMJ8105","title":"Governance and Politics in South Asia","semester":8,"credits":4,"track":"Elective (Honours, GNE)","words":6060,"topics":12,"headings":[["A. Comparative perspective and historical formation","A. Union institutions","A. Evolution of party competition"],["A. Historical trajectory","A. Federal institutions and public administration","A. Role of the Army in politics"],["A. From East Bengal to independent Bangladesh","A. Governance structure","A. Constitutional transitions and the role of the Army"],["A. Colonial history and constitutional independence","A. Governance and devolution","A. Development trajectory"]],"officialSyllabus":"https://results.amucontrollerexams.com/result/nep/nep-10-12-22%2004%3A42%3A1098.pdf#page=12","courseSource":"https://results.amucontrollerexams.com/display/nep2020/nep20/Curriculum%20Political%20Science%20.pdf#page=5","unitTitles":["Unit I: India","Unit II: Pakistan","Unit III: Bangladesh","Unit IV: Sri Lanka"]},{"code":"AMU::PLBOMJ8106","campus":"amu","displayCode":"PLBOMJ8106","title":"International Politics in West Asia","semester":8,"credits":4,"track":"Elective (Honours, GNE)","words":7064,"topics":13,"headings":[["1.1.1 Defining West Asia","1.2.1 Energy and international political economy","1.3.1 OPEC and institutional cooperation"],["2.1.1 Origins and diversity of Arab nationalism","2.2.1 Understanding diverse forms of revivalism","2.3.1 Historical emergence"],["3.1.1 Historical development of US engagement","3.2.1 Soviet engagement in West Asia","3.3.1 Historical principles and regional relationships"],["4.1.1 Historical origins and competing national aspirations","4.2.1 Historical origins and public grievances","4.3.1 Meaning and institutional conditions","4.4.1 Historical and institutional background"]],"officialSyllabus":"https://results.amucontrollerexams.com/result/nep/nep-10-12-22%2004%3A42%3A1098.pdf#page=14","courseSource":"https://results.amucontrollerexams.com/display/nep2020/nep20/Curriculum%20Political%20Science%20.pdf#page=5","unitTitles":["Unit I: Importance of West Asia in World Politics","Unit II: Ideologies in West Asia","Unit III: Major Powers in West Asia","Unit IV: Major Issues and Conflicts in West Asia"]},{"code":"AMU::PLBOMJ8107","campus":"amu","displayCode":"PLBOMJ8107","title":"Citizenship: Themes and Concerns","semester":8,"credits":4,"track":"Elective (Honours, GNE)","words":7752,"topics":12,"headings":[["1.1.1 Citizenship as status, practice and identity","1.2.1 Distinguishing the concepts","1.3.1 Liberal, republican and communitarian accounts"],["2.1.1 Formal and substantive citizenship","2.2.1 Flexible citizenship as an analytical concept","2.3.1 Critique of equality understood as sameness"],["3.1.1 Changing spatial relationships of membership","3.2.1 Distinct categories of movement and belonging","3.3.1 Security and political membership"],["4.1.1 Part II of India's Constitution","4.2.1 Courts, legal status and constitutional rights","4.3.1 Distinguishing the instruments"]],"officialSyllabus":"https://results.amucontrollerexams.com/result/nep/nep-10-12-22%2004%3A42%3A1098.pdf#page=16","courseSource":"https://results.amucontrollerexams.com/display/nep2020/nep20/Curriculum%20Political%20Science%20.pdf#page=5","unitTitles":["Unit I: Conceptual Framework","Unit II: Social Bases of Citizenship","Unit III: Globalization, State Security and Citizenship","Unit IV: Citizenship Debates in India"]},{"code":"AMU::PLBOMJ8108","campus":"amu","displayCode":"PLBOMJ8108","title":"Local Self-Government in India","semester":8,"credits":4,"track":"Elective (Honours, GNE)","words":6712,"topics":12,"headings":[["Why local institutions matter","Comparing systems rather than importing labels","Subsidiarity, participation and local discretion"],["Constitutional guarantees and distribution of authority","Why a framework law matters","Fiscal capacity and expenditure responsibilities"],["Institutional reform in its political setting","Three Fs and the development process","Public service delivery and citizen experience"],["Growth, urban transition and administrative change","Revenue instruments and distributional questions","Governing beyond municipal borders"]],"officialSyllabus":"https://results.amucontrollerexams.com/result/nep/nep-10-12-22%2004%3A42%3A1098.pdf#page=18","courseSource":"https://results.amucontrollerexams.com/display/nep2020/nep20/Curriculum%20Political%20Science%20.pdf#page=6","unitTitles":["Unit I: Introduction to local self-government","Unit II: Issues","Unit III: Rural governance","Unit IV: Urban governance in India"]},{"code":"AMU::PLBOMJ8109","campus":"amu","displayCode":"PLBOMJ8109","title":"Rights of Minorities: Global and Indian Perspectives","semester":8,"credits":4,"track":"Elective (Honours, GNE)","words":6945,"topics":12,"headings":[["Why a universal definition is difficult","The liberal concern and the group-differentiated response","Historical setting and institutional framework"],["Human dignity and the legal threshold","Institutional history and research function","Universal rights and group-sensitive guarantees"],["Plural citizenship and constitutional design","Structure of Articles 25 to 28","Article 30 and Article 29 in practice"],["Language and democratic participation","Understanding vulnerability without stereotyping","Statutory identity and responsibilities"]],"officialSyllabus":"https://results.amucontrollerexams.com/result/nep/nep-10-12-22%2004%3A42%3A1098.pdf#page=19","courseSource":"https://results.amucontrollerexams.com/display/nep2020/nep20/Curriculum%20Political%20Science%20.pdf#page=6","unitTitles":["Unit I: Concept and history of minority rights","Unit II: Protection under the United Nations","Unit III: Minority rights in India","Unit IV: Major issues and the NCM"]},{"code":"AMU::PLBOMJ7104","campus":"amu","displayCode":"PLBOMJ7104","title":"Human Rights: Cultural and Religious Perspectives","semester":7,"credits":4,"track":"Elective (Honours, GNE)","words":7242,"topics":12,"headings":[["1.1.1 Why a human right is more than a valued practice","1.2.1 Intellectual diversity instead of stereotypes","1.3.1 Distinguishing moral, social and legal claims"],["2.1.1 Development of contemporary international protection","2.2.1 African Charter: peoples, persons and responsibility","2.3.1 The universalist and relativist debate"],["3.1.1 Rights within communities","3.2.1 Personal law and competing normative claims","3.3.1 Distinguish disagreement from a genuine rights conflict"],["4.1.1 Constitutional architecture","4.2.1 Models of secularism and Indian experience","4.3.1 A method for studying contested issues"]],"officialSyllabus":null,"courseSource":"https://results.amucontrollerexams.com/display/nep2020/nep20/Curriculum%20Political%20Science%20.pdf#page=4","unitTitles":["Study Group A: Dignity, plural traditions and ethical reasoning","Study Group B: Global and regional rights instruments","Study Group C: Equality, belief and group autonomy","Study Group D: Constitutional democracy and public reason"]}]){
+                  await nav('syllabus').click();
+                  await pickNotesCampus(course.campus);
+                  const card=page.locator('[data-op="'+course.code+'"]');
+                  assert.equal(await card.count(),1,'Exact new independent course identity');
+                  const actual=await page.evaluate(({campus,code})=>{
+                    const p=OTHER_UNIV_PAPERS[campus].find(x=>x.code===code);
+                    return {title:p.title,sem:p.sem,credits:p.credits,track:p.track,officialSyllabus:p.officialSyllabus||null,courseSource:p.courseSource||null,units:p.units.map(x=>x.title)};
+                  },course);
+                  assert.deepEqual(actual,{title:course.title,sem:course.semester,credits:course.credits,track:course.track,officialSyllabus:course.officialSyllabus,courseSource:course.courseSource,units:course.unitTitles});
+                  await card.click();
+                  const sourceLink=page.locator('.pw-reader-paper-head').getByRole('link',{name:course.officialSyllabus?(course.campus==='amu'?'Official AMU syllabus':'Official Dibrugarh syllabus'):'Official AMU course listing (detailed syllabus unverified)',exact:true});
+                  assert.equal(await sourceLink.getAttribute('href'),course.officialSyllabus||course.courseSource);
+                  const meta=await page.locator('.pw-reader-meta').innerText();
+                  assert.ok(course.campus==='dibrugarh'?meta.includes('2026–27')&&meta.includes('Skill enhancement'):meta.includes('2025–26')&&meta.includes('GNE elective')&&(course.officialSyllabus?meta.includes('2026–27 outline unverified'):meta.includes('official units unverified')),'Accurate dated course provenance and elective/skill track');
+                  assert.equal(await page.locator('[data-ui]').count(),course.headings.length);
+                  for(const [u,expected] of course.headings.entries()){
+                    if(viewport.width!==390&&u>0)break;
+                    await page.locator('[data-ui="'+u+'"]').click();
+                    const topics=page.locator('nav[aria-label="Topics in this unit"] [data-open-topic]');
+                    await topics.last().waitFor();assert.equal(await topics.count(),expected.length);
+                    for(let t=0;t<(viewport.width===390?expected.length:1);t++){
+                      await topics.nth(t).click();
+                      const reading=page.locator('.unit-note-reading');
+                      await reading.getByText(expected[t],{exact:true}).waitFor();
+                      assert.ok((await reading.innerText()).length>500,'Actual original topic-reader body');
+                      if(!course.officialSyllabus)await reading.getByText(/No official detailed outline was verified for 2025–26 or 2026–27/).waitFor();
+                      await page.locator('[data-topic-back]').first().click();
+                      await topics.nth(t).waitFor();
+                    }
+                  }
+                }
                 await nav('syllabus').click();
                 await pickNotesCampus('dibrugarh');
                 await page.locator('[data-op="DIB26::PSCC5"]').click();
@@ -4291,6 +4324,47 @@ jobs:
                 await festive.close();
               }
               console.log('PASS Christmas-only date window, once per session and animation preference');
+              // Real BHU official units follow immutable legacy extension indices.
+              const notebookOrderContext=await browser.newContext({viewport:{width:390,height:844},serviceWorkers:'block',reducedMotion:'reduce'});
+              const notebookOrder=await notebookOrderContext.newPage();
+              await notebookOrder.addInitScript(()=>localStorage.setItem('political_world_welcome_seen_v1','yes'));
+              await notebookOrder.goto('http://127.0.0.1:8765/');
+              await notebookOrder.locator('#pwHomeCalendar').waitFor();
+              const fixtures=await notebookOrder.evaluate(()=>{
+                const saved={},offline={};
+                const rows=['BHU::POLMJ81','BHU::POLMJ82'].map(code=>{
+                  const p=pwReaderPaper(code);
+                  const official=p.units.findIndex(u=>u.officialCore),extension=p.units.findIndex(u=>u.studyExtension);
+                  for(const [unitIdx,title] of [[official,code+' official saved'],[extension,code+' extension saved']]){
+                    const loc={campus:'bhu',code,unitIdx,title,resource:0,createdAt:1};
+                    saved[pwSavedTopicId(loc)]=loc;
+                  }
+                  offline[code]={campus:'bhu',code,createdAt:1};
+                  return {code,official,extension,title:p.title};
+                });
+                saveEdStore(PW_SAVED_TOPIC_KEY,saved);saveEdStore(PW_OFFLINE_PAPERS_KEY,offline);
+                PWFix.openNotebook();
+                return rows;
+              });
+              for(const row of fixtures){
+                assert.equal(row.official,4);assert.equal(row.extension,0);
+                const archive=notebookOrder.locator('#pwNotebookArchive');
+                assert.equal(await archive.locator('.pw-notebook-item').filter({hasText:row.code+' official saved'}).locator('.pw-notebook-meta').innerText(),'Topic · BHU · '+row.title+' · Unit 1');
+                assert.equal(await archive.locator('.pw-notebook-item').filter({hasText:row.code+' extension saved'}).locator('.pw-notebook-meta').innerText(),'Topic · BHU · '+row.title+' · Study extension 1');
+                const offlineRow=notebookOrder.locator('#pwNotebookOffline .pw-notebook-item').filter({has: notebookOrder.getByRole('heading',{name:row.title,exact:true})});
+                await offlineRow.getByRole('button',{name:'Resume paper'}).click();
+                await notebookOrder.waitForFunction(({code,index})=>state.openPaperCode===code&&state.activeUnitIdx===index,{code:row.code,index:row.official});
+                await notebookOrder.evaluate(({code,index})=>{
+                  state.lastReadByPaper[code]={campus:'bhu',code,unitIdx:index,title:''};
+                  PWFix.openNotebook();
+                },{code:row.code,index:row.extension});
+                await offlineRow.getByRole('button',{name:'Resume paper'}).click();
+                await notebookOrder.waitForFunction(({code,index})=>state.openPaperCode===code&&state.activeUnitIdx===index,{code:row.code,index:row.extension});
+                await notebookOrder.evaluate(()=>PWFix.openNotebook());
+              }
+              assert.equal(await notebookOrder.evaluate(()=>Object.keys(pwReadSavedTopics()).length),4,'Notebook routes retain both saved records for each course');
+              await notebookOrderContext.close();
+              console.log('PASS Notebook official/extension labels and first/resumed offline paper route identities');
               // Exercise the real service worker with a stale cache and an offline transition.
               const offlineContext=await browser.newContext({viewport:{width:390,height:844},serviceWorkers:'allow',reducedMotion:'reduce'});
               const offlinePage=await offlineContext.newPage();

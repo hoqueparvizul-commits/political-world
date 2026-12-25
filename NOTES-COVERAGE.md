@@ -164,8 +164,8 @@ Counts include direct reader descriptors and the app’s explicitly linked `altP
 | bhu | 36 | 36 | None |
 | uoh | 22 | 12 | PS-401, PS-403, PS-404, Legacy theory, PS-455, PS-457, Legacy foreign policy, Legacy human rights, PS-551, PS-552 |
 | jmi | 18 | 18 | None |
-| amu | 24 | 24 | None |
-| dibrugarh | 38 | 38 | None |
+| amu | 31 | 31 | None |
+| dibrugarh | 39 | 39 | None |
 | dibrugarh_archive | 16 | 0 | PSCC1, PSCC2, PSCC3, PSCC4, PSCC5, PSCC6, PSCC7, PSCC8, PSCC9, PSCC10, PSCC11, PSCC12, PSCC13, PSCC14, PSCC15, PSCC16 |
 | rtu | 41 | 41 | None |
 
@@ -226,3 +226,7 @@ New distinct Dibrugarh revised FYUGP 2026–27 course entries: GECPSC2 Understan
 ## v147 paper-wise additions
 
 New distinct Dibrugarh revised FYUGP 2026–27 course entries: GECPSC3 Public Policy in India, Semester 3 Generic elective, official physical pp53–55, 10 topics/6,679 original words; SEC207 Legislative Procedures in India, Semester 2 Skill enhancement, official physical pp36–37 (readings pp37–38), 12 topics/7,015 original words. Both are three-credit courses, distinct Generic elective and Skill enhancement tracks, neither is Major or Minor. Together 8 native reader documents, 22 topics and 13,694 original words. All 38 currently indexed current DIB26 courses have dedicated readers for every indexed unit; this is not a claim of complete unindexed GEC, SEC, or historical pathways. Existing catalogue, official outline, saved IDs and readers retained.
+
+## v148 paper-wise additions
+
+Dibrugarh revised FYUGP 2026–27 SEC307 E-Governance in India, Semester III three-credit Skill enhancement (official physical pp56–58; 12 topics, 6,384 original words). The 39 currently indexed taught revised DIB26 course identities now have native readers for all their indexed units, including major, minor, elective and skill pathways; this is not a claim of new notes for historical archive entries, individual dissertation/research projects or uniform depth. AMU 2025–26 official BA Honours Semester VIII four-credit GNE electives, not mandatory core: PLBOMJ8104 Diplomacy: Theory and Practice (11 topics / 7,030 original words); PLBOMJ8105 Governance and Politics in South Asia (12 topics / 6,060 original words); PLBOMJ8106 International Politics in West Asia (13 topics / 7,064 original words); PLBOMJ8107 Citizenship: Themes and Concerns (12 topics / 7,752 original words); PLBOMJ8108 Local Self-Government in India (12 topics / 6,712 original words); PLBOMJ8109 Rights of Minorities: Global and Indian Perspectives (12 topics / 6,945 original words). The 2026–27 detailed outlines were not verified. AMU PLBOMJ7104 Human Rights: Cultural and Religious Perspectives, Semester VII four-credit Honours GNE elective (2025–26 Controller register p4, 12 topics/7,242 original words), provides independent study support only; official detailed units unverified. Together 32 native readers / 96 topic pages / 55,189 original words. Thirty-one AMU course identities now indexed with readers; not a claim complete official detailed syllabus coverage. Prior IDs, bridge topics, saved routes and all prior reader data preserved.

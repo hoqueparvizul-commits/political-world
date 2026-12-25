@@ -2269,3 +2269,66 @@ Definitions are original explanatory summaries, not legal advice; jurisdiction-s
 - EU State aid scoreboard — AID
 - EU State aid recovery — AID
 - EU State aid sector inquiry — AID
+
+### Batch 052 — Disability rights and inclusion governance (40 original definitions)
+Primary/institutional authorities:
+- CRPD: [UN treaty text, Articles 2, 33 and 40](https://www.ohchr.org/Documents/HRBodies/CRPD/CRPD_ENG.pdf).
+- EQ: [CRPD Committee General Comment 6, equality and non-discrimination](https://docstore.ohchr.org/SelfServices/FilesHandler.ashx?enc=aAJWIfFvStvTXXNBHURjsS3qlc6xz1I6FnqPuWr7z07dSNy0kDaf8fRfCKTtiJoWzNKcnmFT2ec%2FUGDVuvEJlA%3D%3D).
+- GC1: [CRPD Committee General Comment 1, legal capacity](https://docstore.ohchr.org/SelfServices/FilesHandler.ashx?enc=YZiDlrQTRqO2xiD2jE6Wl2T3eihHtH8ZMLGmuMbAaFTVQP%2BS36hJYE9h8Qe%2FVIogORbmMLYBYY%2BHpHOsFQ9pQw%3D%3D).
+- JUST: [CRPD Committee procedural accommodation guidance in concluding observations](https://docstore.ohchr.org/SelfServices/FilesHandler.ashx?enc=pY6L03Y8Wfx1885Xwj%2BS9TzGB%2BR7aicrUS8d7ohDAQyZTbk1tdUZXY7e0VyzHWV4kvXQC5tzheK4WHl4yYeHtg%3D%3D).
+- EDU: [CRPD Committee General Comment 4, inclusive education](https://docstore.ohchr.org/SelfServices/FilesHandler.ashx?enc=1K1%2BcDzj0M5GRxuj6rBvaPzT4kv9cgnw5tFlxP3Wl%2FUQuKd6Of1%2FMa7GNzCUrXcOcQI1ZEmjF96L%2FobAg9qZ6A%3D%3D).
+- LIVING: [CRPD Committee General Comment 5, independent living](https://docstore.ohchr.org/SelfServices/FilesHandler.ashx?enc=jiNzP02Gvg6KswtobRWswWnS5AaO%2FlFz6NF6Ava4Toy1%2BLx4eLDxQxg9Z1A53mn4ALoFdjPFMLaM8ljPAm2aA%3D%3D).
+- PART: [CRPD Committee General Comment 7, participation of representative organizations](https://docstore.ohchr.org/SelfServices/FilesHandler.ashx?enc=j3guiQd0Hp2byJvITGx2HcxeXZdrqM4IeLGjasXGdMDUF4hnY9iaCr5CAsA7mWka21pAHThmMFo8I%2B59OiVpQQ%3D%3D).
+- SR: [Human Rights Council mandate renewal resolution](https://docstore.ohchr.org/SelfServices/FilesHandler.ashx?enc=q%2B1akXKFdAkjDMbS4ZNkm%2Bxk9k7QFS%2FXVSyOvNAbBjOb5RBbJsbjPyHHkPDSQ81mvjJxd3AVvBkL61QMlwTWQw%3D%3D).
+- UNDIS: [UN Disability Inclusion Strategy](https://www.un.org/disabilitystrategy).
+- UNP: [United Nations India disability rights coordination](https://india.un.org/en/286225-un-india-and-disability-rights).
+- ILO: [ILO Convention C159](https://normlex.ilo.org/dyn/nrmlx_en/f?p=NORMLEXPUB%3A12100%3A0%3A%3ANO%3A%3AP12100_ILO_CODE%3AC159).
+- ILOR: [ILO Recommendation R168](https://www.ilo.org/dyn/normlex/en/f?p=NORMLEXPUB%3A12100%3A0%3A%3ANO%3A%3AP12100_ILO_CODE%3AR168).
+- ICF: [WHO International Classification of Functioning](https://www.who.int/classifications/international-classification-of-functioning-disability-and-health).
+- WG: [WHO practical manual, Washington Group instruments, p95](https://www.who.int/docs/default-source/classification/icf/drafticfpracticalmanual2.pdf#page=95).
+- IND: [Official Indian RPwD Act 2016, sections 2, 14, 21, 32, 34, 38, 60–81, 84](https://divyangjan.depwd.gov.in/upload/uploadfiles/files/RPWD%20ACT%202016.pdf).
+- AIC: [Accessible India Campaign](https://depwd.gov.in/en/accessible-india-campaign/).
+- UDID: [Department of Empowerment of Persons with Disabilities, UDID](https://depwd.gov.in/en/unique-disability-id-udid/).
+- RCI: [Rehabilitation Council of India Act 1992](https://www.indiacode.nic.in/indiacode/handle/123456789/1977?col=123456789%2F1362&view_type=search).
+
+Term-level references:
+- Medical model of disability — EQ
+- Social model of disability — EDU
+- Charity model of disability — EQ
+- Inclusive equality — EQ
+- Universal design — CRPD
+- Supported decision-making — GC1
+- Substitute decision-making — GC1
+- Best interpretation of will and preferences — GC1
+- Procedural accommodation — JUST
+- Disability-inclusive education — EDU
+- Educational segregation on disability grounds — EDU
+- Personal assistance for independent living — LIVING
+- Community-based disability support — LIVING
+- Organizations of persons with disabilities (OPDs) — PART
+- CRPD active involvement duty — PART
+- CRPD national focal point — CRPD
+- CRPD independent monitoring framework — CRPD
+- CRPD Conference of States Parties (COSP) — CRPD
+- Special Rapporteur on the Rights of Persons with Disabilities — SR
+- UN Disability Inclusion Strategy (UNDIS) — UNDIS
+- Twin-track disability inclusion approach — UNDIS
+- Disability inclusion accountability framework — UNDIS
+- UN Partnership on the Rights of Persons with Disabilities (UNPRPD) — UNP
+- ILO Vocational Rehabilitation and Employment Convention (C159) — ILO
+- ILO Vocational Rehabilitation and Employment Recommendation (R168) — ILOR
+- International Classification of Functioning, Disability and Health (ICF) — ICF
+- Washington Group disability question set — WG
+- Indian benchmark disability — IND
+- Indian high-support disability needs assessment — IND
+- Indian limited guardianship — IND
+- Indian disability equal opportunity policy requirement — IND
+- Indian disability employment reservation — IND
+- Indian higher education disability seat reservation — IND
+- Indian Chief Commissioner for Persons with Disabilities — IND
+- Indian Central Advisory Board on Disability — IND
+- Indian State Advisory Board on Disability — IND
+- Special Court under the RPwD Act — IND
+- Accessible India Campaign — AIC
+- Unique Disability ID (UDID) scheme — UDID
+- Rehabilitation Council of India (RCI) — RCI
