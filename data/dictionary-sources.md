@@ -1961,3 +1961,127 @@ Term-level references:
 - Digital Bharat Nidhi — DBN
 - Telecommunications right of way — ROW
 - Mobile number portability — MNP
+
+### Batch 047 — International development cooperation governance (40 original definitions)
+Official primary and institutional references:
+- GLOSS: [OECD glossary of development finance statistical terms and concepts](https://www.oecd.org/en/topics/sub-issues/oda-standards/glossary-of-statistical-terms-and-concepts-of-development-finance.html).
+- PSI: [OECD ODA definition, eligibility and private sector instruments](https://www.oecd.org/en/topics/sub-issues/oda-eligibility-and-conditions/official-development-assistance--definition-and-coverage.html).
+- CPA: [OECD country programmable aid methodology](https://www.oecd.org/en/data/insights/data-explainers/2025/02/country-programmable-aid-in-official-development-assistance.html); [OECD Development Co-operation Profiles methodological notes](https://www.oecd.org/en/publications/development-co-operation-profiles_2dcf1367-en/full-report/methodological-notes-on-the-development-co-operation-profiles-2024_9613078a.html).
+- LIST: [OECD ODA recipients and eligible international organizations](https://www.oecd.org/en/topics/sub-issues/oda-eligibility-and-conditions/dac-list-of-oda-recipients.html).
+- FAQ: [OECD ODA frequently asked questions](https://www.oecd.org/en/data/insights/data-explainers/2024/07/frequently-asked-questions-on-official-development-assistance-oda.html).
+- MDF: [OECD Multilateral Development Finance 2026](https://www.oecd.org/en/publications/multilateral-development-finance-2026_0720370a-en/full-report/the-landscape-of-multilateral-development-co-operation_72505bde.html).
+- MARK: [OECD DAC statistical policy marker methodology, 2025–26](https://one.oecd.org/document/DCD/DAC/STAT%282025%2950/REV2/en/pdf).
+- GENDER: [OECD DAC gender policy marker guidance](https://one.oecd.org/document/DCD/DAC/GEN%282025%292/en/pdf).
+- GP: [OECD Global Partnership monitoring indicator framework](https://www.oecd.org/en/publications/making-development-co-operation-more-effective_26f2638f-en/full-report/indicators-coverage_2e9e1c48.html).
+- DDC: [OECD decentralized development cooperation policy recommendations](https://www.oecd.org/en/publications/the-impact-of-decentralised-development-co-operation_59c2f7c7-en/full-report/policy-recommendations_efb3d4ee.html).
+- DCF: [UN DESA ECOSOC Development Cooperation Forum institutional background](https://financing.desa.un.org/sites/default/files/2025-05/Backgrounder%20on%20DCF_May%202025.pdf).
+- FFD: [UN Fourth International Conference on Financing for Development outcome document, 2025](https://financing.desa.un.org/sites/default/files/2025-06/n2515389.pdf), opening reaffirmation of Monterrey (2002), Doha (2008), Addis (2015), and Sevilla commitments.
+- EVAL: [OECD DAC evaluation criteria](https://www.oecd.org/en/topics/sub-issues/development-co-operation-evaluation-and-effectiveness/evaluation-criteria.html); [OECD evaluation systems in development cooperation](https://www.oecd.org/en/publications/evaluation-systems-in-development-co-operation-2023_a255365e-en/full-report/component-6.html).
+
+Term-level references:
+- Country programmable aid (CPA) — CPA
+- Development Assistance Committee (DAC) — GLOSS
+- DAC List of ODA recipients — LIST
+- ODA graduation — LIST
+- DAC list of ODA-eligible international organizations — LIST
+- Other official flows (OOF) — GLOSS
+- Official development finance (ODF) — GLOSS
+- ODA private sector instruments — PSI
+- ODA bilateral flow — FAQ
+- ODA multilateral flow — FAQ
+- Earmarked multilateral development funding — MDF
+- Imputed multilateral flows — GLOSS
+- Multilateral agency outflow — FAQ
+- Vertical development fund — MDF
+- In-donor refugee costs in ODA — CPA
+- ODA imputed student costs — CPA
+- Development finance commitment — GLOSS
+- Development finance gross disbursement — GLOSS
+- Development finance net disbursement — GLOSS
+- Partially untied aid — GLOSS
+- Creditor Reporting System (CRS) — GLOSS
+- DAC purpose code — MARK
+- DAC policy marker — MARK
+- DAC gender equality policy marker — GENDER
+- DAC democratic and inclusive governance marker — MARK
+- DAC disability inclusion policy marker — MARK
+- Global Partnership country monitoring exercise — GP
+- Development cooperation mutual accountability — GP
+- Development cooperation predictability — GP
+- Inclusive development partnership — GP
+- Development cooperation country results framework — GP
+- Decentralized development cooperation — DDC
+- Development Cooperation Forum (DCF) — DCF
+- Monterrey Consensus of 2002 — FFD
+- Doha Declaration on Financing for Development of 2008 — FFD
+- DAC Network on Development Evaluation (EvalNet) — EVAL
+- Sevilla Commitment of 2025 — FFD
+- DAC development evaluation criteria — EVAL
+- Development cooperation evaluation independence — EVAL
+- Development cooperation evaluation utilization — EVAL
+
+### Batch 048 — Global food security and agricultural governance (40 original definitions)
+Official primary and institutional references:
+- CFS: [FAO Committee on World Food Security history and mandate](https://www.fao.org/cfs/about/the-committee/).
+- HLPE: [High Level Panel of Experts mandate](https://www.fao.org/cfs/cfs-hlpe/about/mission/).
+- ADVISORY: [CFS chairperson, Bureau, and Advisory Group](https://www.fao.org/cfs/structure/chairperson-bureau-advisory-group/en).
+- GSF: [CFS Global Strategic Framework](https://www.fao.org/cfs/policy-products/voluntary-guidelines-and-policy-recommendations/global-strategic-framework-for-food-security---nutrition); [framework text](https://www.fao.org/fileadmin/templates/cfs/Docs1314/GSF/GSF_Version_3_EN.pdf).
+- FSN: [CFS Voluntary Guidelines on Food Systems and Nutrition](https://www.fao.org/cfs/policy-products/voluntary-guidelines-and-policy-recommendations/voluntary-guidelines-on-food-systems-and-nutrition/en).
+- RAI: [CFS responsible investment principles](https://www.fao.org/cfs/policy-products/voluntary-guidelines-and-policy-recommendations/principles-for-responsible-investment-in-agriculture-and-food-systems).
+- FFA: [CFS framework for protracted crises](https://www.fao.org/cfs/policy-products/voluntary-guidelines-and-policy-recommendations/framework-for-action-for-food-security-and-nutrition-in-protracted-crises).
+- TEN: [FAO Voluntary Guidelines on Responsible Governance of Tenure](https://www.fao.org/family-farming/detail/en/c/273697/).
+- RTF: [FAO right to food policy and ICESCR Article 11](https://www.fao.org/policy-support/policy-themes/right-to-food/en/); [Right to Food Guidelines](https://www.fao.org/right-to-food/resources/voluntary-guidelines/en).
+- PLANT: [FAO International Treaty on Plant Genetic Resources overview](https://www.fao.org/plant-treaty/overview/en/); [FAO Commission for Genetic Resources plant treaty](https://www.fao.org/cgrfa/policies/global-instruments/plant-treaty/en/); [Global Information System Article 17](https://www.fao.org/plant-treaty/areas-of-work/global-information-system/en).
+- MLS: [Multilateral System overview](https://www.fao.org/plant-treaty/areas-of-work/the-multilateral-system/overview/en); [multilateral benefit sharing](https://www.fao.org/plant-treaty/areas-of-work/the-multilateral-system/mls-benefits/en).
+- BSF: [Plant Treaty Benefit-sharing Fund](https://www.fao.org/plant-treaty/areas-of-work/benefit-sharing-fund/bsf-overview/en/).
+- TPB: [Plant Treaty third-party beneficiary](https://www.fao.org/plant-treaty/areas-of-work/the-multilateral-system/tbc/en/).
+- FARM: [Plant Treaty Farmers' Rights](https://www.fao.org/plant-treaty/areas-of-work/farmers-rights/faqs/en).
+- CODEX: [FAO-WHO Codex Alimentarius](https://www.fao.org/fao-who-codexalimentarius/about-codex/en/).
+- PROC: [Codex texts and development procedure](https://www.fao.org/fao-who-codexalimentarius/codex-texts/procedural); [Codex standard elaboration FAQ](https://www.fao.org/fao-who-codexalimentarius/about-codex/faq/faq-detail/en/c/454756/).
+- IPPC: [International Plant Protection Convention institutional overview](https://www.ippc.int/en/about/overview/); [Commission on Phytosanitary Measures](https://www.ippc.int/en/commission/cpm/); [IPPC institutional structure](https://www.ippc.int/en/who-we-are/).
+- IPC: [IPC acute food insecurity classification and analytical functions](https://www.ipcinfo.org/ipcinfo-website/ipc-overview-and-classification-system/ipc-acute-food-insecurity-classification/en/).
+- FAM: [IPC famine facts and methodological distinctions](https://www.ipcinfo.org/famine-facts/en).
+- FRC: [IPC famine review committee](https://www.ipcinfo.org/ipcinfo-website/frc/).
+- AMIS: [FAO Agricultural Market Information System](https://www.fao.org/statistics/statistics/statistical-capacity-development/agricultural-market-information-system/en); [FAO AMIS governance overview](https://www.fao.org/brussels/news/news-detail/Op-ed-FAO-Chief-Economist-M%C3%A1ximo-Torero---Strengthening-what-we-know-already-works-G20-Agricultural-Market-Information-System-%28AMIS%29/en).
+
+Term-level references:
+- Committee on World Food Security (CFS) — CFS
+- Committee on World Food Security reform of 2009 — CFS
+- CFS Plenary — CFS
+- CFS Bureau — CFS
+- CFS Advisory Group — CFS
+- CFS participant status — CFS
+- High Level Panel of Experts on Food Security and Nutrition (HLPE-FSN) — HLPE
+- Rome-based food and agriculture agencies — CFS
+- Civil Society and Indigenous Peoples' Mechanism (CSIPM) — ADVISORY
+- Global Strategic Framework for Food Security and Nutrition (GSF) — GSF
+- Voluntary Guidelines on Food Systems and Nutrition — FSN
+- CFS Principles for Responsible Investment in Agriculture and Food Systems — RAI
+- CFS Framework for Action on Food Security and Nutrition in Protracted Crises — FFA
+- Voluntary Guidelines on Responsible Governance of Tenure (VGGT) — TEN
+- Right to adequate food — RTF
+- Right to Food Guidelines of 2004 — RTF
+- International Treaty on Plant Genetic Resources for Food and Agriculture (ITPGRFA) — PLANT
+- Plant Treaty's Multilateral System of Access and Benefit-sharing — MLS
+- Standard Material Transfer Agreement (SMTA) — MLS
+- Plant Treaty Benefit-sharing Fund — BSF
+- Plant Treaty third-party beneficiary — TPB
+- Plant Treaty Farmers' Rights to decision-making — FARM
+- Plant Treaty non-monetary benefit sharing — MLS
+- Plant Treaty Global Information System — PLANT
+- Codex Alimentarius Commission — CODEX
+- Codex international food standards — CODEX
+- Codex standard elaboration procedure — PROC
+- Codex accelerated standard-setting procedure — PROC
+- Codex commodity standard — PROC
+- International Plant Protection Convention (IPPC) — IPPC
+- Commission on Phytosanitary Measures (CPM) — IPPC
+- International Standards for Phytosanitary Measures (ISPMs) — IPPC
+- Regional Plant Protection Organization (RPPO) — IPPC
+- Integrated Food Security Phase Classification (IPC) — IPC
+- IPC acute food insecurity classification — IPC
+- IPC famine area classification — FAM
+- IPC famine review committee — FRC
+- Agricultural Market Information System (AMIS) — AMIS
+- AMIS Global Market Information Group — AMIS
+- AMIS Rapid Response Forum — AMIS
