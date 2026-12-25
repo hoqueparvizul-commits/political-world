@@ -194,3 +194,7 @@ Four current Dibrugarh paper collections, 20 native readers, 47 topics and 33,50
 ## v149 preparation
 
 Ten distinct course identities, 40 new native reader descriptors, 71 newly authored topic/supplement pages and 38,677 original words. Six verified shared canonical collections are aliased without duplicating their payloads; 24 research-only supplements now have the existing Extra reading slot, preserving their route indices. Notebook personal note/bookmark routes follow their original university and semester; unavailable records remain retained, and labels use real course order. Forty dictionary terms and twenty original practice questions are lazy; no added media or dependencies, prior academic files and notice data retained. Required startup shell: **3,903,413 bytes raw / 832,925 bytes estimated gzip**; prior v148: 3,840,368 raw / 827,092 gzip. Full hosted browser regression and Pages verification pending.
+
+## v150 preparation
+
+Lazy loading preserves all 761 original examBlueprint fields in ten verified immutable campus/cohort chunks. New course summaries remain inline. Fresh Home does not request blueprint chunks, verified explicit reader retry and offline saves include exact resources. Required startup shell: **3,838,992 bytes raw / 831,290 bytes estimated gzip**, compared with v149 3,903,413 / 832,925; no new media or dependencies. Eight new course collections, 40 dictionary terms and 20 original practice questions. Hosted browser and deployment verification pending.

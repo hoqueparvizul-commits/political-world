@@ -1,10 +1,10 @@
 /* Versioned app shell, responsive repeat opens, and offline notes. */
-const SHELL = 'political-world-shell-v149';
+const SHELL = 'political-world-shell-v150';
 const DATA = 'political-world-readings-v1';
 const OLD = 'political-world-shell-v66';
-const SHELL_FILES = ['./', './app-shell-v65.css?v=97', './pw-dashboard-v81.css?v=149', './app-core-v65.js?v=149',
-  './study-desk-animation.js?v=115', './documentaries.js?v=149', './lucide-0.460.0.min.js?v=pw2', './manifest.json',
-  './political-world-header-logo.webp', './pencil-figure-192.png', './pw-study-learning.js?v=149', './pw-study-learning.css?v=2', './pw-app-update.js?v=2'];
+const SHELL_FILES = ['./', './app-shell-v65.css?v=97', './pw-dashboard-v81.css?v=150', './app-core-v65.js?v=150',
+  './study-desk-animation.js?v=115', './documentaries.js?v=150', './lucide-0.460.0.min.js?v=pw2', './manifest.json',
+  './political-world-header-logo.webp', './pencil-figure-192.png', './pw-study-learning.js?v=150', './pw-study-learning.css?v=2', './pw-app-update.js?v=2'];
 // Removed Home-banner preview posters stay available on demand; they are not part of initial shell.
 const versioned = /\/(app-shell-v65\.css|app-core-v65\.js|lucide-0\.460\.0\.min\.js)$/;
 const reading = /\/data\/(notes|psir|mcq)\/|\/fallback-psir-|\/data\/(documentaries|university-notices|dictionary-index|dictionary-batch-\d+|thinker-profiles|pyq-details)\.json$/;
@@ -106,11 +106,53 @@ async function migrateEmbeddedStudyPayloads(keys){
     }
   }catch(_){}
 }
+// Migrate exact prior embedded summaries before eviction. Groups are immutable.
+// New v149-only papers are in distinct cohort chunks so all 171 v148 papers remain recoverable.
+async function migrateEmbeddedBlueprints(keys){
+  const read=(text,name)=>{const marker='const '+name+' = ',start=text.indexOf(marker);if(start<0)return null;const end=text.indexOf(';\n',start+marker.length);if(end<0||end-start>2000000)return null;return JSON.parse(text.slice(start+marker.length,end));};
+  const old=keys.filter(n=>n.startsWith('political-world-shell-')&&n!==SHELL&&n!==OLD).sort((a,b)=>Number(b.match(/v(\d+)$/)?.[1]||0)-Number(a.match(/v(\d+)$/)?.[1]||0));
+  if(!old.length)return true;
+  try{
+    const next=await caches.open(SHELL),data=await caches.open(DATA),current=await next.match(new URL(SHELL_FILES.find(p=>p.startsWith('./app-core-v65.js?')),self.registration.scope).href);
+    const index=read(await current.text(),'PW_BLUEPRINT_INDEX');if(!index)return false;
+    let safe=true;
+    for(const name of old){
+      const cache=await caches.open(name),release=name.match(/v(\d+)$/)?.[1];
+      const requests=(await cache.keys()).filter(r=>new URL(r.url).pathname.endsWith('/app-core-v65.js')).sort((a,b)=>Number(new URL(b.url).searchParams.get('v')===release)-Number(new URL(a.url).searchParams.get('v')===release));
+      if(!requests.length)continue;
+      let recovered=false;
+      for(const req of requests){
+        try{
+          const text=await (await cache.match(req)).text();
+          if(read(text,'PW_BLUEPRINT_INDEX')){if(new URL(req.url).searchParams.get('v')===release){recovered=true;break;}continue;}
+          const gu=read(text,'GU_PAPERS'),other=read(text,'OTHER_UNIV_PAPERS');
+          if(!Array.isArray(gu)||!other||!Object.values(other).every(Array.isArray))continue;
+          const embedded=new Map();
+          for(const p of [...gu,...Object.values(other).flat()]){const rows=(p.units||[]).flatMap((u,i)=>Object.hasOwn(u,'examBlueprint')?[[i,u.examBlueprint]]:[]);if(rows.length)embedded.set(p.code,rows);}
+          const covered=new Set();
+          for(const [group,[sha,codes]] of Object.entries(index)){
+            const all=Object.keys(codes);if(!all.every(c=>embedded.has(c)))continue;
+            const raw=JSON.stringify({schema:1,group,papers:all.map(c=>[c,embedded.get(c)])}),digest=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(raw))),b=>b.toString(16).padStart(2,'0')).join('');
+            if(sha!==digest)continue;
+            const target=new URL('./data/notes/blueprints/'+sha+'.json',self.registration.scope).href,hit=await data.match(target);
+            if(!hit?.ok||await hit.text()!==raw)await data.put(target,new Response(raw,{headers:{'Content-Type':'application/json; charset=utf-8'}}));
+            all.forEach(c=>covered.add(c));
+          }
+          if([...embedded.keys()].every(c=>covered.has(c))){recovered=true;break;}
+        }catch(_){}
+      }
+      if(!recovered)safe=false;
+    }
+    return safe;
+  }catch(_){return false;}
+}
+
 self.addEventListener('activate', event => {
   event.waitUntil(caches.keys().then(async keys=>{
     await migrateEmbeddedThinkers(keys);
     await migrateEmbeddedStudyPayloads(keys);
-    await Promise.all(keys.filter(name=>name.startsWith('political-world-shell-')&&name!==SHELL&&name!==OLD).map(name=>caches.delete(name)));
+    const blueprintSafe=await migrateEmbeddedBlueprints(keys);
+    if(blueprintSafe)await Promise.all(keys.filter(name=>name.startsWith('political-world-shell-')&&name!==SHELL&&name!==OLD).map(name=>caches.delete(name)));
   }).then(()=>self.clients.claim()));
 });
 self.addEventListener('fetch', event => {
