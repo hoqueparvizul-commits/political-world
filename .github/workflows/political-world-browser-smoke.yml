@@ -9,7 +9,7 @@ permissions:
 jobs:
   browser-smoke:
     runs-on: ubuntu-24.04
-    timeout-minutes: 12
+    timeout-minutes: 16
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -99,14 +99,14 @@ jobs:
             assert.equal(rows.length,batch.count,'Dictionary batch manifest count: '+batch.file);
             return total+rows.length;
           },0);
-          assert.ok(expectedDictionaryTotal>=9119,'Preserve already prepared dictionary inventory');
+          assert.ok(expectedDictionaryTotal>=9159,'Preserve already prepared dictionary inventory');
           const practiceManifest=JSON.parse(fs.readFileSync('data/mcq/manifest.json','utf8'));
           const expectedPracticeTotal=practiceManifest.chunks.reduce((total,chunk)=>{
             const rows=chunk.files.flatMap(file=>JSON.parse(fs.readFileSync('data/mcq/'+file,'utf8')));
             assert.equal(rows.length,chunk.count,'Practice chunk manifest count: '+chunk.file);
             return total+rows.length;
           },0);
-          assert.ok(expectedPracticeTotal>=5434,'Preserve existing original practice inventory');
+          assert.ok(expectedPracticeTotal>=5474,'Preserve existing original practice inventory');
           assert.equal(practiceManifest.total,expectedPracticeTotal);
           assert.equal(practiceManifest.indexCount,expectedPracticeTotal);
           const practiceExpectedRows=practiceManifest.chunks.flatMap(chunk=>chunk.files.flatMap(file=>JSON.parse(fs.readFileSync('data/mcq/'+file,'utf8'))));
@@ -652,6 +652,18 @@ jobs:
                 assert.ok(await page.locator('[data-pw-semester-group]').evaluateAll(groups=>groups.every(group=>new Set([...group.querySelectorAll('.pw-notes-meta>span:first-child')].map(e=>e.textContent.trim())).size===1)),'Each grid contains only its own semester');
                 await draftPreview(page,'learn-course-polish-'+viewport.width);
                 const paperFind=page.locator('#pwLearnPaperSearch');
+                // Exact global topic search must not silently discard unrelated Learn cards.
+                await paperFind.fill('POL4100104MJ');
+                if(!await page.locator('#globalSearch').isVisible())await page.locator('#pwSearchToggle').click();
+                await page.locator('#globalSearch').fill('Amartya Sen');
+                await page.locator('#cmdDropdown .cmd-hit').filter({hasText:'Capability Approach to Equality: Amartya Sen'}).first().waitFor();
+                await page.keyboard.press('Escape');
+                assert.equal(await paperFind.inputValue(),'POL4100104MJ');
+                assert.equal(await page.locator('.pw-notes-card:visible').count(),1,'Header suggestions must preserve independently filtered Learn cards');
+                await paperFind.fill('POL4700104MJ');
+                assert.equal(await page.locator('[data-op="POL070104"]:visible').count(),1,'Learn search must discover another paper after header dismissal');
+                await paperFind.fill('');
+                assert.equal(await page.locator('[data-pw-semester-group]:visible').count(),8,'Clearing visible Learn search restores all semester groups');
                 await paperFind.fill('POL4100104MJ');
                 assert.equal(await page.locator('.pw-notes-card:visible').count(),1);
                 assert.equal(await page.locator('#pwLearnPaperCount').textContent(),'1 paper');
@@ -3395,6 +3407,30 @@ jobs:
                 }
                 await nav('syllabus').click();
                 if(typeof pickNotesCampus==='function'){
+                  await pickNotesCampus('amu');
+                }else{
+                  await page.locator('#pwNotesUniversity').click();
+                  await page.locator('#univModalGrid [data-picku="amu"]').click();
+                }
+                const amu8102meta=await page.evaluate(()=>{const p=OTHER_UNIV_PAPERS.amu.find(p=>p.code==='AMU::PLBOMJ8102');return [p.displayCode,p.title,p.sem,p.credits];});
+                assert.deepEqual(amu8102meta,['PLBOMJ8102','International Security',8,4]);
+                await page.locator('[data-op="AMU::PLBOMJ8102"]').click();
+                assert.equal(await page.locator('[data-ui]').count(),4,'AMU 8102 four syllabus-aligned units');
+                for(const [u,count] of [3,3,3,3].entries()){
+                  await page.locator('[data-ui="'+u+'"]').click();
+                  const p=page.locator('nav[aria-label="Topics in this unit"] [data-open-topic]');
+                  await p.last().waitFor();
+                  assert.equal(await p.count(),count,'AMU 8102 primary unit '+(u+1));
+                  for(let t=0;t<count;t++){
+                    await p.nth(t).click();
+                    await page.locator('.unit-note-reading a[href*="nep-10-12-22%2004%3A42%3A1098.pdf#page=7"]').waitFor();
+                    await page.locator('.unit-note-reading').getByText('Original study notes aligned to the published AMU 2026–27 syllabus.',{exact:true}).waitFor();
+                    await page.locator('[data-topic-back]').first().click();
+                    await p.nth(t).waitFor();
+                  }
+                }
+                await nav('syllabus').click();
+                if(typeof pickNotesCampus==='function'){
                   await pickNotesCampus('bhu');
                 }else{
                   await page.locator('#pwNotesUniversity').click();
@@ -3758,6 +3794,23 @@ jobs:
                     await topics.last().click();
                     await page.locator('.unit-note-reading a[href*="#page='+pageNo+'"]').waitFor();
                     await page.locator('[data-topic-back]').first().click();
+                  }
+                }
+                await nav('syllabus').click();
+                await pickNotesCampus('dibrugarh');
+                await page.locator('[data-op="DIB26::PSCC1"]').click();
+                assert.equal(await page.locator('[data-ui]').count(),5,'DIB26 PSCC1 five official units');
+                for(const [u,count] of [3,3,3,2,2].entries()){
+                  if(viewport.width!==390&&u>0)break;
+                  await page.locator('[data-ui="'+u+'"]').click();
+                  const topics=page.locator('nav[aria-label="Topics in this unit"] [data-open-topic]');
+                  await topics.last().waitFor();assert.equal(await topics.count(),count);
+                  for(let t=0;t<(viewport.width===390?count:1);t++){
+                    await topics.nth(t).click();
+                    await page.locator('.unit-note-reading a[href*="feO9QSTLB6BOxwJYGn5lezxvJhdyKzoJ4aLJ618Z.pdf#page=13"]').waitFor();
+                    assert.ok((await page.locator('.unit-note-reading').innerText()).includes('Official syllabus (revised FYUGP 2026–27, Major)'));
+                    await page.locator('[data-topic-back]').first().click();
+                    await topics.nth(t).waitFor();
                   }
                 }
                 await nav('syllabus').click();
