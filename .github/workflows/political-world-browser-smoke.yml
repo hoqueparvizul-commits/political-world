@@ -901,10 +901,19 @@ jobs:
                 assert.ok(await original.getAttribute('href'));
                 // Source start pages and collection scope must survive actual user navigation.
                 await page.locator('#pyqSemSel').selectOption('1');
+                const semOneOriginalCount=await page.locator('[data-pyq-paper]:not([hidden])').count();
+                assert.ok(semOneOriginalCount>0);
                 await page.locator('#pyqLocalSearch').fill('POL0100104');
                 const page31=page.locator('.pw-pyq-original-link[href$="#page=31"]');
                 assert.equal(await page31.count(),1);
                 assert.match(await page31.getAttribute('href'),/dkgirlscollege/);
+                // A dismissed header topic query may remain in header state, but must not hide filtered PYQs.
+                if(!await page.locator('#globalSearch').isVisible())await page.locator('#pwSearchToggle').click();
+                await page.locator('#globalSearch').fill('Amartya Sen');
+                await page.locator('#cmdDropdown .cmd-hit').filter({hasText:'Capability Approach to Equality: Amartya Sen'}).first().waitFor();
+                await page.keyboard.press('Escape');
+                assert.equal(await page.locator('#pyqLocalSearch').inputValue(),'POL0100104');
+                assert.equal(await page.locator('#cmdDropdown').isVisible(),false);
                 await page.locator('#pyqLocalSearch').fill('2020 POL-HC-1016');
                 const paper2020=page.locator('[data-pyq-paper]:not([hidden])');
                 assert.equal(await paper2020.count(),1);
@@ -912,6 +921,11 @@ jobs:
                 await page.locator('#pyqLocalSearch').fill('2022 POL-HC-1026');
                 assert.equal(await page.locator('[data-pyq-paper]:not([hidden])').count(),1);
                 assert.match(await page.locator('[data-pyq-paper]:not([hidden]) .pw-pyq-original-link').first().getAttribute('href'),/123456789\/182\/2/);
+                await page.locator('#pyqLocalSearch').fill('');
+                assert.equal(await page.locator('[data-pyq-paper]:not([hidden])').count(),semOneOriginalCount,'Clearing visible PYQ search restores all semester papers despite old header query');
+                if(!await page.locator('#globalSearch').isVisible())await page.locator('#pwSearchToggle').click();
+                await page.locator('#clearSearchBtn').click();
+                await page.keyboard.press('Escape');
                 await page.locator('[data-pyq-collection="uploaded"]').click();
                 await page.locator('#pyqScope').selectOption('du');
                 assert.equal(await page.locator('[data-pyq-collection="verified"]').getAttribute('aria-pressed'),'true');
@@ -4008,6 +4022,30 @@ jobs:
                       await topics.nth(t).click();
                       await page.locator('.unit-note-reading a[href*="feO9QSTLB6BOxwJYGn5lezxvJhdyKzoJ4aLJ618Z.pdf#page='+sourcePage+'"]').waitFor();
                       assert.ok((await page.locator('.unit-note-reading').innerText()).includes('Official syllabus (revised FYUGP 2026–27, '+track+')'));
+                      await page.locator('[data-topic-back]').first().click();
+                      await topics.nth(t).waitFor();
+                    }
+                  }
+                }
+                // New official Dibrugarh Minor paper identities are distinct from earlier major/archive courses.
+                for(const [code,sourcePage,headings] of [["MINPSC1", 17, [["1.1.1 What is politics?", "1.2.1 The changing place of political theory"], ["2.1.1 Negative liberty", "2.2.1 Equality as a contested political ideal", "2.3.1 Distributive justice and procedural justice"], ["3.1.1 Nature and classifications of rights", "3.2.1 Democracy as collective self-government"], ["4.1.1 Citizenship: status, practice and belonging", "4.2.1 The appeal of uniform rules"], ["5.1.1 State, government and sovereignty", "5.2.1 Conceptual evolution"]]], ["MINPSC2", 30, [["A. Politics as the government of equal citizens", "A. The political economy of institutions", "A. Swaraj and politics as ethical practice"], ["A. From colonial government to popular sovereignty", "A. The constitutional vision", "A. Structure and enforceability", "A. The two different constitutional categories"], ["A. Political parties as mediating organisations", "A. Representation is more than an election result"], ["A. Caste and the transformation of political hierarchy", "A. Gender and public power", "A. Communalism as a political phenomenon"]]], ["MINPSC4", 75, [["A. Comparison as a way of explaining politics", "A. Old institutionalism: formal rules and their historical foundations"], ["A. Production, property and markets", "A. Connecting societies through multiple flows", "A. Shared control, equality and democratic debate"], ["A. Empire and unequal authority", "A. Decolonisation as political transformation"], ["A. Historical development", "A. Constitution and federalism"], ["A. Republican and democratic development", "A. Historical context and federal institutions", "A. Revolutionary transformation and state structure"]]], ["MINPSC3", 48, [["1.1.1 Development and nation-building", "1.2.1 Distinct concepts and the 1991 transition"], ["2.1.1 Industrial policy and social structure", "2.2.1 Historical formation and diversity"], ["3.1.1 Agrarian relations and land reform", "3.2.1 The nature of agrarian distress"], ["4.1.1 Social movements and democratic politics", "4.2.1 Historical and conceptual context"], ["5.1.1 Civil rights and liberties", "5.2.1 Environmental justice and development"]]]]){
+                  await nav('syllabus').click();
+                  await pickNotesCampus('dibrugarh');
+                  const card=page.locator('[data-op="DIB26::'+code+'"]');
+                  assert.equal(await card.count(),1);
+                  await card.click();
+                  await page.locator('.pw-reader-paper-head a[href*="feO9QSTLB6BOxwJYGn5lezxvJhdyKzoJ4aLJ618Z.pdf#page='+sourcePage+'"]').waitFor();
+                  assert.match(await page.locator('.pw-reader-meta').innerText(),/2026–27 · Minor/);
+                  assert.equal(await page.locator('[data-ui]').count(),headings.length);
+                  for(const [u,expected] of headings.entries()){
+                    if(viewport.width!==390&&u>0)break;
+                    await page.locator('[data-ui="'+u+'"]').click();
+                    const topics=page.locator('nav[aria-label="Topics in this unit"] [data-open-topic]');
+                    await topics.last().waitFor();assert.equal(await topics.count(),expected.length);
+                    for(let t=0;t<(viewport.width===390?expected.length:1);t++){
+                      await topics.nth(t).click();
+                      await page.locator('.unit-note-reading').getByText(expected[t],{exact:true}).waitFor();
+                      assert.ok((await page.locator('.unit-note-reading').innerText()).length>500,'Actual original minor reader body');
                       await page.locator('[data-topic-back]').first().click();
                       await topics.nth(t).waitFor();
                     }
