@@ -2463,3 +2463,146 @@ Term-level references:
 - Energy Charter Treaty investor-state dispute mechanism — ECTD
 - Just Energy Transition Partnership (JETP) — JETP
 - JETP International Partners Group (IPG) — JETP
+
+### Batch 055 — Gender equality and peace governance (40 original definitions)
+Primary institutional authorities:
+- GR25: [CEDAW General Recommendation 25, temporary special measures](https://docstore.ohchr.org/SelfServices/FilesHandler.ashx?enc=NRC2YkxMW7XQXTZMpI9bCGhq7m1GyOidQCubi%2F40Ixp9Kq3l2R7f1rDbIrDVN49yhm1ChST%2Bu4pwnviEvMwRDw%3D%3D).
+- GR30: [UN Women guide to CEDAW General Recommendation 30](https://www.unwomen.org/sites/default/files/Headquarters/Attachments/Sections/Library/Publications/2015/Guidebook-CEDAW-General-Recommendation-30-Women-Peace-Security-en.pdf).
+- GRLIST: [OHCHR official CEDAW general recommendations register](https://tbinternet.ohchr.org/_layouts/15/TreatyBodyExternal/TBSearch.aspx?SymbolNo=CEDAW%2FC%2FGC%2F).
+- GR34: [CEDAW General Recommendation 34, rural women](https://docstore.ohchr.org/SelfServices/FilesHandler.ashx?enc=%2B7H9iPJgAhkYCZmIPUvdxvgDic8FEPOrYlOB1aSyALzLPlrRhpsteoQGjvBJFsetL%2Btq986j%2FRuWxtVUKddwaQ%3D%3D).
+- GR37: [CEDAW General Recommendation 37, disaster risk and climate](https://docstore.ohchr.org/SelfServices/FilesHandler.ashx?enc=qKuPLV3hFvT2D6zvLfCVF2cevH5bOlbKE40DsB4Gx9KV763eBsHpXiP6jRtie21C7ltRgpWGtv7z3bZq9os%2BkQ%3D%3D).
+- GR40: [CEDAW General Recommendation 40, equal representation](https://docstore.ohchr.org/SelfServices/FilesHandler.ashx?enc=CrhS01WdScmUT12VopKn23L58YXl6YjcSPDWDkdjast84rNZpKVg1vdAaeHC37KUxten%2FKjzJa5YrJAWyrTLag%3D%3D).
+- WPS: [UN Women global WPS norms and standards](https://chile.unwomen.org/en/what-we-do/peace-and-security/global-norms-and-standards); [UN WPS resolutions poster](https://knowledge.unwomen.org/sites/default/files/Headquarters/Attachments/Sections/Library/Publications/2017/WPS-Resolutions-Poster-EN.pdf).
+- WPSN: [UN Women national action plans and coordination mechanisms evaluation](https://gate.unwomen.org/EvaluationDocument/Download?evaluationDocumentID=9560#page=24).
+- WPSF: [UN Women peace and security facts and institutional funds](https://chile.unwomen.org/en/articles/facts-and-figures/facts-and-figures-women-peace-and-security).
+- SWAP: [UN Women UN-SWAP framework](https://gendercoordinationandmainstreaming.unwomen.org/un-swap).
+- CT: [UN Women UN-SWAP and UNCT-SWAP accountability](https://chile.unwomen.org/en/how-we-work/un-system-coordination/promoting-un-accountability).
+- GEM: [UN system Gender Equality Marker](https://gendercoordinationandmainstreaming.unwomen.org/building-block/gender-equality-marker).
+- GEAP: [UN system Gender Equality Acceleration Plan summary](https://chile.unwomen.org/sites/default/files/2024-12/geap_summary_final_1.pdf).
+- GE: [UN Women Generation Equality initiative and compact](https://chile.unwomen.org/en/get-involved/generation-equality-initiative).
+- ACC: [UN Women Gender Equality Accelerators](https://chile.unwomen.org/en/what-we-do/gender-equality-accelerators).
+- AU: [African Union Solemn Declaration and Maputo Protocol](https://au.int/en/newsevents/20180129/high-level-consultation-ratification-maputo-protocol).
+- AUW: [African Union envoy and Continental Results Framework](https://au.int/en/newsevents/20191024/joint-au-un-mission-horn-africa).
+- FEM: [African Union FemWise-Africa](https://au.int/en/newsevents/20171002/african-union-convene-steering-committee-femwise-africa-ahead-imminent).
+- BELEM: [OAS Convention on violence against women and legal instruments](https://www.oas.org/en/CIM/legal.asp).
+- MESEC: [OAS MESECVI institutional overview](https://www.oas.org/en/mesecvi/about.asp).
+- CEVI: [OAS MESECVI Committee of Experts](https://www.oas.org/en/mesecvi/experts.asp).
+- CEP: [OAS MESECVI meetings and conference responsibilities](https://www.oas.org/en/mesecvi/meetings.asp).
+- IST: [Council of Europe Istanbul Convention Committee of the Parties](https://www.coe.int/en/web/istanbul-convention/committee-of-the-parties).
+- CARE: [UN Women toolkit on paid and unpaid care, ILO's five Rs](https://chile.unwomen.org/en/digital-library/publications/2022/07/a-toolkit-on-paid-and-unpaid-care-work).
+- TRANS: [UN Women TransformCare and care-system reform](https://chile.unwomen.org/en/what-we-do/economic-empowerment/care-work).
+
+Term-level references:
+- CEDAW temporary special measures — GR25
+- CEDAW General Recommendation 30 — GR30
+- CEDAW General Recommendation 33 — GRLIST
+- CEDAW General Recommendation 34 — GR34
+- CEDAW General Recommendation 35 — GRLIST
+- CEDAW General Recommendation 37 — GR37
+- CEDAW General Recommendation 40 — GR40
+- Women, Peace and Security national action plan — WPSN
+- WPS regional action plan — WPSN
+- Women, Peace and Security Focal Points Network — WPSN
+- Security Council Informal Expert Group on WPS — WPSN
+- Seven-point action plan on gender-responsive peacebuilding — WPS
+- UN Security Council Resolution 1888 — WPS
+- UN Security Council Resolution 1889 — WPS
+- UN Security Council Resolution 1960 — WPS
+- UN Security Council Resolution 2122 — WPS
+- UN Security Council Resolution 2242 — WPS
+- UN Security Council Resolution 2467 — WPS
+- UN Security Council Resolution 2493 — WPS
+- Women's Peace and Humanitarian Fund (WPHF) — WPSF
+- Elsie Initiative Fund — WPSF
+- UN System-wide Action Plan on Gender Equality (UN-SWAP) — SWAP
+- UN Country Team Gender Equality Scorecard — CT
+- UN Gender Equality Marker — GEM
+- UN Gender Equality Acceleration Plan (GEAP) — GEAP
+- Generation Equality initiative — GE
+- Generation Equality Action Coalitions — GE
+- Women, Peace and Security and Humanitarian Action Compact — GE
+- UN Women Gender Equality Accelerators — ACC
+- Solemn Declaration on Gender Equality in Africa — AU
+- AU Continental Results Framework on WPS — AUW
+- FemWise-Africa — FEM
+- AU Special Envoy on Women, Peace and Security — AUW
+- Belém do Pará Convention — BELEM
+- Belém do Pará Follow-up Mechanism (MESECVI) — MESEC
+- MESECVI Committee of Experts — CEVI
+- MESECVI Conference of States Party — CEP
+- Istanbul Convention Committee of the Parties — IST
+- Five-R framework for decent care work — CARE
+- TransformCare initiative — TRANS
+
+### Batch 056 — European cooperative security and minority governance (40 original definitions)
+
+Primary sources (OSCE and HCNM official institutional documents and thematic guidance; definitions independently paraphrased):
+
+- Decision: https://www.osce.org/decision-making
+- Related: https://www.osce.org/related-bodies
+- Structure: https://www.osce.org/organizational-structure ; https://www.osce.org/structures-and-institutions
+- Troika: https://www.osce.org/node/108325
+- Secretariat: https://www.osce.org/secretariat
+- Countries: https://www.osce.org/countries
+- CPC: https://www.osce.org/cpc
+- OCEEA: https://oceea.osce.org/node/660413
+- Aarhus: https://aarhus.osce.org/
+- Partners: https://www.osce.org/partners-for-cooperation
+- Mechanism: https://www.osce.org/node/650184 ; https://odihr.osce.org/odihr/human-dimension-mechanisms
+- Moscow: https://odihr.osce.org/odihr/20066
+- Valletta: https://www.osce.org/node/58526
+- VallettaTreaty: https://www.osce.org/files/f/documents/8/c/39615.pdf
+- Elections: https://odihr.osce.org/odihr/elections
+- Summit: https://resources.osce.org/node/660560
+- Charter: https://resources.osce.org/sites/default/files/documents/publications/2026/10/2026-10-20_Commitments%20OSCE_V8_Digital.pdf
+- Platform: https://cdn.osce.org/sites/default/files/f/documents/6/0/68767.pdf
+- Hague: https://hcnm.osce.org/hcnm/hague-recommendations
+- Oslo: https://hcnm.osce.org/hcnm/oslo-recommendations
+- Lund: https://hcnm.osce.org/hcnm/lund-recommendations
+- Bolzano: https://hcnm.osce.org/hcnm/bolzano-bozen-recommendations
+- Ljubljana: https://hcnm.osce.org/hcnm/ljubljana-guidelines
+- Graz: https://resources.osce.org/hcnm/graz-recommendations
+- Siena: https://hcnm.osce.org/hcnm/siena-recommendations
+
+Term-level references:
+
+- OSCE Summit — Decision
+- OSCE Review Conference — Related
+- OSCE Ministerial Council — Decision
+- OSCE Permanent Council — Decision
+- OSCE Chairperson-in-Office — Structure
+- OSCE Troika — Troika
+- OSCE Secretary General — Structure
+- OSCE Secretariat — Secretariat
+- OSCE Parliamentary Assembly — Structure
+- Office for Democratic Institutions and Human Rights (ODIHR) — Structure
+- OSCE Representative on Freedom of the Media — Countries
+- OSCE Conflict Prevention Centre — CPC
+- Office of the Co-ordinator of OSCE Economic and Environmental Activities — OCEEA
+- OSCE Aarhus Centres — Aarhus
+- OSCE Asian Partners for Co-operation — Partners
+- OSCE Mediterranean Partners for Co-operation — Partners
+- OSCE Partnership Fund — Partners
+- OSCE consensus-minus-one rule — Decision
+- OSCE consensus-minus-two rule — Decision
+- OSCE silence procedure — Decision
+- OSCE Rules of Procedure — Decision
+- Vienna Human Dimension Mechanism — Mechanism
+- Moscow Human Dimension Mechanism — Moscow
+- Valletta Mechanism — Valletta
+- Convention on Conciliation and Arbitration within the OSCE — VallettaTreaty
+- OSCE Court of Conciliation and Arbitration — VallettaTreaty
+- CSCE Copenhagen Document — Elections
+- CSCE Helsinki Document 1992 — Summit
+- CSCE Budapest Document 1994 — Summit
+- Lisbon Declaration on a Common and Comprehensive Security Model — Summit
+- Charter for European Security — Charter
+- Platform for Co-operative Security — Platform
+- Astana Commemorative Declaration — Summit
+- Hague Recommendations on Minority Education Rights — Hague
+- Oslo Recommendations on Minority Linguistic Rights — Oslo
+- Lund Recommendations on Minority Public Participation — Lund
+- Bolzano/Bozen Recommendations — Bolzano
+- Ljubljana Guidelines — Ljubljana
+- Graz Recommendations — Graz
+- Siena Recommendations on Contested Histories — Siena
