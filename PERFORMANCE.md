@@ -162,3 +162,7 @@ Adds two native paper collections, nine reader records, 23 topic pages and 15,43
 ## v141 preparation
 
 Adds two paper-level native collections, nine reader records, 27 topics and 16,843 original words, 40 dictionary terms and 20 original practice questions. A transient note failure now shows an accessible in-place retry without offering annotation/copy/save tools or changing resume until the note loads. No homepage, previous reader or feed content changes. Required startup shell: **3,711,945 bytes raw / 806,960 bytes estimated gzip**; prior v140: 3,708,442 raw / 806,622 gzip. No new startup dependency. Full browser CI and Pages verification pending.
+
+## v142 preparation
+
+Adds two original syllabus-aligned study collections, ten reader records, 22 topics and 16,182 original words, 40 dictionary terms and 20 original practice questions. Each of the 58 documentary cards now includes its own short, searchable academic study cue in existing collapsed details; media IDs, source links and playback unchanged. No new startup dependency or media. Required startup shell: **3,717,713 bytes raw / 807,782 bytes estimated gzip**; prior v141: 3,711,945 raw / 806,960 gzip. Full responsive CI and Pages verification pending.
