@@ -1499,3 +1499,69 @@ Term-level references:
 - Particularly Sensitive Sea Area (PSSA): PSSA
 - MARPOL Special Area: MS
 - UNEP Regional Seas Programme: RS
+
+## Batch 040 — Outer-space law and international governance (40)
+Original political science definitions on international treaty regimes, multilateral cooperation, accountability, resource access, space-data governance and Indian policy institutions. Excludes pre-existing UNOOSA and ITU generic entries. Distinguishes voluntary guidance and political commitments from treaty obligations, and state responsibility for national activities from compensation liability. No engineering, weapon design or operational targeting content.
+- T: https://www.unoosa.org/pdf/publications/st_space_61E.pdf (UN treaty compilation, Outer Space Treaty Arts I–XI)
+- T2: https://www.unoosa.org/res/oosadoc/data/documents/2025/stspace/stspace61rev_3_0_html/st_space_61rev03E.pdf (updated UN treaty compilation, binding instruments)
+- RA: https://www.unoosa.org/oosa/en/ourwork/spacelaw/treaties/travaux-preparatoires/rescue-agreement.html (official treaty history)
+- RG: https://www.unoosa.org/res/oosadoc/data/documents/2025/stspace/stspace95_0_html/st_space_095E.pdf (official toolkit, registration law and resolutions)
+- RR: https://www.unoosa.org/oosa/en/spaceobjectregister/resources/index.html
+- MA: https://www.unoosa.org/oosa/en/ourwork/spacelaw/treaties/intromoon-agreement.html
+- COP: https://www.unoosa.org/documents/pdf/aboutus/UNOOSA_Overview.pdf#page=25
+- WG: https://www.unoosa.org/oosa/en/ourwork/copuos/working-groups-o.html
+- AR: https://www.unoosa.org/res/oosadoc/data/documents/2025/stspace/stspace93_0_html/UNOOSA_Annual_Report_2024E.pdf#page=9
+- LT: https://lts.unoosa.org/unoosa_lts/en/resources/guidelines/guidelinesabout.html
+- DB: https://www.unoosa.org/documents/pdf/spacelaw/sd/Space_Debris_Compendium_COPUOS_2_May_2025.pdf
+- RS: https://www.unoosa.org/oosa/en/ourwork/spacelaw/principles/remote-sensing-principles.html
+- SB: https://www.unoosa.org/oosa/en/ourwork/spacelaw/principles/space-benefits-declaration.html
+- AS: https://www.unoosa.org/oosa/en/ourwork/spacelaw/nationalspacelaw/index.html
+- SP: https://www.unoosa.org/oosa/en/ourwork/un-spider/tas.html
+- AA: https://www.nasa.gov/wp-content/uploads/2022/11/Artemis-Accords-signed-13Oct2020.pdf (signed instrument)
+- ISS: https://www.esa.int/cs/articles/international-space-station-legal-framework
+- IR: https://www.itu.int/pub/R-REG-RR/en
+- IT: https://www.itu.int/en/mediacentre/backgrounders/Pages/Regulation-of-Satellite-Systems.aspx
+- IP: https://www.isro.gov.in/media_isro/pdf/IndianSpacePolicy2023.pdf
+- IN: https://www.isro.gov.in/IN-SPACe.html
+- NS: https://www.isro.gov.in/ISRO_EN/NSIL.html
+Term-level references:
+- Outer Space Treaty: T
+- Outer-space non-appropriation principle: T Art II
+- Province of all mankind principle: T Art I
+- Outer-space freedom of exploration and use: T Art I
+- Outer-space state responsibility: T Art VI
+- Space activities authorization and continuing supervision: T Art VI; RG
+- Outer-space due regard and consultation: T Art IX
+- Outer-space harmful contamination safeguard: T Art IX
+- Outer-space information-sharing duty: T Art XI
+- Space Rescue and Return Agreement: RA; T2
+- Space Liability Convention: T2
+- Launching state: RG Art I
+- Space-object absolute liability: T2 Liability Art II
+- Space-object fault-based liability: T2 Liability Art III
+- Space Liability Convention Claims Commission: T2 Liability Arts XIV–XIX
+- Space Registration Convention: RG
+- State of registry in space law: RG; T Art VIII
+- United Nations Register of Objects Launched into Outer Space: RG; RR
+- UN General Assembly Resolution 62/101 on registration practices: RG
+- Moon Agreement: MA
+- Committee on the Peaceful Uses of Outer Space (COPUOS): COP
+- COPUOS Legal Subcommittee: WG
+- COPUOS Scientific and Technical Subcommittee: AR
+- COPUOS Legal Aspects of Space Resource Activities Working Group: WG
+- Long-term Sustainability Guidelines for Outer Space Activities (LTS Guidelines): LT
+- Space debris mitigation governance: DB
+- UN Remote Sensing Principles: RS
+- Space Benefits Declaration: SB
+- Accessing Space Treaty Resources Online (ASTRO): AS
+- UN-Space: AR
+- United Nations Platform for Space-based Information for Disaster Management and Emergency Response (UN-SPIDER): SP
+- International Charter Space and Major Disasters: SP
+- Artemis Accords: AA
+- International Space Station Intergovernmental Agreement: ISS
+- International Space Station cross-waiver of liability: ISS
+- ITU Radio Regulations: IR; IT
+- Master International Frequency Register (MIFR): IT
+- Indian Space Policy 2023: IP
+- Indian National Space Promotion and Authorisation Centre (IN-SPACe): IN
+- NewSpace India Limited (NSIL): NS
