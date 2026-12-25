@@ -1565,3 +1565,227 @@ Term-level references:
 - Indian Space Policy 2023: IP
 - Indian National Space Promotion and Authorisation Centre (IN-SPACe): IN
 - NewSpace India Limited (NSIL): NS
+
+## Batch 041 — International public health governance (40)
+Original political-science definitions emphasize institutional governance, multilateral obligations, evaluation, financial accountability and equity. Existing WHO, IHR, One Health, generic public-health emergency declarations and health-emergency frameworks are deliberately excluded. Treat IHR recommendations as non-binding advice and note that the 2025 Pandemic Agreement remains unsigned pending the PABS annex, with negotiation target May 2027 as confirmed by WHO in November 2026. No clinical or pathogen-production guidance.
+- G: https://www.who.int/about/governance
+- PB: https://www.who.int/about/accountability/budget
+- AC: https://www.who.int/about/funding/assessed-contributions
+- WF: https://www.who.int/about/funding/
+- IA: https://www.who.int/news/item/19-09-2025-amended-international-health-regulations-enter-into-force
+- EC: https://apps.who.int/gb/bd/pdf_files/IHR_2014-2022-2024-en.pdf (consolidated IHR amendments)
+- NF: https://www.who.int/teams/ihr/national-focal-points
+- ER: https://www.who.int/news-room/questions-and-answers/item/emergencies-ten-things-you-need-to-do-to-implement-the-international-health-regulations
+- SR: https://www.who.int/teams/ihr/standing-recommendations
+- AM: https://resolutionsportal.who.int/akn?query=%2Fakn%2Fun%2Fstatement%2Fdeliberation%2Fwhowha%2F2024-06-01%2Fwha77_17%2Feng%40%2F%21main ; https://www.who.int/news-room/questions-and-answers/item/international-health-regulations-amendments
+- AN: https://www.who.int/publications/m/item/annex-2-of-the-international-health-regulations-%282005%29
+- CF: https://apps.who.int/gb/bd/pdf_files/IHR_2014-2022-2024-en.pdf#page=31
+- ME: https://www.who.int/emergencies/operations/international-health-regulations-monitoring-evaluation-framework
+- ME2: https://extranet.who.int/sph/ihrmef-elements
+- BM: https://ihrbenchmark.who.int/assess?locale=en
+- PA: https://apps.who.int/gb/ebwha/pdf_files/WHA78/A78_R1-en.pdf
+- PN: https://www.who.int/news/item/13-11-2026-member-states-reiterate-commitment-to-finalize-pandemic-agreement-pabs-annex-by-may-2027
+- IG: https://www.who.int/about/governance/world-health-assembly/intergovernmental-working-group-on-the-who-pandemic-agreement
+- PA2: https://www.who.int/health-topics/who-pandemic-agreement
+- PF: https://www.thepandemicfund.org/background
+- PT: https://www.thepandemicfund.org/who-we-are/technical-advisory-panel
+- GO: https://goarn.who.int/
+- GF: https://resources.theglobalfund.org/en/grant-life-cycle/ ; https://www.theglobalfund.org/en/how-we-fund-our-grants/
+- CCM: https://www.theglobalfund.org/en/country-coordinating-mechanism/
+- GV: https://www.gavi.org/partner-countries/programmatic-policies/eligibility-policy
+- GC: https://www.gavi.org/partner-countries/programmatic-policies/co-financing-policy
+- FT: https://fctc.who.int/convention/the-who-framework-convention-on-tobacco-control-an-overview
+- F5: https://fctc.who.int/resources/publications/m/item/guidelines-for-implementation-of-article-5.3
+- FP: https://fctc.who.int/resources/publications/i/item/9789241505246
+- PQ: https://www.who.int/news-room/fact-sheets/detail/prequalification-of-medicines-by-who
+Term-level references:
+- World Health Assembly (WHA): G
+- WHO Executive Board: G
+- WHO regional committee: G
+- WHO General Programme of Work (GPW): PB
+- WHO programme budget: PB
+- WHO assessed contributions: AC
+- WHO core voluntary contributions: WF
+- Public health emergency of international concern (PHEIC): IA; EC
+- IHR pandemic emergency: IA
+- National IHR Authority: IA
+- National IHR Focal Point: NF
+- IHR Emergency Committee: EC
+- IHR temporary recommendations: ER
+- IHR standing recommendations: SR
+- IHR Review Committee: SR; AM
+- IHR Annex 2 decision instrument: AN
+- IHR core public health capacities: ER
+- IHR States Parties Committee: AM; EC
+- IHR Coordinating Financial Mechanism: CF
+- IHR Monitoring and Evaluation Framework: ME
+- IHR States Parties Self-Assessment Annual Reporting (SPAR): BM
+- Joint External Evaluation (JEE): BM
+- Intra-action review: BM
+- National Action Plan for Health Security (NAPHS): ME; ME2
+- WHO Pandemic Agreement: PA; PN
+- Pathogen Access and Benefit-Sharing (PABS) system: PN; IG
+- Pandemic Agreement Intergovernmental Working Group (IGWG): IG
+- Pandemic Agreement Global Supply Chain and Logistics Network: PA2
+- Pandemic Fund: PF
+- Pandemic Fund Technical Advisory Panel: PT
+- Global Outbreak Alert and Response Network (GOARN): GO
+- Global Fund to Fight AIDS, Tuberculosis and Malaria: GF
+- Global Fund Country Coordinating Mechanism (CCM): CCM
+- Global Fund Technical Review Panel: GF
+- Gavi eligibility and transition policy: GV
+- Gavi co-financing policy: GC
+- WHO Framework Convention on Tobacco Control (FCTC): FT
+- FCTC Article 5.3 conflict-of-interest safeguard: F5
+- Protocol to Eliminate Illicit Trade in Tobacco Products: FP
+- WHO health-product prequalification: PQ
+
+## Batch 042 — International digital and AI governance (40)
+Original political-science terms distinguish binding regulatory statutes and treaties from voluntary declarations, forums and policy standards. The EU AI Act sources reference the consolidated July 2026 version; entries describe legal design rather than claiming all phased rules are already applicable. Existing generic data governance and digital public infrastructure concepts are excluded. ICANN is not described as a governmental or intergovernmental regulator; technical IANA functions are described only in terms of political and organizational accountability.
+- GDC: https://www.un.org/global-digital-compact/en
+- UP: https://www.un.org/independent-international-scientific-panel-ai/en/faq
+- UD: https://www.un.org/global-dialogue-ai-governance/en?trk=public_post_comment-text
+- UR: https://www.unesco.org/en/legal-affairs/recommendation-ethics-artificial-intelligence
+- RAM: https://www.unesco.org/ethics-ai/en/ram?hub=195885
+- UE: https://www.unesco.org/ethics-ai/en/eia
+- OP: https://www.oecd.org/en/topics/sub-issues/ai-principles.html
+- CE: https://www.coe.int/en/web/artificial-intelligence/the-framework-convention-on-artificial-intelligence ; https://www.coe.int/en/web/conventions/by-subject-matters1?module=treaty-detail&treatynum=225
+- EA: https://eur-lex.europa.eu/eli/reg/2024/1689 (consolidated 27 July 2026)
+- A5: https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-5?view=full
+- A27: https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-27
+- A85: https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-85
+- A51: https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-51?trk=article-ssr-frontend-pulse_little-text-block
+- A72: https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-72
+- A86: https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-86?trk=public_post_comment-text
+- A50: https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-50?full=1
+- EO: https://digital-strategy.ec.europa.eu/en/policies/ai-office
+- EB: https://digital-strategy.ec.europa.eu/en/policies/ai-board
+- ESP: https://digital-strategy.ec.europa.eu/en/policies/ai-scientific-panel
+- EF: https://digital-strategy.ec.europa.eu/en/policies/ai-advisory-forum
+- EG: https://digital-strategy.ec.europa.eu/en/policies/ai-act-governance-and-enforcement
+- EC: https://digital-strategy.ec.europa.eu/en/faqs/navigating-ai-act
+- EP: https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai
+- IGF: https://intgovforum.org/en/about
+- TA: https://intgovforum.org/en/content/about-igf-faqs-0
+- MG: https://intgovforum.org/en/filedepot_download/339/30209
+- IC: https://www.icann.org/resources/pages/about-icann
+- ICC: https://www.icann.org/en/community
+- GAC: https://gac.icann.org/work-products/public/fact-sheets-igf-ist.pdf
+- ECM: https://www.icann.org/en/ec
+- IA: https://www.iana.org/about/governance
+- IT: https://www.icann.org/en/announcements/details/icann-marks-10-years-since-the-iana-stewardship-transition-01-10-2026-en
+- IO: https://www.iana.org/about/oversight
+Term-level references:
+- Global Digital Compact: GDC
+- UN Independent International Scientific Panel on AI: UP
+- UN Global Dialogue on AI Governance: UD
+- UNESCO Recommendation on the Ethics of Artificial Intelligence: UR
+- UNESCO AI Readiness Assessment Methodology (RAM): RAM
+- UNESCO Ethical Impact Assessment (EIA): UE
+- OECD AI Principles: OP
+- Council of Europe Framework Convention on AI: CE
+- EU Artificial Intelligence Act (AI Act): EA
+- AI Act prohibited practices: A5
+- AI Act high-risk classification: EA
+- AI Act fundamental rights impact assessment: A27
+- AI Act complaint to market surveillance authority: A85
+- General-purpose AI systemic-risk classification: A51
+- AI Act post-market monitoring: A72
+- AI Act serious incident reporting: EA Art 73
+- AI Act right to individual decision explanation: A86
+- AI Act transparency disclosure obligations: A50
+- European AI Office: EO
+- European Artificial Intelligence Board: EB
+- AI Act Scientific Panel: ESP
+- AI Act Advisory Forum: EF
+- AI Act market surveillance authority: EG
+- General-purpose AI Code of Practice: EC
+- AI Pact: EP
+- World Summit on the Information Society (WSIS): IGF
+- Tunis Agenda for the Information Society: TA
+- Internet Governance Forum (IGF): IGF
+- IGF Multistakeholder Advisory Group (MAG): MG
+- IGF national and regional initiatives: IGF
+- Internet Corporation for Assigned Names and Numbers (ICANN): IC
+- ICANN Supporting Organizations: ICC
+- ICANN Governmental Advisory Committee (GAC): GAC
+- ICANN Empowered Community: ECM
+- Internet Assigned Numbers Authority functions (IANA functions): IA
+- Public Technical Identifiers (PTI): IA
+- IANA stewardship transition: IA; IT
+- Regional Internet Registries (RIRs): IO
+- Internet Engineering Task Force (IETF): IO
+- AI Act provider–deployer accountability distinction: EA
+
+## Batch 043 — International cultural heritage governance (40)
+Original political science entries focus on international treaty design, multilateral cooperation, community participation, sovereignty, cultural rights, institutional capacity and restitution. No site tourism lists or generic cultural-property synonyms. Existing UNESCO, 2003 Intangible Cultural Heritage Convention, cultural diplomacy, cultural rights and Indigenous repatriation are excluded; World Heritage procedures checked against July 2026 Operational Guidelines.
+- WH: https://whc.unesco.org/en/conventiontext
+- WG: https://whc.unesco.org/document/227447.pdf (Operational Guidelines dated 29 July 2026)
+- TL: https://whc.unesco.org/en/326
+- WP: https://whc.unesco.org/document/227447.pdf#page=116
+- WD: https://whc.unesco.org/en/dangerThe
+- RM: https://whc.unesco.org/en/reactive-monitoring/
+- WF: https://whc.unesco.org/en/conventiontext/#IV
+- WA: https://whc.unesco.org/en/intassistance/
+- WB: https://whc.unesco.org/en/advisorybodies
+- IC: https://ich.unesco.org/en/convention
+- IL: https://ich.unesco.org/en/purpose-of-the-lists-00807
+- IR: https://ich.unesco.org/en/register
+- II: https://ich.unesco.org/en/inventorying-intangible-heritage-00080
+- IP: https://ich.unesco.org/en/involvement-of-communities-00033
+- UC: https://www.unesco.org/en/legal-affairs/convention-means-prohibiting-and-preventing-illicit-import-export-and-transfer-ownership-cultural
+- CR: https://www.unesco.org/en/fight-illicit-trafficking/return-and-restitution-cases
+- UD: https://www.unidroit.org/instruments/cultural-property/1995-convention/
+- HC: https://www.unesco.org/en/heritage-armed-conflicts/about
+- HP: https://www.unesco.org/en/heritage-armed-conflicts/first-protocol
+- HS: https://www.unesco.org/en/legal-affairs/second-protocol-hague-convention-1954-protection-cultural-property-event-armed-conflict
+- HE: https://www.unesco.org/en/heritage-armed-conflicts/enhanced-protection
+- HB: https://www.unesco.org/en/heritage-armed-conflicts/emblem
+- UW: https://www.unesco.org/en/legal-affairs/convention-protection-underwater-cultural-heritage
+- UP: https://www.unesco.org/en/underwater-heritage/principles-2001
+- DC: https://www.unesco.org/en/legal-affairs/convention-protection-and-promotion-diversity-cultural-expressions
+- DP: https://www.unesco.org/creativity/en/article16
+- DF: https://www.unesco.org/creativity/en/ifcd/what-ifcd
+- DQ: https://www.unesco.org/creativity/en/policy-and-monitoring/periodic-reports
+- MW: https://www.unesco.org/en/memory-world/about
+Term-level references:
+- World Heritage Convention: WH
+- World Heritage Committee: WH
+- World Heritage Centre: WH; RM
+- World Heritage Outstanding Universal Value (OUV): WG
+- World Heritage List: WH
+- World Heritage Tentative List: TL
+- World Heritage Preliminary Assessment: WP
+- World Heritage List in Danger: WD
+- World Heritage reactive monitoring: RM
+- World Heritage desired state of conservation: WD
+- World Heritage Fund: WF
+- World Heritage International Assistance: WA
+- International Council on Monuments and Sites (ICOMOS): WB
+- International Centre for the Study of the Preservation and Restoration of Cultural Property (ICCROM): WB
+- Intangible cultural heritage safeguarding: IC
+- Intangible heritage Representative List: IL
+- List of Intangible Cultural Heritage in Need of Urgent Safeguarding: IL
+- Register of Good Safeguarding Practices: IR
+- Intangible heritage community-based inventorying: II
+- Intangible heritage nomination consent: IP
+- Intangible Cultural Heritage Fund: IC Art 25
+- UNESCO 1970 Convention on illicit cultural property trafficking: UC
+- Cultural property export certification: UC Art 6
+- Cultural property wartime forced export: UC Art 11
+- UNESCO Intergovernmental Committee on Return and Restitution (ICPRCP): CR
+- UNIDROIT Convention on Stolen or Illegally Exported Cultural Objects: UD
+- Cultural-object acquisition due diligence: UD Arts 4–6
+- 1954 Hague Convention for the Protection of Cultural Property: HC
+- First Protocol to the 1954 Hague Convention: HP
+- Second Protocol to the 1954 Hague Convention: HS
+- Enhanced protection of cultural property: HE
+- Blue Shield emblem: HB
+- Convention on the Protection of Underwater Cultural Heritage: UW
+- In situ preservation of underwater heritage: UP
+- Underwater heritage commercial exploitation restriction: UW Annex
+- Convention on the Diversity of Cultural Expressions: DC
+- Preferential treatment under the 2005 Cultural Expressions Convention: DP
+- International Fund for Cultural Diversity (IFCD): DF
+- Cultural Expressions Convention quadrennial periodic reports: DQ
+- UNESCO Memory of the World Programme: MW

@@ -160,6 +160,18 @@
     {
       "file": "dictionary-batch-040.json",
       "count": 40
+    },
+    {
+      "file": "dictionary-batch-041.json",
+      "count": 40
+    },
+    {
+      "file": "dictionary-batch-042.json",
+      "count": 40
+    },
+    {
+      "file": "dictionary-batch-043.json",
+      "count": 40
     }
   ],
   "source": "dictionary-sources.md"
