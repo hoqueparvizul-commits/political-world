@@ -161,7 +161,7 @@ Counts include direct reader descriptors and the app’s explicitly linked `altP
 |---|---:|---:|---|
 | du | 20 | 20 | None |
 | jnu | 27 | 24 | PO501, PO502, PO503 |
-| bhu | 36 | 36 | None |
+| bhu | 44 | 44 | None |
 | uoh | 27 | 17 | PS-401, PS-403, PS-404, Legacy theory, PS-455, PS-457, Legacy foreign policy, Legacy human rights, PS-551, PS-552 |
 | jmi | 18 | 18 | None |
 | amu | 40 | 40 | None |
@@ -242,3 +242,7 @@ Eight verified course identities, 32 reader descriptors, 102 topic pages and 49,
 ## v151 paper-wise additions
 
 Eight separately verified signed Monsoon 2026 JNU identities, 32 native reader descriptors, 96 authored topic pages and 46,454 original words. PO417 Comparative Politics, PO412 Indian Politics III: Political Processes and official PO411 Indian Politics II: Political Institutions (internal stable key PO411-M26) are exact current-code independent workbooks; historical related archive identities and saved paths remain distinct. PO532 Feminism and Political Theory, PO528 Key Concepts in Contemporary Liberal Theory, PO536 Politics of Indian Diaspora, PO514 Comparative Federalism and PO537 Politics of Social Justice in India are Semester III electives. Each detailed current outline remains unverified: all pages are original independent study support, not certified numbered syllabus units. All 15 named signed Monsoon 2026 timetable identities now have course entries and original study readers, not a claim to cover other semesters or unverified detailed curricula.
+
+## v152 paper-wise additions
+
+Eight distinct BHU Honours with Research pathway Major Core papers POLMJ7R1–7R7 and POLMJ8R1, 32 native reader descriptors, 96 original topic pages, 42,126 original words. Their detailed syllabus is verified against the official undated BHU NEP syllabus; applicability to the current cohort remains unverified. All 44 currently indexed BHU identities now have native notes. This is not a claim of full coverage of every BHU pathway. The political dictionary milestone is exactly 10,000 unique published entries; original practice bank 5,894 questions, including practice for all 39 DIB26 taught identities.
