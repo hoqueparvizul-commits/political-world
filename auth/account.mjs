@@ -36,9 +36,20 @@ if(root){
       client=c;unsubscribe=c.watch(u=>{identity=u;ready=true;status.textContent='';paint();},()=>{ready=false;paint();status.textContent='Could not verify account status.';retry.hidden=false;});paint();
     }).catch(e=>{status.textContent=friendlyError(e);retry.hidden=false;}).finally(()=>{preparing=null;});
   }
-  openAccount=function(trigger){opener=trigger;const u=new URL(location.href);u.searchParams.set('account','1');history.replaceState(history.state,'',u);if(!dialog.open)dialog.showModal();let s;try{s=snapshot(localStorage);}catch{s={progress:[],bookmarks:[],savedTopics:[]};}find('.pw-account-preview').textContent=`On this device: ${s.progress.length} completed units, ${s.bookmarks.length} bookmarked units and ${s.savedTopics.length} saved topics. No study data has been sent.`;paint();prepare();};
-  function close(){if(dialog.open)dialog.close();}
-  dialog.addEventListener('close',()=>{const u=new URL(location.href);u.searchParams.delete('account');history.replaceState(history.state,'',u);if(freshLanding){try{localStorage.setItem('pw_account_landing_seen_v1','yes');localStorage.setItem('political_world_welcome_seen_v1','yes');}catch(_){}}if(opener?.isConnected)opener.focus();});
+  let closeHandled=true;
+  openAccount=function(trigger){opener=trigger;const u=new URL(location.href);u.searchParams.set('account','1');history.replaceState(history.state,'',u);if(!dialog.open){closeHandled=false;if(trigger?.isConnected){trigger.disabled=false;trigger.focus({preventScroll:true});}dialog.showModal();}let s;try{s=snapshot(localStorage);}catch{s={progress:[],bookmarks:[],savedTopics:[]};}find('.pw-account-preview').textContent=`On this device: ${s.progress.length} completed units, ${s.bookmarks.length} bookmarked units and ${s.savedTopics.length} saved topics. No study data has been sent.`;paint();prepare();};
+  function finishClose(){
+    if(dialog.open||closeHandled)return;closeHandled=true;
+    const u=new URL(location.href);u.searchParams.delete('account');history.replaceState(history.state,'',u);
+    if(freshLanding){try{localStorage.setItem('pw_account_landing_seen_v1','yes');localStorage.setItem('political_world_welcome_seen_v1','yes');}catch(_){}}
+    // The lazy bridge temporarily disables its opener. Restore keyboard focus to the
+    // actual current control immediately after Escape/Close/Guest, even after a rerender.
+    const target=opener?.isConnected&&!opener.disabled?opener:root.querySelector('[data-pw-account-entry] button:not([disabled])')||document.getElementById('pwToolsShortcut');
+    target?.focus({preventScroll:true});
+  }
+  function close(){if(dialog.open)dialog.close();finishClose();}
+  dialog.addEventListener('cancel',event=>{event.preventDefault();close();});
+  dialog.addEventListener('close',finishClose);
   dialog.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.stopPropagation();e.preventDefault();}});
   find('.pw-account-close').onclick=close;guest.onclick=close;retry.onclick=()=>{if(preparing||awaiting)return;unsubscribe?.();unsubscribe=null;client=null;ready=false;paint();prepare();};
   function action(work){if(awaiting||!client)return;awaiting=true;status.textContent='Working…';paint();let pending;try{pending=work();}catch(e){pending=Promise.reject(e);}Promise.resolve(pending).then(()=>{status.textContent='';},e=>{status.textContent=friendlyError(e);}).finally(()=>{awaiting=false;paint();});}
