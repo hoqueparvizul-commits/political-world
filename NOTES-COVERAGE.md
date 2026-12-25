@@ -165,7 +165,7 @@ Counts include direct reader descriptors and the app’s explicitly linked `altP
 | uoh | 22 | 12 | PS-401, PS-403, PS-404, Legacy theory, PS-455, PS-457, Legacy foreign policy, Legacy human rights, PS-551, PS-552 |
 | jmi | 18 | 18 | None |
 | amu | 24 | 24 | None |
-| dibrugarh | 26 | 22 | RMC1, DSE1, DSE2, DSE4 |
+| dibrugarh | 26 | 26 | None |
 | dibrugarh_archive | 16 | 0 | PSCC1, PSCC2, PSCC3, PSCC4, PSCC5, PSCC6, PSCC7, PSCC8, PSCC9, PSCC10, PSCC11, PSCC12, PSCC13, PSCC14, PSCC15, PSCC16 |
 | rtu | 41 | 41 | None |
 
@@ -206,3 +206,7 @@ Dibrugarh revised FYUGP 2026–27 PSCC3 Perspectives on International Relations 
 ## v142 paper-wise additions
 
 Dibrugarh revised FYUGP 2026–27 PSCC4 Western Political Philosophy, Semester III Major, four credits, official physical pp45–47, five units, 12 topic groups, 8,576 original words. DIB26 DSE3 State Politics in India, Semester VIII elective, four credits, official physical pp153–156, five units, 10 topic groups, 7,606 original words. Ten new native descriptors. Adds 20 original practice questions and 40 distinct dictionary terms. All prior academic and notice content retained; 58 documentary study-relevance cues now distinct and searchable, all titles, links and availability unchanged.
+
+## v143 paper-wise additions
+
+Dibrugarh revised FYUGP 2026–27: RMC1 Research Methodology, Semester VII compulsory (official pp129–131), 9,549 original words / 15 topic groups; DSE1 Peace and Conflict Resolution, Semester VIII elective (pp145–148), 8,023 words / 11 topics; DSE2 Rural Development in India, Semester VIII elective (pp149–152), 8,031 words / 10 topics; DSE4 Women, Society and Politics in India, Semester VIII elective (pp157–161), 7,897 words / 11 topics. Four credits each. Twenty new native readers, 47 indexed topics and 33,500 original authored words; all 26 currently indexed current DIB26 papers now have dedicated native readers for every indexed unit. This does not establish coverage of every unindexed minor or elective pathway or earlier archive course, nor uniform depth. Adds 20 original practice questions and 40 distinct dictionary terms. No prior notes, notice data or authenticated PYQs changed.

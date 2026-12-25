@@ -9,7 +9,7 @@ permissions:
 jobs:
   browser-smoke:
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -1350,7 +1350,22 @@ jobs:
                 assert.equal(await page.evaluate(()=>pwReferenceInline('Unclosed **emphasis')), 'Unclosed **emphasis');
                 await openLibraryChoices();
                 await libraryChoices.locator('[data-library-go="thinkers"]').click();
-                await (viewport.width<768?page.locator('[data-ls="theories"]'):libraryPane.locator('[data-library-go="theories"]')).click();
+                if(viewport.width<768){
+                  const refGroup=page.getByRole('group',{name:'Library reference categories'});
+                  const thinkersButton=refGroup.getByRole('button',{name:'Thinkers',exact:true}), theoriesButton=refGroup.getByRole('button',{name:'Theories',exact:true});
+                  await thinkersButton.focus();
+                  await page.keyboard.press('Tab');
+                  assert.equal(await page.evaluate(()=>document.activeElement.dataset.ls),'theories','Reference category group uses native Tab order');
+                  await page.keyboard.press('Enter');
+                  await page.locator('#pwReferenceSearch').waitFor();
+                  assert.equal(await theoriesButton.getAttribute('aria-pressed'),'true');
+                  assert.equal(await thinkersButton.getAttribute('aria-pressed'),'false');
+                  assert.equal(await page.evaluate(()=>document.activeElement.dataset.ls),'theories','Focus remains on activated reference button after rerender');
+                  await page.waitForTimeout(950);
+                  assert.equal(await refGroup.getByRole('tab').count(),0,'Periodic enhancements must not turn native category buttons into incomplete tabs');
+                  await page.keyboard.press('Tab');
+                  assert.equal(await page.evaluate(()=>document.activeElement.dataset.ls),'ideologies','Tab continues from selected category');
+                }else await libraryPane.locator('[data-library-go="theories"]').click();
                 // Search is local, uses real data, and combines with official category metadata.
                 if(viewport.width>=768){
                   assert.equal(await libraryPane.locator('[data-library-go=theories]').getAttribute('aria-current'),'page');
@@ -3971,6 +3986,31 @@ jobs:
                     assert.ok((await page.locator('.unit-note-reading').innerText()).includes('Official syllabus (revised FYUGP 2026–27, Elective)'));
                     await page.locator('[data-topic-back]').first().click();
                     await topics.nth(t).waitFor();
+                  }
+                }
+                // Four final indexed DIB26 course collections: all official units/topics on phone, representative samples across other widths.
+                for(const [code,counts,sourcePage,track] of [
+                  ['RMC1',[3,3,3,3,3],129,'Compulsory'],
+                  ['DSE1',[2,2,2,2,3],145,'Elective'],
+                  ['DSE2',[2,2,2,2,2],149,'Elective'],
+                  ['DSE4',[2,2,2,3,2],157,'Elective']
+                ]){
+                  await nav('syllabus').click();
+                  await pickNotesCampus('dibrugarh');
+                  await page.locator('[data-op="DIB26::'+code+'"]').click();
+                  assert.equal(await page.locator('[data-ui]').count(),5,'DIB26 '+code+' five official units');
+                  for(const [u,count] of counts.entries()){
+                    if(viewport.width!==390&&u>0)break;
+                    await page.locator('[data-ui="'+u+'"]').click();
+                    const topics=page.locator('nav[aria-label="Topics in this unit"] [data-open-topic]');
+                    await topics.last().waitFor();assert.equal(await topics.count(),count);
+                    for(let t=0;t<(viewport.width===390?count:1);t++){
+                      await topics.nth(t).click();
+                      await page.locator('.unit-note-reading a[href*="feO9QSTLB6BOxwJYGn5lezxvJhdyKzoJ4aLJ618Z.pdf#page='+sourcePage+'"]').waitFor();
+                      assert.ok((await page.locator('.unit-note-reading').innerText()).includes('Official syllabus (revised FYUGP 2026–27, '+track+')'));
+                      await page.locator('[data-topic-back]').first().click();
+                      await topics.nth(t).waitFor();
+                    }
                   }
                 }
                 await nav('syllabus').click();

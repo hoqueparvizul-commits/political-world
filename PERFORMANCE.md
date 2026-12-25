@@ -166,3 +166,7 @@ Adds two paper-level native collections, nine reader records, 27 topics and 16,8
 ## v142 preparation
 
 Adds two original syllabus-aligned study collections, ten reader records, 22 topics and 16,182 original words, 40 dictionary terms and 20 original practice questions. Each of the 58 documentary cards now includes its own short, searchable academic study cue in existing collapsed details; media IDs, source links and playback unchanged. No new startup dependency or media. Required startup shell: **3,717,713 bytes raw / 807,782 bytes estimated gzip**; prior v141: 3,711,945 raw / 806,960 gzip. Full responsive CI and Pages verification pending.
+
+## v143 preparation
+
+Four current Dibrugarh paper collections, 20 native readers, 47 topics and 33,500 original authored words; 40 distinct dictionary terms and 20 original practice questions. Mobile Library reference buttons retain focus after activating a category and keep native button-group semantics. Existing design, desktop rail, Home and all prior study records unchanged. No new startup dependency or media. Required startup shell: **3,729,189 bytes raw / 809,487 bytes estimated gzip**; prior v142: 3,717,713 raw / 807,782 gzip. Full responsive CI and Pages verification pending.
