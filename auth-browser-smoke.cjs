@@ -43,7 +43,7 @@ const base=process.argv[2]||'http://localhost:8765',out=process.argv[3]||'pw-acc
   const page=await c.newPage();await page.goto(base+'/#/home');await page.locator('#pwHomeCalendar').waitFor();
   await page.locator('#pwToolsShortcut').click();await page.locator('[data-pw-account-entry] button').click();
   const google=page.locator('#pwAccountDialog .pw-account-google');
-  await page.waitForFunction(()=>!document.querySelector('#pwAccountDialog .pw-account-google').disabled,{},{timeout:45000});
+  await google.waitFor();await page.waitForFunction(()=>document.querySelector('#pwAccountDialog .pw-account-google')?.disabled===false,{},{timeout:45000});
   assert(await google.isEnabled());await page.screenshot({path:path.join(out,'account-provider-ready-390.png')});
   await page.locator('#pwAccountDialog .pw-account-guest').click();assert.equal(await page.locator('#pwAccountDialog').isVisible(),false);await c.close();
   console.log('PASS: actual login panel 8 responsive/theme cases incl offline guest/no data mutation, signed-out real SDK readiness, no actual account login');

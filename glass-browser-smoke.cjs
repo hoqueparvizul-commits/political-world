@@ -18,11 +18,11 @@ const base=process.argv[2]||'http://localhost:8765',out=process.argv[3]||'pw-dra
    assert.deepEqual(colors,darkMode?['#171717','#191919','#f4f4f5','#63a2ff','#102c53']:['#f6f7f9','#fff','#191b20','#1768ce','#e6f0ff']);
    assert(await p.locator('.pw-home-calendar').evaluate(e=>getComputedStyle(e).boxShadow!=='none'),'Calendar material has surface elevation');
    await shot('home');
-   await p.locator('#pwNoticeToggle').click();await p.locator('#pwNoticeDialog').waitFor();await shot('notices');await p.locator('#pwNoticeClose').click();
+   await p.locator('#pwNoticeToggle').click();await p.locator('#pwNoticeDialog').waitFor();await p.locator('#pwNoticeDialog #pwNoticeCampus').filter({hasText:'Gauhati University (GU)'}).waitFor();await shot('notices');await p.locator('#pwNoticeClose').click();
    await p.locator('#pwSearchToggle').click();await p.locator('#globalSearch').waitFor();await shot('search');await p.keyboard.press('Escape');
-   await nav('syllabus').click();await p.locator('#pwNotesSemester').selectOption('all');await p.locator('#pwLearnPaperSearch').fill('POL4100104MJ');await p.locator('.pw-notes-card:visible').waitFor();await shot('learn');
+   await nav('syllabus').click();await p.locator('#pwNotesSemester').selectOption('all');await p.locator('#pwLearnPaperSearch').fill('POL4100104MJ');await p.locator('.pw-notes-card:visible').waitFor();await p.waitForFunction(()=>document.querySelector('#pwLearnPaperCount')?.textContent==='1 paper');assert.equal(await p.locator('.pw-notes-card:visible').count(),1);await shot('learn');
    await p.locator('.pw-notes-card:visible .pw-notes-unit-list summary').click();await p.locator('.pw-notes-card:visible [data-open-learn-unit="1"]').click();
-   await p.locator('[data-ui="0"]').click();await p.locator('[data-open-topic]').first().click();await p.locator('.unit-note-reading').waitFor();assert((await p.locator('.unit-note-reading').innerText()).includes('Why the Definition of Politics Matters'));
+   await p.locator('[data-ui="1"][aria-pressed=true]').waitFor();await p.locator('[data-ui="0"]').click();await p.locator('[data-open-topic]').first().click();await p.locator('.pw-printed-outline').waitFor();await p.locator('.unit-note-reading').filter({hasText:'Why the Definition of Politics Matters'}).waitFor();assert((await p.locator('.unit-note-reading').innerText()).includes('Why the Definition of Politics Matters'));
    await shot('reader');
    await p.goto(base+'/#/gu-exam');await p.locator('.gu-exam .gx-card').first().waitFor();await shot('practice');
    await p.goto(base+'/#/home');await p.locator('#pwToolsShortcut').click();await p.locator('[data-pw-account-entry]').waitFor();await shot('settings');
