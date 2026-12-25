@@ -2149,3 +2149,66 @@ Term-level references:
 - IDRL Guidelines — IDRL
 - IDRL Model Act — IDRL
 - IDRL Model Emergency Decree — DECREE
+
+### Batch 050 — Global education governance (40 original definitions)
+Primary/institutional authorities:
+- SDG: [UNESCO Education 2030 governance and Incheon implementation framework](https://www.unesco.org/sdg4education2030/en/about-us); [High-Level Steering Committee](https://www.unesco.org/sdg4education2030/en/high-level-steering-committee).
+- BENCH: [UIS national SDG 4 benchmarks](https://www.uis.unesco.org/en/methods-and-tools/sdg-4-benchmarks).
+- MON: [UNESCO Global Education Monitoring Report mandate](https://www.unesco.org/gem-report/en/monitoring-sdg4).
+- DATA: [UIS education data, EDSC and GAML](https://www.uis.unesco.org/en/themes/education-literacy).
+- ISCED: [UIS ISCED statistical classification](https://www.uis.unesco.org/en/methods-and-tools/isced).
+- CADE: [UNESCO 1960 Convention against Discrimination in Education](https://www.unesco.org/en/legal-affairs/convention-against-discrimination-education?hub=70211).
+- PROTO: [UNESCO 1962 protocol establishing conciliation and good offices commission](https://www.unesco.org/en/legal-affairs/protocol-instituting-conciliation-and-good-offices-commission-be-responsible-seeking-settlement-any?hub=66535).
+- TEACH: [UNESCO 1966 recommendation and scope](https://www.unesco.org/en/teachers/1966recommendation).
+- HE: [UNESCO 1997 higher education recommendation](https://www.unesco.org/en/legal-affairs/recommendation-concerning-status-higher-education-teaching-personnel).
+- CEART: [UNESCO legal action and supervision of teacher recommendations](https://www.unesco.org/en/right-education/legal-action).
+- PEACE: [UNESCO 2023 education recommendation](https://www.unesco.org/en/legal-affairs/recommendation-education-peace-and-human-rights-international-understanding-cooperation-fundamental?hub=66535).
+- GLOBAL: [UNESCO Global Convention on Higher Education](https://www.unesco.org/en/higher-education/global-convention/about).
+- REGION: [UNESCO regional higher education conventions and implementation networks](https://www.unesco.org/en/higher-education/conventions).
+- BOLOGNA: [European Commission Bologna Process and EHEA](https://education.ec.europa.eu/education-levels/higher-education/inclusive-and-connected-higher-education/bologna-process).
+- ECTS: [European Commission ECTS](https://education.ec.europa.eu/eu/education-levels/higher-education/inclusive-and-connected-higher-education/european-credit-transfer-and-accumulation-system).
+- GPE: [Global Partnership for Education official institutional terms](https://www.globalpartnership.org/list-gpe-terms).
+- GPEF: [GPE country grants and funding mechanisms](https://www.globalpartnership.org/funding/how-apply-grants).
+- OECD: [OECD education and skills programmes](https://www.oecd.org/en/topics/education-and-skills.html).
+
+Term-level references:
+- Incheon Declaration on Education 2030 — SDG
+- Education 2030 Framework for Action — SDG
+- Global Education Cooperation Mechanism (GCM) — SDG
+- SDG 4 Education 2030 High-Level Steering Committee (HLSC) — SDG
+- Global Education Meeting (GEM) — SDG
+- National SDG 4 benchmarks — BENCH
+- Global Education Monitoring Report (GEM Report) — MON
+- UNESCO Institute for Statistics (UIS) — DATA
+- Education Data and Statistics Commission (EDSC) — DATA
+- Global Alliance to Monitor Learning (GAML) — DATA
+- International Standard Classification of Education (ISCED) — ISCED
+- Convention against Discrimination in Education (1960) — CADE
+- Education Discrimination Conciliation Protocol (1962) — PROTO
+- ILO-UNESCO Recommendation concerning the Status of Teachers (1966) — TEACH
+- UNESCO Recommendation concerning the Status of Higher-Education Teaching Personnel (1997) — HE
+- ILO-UNESCO Committee of Experts on Teaching Personnel (CEART) — CEART
+- UNESCO Recommendation on Education for Peace, Human Rights and Sustainable Development (2023) — PEACE
+- Global Convention on Recognition of Higher Education Qualifications — GLOBAL
+- Lisbon Recognition Convention — REGION
+- Tokyo Convention on Higher Education Qualifications — REGION
+- Addis Convention on Higher Education Qualifications — REGION
+- Buenos Aires Convention on Higher Education Qualifications — REGION
+- Arab States Higher Education Recognition Convention (2022) — REGION
+- African Network of National Implementation Structures (ANNIS) — REGION
+- Asia-Pacific Network of National Information Centres (APNNIC) — REGION
+- Bologna Process — BOLOGNA
+- European Higher Education Area (EHEA) — BOLOGNA
+- European Credit Transfer and Accumulation System (ECTS) — ECTS
+- Global Partnership for Education (GPE) — GPEF
+- GPE Partnership Compact — GPE
+- Local Education Group (LEG) — GPE
+- Joint Sector Review (JSR) — GPE
+- GPE System Transformation Grant (STG) — GPE
+- GPE System Capacity Grant (SCG) — GPE
+- GPE Multiplier — GPEF
+- Girls' Education Accelerator (GEA) — GPE
+- Education Out Loud (EOL) — GPE
+- Knowledge and Innovation Exchange (KIX) — GPE
+- Programme for International Student Assessment (PISA) — OECD
+- Indicators of Education Systems (INES) — OECD
