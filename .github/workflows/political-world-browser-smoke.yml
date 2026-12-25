@@ -1715,15 +1715,30 @@ jobs:
                 await notices.locator('[data-notice-save]').first().click();
                 await notices.locator('[data-notice-view="saved"]').click();
                 assert.equal(await notices.locator('.pw-notice-card').count(),1);
-                if(await notices.locator('[data-notice-read]').count()){
-                  const duUnreadTotal=Number(await notices.locator('#pwNoticeUnreadCount').innerText());
-                  await notices.locator('[data-notice-view="unread"]').click();
-                  assert.equal(await notices.locator('.pw-notice-card.pw-notice-unread').count(),duUnreadTotal,'Unread tab matches actual campus unread count');
-                  assert.equal(await notices.locator('.pw-notice-card').count(),duUnreadTotal,'Unread tab never includes read notices');
-                  await notices.getByRole('heading',{name:'Generic elective datesheet addition: Semester V Persian',exact:true}).waitFor();
-                  for(let remaining=await notices.locator('[data-notice-read]').count();remaining>0;remaining--){await notices.locator('[data-notice-read]').first().click();assert.equal(await notices.locator('[data-notice-read]').count(),remaining-1);}
-                  await notices.getByRole('heading',{name:'You’re all caught up'}).waitFor();
+                // A university feed changes daily; an expired notice stays in All but not Unread.
+                // Derive expected IDs independently from the packaged fixture and the browser's
+                // current calendar day rather than waiting for a specific notice that expired.
+                const duUnreadContext=await page.evaluate(()=>{
+                  const now=new Date(),pad=n=>String(n).padStart(2,'0');
+                  return {today:now.getFullYear()+'-'+pad(now.getMonth()+1)+'-'+pad(now.getDate()),seen:JSON.parse(localStorage.getItem('political_world_notice_seen_v1')||'{}').du||[]};
+                });
+                const duExpectedUnread=noticeFixture.universities.du.notices.filter(n=>{
+                  const issued=/^\d{4}-\d{2}-\d{2}$/.test(n.published||'')?n.published:n.observedOn;
+                  return n.kind==='notice'&&/^\d{4}-\d{2}-\d{2}$/.test(issued||'')&&issued<=duUnreadContext.today&&(!n.ends||n.ends>=duUnreadContext.today)&&Date.parse(duUnreadContext.today)-Date.parse(issued)<=30*86400000&&!duUnreadContext.seen.includes(n.id);
+                }).map(n=>n.id).sort();
+                const duUnreadTotal=Number(await notices.locator('#pwNoticeUnreadCount').innerText());
+                await notices.locator('[data-notice-view="unread"]').click();
+                assert.equal(duUnreadTotal,duExpectedUnread.length,'Campus unread badge respects date windows and existing read flags');
+                assert.equal(await notices.locator('.pw-notice-card.pw-notice-unread').count(),duUnreadTotal,'Unread tab matches actual campus unread count');
+                assert.equal(await notices.locator('.pw-notice-card').count(),duUnreadTotal,'Unread tab never includes read notices');
+                assert.deepEqual(await notices.locator('[data-notice-read]').evaluateAll(rows=>rows.map(row=>row.dataset.noticeRead).sort()),duExpectedUnread,'Exact unread notice identities, excluding expired notices and schedules');
+                for(let remaining=duExpectedUnread.length;remaining>0;remaining--){
+                  await notices.locator('[data-notice-read]').first().click();
+                  assert.equal(await notices.locator('[data-notice-read]').count(),remaining-1);
                 }
+                await notices.getByRole('heading',{name:'You’re all caught up'}).waitFor();
+                assert.equal(Number(await notices.locator('#pwNoticeUnreadCount').innerText()),0);
+                assert.ok(await page.evaluate(ids=>{const seen=JSON.parse(localStorage.getItem('political_world_notice_seen_v1')||'{}').du||[];return ids.every(id=>seen.includes(id));},duExpectedUnread),'All displayed unread notices persist as read');
                 await page.keyboard.press('Escape');
                 await notices.waitFor({state:'hidden'});
                 await page.locator('[data-op="DU::DSC-1"]').click();
