@@ -1846,3 +1846,58 @@ Term-level references:
 - Water Framework Directive programme of measures — EU
 - Protocol on Water and Health — PH
 - Water and Health Protocol intersectoral targets — PH
+
+### Batch 045 — International civil aviation governance (40 original definitions)
+Official primary sources:
+- CH: [ICAO Chicago Convention, Doc 7300](https://www.icao.int/sites/default/files/2025-02/7300_5ed.pdf), articles 1, 6, 37–38, 48–55, 83–85; [ICAO dispute settlement FAQ](https://www.icao.int/icao-frequently-asked-questions-1).
+- TR: [ICAO International Air Services Transit Agreement administrative package](https://www.icao.int/sites/default/files/secretariat/legal/Administrative%20Packages/transit_en.pdf).
+- HIST: [ICAO Chicago Conference history](https://www.icao.int/introduction); [ICAO SARPs history](https://www.icao.int/sites/default/files/postalhistory/standards_and_recommended_practices.htm).
+- F: [ICAO nine freedoms overview, Doc 9626](https://www.icao.int/sites/default/files/sp-files/APAC/Documents/DGCA/AG4-DGCA%2050%20Eco%20Dev%2007%202013.pdf); [ICAO regulation manual](https://www.icao.int/sustainability/Documents/Compendium_FairCompetition/InternationalOrganisations/ICAO-doc/ICAO-Doc9626_en.pdf).
+- ASA: [ICAO WASA explanatory notes](https://wasa.icao.int/aboutwasa/wasaexplanatorynotes); [ICAO model air services agreement](https://www.icao.int/template-air-services-agreement).
+- ANC: [ICAO Air Navigation Commission](https://www.icao.int/about-icao/AirNavigationCommission).
+- MC: [Montreal Convention text](https://www.icao.int/sustainability/economic-policy/Documents/Montreal-Convention-1999.pdf), articles 3–4, 19, 33, 50; [ICAO administrative package](https://www.icao.int/sites/default/files/secretariat/legal/Administrative%20Packages/mtl99_en.pdf).
+- COR: [ICAO CORSIA FAQ](https://www.icao.int/sites/default/files/environmental-protection/CORSIA/CORSIA-FAQ.html); [ICAO standardized reporting templates](https://www.icao.int/CORSIA/standardized-templates).
+- CCR: [ICAO CORSIA Central Registry](https://www.icao.int/CORSIA/CCR).
+- SLOT: [EU Regulation 95/93 on airport slots](https://eur-lex.europa.eu/eli/reg/1993/95/oj/eng), article 4.
+
+Term-level references:
+- Sovereignty over national airspace — CH
+- Scheduled international air service authorization — CH
+- International Air Services Transit Agreement (IASTA) — TR
+- International Air Transport Agreement of 1944 — HIST
+- First freedom of the air — F
+- Second freedom of the air — F
+- Third freedom of the air — F
+- Fourth freedom of the air — F
+- Fifth freedom of the air — F
+- Sixth freedom of the air — F
+- Seventh freedom of the air — F
+- Eighth freedom of the air — F
+- Ninth freedom of the air — F
+- Bilateral air services agreement — ASA
+- Open skies air services agreement — ASA
+- Airline designation clause — ASA
+- Airline ownership and effective control clause — ASA
+- Air services capacity regime — ASA
+- Air transport tariff approval regime — ASA
+- Airline code-sharing authorization — ASA
+- ICAO Assembly — CH
+- ICAO Council — CH
+- ICAO Air Navigation Commission — ANC
+- ICAO Standards and Recommended Practices (SARPs) — HIST
+- ICAO Article 38 notification of differences — CH
+- ICAO Article 84 dispute settlement — CH
+- ICAO Article 83 registration of agreements — CH
+- ICAO World Air Services Agreements database (WASA) — ASA
+- Montreal Convention of 1999 — MC
+- Montreal Convention fifth jurisdiction — MC
+- Air carrier mandatory liability insurance — MC
+- Air carrier liability for delay — MC
+- Electronic air carriage documentation — MC
+- Carbon Offsetting and Reduction Scheme for International Aviation (CORSIA) — COR
+- CORSIA emissions monitoring plan — COR
+- CORSIA independent emissions verification — COR
+- CORSIA eligible emissions units — COR
+- CORSIA emissions unit cancellation report — COR
+- CORSIA Central Registry (CCR) — CCR
+- Independent airport slot coordinator — SLOT
