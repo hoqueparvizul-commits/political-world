@@ -60,5 +60,18 @@ try{
  await op.locator('[data-pw-download-paper]').click();await op.waitForFunction(()=>document.querySelector('[data-pw-download-paper]')?.textContent.includes('Offline ready'),null,{timeout:45000});
  assert.ok(await op.evaluate(async code=>pwOfflinePaperReady(code),minor));assert.ok(await op.evaluate(async rel=>!!await (await caches.open('political-world-readings-v1')).match(new URL(rel,location.href)),minorRel));
  await oc.close();console.log('PASS actual BHU minor fail/retry, exact summary copy/print, preserved canonical, saved offline group and native companion paths');
+ // GU Minor-specific inline outlines must never hydrate a mismatched old canonical summary.
+ const guPapers=parse('GU_PAPERS');
+ for(const [minor,major] of [['POL4400504MN','POL040204'],['GU26::POL4600804MN','POL040304'],['POL4400604MN','POL040404']]){
+  const paper=guPapers.find(p=>p.code===minor),expected=paper.units.map(u=>u.examBlueprint);
+  const gc=await browser.newContext({viewport:{width:390,height:844},serviceWorkers:'allow',reducedMotion:'reduce'}),gp=await gc.newPage();await init(gp);await gp.goto(origin);await gp.locator('#pwHomeCalendar').waitFor();await gp.waitForFunction(()=>!!navigator.serviceWorker.controller,null,{timeout:45000});
+  const openUnit=async unit=>{await gp.evaluate(({minor,unit})=>{activateCampusFromPicker('gu');openPaper(minor,unit)},{minor,unit});await gp.locator('#copyNoteBtn').waitFor({state:'attached'});const gd=gp.locator('.pw-reader-utilities');if((await gd.getAttribute('open'))===null)await gd.locator('summary').click();await ok(gp)};
+  const checkSummary=async unit=>{await openUnit(unit);assert.equal(await gp.getByRole('button',{name:'Retry revision summary',exact:true}).count(),0);await gp.locator('#copyNoteBtn').click();const content=await gp.evaluate(()=>window.__copy.at(-1));assert.ok(content.includes('EXAM BLUEPRINT:\n'+expected[unit]));await gp.locator('#printNoteBtn').click();assert.equal(await gp.evaluate(({minor,major,unit})=>{const p=pwReaderPaper(minor),m=pwReaderPaper(major);return !pwBlueprintNeeded(p,unit)&&pwBlueprintNeeded(m,unit)&&state.openPaperCode===minor},{minor,major,unit}),true)};
+  await capture(gp);for(let i=0;i<4;i++)await checkSummary(i);assert.equal(await gp.evaluate(()=>window.__copy.length),4);assert.equal(await gp.evaluate(()=>window.__print),4);
+  await gp.locator('[data-pw-download-paper]').click();await gp.waitForFunction(()=>document.querySelector('[data-pw-download-paper]')?.textContent.includes('Offline ready'),null,{timeout:45000});assert.ok(await gp.evaluate(async code=>pwOfflinePaperReady(code),minor));
+  await gc.setOffline(true);await gp.reload();await gp.locator('#copyNoteBtn').waitFor({state:'attached'});await capture(gp);for(let i=0;i<4;i++)await checkSummary(i);assert.equal(await gp.evaluate(()=>window.__copy.length),4);assert.equal(await gp.evaluate(()=>window.__print),4);
+  await gc.close();console.log('PASS actual GU inline minor summary, four units each online/offline, distinct canonical '+minor);
+ }
+
 
 }finally{await browser.close();server.close()}})().catch(e=>{console.error(e);server.close();process.exitCode=1});
