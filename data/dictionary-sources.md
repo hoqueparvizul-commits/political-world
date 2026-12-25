@@ -2394,3 +2394,72 @@ Term-level references:
 - Hague Protection of Adults Convention of 2000 — ADULT
 - Hague Child Support Convention of 2007 — MAINT
 - Hague Maintenance Obligations Protocol of 2007 — MPROT
+
+### Batch 054 — Global energy cooperation governance (40 original definitions)
+Primary institutional authorities:
+- IEAS: [IEA institutional structure and governance](https://www.iea.org/about/structure).
+- IEAO: [IEA oil security and emergency response](https://www.iea.org/about/oil-security-and-emergency-response); [Oil Security Policy](https://www.iea.org/reports/oil-security-policy).
+- TCP: [IEA Technology Collaboration Programme](https://www.iea.org/programmes/technology-collaboration-programme).
+- MIN: [IEA Critical Minerals Security Programme](https://www.iea.org/programmes/critical-minerals-security-programme).
+- OPEC: [OPEC statute](https://www.opec.org/opec_web/static_files_project/media/downloads/publications/OPEC_Statute.pdf); [OPEC institutional overview](https://opec.org/assets/assetdb/children-book-english-1.pdf#page=60).
+- DOC: [OPEC Declaration of Cooperation history](https://www.opec.org/pr-detail/66-10-dec-2022.html); [OPEC ministerial monitoring mandate](https://www.opec.org/pr-detail/1783605-7-june-2026.html).
+- COC: [OPEC Charter of Cooperation and Declaration comparison](https://opec.org/assets/assetdb/children-book-english-1.pdf#page=62).
+- GECF: [GECF institutional overview](https://www.gecf.org/About-Us/Overview).
+- GECFB: [GECF governing and specialised bodies](https://www.gecf.org/About-Us/Governing-and-Specialised-Bodies).
+- IEF: [IEF institutional overview](https://www.ief.org/about/the-ief); [Global Energy Dialogue](https://www.ief.org/about/global-energy-dialogue).
+- JODI: [IEF Joint Organisations Data Initiative](https://www.ief.org/about/jodi).
+- IRENA: [IRENA institutional statute and organs](https://www.irena.org/-/media/Files/IRENA/Remember/Assembly/Fifteenth-session-of-the-Assembly/A_15_7-Audited-Financial-Statements-of-IRENA-for-2023.pdf#page=16); [Assembly](https://www.irena.org/About/Institutional-Structure/Assembly).
+- IRENAC: [IRENA Council](https://www.irena.org/About/Institutional-Structure/Council).
+- ETAF: [IRENA Energy Transition Accelerator Financing](https://www.irena.org/Energy-Transition/Partnerships/ETAFLaunch).
+- CIP: [IRENA SIDS Lighthouses report, financing platforms](https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2025/Jan/IRENA_SIDS_LHI_progress_2025.pdf#page=59).
+- SIDS: [IRENA SIDS Lighthouses initiative](https://www.irena.org/Events/2023/Sep/Actions-towards-accelerating-SIDS-Energy-Transition-to-Strengthen-Climate-Resilience).
+- ISA: [ISA Framework Agreement](https://www.isolaralliance.org/framebook/indexflip.html).
+- ISAA: [ISA Assembly authority](https://isolaralliance.org/governance/third-assembly).
+- OSOWOG: [ISA One Sun One World One Grid](https://www.isolaralliance.org/work/osowog/).
+- ECT: [Energy Charter Treaty overview and legal text](https://www.energycharter.org/process/energy-charter-treaty-1994/energy-charter-treaty/).
+- IEC: [International Energy Charter FAQ and legal status](https://www.energycharter.org/iec/frequently-asked-questions/).
+- ECC: [Energy Charter Conference](https://www.energycharter.org/who-we-are/energy-charter-conference/).
+- ECTD: [Energy Charter Treaty dispute settlement rules](https://www.energycharter.org/what-we-do/dispute-settlement/overview/).
+- JETP: [World Bank, country platforms and international partners groups](https://documents1.worldbank.org/curated/en/099427511122436202/pdf/IDU1eb55cea2153b214e2d188cd16a23e8b08a0a.pdf#page=2); [South Africa JETP factsheet](https://www.worldbank.org/en/news/factsheet/2023/06/05/factsheet-eskom-just-energy-transition-project-in-afe-south-africa).
+
+Term-level references:
+- International Energy Agency (IEA) — IEAS
+- Agreement on an International Energy Program (IEP) — IEAO
+- IEA Governing Board — IEAS
+- IEA Standing Group on Emergency Questions (SEQ) — IEAS
+- IEA Standing Group on Long-Term Co-operation (SLT) — IEAS
+- IEA emergency oil stockholding obligation — IEAO
+- IEA collective emergency response — IEAO
+- Cross-border emergency oil stockholding agreement — IEAO
+- IEA Technology Collaboration Programme (TCP) — TCP
+- IEA Critical Minerals Security Programme — MIN
+- Organization of the Petroleum Exporting Countries (OPEC) — OPEC
+- OPEC Conference — OPEC
+- OPEC Board of Governors — OPEC
+- OPEC Economic Commission Board — OPEC
+- OPEC and non-OPEC Declaration of Cooperation (DoC) — DOC
+- OPEC and non-OPEC Charter of Cooperation (CoC) — COC
+- Joint Ministerial Monitoring Committee (JMMC) — DOC
+- Gas Exporting Countries Forum (GECF) — GECF
+- GECF Ministerial Meeting — GECFB
+- GECF Executive Board — GECFB
+- GECF Technical and Economic Council (TEC) — GECFB
+- International Energy Forum (IEF) — IEF
+- Joint Organisations Data Initiative (JODI) — JODI
+- Producer-consumer energy dialogue — IEF
+- International Renewable Energy Agency (IRENA) — IRENA
+- IRENA Assembly — IRENA
+- IRENA Council — IRENAC
+- Energy Transition Accelerator Financing Platform (ETAF) — ETAF
+- Climate Investment Platform (CIP) — CIP
+- SIDS Lighthouses Initiative — SIDS
+- International Solar Alliance — ISA
+- ISA Framework Agreement — ISA
+- ISA Assembly — ISAA
+- One Sun One World One Grid (OSOWOG) — OSOWOG
+- Energy Charter Treaty (ECT) — ECT
+- International Energy Charter — IEC
+- Energy Charter Conference — ECC
+- Energy Charter Treaty investor-state dispute mechanism — ECTD
+- Just Energy Transition Partnership (JETP) — JETP
+- JETP International Partners Group (IPG) — JETP
