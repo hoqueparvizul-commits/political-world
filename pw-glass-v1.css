@@ -33,39 +33,39 @@
   #mainWorkspace:not(.pw-focus-reader){background-color:var(--pw-canvas);background-image:radial-gradient(ellipse 95% 48% at 0% 0%,color-mix(in srgb,var(--pw-accent-soft) 52%,transparent),transparent 72%),radial-gradient(ellipse 85% 55% at 100% 86%,color-mix(in srgb,var(--pw-paper) 64%,transparent),transparent 72%)}
  }
  /* Broad material surfaces, not entire content opacity. Keep the approved mobile nav untouched. */
- #mainWorkspace>header,#leftRail{background:var(--pw-glass-raised);box-shadow:var(--pw-glass-rim),0 2px 12px #00000007}
- :is(.pw-panel,.pw-card,.pw-action-row,.pw-paper-shortcut,.pw-thinker-card,.pw-psir-quick-card,.pw-tools-card,.pw-more-reference,.pw-share-card,.pw-notebook-item,.pw-calendar-popup,.pw-notice-empty,.pw-library-overview,.pw-video-library .pw-study-banner-block,.pw-home .pw-desk-papers,.pw-home .pw-home-calendar,.pw-home .pw-wide-plan,.pw-home .pw-home-bookmarks){background:var(--pw-glass-surface);box-shadow:var(--pw-glass-rim),var(--pw-glass-shadow);border-color:var(--pw-glass-edge);border-radius:1.12rem}
- .pw-home .pw-home-personal .pw-home-resume,.pw-home .pw-desk-primary .pw-home-resume{background:var(--pw-glass-surface)!important;box-shadow:var(--pw-glass-rim),var(--pw-glass-shadow)}
+ #mainWorkspace>header,#leftRail{background-color:var(--pw-panel);background-image:var(--pw-glass-raised);box-shadow:var(--pw-glass-rim),0 2px 12px #00000007}
+ :is(.pw-panel,.pw-card,.pw-action-row,.pw-paper-shortcut,.pw-thinker-card,.pw-psir-quick-card,.pw-tools-card,.pw-more-reference,.pw-share-card,.pw-notebook-item,.pw-calendar-popup,.pw-notice-empty,.pw-library-overview,.pw-video-library .pw-study-banner-block,.pw-home .pw-desk-papers,.pw-home .pw-home-calendar,.pw-home .pw-wide-plan,.pw-home .pw-home-bookmarks){background-color:var(--pw-panel);background-image:var(--pw-glass-surface);box-shadow:var(--pw-glass-rim),var(--pw-glass-shadow);border-color:var(--pw-glass-edge);border-radius:1.12rem}
+ .pw-home .pw-home-personal .pw-home-resume,.pw-home .pw-desk-primary .pw-home-resume{background-color:var(--pw-panel)!important;background-image:var(--pw-glass-surface)!important;box-shadow:var(--pw-glass-rim),var(--pw-glass-shadow)}
  /* The existing semester spotlight still owns its original accent identity. */
  .pw-home .pw-desk-semester{background:var(--pw-target)!important;background-image:var(--pw-glass-accent,none)!important;box-shadow:var(--pw-glass-rim),var(--pw-glass-shadow)}
  :is(.pw-home-calendar,.pw-notice-card,.pw-notice-sources,.pw-pyq-controls,.pw-pyq-paper,.pw-psir-quick-card,.pw-settings-storage>div,.pw-study-banner-block .pw-desk-mast,.pw-offline-paper){box-shadow:var(--pw-glass-rim),var(--pw-glass-shadow);border-radius:1.06rem}
- .pw-notice-card,.pw-notice-sources,.pw-settings-storage>div{background:var(--pw-glass-surface);border-color:var(--pw-glass-edge)}
+ .pw-notice-card,.pw-notice-sources,.pw-settings-storage>div{background-color:var(--pw-panel);background-image:var(--pw-glass-surface);border-color:var(--pw-glass-edge)}
  /* Compact inputs and segmented surfaces should read as wells in the same material. */
- :is(#globalSearch,.pw-notes-toolbar .pw-learn-search,.pw-notebook-search,.pw-reference-search,.pw-dictionary-search,.pw-psir-search,.pw-pyq-search,.pw-practice-centre .pw-practice-tabs,.pw-psir-modes,.pw-cal-detail,.pw-notice-inbox-tabs,.pw-notice-window,.pw-pyq-controls select,.pw-notice-type-select,.pw-cal-form input,.pw-settings-storage input,.pw-share-info input){background:var(--pw-glass-well);box-shadow:inset 0 1px 2px #00000009;border-color:var(--pw-glass-edge)}
+ :is(#globalSearch,.pw-notes-toolbar .pw-learn-search,.pw-notebook-search,.pw-reference-search,.pw-dictionary-search,.pw-psir-search,.pw-pyq-search,.pw-practice-centre .pw-practice-tabs,.pw-psir-modes,.pw-cal-detail,.pw-notice-inbox-tabs,.pw-notice-window,.pw-pyq-controls select,.pw-notice-type-select,.pw-cal-form input,.pw-settings-storage input,.pw-share-info input){background-color:var(--pw-paper);background-image:var(--pw-glass-well);box-shadow:inset 0 1px 2px #00000009;border-color:var(--pw-glass-edge)}
  :is(.pw-paper-icon,.pw-action-icon,.pw-action-arrow.subdued,.pw-psir-book-badge){background-image:var(--pw-glass-accent,none);box-shadow:var(--pw-glass-rim)}
  /* Tap surfaces remain compact, including old bare Back/Forward arrows (not styled here). */
  :is(.pw-button,.lib-tab,.ts-tab,.pw-cal-controls button,.pw-cal-date,.pw-cal-year,.pw-reader-size-pills button,.pw-psir-modes button,.pw-notice-inbox-tabs button,.pw-notice-card-actions button,.pw-settings-appearance [data-theme-mode],#pwSearchToggle,#pwNoticeToggle,#pwToolsShortcut,.pw-video-actions button):not([aria-pressed=true]):not([aria-current=page]):not([aria-selected=true]):not(.pw-button-primary):not([disabled]){background-image:var(--pw-glass-raised);box-shadow:var(--pw-glass-rim)}
  :is(.pw-button-primary,.pw-button[aria-pressed=true],.pw-practice-tabs .ts-tab[aria-selected=true],.pw-settings-appearance [data-theme-mode][aria-pressed=true]){background-image:var(--pw-glass-action,none)!important;box-shadow:var(--pw-glass-rim)!important}
  :is(.pw-cal-day[aria-pressed=true],.lib-tab[aria-selected=true],.pw-psir-modes button[aria-pressed=true],.pw-notice-inbox-tabs button[aria-pressed=true]){background-image:var(--pw-glass-accent,none);box-shadow:var(--pw-glass-rim)}
  /* Elevation only for the actual overlays; no blur on hundreds of scrolling cards. */
- :is(#pwHeaderSearch,#cmdDropdown,#pwLibraryIsland,#pwNoticeDialog,#pwNoticeCampusList,#pwNotebookArchive,#pwNotebookOffline,.pw-calendar-popup){background:var(--pw-glass-raised);box-shadow:var(--pw-glass-rim),var(--pw-glass-elevation);border-color:var(--pw-glass-edge)}
- :is(#univModal,#detailModal,#addEntryModal)>div:first-child{background:var(--pw-glass-raised);border-color:var(--pw-glass-edge);box-shadow:var(--pw-glass-rim),var(--pw-glass-elevation)}
+ :is(#pwHeaderSearch,#cmdDropdown,#pwLibraryIsland,#pwNoticeDialog,#pwNoticeCampusList,#pwNotebookArchive,#pwNotebookOffline,.pw-calendar-popup){background-color:var(--pw-panel);background-image:var(--pw-glass-raised);box-shadow:var(--pw-glass-rim),var(--pw-glass-elevation);border-color:var(--pw-glass-edge)}
+ :is(#univModal,#detailModal,#addEntryModal)>div:first-child{background-color:var(--pw-panel);background-image:var(--pw-glass-raised);border-color:var(--pw-glass-edge);box-shadow:var(--pw-glass-rim),var(--pw-glass-elevation)}
  :is(#pwHeaderSearch,#cmdDropdown,#pwLibraryIsland,#pwNoticeDialog,#pwNoticeCampusList){backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
- .pw-notice-header{background:var(--pw-glass-raised);box-shadow:var(--pw-glass-rim)}
+ .pw-notice-header{background-color:var(--pw-panel);background-image:var(--pw-glass-raised);box-shadow:var(--pw-glass-rim)}
  #pwNoticeDialog::backdrop{background:color-mix(in srgb,var(--pw-ink) 21%,transparent)}
  .dark #pwNoticeDialog::backdrop{background:#0006}
  /* GU practice is lazy injected after this sheet: use bounded specificity, preserve selected/correct/disabled states. */
- #pageContainer .gu-exam .gx-card{background:var(--pw-glass-surface);box-shadow:var(--pw-glass-rim),var(--pw-glass-shadow);border-color:var(--pw-glass-edge);border-radius:1.12rem}
- #pageContainer .gu-exam :is(select,input:not([type=radio]),textarea){background:var(--pw-glass-well);border-color:var(--pw-glass-edge);box-shadow:inset 0 1px 2px #00000009}
- #pageContainer .gu-exam :is(.gx-button,.gx-actions button):not(.gx-primary):not([disabled]){background:var(--pw-glass-raised);box-shadow:var(--pw-glass-rim)}
- #pageContainer .gu-exam .gx-actions button.gx-primary{background:var(--pw-glass-action,var(--brand-action));box-shadow:var(--pw-glass-rim)}
+ #pageContainer .gu-exam .gx-card{background-color:var(--pw-panel);background-image:var(--pw-glass-surface);box-shadow:var(--pw-glass-rim),var(--pw-glass-shadow);border-color:var(--pw-glass-edge);border-radius:1.12rem}
+ #pageContainer .gu-exam :is(select,input:not([type=radio]),textarea){background-color:var(--pw-paper);background-image:var(--pw-glass-well);border-color:var(--pw-glass-edge);box-shadow:inset 0 1px 2px #00000009}
+ #pageContainer .gu-exam :is(.gx-button,.gx-actions button):not(.gx-primary):not([disabled]){background-color:var(--pw-panel);background-image:var(--pw-glass-raised);box-shadow:var(--pw-glass-rim)}
+ #pageContainer .gu-exam .gx-actions button.gx-primary{background-color:var(--brand-action);background-image:var(--pw-glass-action,none);box-shadow:var(--pw-glass-rim)}
  #pageContainer .gu-exam .gx-option{background-image:var(--pw-glass-raised);box-shadow:var(--pw-glass-rim)}
  #pageContainer .gu-exam .gx-option:has(input:checked){background-image:var(--pw-glass-accent,none)}
  /* Long academic readers remain opaque and calm. Only their navigation and surface trim use glass. */
  #mainWorkspace.pw-focus-reader{background:var(--pw-canvas)}
  #mainWorkspace.pw-focus-reader :is(.pw-paper-article,.pw-topic-sheet,.unit-note-reading,.pw-topic-reader,.pw-psir-reader-head,.pw-reader-units){background-image:none;box-shadow:none}
  #mainWorkspace.pw-focus-reader :is(.unit-note-reading,.pw-topic-sheet .unit-note-reading){background-color:var(--pw-panel)}
- :is(.pw-topic-topbar,.pw-reader-size-pills,.pw-psir-reader-actions,.pw-reader-position){background:var(--pw-glass-raised);box-shadow:var(--pw-glass-rim)}
+ :is(.pw-topic-topbar,.pw-reader-size-pills,.pw-psir-reader-actions,.pw-reader-position){background-color:var(--pw-panel);background-image:var(--pw-glass-raised);box-shadow:var(--pw-glass-rim)}
  /* No additional continuous animations; preserve established motion and native v156 capsule. */
  @media(prefers-reduced-motion:reduce){:is(.pw-panel,.pw-card,.pw-action-row,.pw-paper-shortcut,.pw-thinker-card,.pw-button){transition:none}}
  @media(prefers-reduced-transparency:reduce),(prefers-contrast:more){
