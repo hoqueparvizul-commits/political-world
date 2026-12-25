@@ -160,7 +160,7 @@ Counts include direct reader descriptors and the app’s explicitly linked `altP
 | Catalog key | Indexed papers | Dedicated reader present | No dedicated reader descriptor |
 |---|---:|---:|---|
 | du | 20 | 20 | None |
-| jnu | 19 | 16 | PO501, PO502, PO503 |
+| jnu | 27 | 24 | PO501, PO502, PO503 |
 | bhu | 36 | 36 | None |
 | uoh | 27 | 17 | PS-401, PS-403, PS-404, Legacy theory, PS-455, PS-457, Legacy foreign policy, Legacy human rights, PS-551, PS-552 |
 | jmi | 18 | 18 | None |
@@ -238,3 +238,7 @@ AMU official BA Semester VIII Research pathway (distinct from Honours): PLBOMJ81
 ## v150 paper-wise additions
 
 Eight verified course identities, 32 reader descriptors, 102 topic pages and 49,211 original words. JNU PO531 follows the official undated four-part outline (current detailed teaching unverified); PO419 and PO414 are independent study support for exact signed 2026 identities, retaining related legacy PO418/PO401. PO414 is not an additional required paper. UOH PS526, PS528, PS539, PS582 and PS522 are verified Semester III electives in the signed 2026 programme structure, with independent study themes and current detailed syllabus unverified. Prior paper identities and academic content remain unchanged.
+
+## v151 paper-wise additions
+
+Eight separately verified signed Monsoon 2026 JNU identities, 32 native reader descriptors, 96 authored topic pages and 46,454 original words. PO417 Comparative Politics, PO412 Indian Politics III: Political Processes and official PO411 Indian Politics II: Political Institutions (internal stable key PO411-M26) are exact current-code independent workbooks; historical related archive identities and saved paths remain distinct. PO532 Feminism and Political Theory, PO528 Key Concepts in Contemporary Liberal Theory, PO536 Politics of Indian Diaspora, PO514 Comparative Federalism and PO537 Politics of Social Justice in India are Semester III electives. Each detailed current outline remains unverified: all pages are original independent study support, not certified numbered syllabus units. All 15 named signed Monsoon 2026 timetable identities now have course entries and original study readers, not a claim to cover other semesters or unverified detailed curricula.

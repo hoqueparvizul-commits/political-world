@@ -198,3 +198,7 @@ Ten distinct course identities, 40 new native reader descriptors, 71 newly autho
 ## v150 preparation
 
 Lazy loading preserves all 761 original examBlueprint fields in ten verified immutable campus/cohort chunks. New course summaries remain inline. Fresh Home does not request blueprint chunks, verified explicit reader retry and offline saves include exact resources. Required startup shell: **3,838,992 bytes raw / 831,290 bytes estimated gzip**, compared with v149 3,903,413 / 832,925; no new media or dependencies. Eight new course collections, 40 dictionary terms and 20 original practice questions. Hosted browser and deployment verification pending.
+
+## v151 preparation
+
+Eight signed-current JNU course identities, 32 new native study readers, 96 independent topic pages and 46,454 original words. 80 dictionary terms and 40 original practice questions are lazy. Prior blueprint groups, old saved routes and university notes retained; no new media/dependencies. Required startup shell: **3,887,332 bytes raw / 837,818 bytes estimated gzip**, compared to v150 3,838,992 / 831,290. Hosted browser and deployment verification pending.
