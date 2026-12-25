@@ -1041,3 +1041,25 @@ html:not(.dark) [class~="text-[#606778]"]{color:var(--pw-secondary)!important}
 .pw-share-actions{display:flex;gap:.4rem;flex-wrap:wrap}.pw-share-actions .pw-button{min-height:44px;flex:1 1 8rem;justify-content:center}.pw-share-actions .pw-button svg{width:1rem;height:1rem}
 #pwShareStatus:empty{display:none}#pwShareStatus{font-size:.8rem;line-height:1.4}
 @media(max-width:550px){.pw-share-layout{grid-template-columns:minmax(0,1fr)}.pw-share-code{justify-self:center}}
+
+/* PW fluid glass mobile nav: original five controls and theme retained. */
+@media screen and (max-width:767px){
+ #sidebarMobileNav{left:max(8px,env(safe-area-inset-left));right:max(8px,env(safe-area-inset-right));bottom:calc(8px + env(safe-area-inset-bottom));max-width:560px;margin-inline:auto;height:60px;min-height:60px;padding:4px;box-sizing:border-box;border:1px solid var(--pw-stroke);border-radius:32px;isolation:isolate;background:var(--pw-rail);box-shadow:0 5px 22px #0002;overflow:hidden}
+ @supports(background:color-mix(in srgb,white 90%,transparent)){
+  #sidebarMobileNav{background:color-mix(in srgb,var(--pw-rail) 89%,transparent);backdrop-filter:blur(15px);-webkit-backdrop-filter:blur(15px)}
+ }
+ #sidebarMobileNav button{position:relative;z-index:2;margin:0;min-width:0;min-height:48px;border-radius:26px}
+ #sidebarMobileNav.pw-fluid-ready button:is([aria-current="page"],[aria-expanded="true"],[data-section-current="true"]){background:transparent}
+ #sidebarMobileNav.pw-fluid-ready:has(>button[data-library-launch][aria-expanded="true"]) button:not([data-library-launch]){color:var(--pw-secondary)}
+ #sidebarMobileNav .pw-fluid-capsule{position:absolute;z-index:1;left:0;top:4px;bottom:4px;border-radius:999px;pointer-events:none;transform-origin:50% 50%;background:var(--pw-accent-soft);box-shadow:inset 0 1px 1px #ffffff36,inset 0 -1px 2px #00000016;will-change:transform}
+ @supports(background:color-mix(in srgb,white 90%,transparent)){
+  #sidebarMobileNav .pw-fluid-capsule{background:linear-gradient(160deg,color-mix(in srgb,var(--pw-accent-soft) 87%,white 13%),var(--pw-accent-soft) 46%,color-mix(in srgb,var(--pw-accent-soft) 92%,var(--pw-accent) 8%));border:1px solid color-mix(in srgb,var(--pw-accent) 18%,transparent)}
+ }
+ #sidebarMobileNav .pw-fluid-capsule[hidden]{display:none!important}
+ #mainScroll{padding-bottom:calc(80px + env(safe-area-inset-bottom))}
+ #bottomPaperBackBtn{bottom:calc(76px + env(safe-area-inset-bottom))}
+ #mainWorkspace.pw-focus-reader.pw-focus-chrome-away #sidebarMobileNav{transform:translateY(calc(100% + 24px + env(safe-area-inset-bottom)))}
+ @media(prefers-reduced-motion:reduce){#sidebarMobileNav button,#sidebarMobileNav .pw-fluid-capsule{transition:none!important;animation:none!important}}
+}
+@media(min-width:768px){#sidebarMobileNav .pw-fluid-capsule{display:none!important}}
+/* End PW fluid glass mobile nav. */
