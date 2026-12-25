@@ -182,3 +182,7 @@ Four current Dibrugarh paper collections, 20 native readers, 47 topics and 33,50
 ## v146 preparation
 
 2 distinct Dibrugarh GEC and SEC course identities, 8 native readers, 27 topics and 13,870 original words; 40 distinct dictionary terms and 20 original practice questions. Notice updater retries only a bounded transient timeout once; existing official feed retained, no client-side dependency or media addition. Required startup shell: **3,784,916 bytes raw / 818,254 bytes estimated gzip**; prior v145: 3,774,883 raw / 816,472 gzip. Full browser and independent notice fixture CI plus Pages verification pending.
+
+## v147 preparation
+
+2 distinct Dibrugarh GEC and SEC course identities, 8 native readers, 22 topics and 13,694 original words; 40 distinct dictionary terms and 20 original practice questions. Calendar saves and deletes now preserve separate stale same-origin tab edits and pending session-only edits, with no schema change; existing official feed retained and no new dependency or media. Required startup shell: **3,796,142 bytes raw / 820,227 bytes estimated gzip**; prior v146: 3,784,916 raw / 818,254 gzip. Full responsive browser CI and Pages verification pending.
