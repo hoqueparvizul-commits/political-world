@@ -5598,7 +5598,8 @@
     function renderTests(el) {
       let inner = '';
 
-      if (state.testSub === 'quiz') { inner = '<div id="pwMcqMount"></div>';
+      if (state.testSub === 'quiz') { inner = '<div class="pw-panel" style="margin:0 0 .7rem;padding:.6rem;display:flex;justify-content:flex-end"><button type="button" class="pw-button" id="pwGuExamOpen">GU exam practice →</button></div><div id="pwMcqMount"></div>';
+      } else if (state.testSub === 'guExam') { inner='<div id="pwGuExamMount" role="status">Loading GU exam practice…</div>';
       } else if (state.testSub === 'writing') {
         inner=pwWritingMarkup();
       } else if (state.testSub === 'analytics') {
@@ -5665,10 +5666,10 @@
           <h1 class="pw-compact-a11y-title">Practice centre</h1>
           <div class="pw-practice-edge-grid"><div class="pw-practice-tabs" role="tablist" aria-label="Practice modes">
             ${[['quiz','MCQs','list-checks','MCQ Practice'],['pyqs','PYQs','file-text','PYQ Bank'],['mock','Mock','clipboard-list','Mock Paper'],['writing','Writing','pen-line','Answer writing'],['analytics','Insights','chart-no-axes-column','Practice insights']].map(([k,lbl,icon,full])=>`
-              <button type="button" id="pwPracticeTab-${k}" aria-label="${full}" title="${full}" data-ts="${k}" role="tab" aria-controls="pwPracticePane" aria-selected="${state.testSub===k}" tabindex="${state.testSub===k?0:-1}" class="ts-tab ${state.testSub===k?'bg-brand-500 text-white':''}"><i data-lucide="${icon}" aria-hidden="true"></i><span>${lbl}</span></button>
+              <button type="button" id="pwPracticeTab-${k}" aria-label="${full}" title="${full}" data-ts="${k}" role="tab" aria-controls="pwPracticePane" aria-selected="${(state.testSub==='guExam'?'quiz':state.testSub)===k}" tabindex="${(state.testSub==='guExam'?'quiz':state.testSub)===k?0:-1}" class="ts-tab ${(state.testSub==='guExam'?'quiz':state.testSub)===k?'bg-brand-500 text-white':''}"><i data-lucide="${icon}" aria-hidden="true"></i><span>${lbl}</span></button>
             `).join('')}
           </div></div>
-          <div id="pwPracticePane" class="pw-practice-pane" role="tabpanel" aria-labelledby="pwPracticeTab-${state.testSub}">${inner}</div>
+          <div id="pwPracticePane" class="pw-practice-pane" role="tabpanel" aria-labelledby="pwPracticeTab-${state.testSub==='guExam'?'quiz':state.testSub}">${inner}</div>
         </div>
       `;
 
@@ -5698,6 +5699,13 @@
       if (resB) resB.addEventListener('click', () => { state.quizIdx = 0; state.quizScore = 0; state.quizAnswered = {}; renderTests(el); });
 
       if (state.testSub==='quiz' && window.PWMCQ) PWMCQ.mount(document.getElementById('pwMcqMount'));
+      el.querySelector('#pwGuExamOpen')?.addEventListener('click',()=>{state.testSub='guExam';renderTests(el);});
+      if(state.testSub==='guExam'){
+        const host=el.querySelector('#pwGuExamMount');
+        const load=()=>{host.setAttribute('role','status');host.textContent='Loading GU exam practice…';
+          import('./data/mcq/gu-practice/ui.mjs').then(m=>{if(!host.isConnected||state.testSub!=='guExam')return;host.removeAttribute('role');return m.mount(host,{papers:GU_PAPERS,semester:state.selectedSem,onExit:()=>{state.testSub='quiz';renderTests(el);el.querySelector('#pwGuExamOpen')?.focus();}});}).catch(()=>{if(!host.isConnected)return;host.textContent='GU practice is unavailable. Connect once to load the workspace.';const retry=document.createElement('button');retry.type='button';retry.className='pw-button';retry.textContent='Retry';retry.onclick=load;host.append(retry);});
+        };load();
+      }
       if (state.testSub==='pyqs') {
         if(!el.querySelector('#pwPyqLoading'))wirePyqLibrary(el);
         else {
@@ -7250,7 +7258,7 @@ function currentRoute(){
       if(isGuSelected()&&guSyllabusMode)return '#/gu-syllabus/'+(Number(state.selectedSem)||1);
       return '#/notes'+(state.selectedSem&&state.selectedSem!=='all'?'/sem/'+state.selectedSem:'');
     }
-    if(state.activeNav==='tests')return ({quiz:'#/mcq',mock:'#/mock',writing:'#/writing',analytics:'#/insights',pyqs:'#/pyq'})[state.testSub]||'#/pyq';
+    if(state.activeNav==='tests')return ({quiz:'#/mcq',guExam:'#/gu-exam',mock:'#/mock',writing:'#/writing',analytics:'#/insights',pyqs:'#/pyq'})[state.testSub]||'#/pyq';
     if(state.activeNav==='library'){
       if(state.libSub==='thinkers'&&state.openThinkerId)return '#/thinker/'+encodeURIComponent(state.openThinkerId);
       return state.libSub&&state.libSub!=='thinkers'?'#/library/'+state.libSub:'#/thinkers';
@@ -7294,6 +7302,7 @@ function applyRoute(route){
       else navigateWorkspace('tests',true);
     }
     else if(parts[0]==='mcq'){state.testSub='quiz';navigateWorkspace('tests',false);state.testSub='quiz';renderAll();}
+    else if(parts[0]==='gu-exam'){state.testSub='guExam';navigateWorkspace('tests',false);state.testSub='guExam';renderAll();}
     else if(parts[0]==='mock'){state.testSub='mock';navigateWorkspace('tests',false);state.testSub='mock';renderAll();}
     else if(parts[0]==='writing'||parts[0]==='insights'){state.testSub=parts[0]==='writing'?'writing':'analytics';navigateWorkspace('tests',false);}
     else if(parts[0]==='thinker'){
