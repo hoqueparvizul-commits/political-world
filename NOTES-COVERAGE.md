@@ -165,7 +165,7 @@ Counts include direct reader descriptors and the app’s explicitly linked `altP
 | uoh | 22 | 12 | PS-401, PS-403, PS-404, Legacy theory, PS-455, PS-457, Legacy foreign policy, Legacy human rights, PS-551, PS-552 |
 | jmi | 18 | 18 | None |
 | amu | 24 | 24 | None |
-| dibrugarh | 34 | 34 | None |
+| dibrugarh | 36 | 36 | None |
 | dibrugarh_archive | 16 | 0 | PSCC1, PSCC2, PSCC3, PSCC4, PSCC5, PSCC6, PSCC7, PSCC8, PSCC9, PSCC10, PSCC11, PSCC12, PSCC13, PSCC14, PSCC15, PSCC16 |
 | rtu | 41 | 41 | None |
 
@@ -218,3 +218,7 @@ New distinct current Dibrugarh revised FYUGP 2026–27 Minor path entries: MINPS
 ## v145 paper-wise additions
 
 New distinct Dibrugarh revised FYUGP 2026–27 course entries: MINPSC5 Understanding Global Politics, Semester 5 Minor, official physical pp90–92, 10 topics/7,023 original words; MINPSC6 Governance: Issues and Challenges, Semester 6 Minor, official physical pp110–111, 13 topics/5,922 original words; MINPSC7 Contemporary Politics in Assam, Semester 7 Minor, official physical pp126–127, 12 topics/5,861 original words; GECPSC1 Human Rights, Semester 1 Generic elective, official physical pp20–21, 10 topics/7,017 original words. MINPSC5–7 are four-credit Minor pathway courses; GECPSC1 is a three-credit Generic elective, not Major or Minor. Together 19 native reader documents, 45 topics and 25,823 original words. All eight current Minor identities are now indexed with dedicated notes. All 34 currently indexed current DIB26 courses have dedicated readers for every indexed unit; this is not a claim of complete unindexed GEC, SEC, or alternative pathways, nor historical archive coverage. Earlier course identities, records and source metadata are retained.
+
+## v146 paper-wise additions
+
+New distinct Dibrugarh revised FYUGP 2026–27 course entries: GECPSC2 Understanding Gandhi and Ambedkar, Semester 2 Generic elective, official physical pp33–35, 12 topics/7,474 original words; SEC107 Legal Literacy, Semester 1 Skill enhancement, official physical pp22–23 (readings pp23–26), 15 topics/6,396 original words. Both are three-credit courses, distinct Generic elective and Skill enhancement tracks, neither is Major or Minor. Together 8 native reader documents, 27 topics and 13,870 original words. All 36 currently indexed current DIB26 courses have dedicated readers for every indexed unit; this is not a claim of complete unindexed GEC, SEC, or historical pathways. Existing catalogue, official outline, saved IDs and readers retained.

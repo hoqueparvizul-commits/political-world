@@ -1,5 +1,6 @@
 """Bounded, official notice headline extraction. No linked PDFs are downloaded."""
-import argparse, concurrent.futures, datetime as dt, hashlib, json, re, os
+import argparse, concurrent.futures, datetime as dt, hashlib, json, re, os, time
+from urllib.error import HTTPError, URLError
 from pathlib import Path
 from urllib.parse import parse_qs, urlencode, urljoin, urlsplit, urlunsplit
 from urllib.request import build_opener, Request, HTTPRedirectHandler
@@ -82,7 +83,7 @@ class Redirect(HTTPRedirectHandler):
   return super().redirect_request(req,fp,code,msg,headers,newurl)
 class NoRedirect(HTTPRedirectHandler):
  def redirect_request(self,*args,**kwargs): raise ValueError('API redirect rejected')
-def fetch(k,u):
+def fetch_once(k,u):
  if k=='dibrugarh' and u==DIB_API:
   req=Request(u,headers={'User-Agent':'PoliticalWorldNotices/1.0','Accept':'application/json'})
   with build_opener(NoRedirect()).open(req,timeout=12) as r:
@@ -99,6 +100,20 @@ def fetch(k,u):
   b=r.read(MAX_BODY+1)
   if len(b)>MAX_BODY: raise ValueError('body limit exceeded')
   return b
+
+def fetch(k,u):
+ # Once only for a transient connection/read timeout. Do not retry denials,
+ # rate limits, other errors, changed layouts, or invalid content.
+ # Preserve the 12s request timeout and 8min workflow execution cap; if the
+ # first operation spent over 13s, do not extend it with another attempt.
+ started=time.monotonic()
+ try:
+  return fetch_once(k,u)
+ except (TimeoutError,URLError) as e:
+  if isinstance(e,HTTPError) or not (isinstance(e,TimeoutError) or isinstance(getattr(e,'reason',None),TimeoutError)) or time.monotonic()-started>13:
+   raise
+  time.sleep(1)
+  return fetch_once(k,u)
 
 def candidate_rows(mode,doc):
  if mode=='gu-record':

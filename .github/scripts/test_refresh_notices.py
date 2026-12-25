@@ -1,6 +1,8 @@
 import copy, datetime as dt, json, unittest
 from pathlib import Path
-from refresh_notices import HOSTS, extract, merge, validate
+from refresh_notices import HOSTS, extract, fetch, merge, validate
+from urllib.error import HTTPError, URLError
+from unittest.mock import patch
 
 TODAY=dt.date(2026,12,24)
 EXAMPLES=[
@@ -18,7 +20,46 @@ EXAMPLES=[
 def out(e):
  k,url,mode,doc=e
  return extract(k,url,mode,doc.encode(),TODAY)[0]
+# Exact public RTU result row observed 25 Dec 2026 at result_exam_notice.php.
+# The institution's original headline spelling and publication date are retained.
+RTU_PUBLIC_ROW = """<table><tr><td class="text-danger p-4"><img src="upload/photo/new-icon-gif-2.jpg" style="height:33px;width:33px;">Result of Integrated BBA-MBA 2nd Semester Examiantion, Held in May/June 2026. (Batch: 2025)  <a href="upload/result_exam_notice/1796901818.pdf" class="btn btn-outline-success btn-sm" target="_blank">View</a><br><i class="fa fa-calendar text-dark" aria-hidden="true"></i>  <span class="text-primary">10-Dec-2026</span></td></tr></table>""".encode()
+RTU_RESULTS='https://www.rtuassam.ac.in/result_exam_notice.php'
 class Test(unittest.TestCase):
+ def test_timeout_only_retry_and_exact_public_rtu_row(self):
+  for timeout in (TimeoutError('read timed out'),URLError(TimeoutError('connect timed out'))):
+   with self.subTest(type=type(timeout).__name__), patch('refresh_notices.fetch_once',side_effect=[timeout,RTU_PUBLIC_ROW]) as f, patch('refresh_notices.time.sleep') as sleep:
+    body=fetch('rtu',RTU_RESULTS)
+    self.assertEqual(f.call_count,2);sleep.assert_called_once_with(1)
+    rows,status=extract('rtu',RTU_RESULTS,'rtu',body,TODAY)
+    self.assertEqual((len(rows),status),(1,'recognised'))
+    self.assertEqual(rows[0]['url'],'https://www.rtuassam.ac.in/upload/result_exam_notice/1796901818.pdf')
+    self.assertEqual(rows[0]['title'],'Result of Integrated BBA-MBA 2nd Semester Examiantion, Held in May/June 2026. (Batch: 2025)')
+    self.assertEqual((rows[0]['published'],rows[0]['category']),('2026-12-10','result'))
+    feed_path=Path('data/university-notices.json')
+    if feed_path.exists():
+     feed=validate(json.loads(feed_path.read_text()))
+     previous=copy.deepcopy(feed)
+     self.assertEqual(merge(feed,[('rtu',rows)],TODAY),0)
+     self.assertEqual(feed,previous)
+ def test_never_retry_http_denial_rate_limit_or_invalid_content(self):
+  errors=[HTTPError(RTU_RESULTS,code,'response',None,None) for code in (403,429,503)]
+  errors.extend([URLError('DNS lookup failed'),ValueError('unexpected endpoint or content')])
+  for err in errors:
+   with self.subTest(error=type(err).__name__), patch('refresh_notices.fetch_once',side_effect=err) as f, patch('refresh_notices.time.sleep') as sleep:
+    with self.assertRaises(type(err)):fetch('rtu',RTU_RESULTS)
+    f.assert_called_once_with('rtu',RTU_RESULTS);sleep.assert_not_called()
+  no_layout=b'<html><body>{{Notice.Headline}}</body></html>'
+  with patch('refresh_notices.fetch_once',return_value=no_layout) as f, patch('refresh_notices.time.sleep') as sleep:
+   self.assertEqual(extract('rtu',RTU_RESULTS,'rtu',fetch('rtu',RTU_RESULTS),TODAY),([], 'no recognised notice markup'))
+   f.assert_called_once_with('rtu',RTU_RESULTS);sleep.assert_not_called()
+ def test_two_timeouts_stop_after_second_attempt(self):
+  with patch('refresh_notices.fetch_once',side_effect=TimeoutError('timed out')) as f, patch('refresh_notices.time.sleep') as sleep:
+   with self.assertRaises(TimeoutError):fetch('rtu',RTU_RESULTS)
+   self.assertEqual(f.call_count,2);sleep.assert_called_once_with(1)
+ def test_no_retry_after_expired_retry_budget(self):
+  with patch('refresh_notices.fetch_once',side_effect=TimeoutError('timed out')) as f, patch('refresh_notices.time.sleep') as sleep, patch('refresh_notices.time.monotonic',side_effect=[0,14]):
+   with self.assertRaises(TimeoutError):fetch('rtu',RTU_RESULTS)
+   f.assert_called_once_with('rtu',RTU_RESULTS);sleep.assert_not_called()
  def test_each_layout(self):
   for e in EXAMPLES:
    with self.subTest(e[0]):self.assertEqual(len(out(e)),1)
