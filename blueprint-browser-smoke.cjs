@@ -43,4 +43,22 @@ try{
  // Remove only the UI memory by reload; server denies this resource throughout.
  await page.reload();await page.locator('#copyNoteBtn').waitFor({state:'attached'});await capture(page);const d=page.locator('.pw-reader-utilities');if((await d.getAttribute('open'))===null)await d.locator('summary').click();await ok(page);await copy(page);
  await c.close();console.log('PASS actual SW previous cached-core migration, explicit offline path, reload and exact copy while blueprint network unavailable');
+ // Verified BHU minor aliases use the exact canonical immutable group without mixing saved routes.
+ const minor='BHU::POLMN81',major='BHU::POLMJ81',unit=4,group=Object.values(idx).find(v=>Object.hasOwn(v[1],major)),minorRel='data/notes/blueprints/'+group[0]+'.json',minorExpected=JSON.parse(fs.readFileSync(path.join(root,minorRel))).papers.find(([code])=>code===major)[1].find(([i])=>i===unit)[1];
+ const mc=await browser.newContext({viewport:{width:390,height:844},serviceWorkers:'block',reducedMotion:'reduce'}),mp=await mc.newPage();await init(mp);
+ let minorBlocked=true,minorRequests=0;await mp.route('**/'+minorRel,async route=>{minorRequests++;if(minorBlocked)await route.fulfill({status:503,body:'Synthetic temporary failure'});else await route.continue()});
+ await mp.goto(origin);await mp.locator('#pwHomeCalendar').waitFor();assert.equal(minorRequests,0);
+ await capture(mp);await mp.evaluate(({minor,unit})=>{activateCampusFromPicker('bhu');openPaper(minor,unit)},{minor,unit});await mp.locator('#copyNoteBtn').waitFor({state:'attached'});
+ const md=mp.locator('.pw-reader-utilities');if((await md.getAttribute('open'))===null)await md.locator('summary').click();
+ await mp.getByText('Revision summary unavailable. Reconnect or retry.',{exact:true}).waitFor();assert.ok(await mp.locator('#copyNoteBtn').isDisabled());assert.ok(await mp.locator('#printNoteBtn').isDisabled());
+ minorBlocked=false;await mp.getByRole('button',{name:'Retry revision summary',exact:true}).click();await ok(mp);
+ await mp.locator('#copyNoteBtn').click();assert.ok((await mp.evaluate(()=>window.__copy.at(-1))).includes('EXAM BLUEPRINT:\n'+minorExpected));await mp.locator('#printNoteBtn').click();assert.equal(await mp.evaluate(()=>window.__print),1);
+ assert.equal(await mp.evaluate(({minor,major,unit})=>[state.openPaperCode,pwReaderPaper(minor).units[unit].examBlueprint,Object.hasOwn(pwReaderPaper(major).units[unit],'examBlueprint')],{minor,major,unit}).then(a=>JSON.stringify(a)),JSON.stringify([minor,minorExpected,false]));
+ assert.ok((await mp.evaluate(minor=>pwPaperOfflinePaths(minor),minor)).includes(minorRel));assert.equal(minorRequests,2);await mc.close();
+ const oc=await browser.newContext({viewport:{width:390,height:844},serviceWorkers:'allow',reducedMotion:'reduce'}),op=await oc.newPage();await init(op);await op.goto(origin);await op.locator('#pwHomeCalendar').waitFor();await op.waitForFunction(()=>!!navigator.serviceWorker.controller,null,{timeout:45000});
+ await op.evaluate(({minor,unit})=>{activateCampusFromPicker('bhu');openPaper(minor,unit)},{minor,unit});await op.locator('#copyNoteBtn').waitFor({state:'attached'});await ok(op);
+ await op.locator('[data-pw-download-paper]').click();await op.waitForFunction(()=>document.querySelector('[data-pw-download-paper]')?.textContent.includes('Offline ready'),null,{timeout:45000});
+ assert.ok(await op.evaluate(async code=>pwOfflinePaperReady(code),minor));assert.ok(await op.evaluate(async rel=>!!await (await caches.open('political-world-readings-v1')).match(new URL(rel,location.href)),minorRel));
+ await oc.close();console.log('PASS actual BHU minor fail/retry, exact summary copy/print, preserved canonical, saved offline group and native companion paths');
+
 }finally{await browser.close();server.close()}})().catch(e=>{console.error(e);server.close();process.exitCode=1});
