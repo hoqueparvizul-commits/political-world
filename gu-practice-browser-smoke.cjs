@@ -20,7 +20,10 @@ const saved=p=>p.evaluate(()=>JSON.parse(localStorage.getItem('pwGuExamAttemptV1
 const pdfText=async p=>normalized(execFileSync('pdftotext',['-','-'],{input:await p.pdf({format:'A4',preferCSSPageSize:true}),encoding:'utf8'}));
 (async()=>{
  const mod=await import(pathToFileURL(path.join(root,dir,'ui.mjs')).href),catalog=mod.validateIndex(raw,papers);
- assert.equal(catalog.entries.length,901);assert.equal(raw.mcq.length,501);assert.equal(raw.writtenIndex.length,400);
+ assert.equal(catalog.entries.length,2401);assert.equal(raw.mcq.length,2001);assert.equal(raw.writtenIndex.length,400);
+ assert.equal(raw.mcq.filter(e=>e.sem===7).length,501,'Preserve exact GU7 MCQ inventory');
+ assert.equal(raw.writtenIndex.filter(e=>e.sem===7).length,400,'Preserve exact GU7 written inventory');
+ for(const sem of [1,2,4])assert.equal(raw.mcq.filter(e=>e.sem===sem).length,500,'Exact semester '+sem+' practice inventory');
  const filters={sem:'7',paper:'POL070104',unit:'0',topic:'2',kind:'mixed',marks:'all'};
  const pool=mod.selectPool(catalog.entries,filters),entries=mod.choose(pool,pool.length,'ordered');
  const items=await mod.loadSelected(entries,catalog,async f=>({ok:true,json:async()=>read(f)}));
@@ -40,7 +43,14 @@ const pdfText=async p=>normalized(execFileSync('pdftotext',['-','-'],{input:awai
   const c=await context(width),p=await c.newPage(),errors=[];p.setDefaultTimeout(25000);p.on('pageerror',e=>errors.push(e.message));
   log.length=0;await p.goto(base+'/#/home');await p.locator('#pwHomeCalendar').waitFor();assert(!log.some(x=>x.startsWith(dir)),'No eager GU module/catalogue fetch on Home');assert.equal(await p.locator('#pwGuExamOpen').count(),0);
   await p.goto(base+'/#/mcq');await p.locator('#pwGuExamOpen').waitFor();await oldTabs(p);
-  log.length=0;await p.locator('#pwGuExamOpen').click();await configure(p);
+  log.length=0;await p.locator('#pwGuExamOpen').click();
+  await p.locator('[data-gx-field="sem"]').waitFor();
+  for(const sem of [1,2,4]){
+   await choose(p,'sem',sem);await choose(p,'kind','mcq');
+   assert.match(await p.locator('[data-gx-available]').innerText(),/^500 available/,'Exact hosted semester '+sem+' count');
+   assert.equal(await p.locator('[data-gx-field="count"]').getAttribute('max'),'500','Question count bound');
+  }
+  await configure(p);
   assert(!log.some(x=>x.startsWith(dir+'written-')),'No model or written file prefetched by filter counts');
   await start(p);assert.equal(await btn(p,'key').count(),0);noKey(await p.locator('.gu-exam').innerText());
   assert(await p.locator('.gu-exam').evaluate(e=>e.scrollWidth<=e.clientWidth+1),'GU practice has no horizontal overflow');

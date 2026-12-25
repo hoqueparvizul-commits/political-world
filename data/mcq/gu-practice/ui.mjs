@@ -16,6 +16,11 @@ export function validateIndex(raw,papers){
     const p=byCode.get(e?.paperCode);
     if(!nonempty(e?.id)||seen.has(e.id)||!p||p.sem!==e.sem||!Number.isInteger(e.unitIdx)||e.unitIdx<0||!Number.isInteger(e.topicIdx)||e.topicIdx<0||!nonempty(title(getTopic(p,e.unitIdx,e.topicIdx))))fail('Unverified or duplicate GU topic metadata.');
     seen.add(e.id);
+    const hasAlias=e.legacyPaperCode!==undefined||e.legacySourceRef!==undefined;
+    if(hasAlias){
+      const aliases={POL010104:'POL4100104MJ','GU26::14':'SEC Panchayati Raj in Practice'};
+      if(kind!=='mcq'||p.sem!==1||aliases[p.code]!==e.legacyPaperCode||!nonempty(e.legacySourceRef))fail('Unverified explicit legacy GU alias.');
+    }
     if(kind==='mcq'){if(!safeFile(e.chunk))fail('Invalid MCQ chunk.');return {...e,kind,marks:1};}
     if(!MARKS.includes(e.marks)||!files.has(e.file))fail('Invalid written index.');
     files.get(e.file).seen++;return {...e,kind};
@@ -58,8 +63,11 @@ export async function loadSelected(entries,catalogue,fetcher=fetch){
     if(!q||q.sem!==e.sem||!nonempty(q.q)||!nonempty(q.sourceRef))fail('An indexed question cannot be verified.');
     const uniqueAlias=p.displayCode&&catalogue.byCode.size&&[...catalogue.byCode.values()].filter(z=>z.displayCode===p.displayCode).length===1&&q.paperCode===p.displayCode;
     if(e.kind==='mcq'){
-      if((q.university!==undefined&&q.university!=='gu')||q.paperCode!==p.code&&!uniqueAlias||q.unitIdx!==undefined&&q.unitIdx!==e.unitIdx||q.topicIdx!==undefined&&q.topicIdx!==e.topicIdx||!Array.isArray(q.opts)||q.opts.length!==4||!q.opts.every(nonempty)||new Set(q.opts.map(norm)).size!==4||!Number.isInteger(q.ans)||q.ans<0||q.ans>3||!nonempty(q.exp))fail('MCQ source or options do not match its exact GU index.');
-      if(q.university===undefined&&!/\bGU\b|Gauhati University/i.test(q.sourceRef))fail('Unverified legacy GU provenance.');
+      const explicitAlias=e.legacyPaperCode!==undefined;
+      const exactLegacy=explicitAlias&&q.sem===1&&q.verified===true&&q.university===undefined&&q.paperCode===e.legacyPaperCode&&q.sourceRef===e.legacySourceRef;
+      if(explicitAlias&&!exactLegacy)fail('An explicit legacy GU identity or provenance does not match.');
+      if((q.university!==undefined&&q.university!=='gu')||q.paperCode!==p.code&&!uniqueAlias&&!exactLegacy||q.unitIdx!==undefined&&q.unitIdx!==e.unitIdx||q.topicIdx!==undefined&&q.topicIdx!==e.topicIdx||!Array.isArray(q.opts)||q.opts.length!==4||!q.opts.every(nonempty)||new Set(q.opts.map(norm)).size!==4||!Number.isInteger(q.ans)||q.ans<0||q.ans>3||!nonempty(q.exp))fail('MCQ source or options do not match its exact GU index.');
+      if(q.university===undefined&&!exactLegacy&&!/\bGU\b|Gauhati University/i.test(q.sourceRef))fail('Unverified legacy GU provenance.');
     }else if(q.paperCode!==p.code||q.unitIdx!==e.unitIdx||q.topicIdx!==e.topicIdx||q.marks!==e.marks||!nonempty(q.answer)||!nonempty(q.explanation))fail('Written question does not match its index.');
     const stem=norm(q.q);if(!stem||stems.has(stem))fail('Duplicate question text detected. No attempt was created; please retry with another selection.');stems.add(stem);
     const meta={id:e.id,sem:e.sem,paperCode:e.paperCode,paperTitle:p.title,unitIdx:e.unitIdx,topicIdx:e.topicIdx,topic:title(getTopic(p,e.unitIdx,e.topicIdx)),kind:e.kind,marks:e.marks,q:q.q,sourceRef:q.sourceRef};
