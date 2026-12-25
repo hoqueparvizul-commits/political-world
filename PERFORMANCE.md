@@ -186,3 +186,7 @@ Four current Dibrugarh paper collections, 20 native readers, 47 topics and 33,50
 ## v147 preparation
 
 2 distinct Dibrugarh GEC and SEC course identities, 8 native readers, 22 topics and 13,694 original words; 40 distinct dictionary terms and 20 original practice questions. Calendar saves and deletes now preserve separate stale same-origin tab edits and pending session-only edits, with no schema change; existing official feed retained and no new dependency or media. Required startup shell: **3,796,142 bytes raw / 820,227 bytes estimated gzip**; prior v146: 3,784,916 raw / 818,254 gzip. Full responsive browser CI and Pages verification pending.
+
+## v148 preparation
+
+8 separate DIB26 and AMU course identities, 32 native readers, 96 topic pages and 55,189 original words; 40 distinct dictionary terms and 20 original practice questions. Notebook unit labels now reflect actual official and study-extension order without changing existing saved locations; a first-time offline resume opens the first ordered unit, existing reading is preserved. All new academic payloads remain lazy; no new media or dependency, prior official notices and existing academic files retained. Required startup shell: **3,840,368 bytes raw / 827,092 bytes estimated gzip**; prior v147: 3,796,142 raw / 820,227 gzip. Full responsive hosted browser CI and Pages verification pending.
