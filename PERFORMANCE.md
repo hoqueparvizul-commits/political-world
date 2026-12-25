@@ -174,3 +174,7 @@ Four current Dibrugarh paper collections, 20 native readers, 47 topics and 33,50
 ## v144 preparation
 
 4 distinct current Dibrugarh Minor paper identities and original collections, 19 dedicated native readers, 45 topic pages, 27,327 original words; 80 distinct dictionary terms and 40 original practice questions. PYQ local paper search no longer combines a hidden header suggestion query, so exact paper/year filters and clearing work as shown. Earlier content, theme, Home and official notice data preserved. Required startup shell: **3,751,842 bytes raw / 812,660 bytes estimated gzip**; prior v143: 3,729,189 raw / 809,487 gzip. No new startup dependency or media; full browser CI and Pages verification pending.
+
+## v145 preparation
+
+4 distinct new Dibrugarh Minor and Generic elective identities, 19 native readers, 45 topics and 25,823 original words; 40 distinct dictionary terms and 20 original practice questions. Full-screen note reader gains modal semantics, focus trapping and opener restoration. Existing theme, Home and preserved official notice data unchanged. Required startup shell: **3,774,883 bytes raw / 816,472 bytes estimated gzip**; prior v144: 3,751,842 raw / 812,660 gzip. No new dependency or media; full browser CI and Pages verification pending.

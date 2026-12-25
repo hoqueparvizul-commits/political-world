@@ -2085,3 +2085,67 @@ Term-level references:
 - Agricultural Market Information System (AMIS) — AMIS
 - AMIS Global Market Information Group — AMIS
 - AMIS Rapid Response Forum — AMIS
+
+### Batch 049 — International humanitarian response governance (40 original definitions)
+Primary/institutional authorities:
+- OCHA: [UN OCHA institutional history and Resolution 46/182](https://www.unocha.org/ocha).
+- HPC: [OCHA Humanitarian Programme Cycle overview](https://knowledge.base.unocha.org/wiki/spaces/hpc/pages/3993075713/About%2Bthe%2BHPC).
+- HRP: [OCHA Humanitarian Response Planning guidance](https://knowledge.base.unocha.org/wiki/spaces/hpc/pages/3992879112/Response%2BPlanning).
+- JIAF: [OCHA Joint Intersectoral Analysis Framework](https://knowledge.base.unocha.org/wiki/spaces/hpc/pages/3993403412/JIAF%2BQuestions%2Band%2BAnswers).
+- CERF: [OCHA CERF official FAQ and funding windows](https://www.unocha.org/uns-global-emergency-fund-cerf-faq).
+- FTS: [OCHA Financial Tracking Service overview](https://www.unocha.org/publications/report/world/financial-tracking-service-fts-tracking-humanitarian-funding-overview-0).
+- UNDAC: [OCHA UN Disaster Assessment and Coordination](https://www.unocha.org/united-nations-disaster-assessment-and-coordination); [OCHA international emergency coordination](https://www.unocha.org/we-coordinate).
+- GB: [European Commission Grand Bargain overview](https://civil-protection-humanitarian-aid.ec.europa.eu/what/humanitarian-aid/grand-bargain_en); [Grand Bargain original agreement](https://gblocalisation.ifrc.org/wp-content/uploads/2018/06/grand_bargain_final_22_may_final-2_0.pdf).
+- LOC: [Grand Bargain localization workstream](https://gblocalisation.ifrc.org/); [OCHA localization](https://www.unocha.org/es/node/68).
+- AAP: [IASC institutional commitments and AAP/PSEA linkages](https://psea.interagencystandingcommittee.org/sites/default/files/IASC%20Essential%20Linkages%20Between%20AAP%20and%20PSEA%20-%202-pager.pdf).
+- CENG: [IASC collective communication and community engagement guide](https://psea.interagencystandingcommittee.org/sites/default/files/CDAC%20-%20Collective%20Communication%20%26%20Community%20Engagement%20-%20How%20To%20Guide.pdf).
+- MOVE: [ICRC International Red Cross and Red Crescent Movement](https://www.icrc.org/en/international-red-cross-and-red-crescent-movement).
+- PRINC: [ICRC Fundamental Principles](https://www.icrc.org/en/our-fundamental-principles).
+- CONF: [ICRC International Conference](https://www.icrc.org/en/international-conference).
+- COUNCIL: [ICRC Council of Delegates](https://www.icrc.org/en/document/council-delegates).
+- STAT: [Red Cross and Red Crescent Movement Statutes](https://casebook.icrc.org/case-study/statutes-international-red-cross-and-red-crescent-movement).
+- DREF: [IFRC Disaster Response Emergency Fund](https://www.ifrc.org/disaster-response-emergency-fund-dref); [IFRC DREF response pillar](https://go.ifrc.org/dref/response-pillar); [IFRC DREF anticipatory pillar](https://go.ifrc.org/dref/anticipatory-pillar).
+- IDRL: [IFRC International Disaster Response Law](https://disasterlaw.ifrc.org/IDRL); [IDRL Model Act](https://www.ifrc.org/docs/IDRL/MODEL%20ACT%20ENGLISH.pdf).
+- DECREE: [IFRC Model Emergency Decree](https://disasterlaw.ifrc.org/media/1324).
+
+Term-level references:
+- UN General Assembly Resolution 46/182 — OCHA
+- Emergency Relief Coordinator (ERC) — OCHA
+- UN Consolidated Appeals Process — HPC
+- Humanitarian Programme Cycle (HPC) — HPC
+- Humanitarian Needs Overview (HNO) — HPC
+- Humanitarian Response Plan (HRP) — HRP
+- Humanitarian response monitoring — HRP
+- Joint Intersectoral Analysis Framework (JIAF) — JIAF
+- Humanitarian Coordinator (HC) — CERF
+- Financial Tracking Service (FTS) — FTS
+- CERF Rapid Response window — CERF
+- CERF Underfunded Emergencies window — CERF
+- United Nations Disaster Assessment and Coordination (UNDAC) — UNDAC
+- International Search and Rescue Advisory Group (INSARAG) — UNDAC
+- Grand Bargain on humanitarian financing — GB
+- Grand Bargain 3.0 framework — GB
+- Humanitarian localization — LOC
+- Grand Bargain localization funding commitment — LOC
+- Grand Bargain localization marker — LOC
+- Humanitarian quality funding — GB
+- Humanitarian accountability to affected populations (AAP) — AAP
+- Collective humanitarian community engagement — CENG
+- Protection from sexual exploitation and abuse (PSEA) — AAP
+- International Red Cross and Red Crescent Movement — MOVE
+- International Committee of the Red Cross (ICRC) — MOVE
+- International Federation of Red Cross and Red Crescent Societies (IFRC) — MOVE
+- National Red Cross and Red Crescent Society — MOVE
+- Auxiliary role in humanitarian action — PRINC
+- International Conference of the Red Cross and Red Crescent — CONF
+- Council of Delegates of the Red Cross and Red Crescent Movement — COUNCIL
+- Standing Commission of the Red Cross and Red Crescent — STAT
+- Red Cross and Red Crescent principle of unity — PRINC
+- Red Cross and Red Crescent principle of universality — PRINC
+- IFRC Disaster Response Emergency Fund (DREF) — DREF
+- DREF Response Pillar — DREF
+- DREF Anticipatory Pillar — DREF
+- International disaster response law (IDRL) — IDRL
+- IDRL Guidelines — IDRL
+- IDRL Model Act — IDRL
+- IDRL Model Emergency Decree — DECREE
