@@ -1565,14 +1565,15 @@ jobs:
                 await scopedVideo.waitFor();
                 assert.match(await scopedVideo.locator('#pw-reel-title').innerText(),/Dibrugarh.*Semester 1 videos/i);
                 await scopedVideo.locator('[data-video-id="H0CTHVCkm90"]').waitFor();
-                const dibSemesterOneVideos=['qz2-X1LrOPg','crBi4dPUFQc','3imIf8NAcWQ','1mVuM6OeT7w','2K9GsKHczZs','s_iwrt7D5OA','H0CTHVCkm90'].sort();
+                const dibSemesterOneVideos=['qz2-X1LrOPg','crBi4dPUFQc','3imIf8NAcWQ','1mVuM6OeT7w','2K9GsKHczZs','s_iwrt7D5OA','RsldtV4jWA0','H0CTHVCkm90'].sort();
                 const actualDibSemesterOneVideos=()=>scopedVideo.locator('[data-video-id]').evaluateAll(nodes=>nodes.map(node=>node.dataset.videoId).sort());
-                assert.deepEqual(await actualDibSemesterOneVideos(),dibSemesterOneVideos,'Dibrugarh Semester 1 includes five major-relevant videos, one minor-relevant video and one new GEC-relevant video');
+                assert.deepEqual(await actualDibSemesterOneVideos(),dibSemesterOneVideos,'Dibrugarh Semester 1 includes five major-relevant videos, one minor-relevant video, one GEC-relevant video and one new SEC-relevant video');
                 assert.match(await scopedVideo.locator('[data-video-id="s_iwrt7D5OA"] .pw-video-match').innerText(),/Concepts and Debates in Political Theory.*Equal and Universal Citizenship; Globalization/i);
                 assert.match(await scopedVideo.locator('[data-video-id="H0CTHVCkm90"] .pw-video-match').innerText(),/Understanding Political Theory.*distributive justice/i);
                 assert.equal(await scopedVideo.locator('[data-video-id="qz2-X1LrOPg"]').count(),1);
                 assert.match(await scopedVideo.locator('[data-video-id="qz2-X1LrOPg"] .pw-video-match').innerText(),/Understanding Political Theory.*democracy/i);
                 assert.match(await scopedVideo.locator('[data-video-id="2K9GsKHczZs"] .pw-video-match').innerText(),/Human Rights.*Human Rights and the Indian Constitution/i);
+                assert.match(await scopedVideo.locator('[data-video-id="RsldtV4jWA0"] .pw-video-match').innerText(),/Legal Literacy.*Caste, ethnic and religious discrimination/i);
                 assert.equal(await scopedVideo.locator('[data-video-id="J0gosGXSgsI"],[data-video-id="_URf07Rb_EU"]').count(),0,'No irrelevant foreign-specific clips leak into this semester');
                 assert.equal(await scopedVideo.locator('.pw-episode-list').evaluate(e=>getComputedStyle(e).gridTemplateColumns.split(' ').length),viewport.width<=620?1:2);
                 assert.equal(await scopedVideo.locator('[data-clear-search]').isVisible(),false,'No empty-search clear button consuming space');
@@ -1599,7 +1600,7 @@ jobs:
                 await scopedVideo.locator('[data-clear-search]').click();
                 assert.equal(await scopedVideo.locator('[data-clear-search]').isVisible(),false);
                 assert.equal(await page.evaluate(()=>document.activeElement.id),'pwVideoSearch');
-                assert.deepEqual(await actualDibSemesterOneVideos(),dibSemesterOneVideos,'All seven exact semester matches restored');
+                assert.deepEqual(await actualDibSemesterOneVideos(),dibSemesterOneVideos,'All eight exact semester matches restored');
                 // Keep playback/back behavior and focus; no need to depend on remote streaming uptime.
                 await scopedVideo.locator('[data-video-id="qz2-X1LrOPg"]').click();
                 await scopedVideo.locator('[data-episode-back]').waitFor();
@@ -1607,7 +1608,7 @@ jobs:
                 assert.ok(await scopedVideo.evaluate(e=>e.hasAttribute('data-watching')));
                 await scopedVideo.locator('[data-episode-back]').click();
                 assert.equal(await scopedVideo.locator('.pw-episode-screen iframe').count(),0);
-                assert.deepEqual(await actualDibSemesterOneVideos(),dibSemesterOneVideos,'All seven exact semester matches restored');
+                assert.deepEqual(await actualDibSemesterOneVideos(),dibSemesterOneVideos,'All eight exact semester matches restored');
                 assert.equal(await page.evaluate(()=>document.activeElement.dataset.videoId),'qz2-X1LrOPg');
                 await scopedVideo.locator('[data-close]').click();
                 await scopedVideo.waitFor({state:'detached'});
@@ -4100,6 +4101,31 @@ jobs:
                       await topics.nth(t).click();
                       await page.locator('.unit-note-reading').getByText(expected[t],{exact:true}).waitFor();
                       assert.ok((await page.locator('.unit-note-reading').innerText()).length>500,'Actual original Minor/GEC reader body');
+                      await page.locator('[data-topic-back]').first().click();
+                      await topics.nth(t).waitFor();
+                    }
+                  }
+                }
+                // New Dibrugarh Generic elective and Skill enhancement identities.
+                for(const [code,sourcePage,headings,track] of [["GECPSC2", 33, [["1.1.1 The ethical foundations of Gandhian politics", "1.2.1 The relationship between wealth and social responsibility", "1.3.1 Gandhi's opposition to untouchability"], ["2.1.1 Hind Swaraj and the problem of progress", "2.2.1 Swaraj beyond national independence", "2.3.1 State power and decentralized self-government"], ["3.1.1 Ambedkar's intellectual context", "3.2.1 Religion, morality and social order", "3.3.1 Political safeguards and substantive citizenship"], ["4.1.1 Common opposition, distinct approaches", "4.2.1 Political representation under colonial rule", "4.3.1 Competing diagnoses of modernity"]], "Generic elective"], ["SEC107", 22, [["A. Why legal literacy matters", "A. Structure of the judiciary", "A. Constitutional remedies", "A. Different forms of dispute resolution"], ["A. Information, complaint and investigation", "A. Arrest and constitutional protection", "A. Bail and judicial discretion"], ["A. Dowry prohibition", "A. Workplace protection and constitutional background", "A. Consumer rights and institutions", "A. Legal protection in digital environments"], ["A. A general framework for responding to legal problems", "A. Constitutional protections and statutory remedies", "A. Public versus private legal claims", "A. Structured classroom template"]], "Skill enhancement"]]){
+                  await nav('syllabus').click();
+                  await pickNotesCampus('dibrugarh');
+                  const card=page.locator('[data-op="DIB26::'+code+'"]');
+                  assert.equal(await card.count(),1,'Exact independent GEC/SEC course identity');
+                  await card.click();
+                  await page.locator('.pw-reader-paper-head a[href*="feO9QSTLB6BOxwJYGn5lezxvJhdyKzoJ4aLJ618Z.pdf#page='+sourcePage+'"]').waitFor();
+                  const meta=await page.locator('.pw-reader-meta').innerText();
+                  assert.ok(meta.includes('2026–27')&&meta.includes(track),'Correct official educational track');
+                  assert.equal(await page.locator('[data-ui]').count(),headings.length);
+                  for(const [u,expected] of headings.entries()){
+                    if(viewport.width!==390&&u>0)break;
+                    await page.locator('[data-ui="'+u+'"]').click();
+                    const topics=page.locator('nav[aria-label="Topics in this unit"] [data-open-topic]');
+                    await topics.last().waitFor();assert.equal(await topics.count(),expected.length);
+                    for(let t=0;t<(viewport.width===390?expected.length:1);t++){
+                      await topics.nth(t).click();
+                      await page.locator('.unit-note-reading').getByText(expected[t],{exact:true}).waitFor();
+                      assert.ok((await page.locator('.unit-note-reading').innerText()).length>500,'Actual original GEC/SEC reader body');
                       await page.locator('[data-topic-back]').first().click();
                       await topics.nth(t).waitFor();
                     }
