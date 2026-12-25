@@ -178,3 +178,7 @@ Four current Dibrugarh paper collections, 20 native readers, 47 topics and 33,50
 ## v145 preparation
 
 4 distinct new Dibrugarh Minor and Generic elective identities, 19 native readers, 45 topics and 25,823 original words; 40 distinct dictionary terms and 20 original practice questions. Full-screen note reader gains modal semantics, focus trapping and opener restoration. Existing theme, Home and preserved official notice data unchanged. Required startup shell: **3,774,883 bytes raw / 816,472 bytes estimated gzip**; prior v144: 3,751,842 raw / 812,660 gzip. No new dependency or media; full browser CI and Pages verification pending.
+
+## v146 preparation
+
+2 distinct Dibrugarh GEC and SEC course identities, 8 native readers, 27 topics and 13,870 original words; 40 distinct dictionary terms and 20 original practice questions. Notice updater retries only a bounded transient timeout once; existing official feed retained, no client-side dependency or media addition. Required startup shell: **3,784,916 bytes raw / 818,254 bytes estimated gzip**; prior v145: 3,774,883 raw / 816,472 gzip. Full browser and independent notice fixture CI plus Pages verification pending.
