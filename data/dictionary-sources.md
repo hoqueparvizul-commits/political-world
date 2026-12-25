@@ -2606,3 +2606,396 @@ Term-level references:
 - Ljubljana Guidelines — Ljubljana
 - Graz Recommendations — Graz
 - Siena Recommendations on Contested Histories — Siena
+
+### Batch 057 — Public procurement and fiscal accountability (40 original definitions)
+
+Primary source materials (UNCITRAL model legislation and official guide, Open Contracting Partnership standards, IMF and PEFA diagnostic and statistical standards, World Bank research methods; original paraphrases, not advice concerning any jurisdiction):
+
+- Model: https://uncitral.un.org/en/texts/procurement_infrastructure/2011Model ; https://uncitral.un.org/sites/default/files/procurement/procurem/ml-procurement-2011/2011-Model-Law-on-Public-Procurement-e.pdf#page=24 ; same official PDF pp32–33
+- Methods: https://uncitral.un.org/sites/default/files/procurement/procurem/ml-procurement-2011/2011-Model-Law-on-Public-Procurement-e.pdf#page=37 ; https://uncitral.un.org/sites/uncitral.un.org/files/media-documents/uncitral/en/guide-enactment-model-law-public-procurement-e.pdf#page=367
+- Guide: https://uncitral.un.org/sites/default/files/media-documents/uncitral/en/guide-enactment-model-law-public-procurement-e.pdf#page=131
+- Preselect: https://uncitral.un.org/sites/default/files/media-documents/uncitral/en/guide-enactment-model-law-public-procurement-e.pdf#page=126
+- Challenge: https://uncitral.un.org/sites/default/files/media-documents/uncitral/en/guide-enactment-model-law-public-procurement-e.pdf#page=325 ; https://uncitral.un.org/sites/default/files/media-documents/uncitral/en/guide-enactment-model-law-public-procurement-e.pdf#page=342
+- OCDS: https://standard.open-contracting.org/latest/en/primer/how/ ; https://standard.open-contracting.org/latest/en/schema/identifiers/
+- OC4IDS: https://standard.open-contracting.org/infrastructure/latest/en/projects/ ; https://standard.open-contracting.org/infrastructure/latest/en/reference/schema/
+- PIMA: https://infrastructuregovern.imf.org/content/PIMA/Home/PimaTool/What-is-PIMA.html
+- CPIMA: https://infrastructuregovern.imf.org/content/PIMA/Home/PimaTool/C-PIMA.html
+- FTC: https://www.imf.org/en/topics/fiscal-policies/fiscal-transparency ; https://www.imf.org/external/np/fad/trans/Code2019.pdf
+- PEFAClimate: https://www.pefa.org/resources/supplementary-framework-assessing-climate-responsive-public-financial-management
+- PEFA: https://www.pefa.org/node/119 ; https://www.pefa.org/resources/ ; https://www.pefa.org/node/4602 ; https://www.pefa.org/node/4586
+- RevenueComposition: https://www.pefa.org/index.php/node/4771
+- DebtRecon: https://www.pefa.org/node/4803
+- Compliance: https://www.pefa.org/index.php/node/4860
+- RevenueAcct: https://www.pefa.org/node/4685 ; https://www.pefa.org/assessments/summary/5425
+- GFSM: https://www.imf.org/external/pubs/ft/gfs/manual/2014/gfsfinal.pdf#page=21
+- Integrity: https://www.pefa.org/node/4939
+- Check: https://www.pefa.org/resources/pefa-check-quality-endorsement-pefa-assessments ; https://www.pefa.org/node/4722
+- PIMAHandbook: https://infrastructuregovern.imf.org/content/PIMA/Home/Knowledge-Hub/FAQs.html
+- PETS: https://documents1.worldbank.org/curated/en/388041468177874064/pdf/564480PUB0publ10Box349496B01PUBLIC1.pdf#page=11
+- QSDS: https://documents1.worldbank.org/curated/en/456871468760491581/pdf/303420Survey0tools0dehn.pdf#page=3
+
+Term-level references:
+
+- UNCITRAL Model Law on Public Procurement — Model
+- Restricted tendering — Methods
+- Request for quotations (RFQ) — Methods
+- Request for proposals without negotiation — Methods
+- Two-stage tendering — Methods
+- Request for proposals with dialogue — Methods
+- Request for proposals with consecutive negotiations — Methods
+- Competitive negotiations in procurement — Methods
+- Electronic reverse auction — Methods
+- Single-source procurement — Methods
+- Procurement method justification — Methods
+- Supplier prequalification — Preselect
+- Supplier preselection — Preselect
+- Abnormally low submission — Guide
+- Tender security — Model
+- Procurement proceedings record — Model
+- Procurement challenge suspension — Challenge
+- Procurement contract award notice — Model
+- Open Contracting Process Identifier (OCID) — OCDS
+- Quantitative Service Delivery Survey (QSDS) — QSDS
+- Open Contracting for Infrastructure Data Standard (OC4IDS) — OC4IDS
+- Public Investment Management Assessment (PIMA) — PIMA
+- Climate Public Investment Management Assessment (C-PIMA) — CPIMA
+- Fiscal Transparency Code — FTC
+- Fiscal Transparency Evaluation (FTE) — FTC
+- Climate-responsive PEFA assessment — PEFAClimate
+- Aggregate expenditure outturn — PEFA
+- Expenditure composition outturn — PEFA
+- Aggregate revenue outturn — PEFA
+- Revenue composition outturn — RevenueComposition
+- Public Expenditure Tracking Survey (PETS) — PETS
+- Government debt data reconciliation — DebtRecon
+- Revenue compliance improvement plan — Compliance
+- Revenue accounts reconciliation — RevenueAcct
+- Revenue arrears aging — PEFA
+- Government Finance Statistics Manual 2014 (GFSM 2014) — GFSM
+- Expenditure commitment ceiling — PEFA
+- Financial data integrity controls — Integrity
+- PEFA Check — Check
+- Capital maintenance needs assessment — PIMAHandbook
+
+### Batch 058 — Urban land and territorial governance (40 original definitions)
+
+Primary source materials (OECD/Lincoln Institute studies, World Bank handbooks, UN-Habitat frameworks, Eurostat methodology and official 2011 Census of India definitions; original scholarly publications by Molotch and Harvey). Entries are independently paraphrased; India census definitions are explicitly historical, not an assertion of any future census classification.
+
+- LVC: https://www.oecd.org/en/publications/global-compendium-of-land-value-capture-policies_4f9559ee-en.html ; https://www.oecd.org/content/dam/oecd/en/publications/reports/2022/06/global-compendium-of-land-value-capture-policies_64f3c257/4f9559ee-en.pdf#page=19
+- Housing: https://www.oecd.org/en/publications/2021/05/brick-by-brick_eb010639/full-report/component-10.html
+- LVCtax: https://www.oecd.org/en/publications/housing-taxation-in-oecd-countries_03dfe007-en/full-report/component-6.html ; https://www.oecd.org/en/publications/bricks-taxes-and-spending_7a22f9a6-en/full-report/component-8.html
+- TIF: https://documents1.worldbank.org/curated/en/923071564730154679/pdf/Better-Cities-Better-World-A-Handbook-on-Local-Governments-Self-Assessments.pdf#page=342
+- FiscalCad: https://documents1.worldbank.org/curated/en/403951468180872451/pdf/Municipal-finances-a-handbook-for-local-governments.pdf#page=194
+- MultiCad: https://documents1.worldbank.org/curated/en/761961530810441394/pdf/Land-Policy-Notes-English.pdf#page=22 ; https://documents1.worldbank.org/curated/en/355111468771566081/pdf/multi-page.pdf#page=7
+- FFP: https://unhabitat.org/knowledge/publications/fit-for-purpose-land-administration-guiding-principles-for-country-implementation ; https://unhabitat.org/sites/default/files/download-manager-files/Fit-For-Purpose%20Land%20Administration.pdf
+- Continuum: https://unhabitat.org/framework-for-evaluating-continuum-of-land-rights-scenarios
+- STDM: https://unhabitat.org/sites/default/files/2024/12/unccd-un-habitat_primer_on_urban-rural_linkages_and_land_web.pdf#page=41 ; https://unhabitat.org/node/145362
+- GLTN: https://unhabitat.org/gltn
+- TenurePlan: https://unhabitat.org/sites/default/files/2021/10/210910_tenure_lup_guide_web.pdf#page=12
+- Planning: https://www.oecd.org/en/publications/brick-by-brick_b453b043-en/full-report/component-11.html ; https://www.oecd.org/en/publications/shrinking-smartly-and-sustainably_f91693e3-en/full-report/executive-summary_7da0e9df.html
+- PublicSpace: https://unhabitat.org/knowledge/publications/city-wide-public-space-assessment-toolkit-a-guide-to-community-led-digital-inventory-and-assessment
+- Molotch: Harvey Molotch, 1976, The City as a Growth Machine: Toward a Political Economy of Place, original journal article https://www.journals.uchicago.edu/doi/10.1086/226311
+- Harvey: David Harvey, 1989, From Managerialism to Entrepreneurialism: The Transformation in Urban Governance in Late Capitalism, original journal article https://www.tandfonline.com/doi/abs/10.1080/04353684.1989.11879583
+- Linkages: https://unhabitat.org/knowledge/publications/urban-rural-linkages-guiding-principles
+- Subnational: https://unhabitat.org/knowledge/publications/sub-national-urban-policy-a-guide
+- IGUTP: https://unhabitat.org/knowledge/publications/international-guidelines-on-urban-and-territorial-planning-a-synopsis ; https://unhabitat.org/knowledge/publications/international-guidelines-on-urban-and-territorial-planning-ig-utp-handbook
+- UMF: https://unhabitat.org/knowledge/publications/the-global-urban-monitoring-framework
+- CPI: https://unhabitat.org/sites/default/files/2020/06/urban_observatory_guide.pdf#page=44
+- DEGURBA: https://ec.europa.eu/eurostat/en/web/degree-of-urbanisation/methodology ; https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Territorial_typologies_manual_-_degree_of_urbanisation ; https://ec.europa.eu/eurostat/documents/3859598/12519999/KS-02-20-499-EN-N.pdf/0d412b58-046f-750b-0f48-7134f1a3a4c2?t=1615477801160#page=43
+- NSC: https://data.unhabitat.org/pages/national-sample-of-cities~88a0a4a9476344d2919366c47d8592fc ; https://unhabitat.org/knowledge/data-and-statistics
+- Census: https://censusindia.gov.in/nada/index.php/catalog/364/download/1104/DH_2011_2502_PART_A_DCHB_DAMAN.pdf#page=33
+- Outgrowth: https://censusindia.gov.in/nada/index.php/catalog/364/download/1104/DH_2011_2502_PART_A_DCHB_DAMAN.pdf#page=34
+- VLR: https://sdglocalization.unhabitat.org/about-voluntary-local-reviews
+- Local2030: https://sdglocalization.unhabitat.org/about
+- GAF: https://unhabitat.org/governance-assessment-framework-for-metropolitan-territorial-and-regional-management-gaf-mtr
+- WUF: https://unhabitat.org/sites/default/files/documents/2019-05/wuf7_report.pdf#page=133 ; https://unhabitat.org/sites/default/files/documents/2019-05/wuf9-report-may-2019_10.pdf#page=9
+- Assembly: https://unhabitat.org/governance/unha
+
+Term-level references:
+
+- Infrastructure levy (betterment levy) — LVC
+- Charge for additional development rights — LVC
+- Transferable development rights (TDR) — Housing
+- Land value tax — LVCtax
+- Split-rate property taxation — LVCtax
+- Tax increment financing (TIF) — TIF
+- Public ground lease — LVC
+- Fiscal cadastre — FiscalCad
+- Multipurpose cadastre — MultiCad
+- Fit-for-purpose land administration (FFP-LA) — FFP
+- Continuum of land rights — Continuum
+- Social Tenure Domain Model (STDM) — STDM
+- Global Land Tool Network (GLTN) — GLTN
+- Tenure-responsive land-use planning — TenurePlan
+- Floor area ratio (FAR) — Planning
+- City-wide public space assessment — PublicSpace
+- Mixed-use zoning — Planning
+- Infill development — Planning
+- Leapfrog development — Planning
+- Minimum lot size regulation — Planning
+- Urban growth machine thesis — Molotch
+- Urban entrepreneurialism — Harvey
+- Urban-rural linkages — Linkages
+- Subnational urban policy — Subnational
+- International Guidelines on Urban and Territorial Planning (IG-UTP) — IGUTP
+- Global Urban Monitoring Framework (UMF) — UMF
+- City Prosperity Index (CPI) — CPI
+- Degree of Urbanisation (DEGURBA) — DEGURBA
+- National Sample of Cities (NSC) — NSC
+- Urban centre in DEGURBA — DEGURBA
+- Urban cluster in DEGURBA — DEGURBA
+- Census town in India — Census
+- Statutory town in India — Census
+- Urban outgrowth in India — Outgrowth
+- Urban agglomeration in India — Census
+- Voluntary Local Review (VLR) — VLR
+- Local2030 Coalition — Local2030
+- Governance Assessment Framework for Metropolitan Territorial and Regional Management (GAF-MTR) — GAF
+- World Urban Forum (WUF) — WUF
+- UN-Habitat Assembly — Assembly
+
+### Batch 059 — International intellectual property and development governance (40 original definitions)
+
+Primary references (WIPO treaty texts and official summaries, WTO legal texts and policy explanations, India Code and official Indian authorities, UPOV and Medicines Patent Pool). These are original educational paraphrases, not legal advice; newer instruments are described as adopted without assuming their current entry into force or individual countries' ratification.
+
+- Paris: https://www.wipo.int/en/web/treaties/ip/paris/summary_paris
+- Berne: https://www.wipo.int/en/web/treaties/ip/berne/summary_berne
+- PCT: https://www.wipo.int/en/web/treaties/registration/pct/summary_pct ; https://www.wipo.int/en/web/pct-system/introduction
+- Madrid: https://www.wipo.int/en/web/treaties/registration/madrid/summary_madrid_marks
+- Hague: https://www.wipo.int/en/web/treaties/registration/hague/summary_hague
+- Lisbon: https://www.wipo.int/en/web/treaties/registration/lisbon/index ; https://www.wipo.int/en/web/treaties/registration/lisbon/summary_lisbon-geneva
+- PLT: https://www.wipo.int/en/web/treaties/ip/plt/summary_plt
+- PatentTreaties: https://www.wipo.int/en/web/patent-law/treaties ; https://www.wipo.int/en/web/treaties/wipo-publication-423
+- Singapore: https://www.wipo.int/en/web/treaties/ip/singapore/summary_singapore
+- Nice: https://www.wipo.int/en/web/treaties/classification/nice/summary_nice
+- Locarno: https://www.wipo.int/en/web/treaties/classification/locarno/summary_locarno
+- Strasbourg: https://www.wipo.int/en/web/treaties/classification/strasbourg/index
+- Rome: https://www.wipo.int/en/web/treaties/ip/rome/index ; https://www.wipo.int/en/web/treaties/ip/rome/summary_rome
+- WCT: https://www.wipo.int/en/web/treaties/ip/wct/index
+- WPPT: https://www.wipo.int/en/web/treaties/ip/wppt/summary_wppt
+- Beijing: https://www.wipo.int/en/web/beijing-treaty/
+- Marrakesh: https://www.wipo.int/en/web/treaties/ip/marrakesh/summary_marrakesh
+- Riyadh: https://www.wipo.int/en/web/treaties/ip/rdlt/index ; https://www.wipo.int/en/web/treaties/ip/rdlt/summary_rdlt
+- GRATK: https://www.wipo.int/en/web/treaties/ip/gratk/index ; https://www.wipo.int/en/web/treaties/ip/gratk/summary_gratk
+- UPOV: https://www.upov.int/en/about-upov/introduction ; https://www.upov.int/en/plant-variety-protection/learn/faqs/
+- DevAgenda: https://www.wipo.int/en/web/development-agenda/recommendations ; https://www.wipo.int/pressroom/en/articles/2007/article_0071.html
+- IGC: https://www.wipo.int/en/web/igc
+- PriorArt: https://www.wipo.int/en/web/patents/faq_patents/
+- CMO: https://www.wipo.int/en/web/copyright/collective-management
+- Utility: https://www.wipo.int/en/web/patents/topics/utility-models
+- TradeSecret: https://www.wipo.int/en/web/trade-secrets
+- ThreeStep: https://www.wto.org/english/docs_e/legal_e/trips_e.htm (Article 13); https://www.wipo.int/edocs/pubdocs/en/wipo-pub-924-2023-en-collective-management-of-text-and-image-based-works.pdf#page=24
+- SEP: https://www.wipo.int/en/web/patents/topics/sep ; https://www.wipo.int/en/web/patent-law/developments/standards
+- MPP: https://medicinespatentpool.org/who-we-are/about-us ; https://medicinespatentpool.org/what-we-do/licensing-for-public-health ; https://medicinespatentpool.org/partners/how-to-get-or-give-a-licence
+- Bolar: https://ipindia.gov.in/acts/patent-act-1970/section-107a ; https://www.wipo.int/en/web/patents/topics/exceptions-limitations
+- Section3d: https://ipindia.gov.in/acts/patent-act-1970/section-3 ; https://ipindia.gov.in/writereaddata/Portal/IPOGuidelinesManuals/1_37_1_3-guidelines-for-examination-of-patent-applications-pharmaceutical.pdf#page=30
+- PPVFR: https://www.indiacode.nic.in/indiacode/handle/123456789/1909?view_type=browse ; https://plantauthority.gov.in/sites/default/files/finalnewfaq23.02.2021.pdf#page=12
+- TKDL: https://www.csir.res.in/en/documents/tkdl
+- Article31bis: https://www.wto.org/english/tratop_e/trips_e/pharmpatent_e.htm ; https://www.wto.org/english/docs_e/legal_e/31bis_trips_annex_e.htm
+- LDC: https://www.wto.org/english/tratop_e/trips_e/ldc_e.htm ; https://www.wto.org/ENGLISH/DOCS_E/legal_e/31bis_trips_08_e.htm ; https://www.wto.org/englIsh/res_e/booksp_e/analytic_index_e/trips_03_e.htm
+
+Term-level references:
+
+- Paris Convention for the Protection of Industrial Property — Paris
+- Berne Convention for the Protection of Literary and Artistic Works — Berne
+- Patent Cooperation Treaty (PCT) — PCT
+- Madrid Protocol on International Registration of Marks — Madrid
+- Hague Agreement on International Registration of Industrial Designs — Hague
+- Lisbon System for Appellations of Origin and Geographical Indications — Lisbon
+- Patent Law Treaty (PLT) — PLT
+- Budapest Treaty on the International Recognition of the Deposit of Microorganisms for Patent Procedure — PatentTreaties
+- Singapore Treaty on the Law of Trademarks — Singapore
+- Nice Agreement on Trademark Classification — Nice
+- Locarno Agreement on Industrial Design Classification — Locarno
+- Strasbourg Agreement on International Patent Classification — Strasbourg
+- Rome Convention on Performers, Phonogram Producers and Broadcasting Organizations — Rome
+- WIPO Copyright Treaty (WCT) — WCT
+- WIPO Performances and Phonograms Treaty (WPPT) — WPPT
+- Beijing Treaty on Audiovisual Performances — Beijing
+- Marrakesh Treaty for Access to Published Works — Marrakesh
+- Riyadh Design Law Treaty (RDLT) — Riyadh
+- WIPO Treaty on Intellectual Property, Genetic Resources and Associated Traditional Knowledge — GRATK
+- UPOV Convention on Plant Varieties — UPOV
+- WIPO Development Agenda — DevAgenda
+- WIPO Committee on Development and Intellectual Property (CDIP) — DevAgenda
+- WIPO Intergovernmental Committee on Intellectual Property and Genetic Resources, Traditional Knowledge and Folklore (IGC) — IGC
+- Industrial property priority right — Paris
+- Prior art in patent law — PriorArt
+- Collective management organization (CMO) — CMO
+- Utility model protection — Utility
+- Trade secret protection — TradeSecret
+- Copyright three-step test — ThreeStep
+- Standard-essential patent (SEP) — SEP
+- FRAND licensing commitment — SEP
+- Patent pool — SEP
+- Medicines Patent Pool (MPP) — MPP
+- Regulatory review exception (Bolar exception) — Bolar
+- Section 3(d) of India's Patents Act — Section3d
+- Protection of Plant Varieties and Farmers' Rights Act 2001 — PPVFR
+- Traditional Knowledge Digital Library (TKDL) — TKDL
+- TRIPS Article 31bis mechanism — Article31bis
+- TRIPS least-developed-country transition period — LDC
+- TRIPS Article 66.2 technology-transfer incentives — LDC
+
+### Batch 060 — International maritime governance and shipping accountability (40 original definitions)
+
+Primary references from IMO and UNCTAD. Terms focus on international regulation, institutional accountability, environmental governance, economic integration and labour protection; definitions are independent paraphrases and do not provide operational guidance or imply that every state is party to every instrument. The HNS agreement is described as a treaty regime without asserting its entry into force.
+
+- NMFT: https://wwwcdn.imo.org/localresources/en/OurWork/Legal/Documents/LEGMISC8.pdf#page=12
+- Structure: https://www.imo.org/en/about/pages/structure.aspx ; https://www.imo.org/en/about/conventions/pages/convention-on-the-international-maritime-organization.aspx
+- STCW: https://www.imo.org/en/about/conventions/pages/international-convention-on-standards-of-training%2C-certification-and-watchkeeping-for-seafarers-%28stcw%29.aspx
+- FAL: https://www.imo.org/en/about/conventions/pages/convention-on-facilitation-of-international-maritime-traffic-%28fal%29.aspx
+- BWM: https://www.imo.org/en/about/conventions/pages/international-convention-for-the-control-and-management-of-ships%27-ballast-water-and-sediments-%28bwm%29.aspx
+- AFS: https://www.imo.org/en/about/conventions/pages/international-convention-on-the-control-of-harmful-anti-fouling-systems-on-ships-%28afs%29.aspx
+- HongKong: https://www.imo.org/en/about/conventions/pages/the-hong-kong-international-convention-for-the-safe-and-environmentally-sound-recycling-of-ships.aspx
+- Nairobi: https://www.imo.org/en/about/conventions/pages/nairobi-international-convention-on-the-removal-of-wrecks.aspx
+- SAR: https://www.imo.org/en/about/conventions/pages/international-convention-on-maritime-search-and-rescue-%28sar%29.aspx
+- Salvage: https://www.imo.org/en/about/conventions/pages/international-convention-on-salvage.aspx
+- London: https://www.imo.org/en/ourwork/environment/pages/london-convention-protocol.aspx ; https://www.imo.org/en/about/conventions/pages/convention-on-the-prevention-of-marine-pollution-by-dumping-of-wastes-and-other-matter.aspx
+- CLC: https://www.imo.org/en/about/conventions/pages/international-convention-on-civil-liability-for-oil-pollution-damage-%28clc%29.aspx
+- Fund: https://www.imo.org/en/about/conventions/pages/international-convention-on-the-establishment-of-an-international-fund-for-compensation-for-oil-pollution-damage-%28fund%29.aspx
+- Bunkers: https://www.imo.org/en/about/conventions/pages/international-convention-on-civil-liability-for-bunker-oil-pollution-damage-%28bunker%29.aspx
+- HNS: https://www.imo.org/en/ourwork/legal/pages/hnsconvention.aspx ; https://www.imo.org/en/about/conventions/pages/international-convention-on-liability-and-compensation-for-damage-in-connection-with-the-carriage-of-hazardous-and-noxious-.aspx
+- Athens: https://www.imo.org/en/about/conventions/pages/athens-convention-relating-to-the-carriage-of-passengers-and-their-luggage-by-sea-%28pal%29.aspx
+- LLMC: https://www.imo.org/en/about/conventions/pages/convention-on-limitation-of-liability-for-maritime-claims-%28llmc%29.aspx
+- Intervention: https://www.imo.org/en/about/conventions/pages/international-convention-relating-to-intervention-on-the-high-seas-in-cases-of-oil-pollution-casualties.aspx
+- OPRC: https://www.imo.org/en/about/conventions/pages/international-convention-on-oil-pollution-preparedness%2C-response-and-co-operation-%28oprc%29.aspx
+- PSC: https://www.imo.org/en/ourwork/iiis/pages/port%20state%20control.aspx
+- Audit: https://www.imo.org/en/ourwork/msas ; https://www.imo.org/en/ourwork/msas/pages/
+- Tacit: https://www.imo.org/en/about/conventions/statusofcon- ; https://www.imo.org/en/about/conventions/pages/international-convention-for-the-safety-of-life-at-sea-%28solas%29%2C-1974.aspx
+- RO: https://www.imo.org/en/ourwork/iiis/pages/survey-verification-certification.aspx ; https://www.imo.org/en/ourwork/iiis/pages/recognized-organizations.aspx
+- MSW: https://www.imo.org/en/ourwork/facilitation/pages/maritimesinglewindow-default.aspx
+- GISIS: https://www.imo.org/en/knowledgecentre/pages/findinformation.aspx ; https://gisis.imo.org/Public/Default.aspx
+- Registry: https://www.imo.org/en/ourwork/legal/pages/registration-of-ships.aspx
+- GHG: https://www.imo.org/en/ourwork/environment/pages/2023-imo-strategy-on-reduction-of-ghg-emissions-from-ships.aspx
+- DCS: https://www.imo.org/en/ourwork/environment/pages/data-collection-system.aspx
+- Abandonment: https://www.imo.org/en/ourwork/legal/pages/seafarer-abandonment.aspx
+- Joint: https://www.imo.org/en/ourwork/legal/pages/jointimoiloworkinggroupsonseafarerissues.aspx
+- LSCI: https://unctadstat.unctad.org/insights/theme/111 ; https://unctad.org/news/new-context-calls-changing-how-we-measure-maritime-connectivity
+
+Term-level references:
+
+- No more favourable treatment in maritime regulation — NMFT
+- IMO Assembly — Structure
+- IMO Council — Structure
+- IMO Maritime Safety Committee (MSC) — Structure
+- IMO Marine Environment Protection Committee (MEPC) — Structure
+- IMO Legal Committee — Structure
+- IMO Technical Cooperation Committee — Structure
+- IMO Facilitation Committee — Structure
+- International Convention on Standards of Training, Certification and Watchkeeping for Seafarers (STCW) — STCW
+- Convention on Facilitation of International Maritime Traffic (FAL) — FAL
+- Ballast Water Management Convention (BWM) — BWM
+- Anti-fouling Systems Convention (AFS) — AFS
+- Hong Kong Convention on Ship Recycling — HongKong
+- Nairobi International Convention on the Removal of Wrecks — Nairobi
+- International Convention on Maritime Search and Rescue (SAR) — SAR
+- International Convention on Salvage — Salvage
+- London Convention on Marine Dumping — London
+- London Protocol on Marine Dumping — London
+- Civil Liability Convention for Oil Pollution Damage (CLC) — CLC
+- International Oil Pollution Compensation Fund regime — Fund
+- Bunkers Convention on Oil Pollution Liability — Bunkers
+- HNS Convention on Maritime Damage and Compensation — HNS
+- Athens Convention on Carriage of Passengers by Sea — Athens
+- Convention on Limitation of Liability for Maritime Claims (LLMC) — LLMC
+- Oil Pollution Intervention Convention of 1969 — Intervention
+- International Convention on Oil Pollution Preparedness, Response and Co-operation (OPRC) — OPRC
+- Port State Control (PSC) — PSC
+- IMO Member State Audit Scheme (IMSAS) — Audit
+- IMO Instruments Implementation Code (III Code) — Audit
+- IMO tacit acceptance procedure — Tacit
+- Recognized organization in maritime administration (RO) — RO
+- Maritime Single Window (MSW) — MSW
+- Global Integrated Shipping Information System (GISIS) — GISIS
+- Open ship registry — Registry
+- Genuine link requirement for ship nationality — Registry
+- 2023 IMO Greenhouse Gas Strategy — GHG
+- IMO Data Collection System for Ship Fuel Consumption (DCS) — DCS
+- Seafarer abandonment — Abandonment
+- Joint ILO-IMO Tripartite Working Group on Seafarers' Issues — Joint
+- Liner Shipping Connectivity Index (LSCI) — LSCI
+
+### Batch 061 — Parliamentary diplomacy and democratic institutional standards (41 original definitions)
+
+Primary institutional sources: Inter-Parliamentary Union, Commonwealth Parliamentary Association, Commonwealth Secretariat, Venice Commission (Council of Europe), and Open Government Partnership. Original paraphrased definitions, with institutional and procedural distinctions. Commonwealth Parliamentary Association is titled without the acronym to preserve disambiguation from the existing country programmable aid (CPA) entry. These are supplementary study terms, not official examination syllabus claims.
+
+- IPU: https://www.ipu.org/about-us
+- IPU-STRUCTURE: https://www.ipu.org/about-ipu/structure-and-governance
+- IPU-COUNCIL: https://www.ipu.org/about-ipu/structure-and-governance/governing-council
+- IPU-EXEC: https://www.ipu.org/about-ipu/structure-and-governance/executive-committee
+- IPU-WOMEN: https://www.ipu.org/about-ipu/structure-and-governance/governing-council/forum-women-parliamentarians
+- IPU-YOUTH: https://www.ipu.org/about-ipu/structure-and-governance/governing-council/forum-young-parliamentarians
+- IPU-STANDING: https://www.ipu.org/about-ipu/structure-and-governance/assemblies/faq-standing-committees
+- IPU-UN: https://www.ipu.org/file/14836/download#page=6
+- ASGP: https://www.ipu.org/about-ipu/structure-and-governance/association-secretaries-general-parliaments
+- IPU-DEMOCRACY: https://www.ipu.org/impact/democracy-and-strong-parliaments/ipu-standards/universal-declaration-democracy
+- IPU-ELECTIONS: https://www.ipu.org/impact/democracy-and-strong-parliaments/ipu-standards/declaration-criteria-free-and-fair-elections
+- IPU-PRINCIPLES: https://www.ipu.org/impact/democracy-and-strong-parliaments/common-principles-support-parliaments
+- IPU-INDICATORS: https://www.ipu.org/impact/democracy-and-strong-parliaments/ipu-standards/indicators-democratic-parliaments
+- PARLINE: https://data.ipu.org/about/
+- IPU-SDG: https://www.ipu.org/resources/publications/toolkits/2017-01/parliaments-and-sustainable-development-goals-self-assessment-toolkit
+- CPA-SMALL: https://www.cpahq.org/our-networks/cpa-small-branches/
+- IPU-HEARING: https://www.ipu.org/about-ipu/strategic-partnerships/annual-parliamentary-hearings-un
+- IPU-SPEAKERS: https://www.ipu.org/about-ipu/strategic-partnerships/world-conference-speakers-parliament
+- IPU-WTO: https://www.ipu.org/about-ipu/strategic-partnerships/parliamentary-conference-world-trade-organization
+- CPA: https://www.cpahq.org/about-us/
+- CPA-BENCH: https://www.cpahq.org/what-we-do/benchmarking/what-are-the-benchmarks/
+- CPA-WOMEN: https://www.cpahq.org/our-networks/commonwealth-women-parliamentarians/
+- CPA-NETWORK: https://www.cpahq.org/our-networks/commonwealth-parliamentarians-with-disabilities/
+- CPA-ACCESS: https://www.cpahq.org/media/fnccpbti/accessibilityselfassessmentframework.pdf
+- LATIMER: https://thecommonwealth.org/sites/default/files/press-release/documents/Compendium%20on%20Judicial%20Appt%20Tenure%20and%20Removal%20in%20the%20Commonwealth.pdf#page=151
+- VENICE-ELECTION: https://www.coe.int/en/web/venice-commission/-/code-of-good-practice-in-electoral-matters-guidelines-and-explanatory-report-adopted-by-the-venice-commission-at-its-52nd-session-venice-18-19-october-2002-1
+- VENICE-REF: https://www.coe.int/en/web/venice-commission/-/cdl-ad-2022-015-e
+- VENICE-PARTY: https://www.venice.coe.int/webforms/documents/default.aspx?pdffile=CDL-AD%282020%29032#page=5
+- VENICE-RULE: https://www.venice.coe.int/images/SITE%20IMAGES/Publications/Rule_of_Law_Check_List.pdf#page=10
+- VENICE-STABILITY: https://docs-venice.coe.int/api/Document?pdffile=CDL-PI%282020%29020-e#page=4
+- IPU-AUTONOMY: https://www.ipu.org/criteria-democratic-parliaments-1
+- IPU-RESEARCH: https://www.ipu.org/file/457/download#page=6
+- OGP: https://www.opengovpartnership.org/policy-area/open-parliaments/
+
+Supplemental reference for referendum design: https://www.idea.int/publications/catalogue/html/journey-ballot-paper-practitioners-guide
+
+Term-level references:
+
+- Inter-Parliamentary Union (IPU) — IPU
+- IPU Assembly — IPU-STRUCTURE
+- IPU Governing Council — IPU-COUNCIL
+- IPU Executive Committee — IPU-EXEC
+- IPU Committee on Human Rights of Parliamentarians — IPU-COUNCIL
+- IPU Forum of Women Parliamentarians — IPU-WOMEN
+- IPU Forum of Young Parliamentarians — IPU-YOUTH
+- IPU Committee to Promote Respect for International Humanitarian Law — IPU-COUNCIL
+- IPU Standing Committee on Democracy and Human Rights — IPU-STANDING
+- IPU Standing Committee on United Nations Affairs — IPU-UN
+- IPU Standing Committee on Peace and International Security — IPU-STANDING
+- Association of Secretaries General of Parliaments (ASGP) — ASGP
+- IPU Universal Declaration on Democracy — IPU-DEMOCRACY
+- IPU Declaration on Criteria for Free and Fair Elections — IPU-ELECTIONS
+- Common Principles for Support to Parliaments — IPU-PRINCIPLES
+- Indicators for Democratic Parliaments — IPU-INDICATORS
+- IPU Parline — PARLINE
+- Parliaments and Sustainable Development Goals self-assessment toolkit — IPU-SDG
+- Parliamentary diplomacy — IPU
+- CPA Small Branches network — CPA-SMALL
+- Annual Parliamentary Hearing at the United Nations — IPU-HEARING
+- World Conference of Speakers of Parliament — IPU-SPEAKERS
+- Parliamentary Conference on the World Trade Organization — IPU-WTO
+- Commonwealth Parliamentary Association — CPA
+- CPA Benchmarks for Democratic Legislatures — CPA-BENCH
+- Commonwealth Women Parliamentarians (CWP) — CPA-WOMEN
+- Commonwealth Parliamentarians with Disabilities (CPwD) — CPA-NETWORK
+- CPA Accessibility Self-Assessment Framework — CPA-ACCESS
+- Commonwealth Latimer House Principles — LATIMER
+- Venice Commission Code of Good Practice in Electoral Matters — VENICE-ELECTION
+- Revised Code of Good Practice on Referendums — VENICE-REF
+- Venice Commission and ODIHR Guidelines on Political Party Regulation — VENICE-PARTY
+- Venice Commission Rule of Law Checklist — VENICE-RULE
+- Stability of electoral law — VENICE-STABILITY
+- Unity of content in referendums — VENICE-REF
+- Unity of form in referendums — VENICE-REF
+- Unity of hierarchical level in referendums — VENICE-REF
+- Impartial official referendum information — VENICE-REF
+- Parliamentary institutional autonomy — IPU-AUTONOMY
+- Nonpartisan parliamentary research service — IPU-RESEARCH
+- Open parliament — OGP
