@@ -45,22 +45,37 @@ const rect=e=>{const r=e.getBoundingClientRect();return {left:r.left,right:r.rig
     await p.goBack();await p.waitForFunction(()=>location.hash.startsWith('#/pyq'));await p.goForward();await p.waitForFunction(()=>location.hash.startsWith('#/psir/'));
     await tap('study').click();await p.waitForFunction(()=>location.hash==='#/home');
     if(label==='after'){
+     // Wait for the app's real media-change listener to finish snapping before starting motion.
+     // Capture actual native cancellation/finish events to diagnose any lost animation without weakening the assertion.
+     await p.evaluate(()=>{
+       const mq=matchMedia('(prefers-reduced-motion: reduce)'), trace=[];window.__pwNavTrace=trace;
+       const nativeCancel=Animation.prototype.cancel;
+       Animation.prototype.cancel=function(){if(this.effect?.target?.classList?.contains('pw-fluid-capsule'))trace.push({event:'cancel',route:location.hash,state:this.playState,time:this.currentTime,reduced:mq.matches,stack:new Error().stack?.split('\n').slice(1,5)});return nativeCancel.call(this);};
+       window.__pwNavMediaSettled=new Promise(resolve=>{const done=()=>requestAnimationFrame(()=>{trace.push({event:'media settled',reduced:mq.matches,route:location.hash});resolve();});if(mq.matches)mq.addEventListener('change',done,{once:true});else done();});
+     });
      await p.emulateMedia({reducedMotion:'no-preference'});
+     await p.evaluate(()=>window.__pwNavMediaSettled);
+     assert.equal(await p.evaluate(()=>matchMedia('(prefers-reduced-motion: reduce)').matches),false);
      const capsule=nav.locator('.pw-fluid-capsule');
      const pauseMove=async k=>p.evaluate(async k=>{
        document.querySelector('#sidebarMobileNav [data-nav="'+k+'"]').click();
        await Promise.resolve();const el=document.querySelector('.pw-fluid-capsule');let a=el.getAnimations()[0];
        if(!a){await new Promise(requestAnimationFrame);a=el.getAnimations()[0];}
-       if(!a)throw Error('No live fluid motion for '+k);a.pause();a.currentTime=0;return a.effect.getTiming().duration;
+       if(!a)throw Error('No live fluid motion for '+k+' trace '+JSON.stringify(window.__pwNavTrace));
+       a.addEventListener('finish',()=>window.__pwNavTrace.push({event:'finish',route:location.hash,time:a.currentTime}),{once:true});
+       a.pause();await a.ready;a.currentTime=0;window.__pwPausedMotion=a;
+       window.__pwNavTrace.push({event:'motion paused',tab:k,route:location.hash,state:a.playState,time:a.currentTime});
+       if(a.playState!=='paused'||!el.getAnimations().includes(a))throw Error('Native motion did not enter paused live state '+JSON.stringify(window.__pwNavTrace));
+       return a.effect.getTiming().duration;
      },k);
-     const at=async ms=>capsule.evaluate((e,ms)=>{const a=e.getAnimations()[0];if(!a)throw Error('Animation ended prematurely');a.currentTime=ms;const m=new DOMMatrixReadOnly(getComputedStyle(e).transform);return {x:m.m41,sx:m.a,sy:m.d};},ms);
-     const finish=()=>capsule.evaluate(e=>e.getAnimations()[0]?.finish());
+     const at=async ms=>capsule.evaluate((e,ms)=>{const a=window.__pwPausedMotion;if(!a||a.playState!=='paused'||!e.getAnimations().includes(a))throw Error('Animation ended prematurely at '+ms+' actual '+JSON.stringify({state:a?.playState,time:a?.currentTime,route:location.hash,width:e.parentElement.clientWidth,trace:window.__pwNavTrace}));a.currentTime=ms;const m=new DOMMatrixReadOnly(getComputedStyle(e).transform);return {x:m.m41,sx:m.a,sy:m.d};},ms);
+     const finish=()=>capsule.evaluate(e=>{const a=window.__pwPausedMotion;if(!a||!e.getAnimations().includes(a))throw Error('Animation missing before explicit finish '+JSON.stringify(window.__pwNavTrace));a.finish();});
      const frames=async(direction,route)=>{assert.equal(await pauseMove(route),380);
-       const samples=[];for(const ms of [0,68,137,182,228,289,345,379]){samples.push(await at(ms));await p.screenshot({path:path.join(output,name+'-'+direction+'-'+String(ms).padStart(3,'0')+'.png'),clip:{x:0,y:760,width,height:140}});}
+       const samples=[];for(const ms of [0,68,137,182,228,289,345,379]){const sample=await at(ms);samples.push(sample);console.log('PW native frame',name,direction,ms,JSON.stringify(sample));await p.screenshot({animations:'allow',path:path.join(output,name+'-'+direction+'-'+String(ms).padStart(3,'0')+'.png'),clip:{x:0,y:760,width,height:140}});}
        assert(samples.some(x=>x.sx>1.2&&x.sy<.95),'Actual horizontal stretch and vertical squash');
        assert(samples.some(x=>x.sx<.98&&x.sy>1),'Actual rebound compression');
        assert(Math.abs(samples[0].x-samples.at(-1).x)>30,'Capsule travels between real tabs');
-       await finish();await p.waitForTimeout(25);return samples;};
+       await finish();await p.waitForTimeout(25);console.log('PW native trace',name,direction,JSON.stringify(await p.evaluate(()=>window.__pwNavTrace)));return samples;};
      const forward=await frames('forward','tests'),reverse=await frames('reverse','study');
      assert(forward.at(-1).x>forward[0].x&&reverse.at(-1).x<reverse[0].x);
      // Interrupt a live motion before the end: no teleport, then settle at last tap.
