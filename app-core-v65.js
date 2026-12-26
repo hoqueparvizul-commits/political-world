@@ -6051,7 +6051,7 @@
       const dialog = document.getElementById('pwWelcome');
       dialog.querySelector('#pwWelcomeDismiss').onclick = () => closeWelcome();
       dialog.addEventListener('cancel', event => { event.preventDefault(); closeWelcome(); });
-      if (!shouldOfferWelcome()) return;
+      if (window.PWAccountLandingPending || !shouldOfferWelcome()) return;
       const standalone = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
       openWelcome(standalone ? 'tour' : 'install',true);
     }
