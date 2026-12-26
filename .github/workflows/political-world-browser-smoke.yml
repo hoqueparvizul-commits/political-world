@@ -80,12 +80,17 @@ jobs:
               compressed+=len(gzip.compress(payload,compresslevel=9,mtime=0)) if Path(path).suffix in {'.html','.js','.css','.json'} else len(payload)
           print(f'PWA base shell: {raw:,} raw bytes, {compressed:,} gzip-estimate bytes (one copy of each asset)')
           # v154 verified GU/RTU catalogue expansion: 4,075,503 raw (+80,653), 862,938 gzip (+9,209).
-          # Retain the compressed ceiling and lazy-content exclusions; allow minimal necessary metadata growth.
+          # v160 integrated actual base shell: 4,093,250 raw / 872,134 gzip-estimate; retain both existing ceilings.
           assert raw<=4_100_000, 'Startup cache budget exceeded; reduce or defer assets'
           assert compressed<=950_000, 'Compressed shell budget exceeded; reduce or defer assets'
           SIZEPY
           npm install --no-save --no-package-lock playwright@1.51.1
           npx playwright install --with-deps chromium
+      - name: Provision synthetic signed-in provider for legacy app behavior checks
+        run: |
+          cp auth/adapter.mjs "$RUNNER_TEMP/pw-auth-adapter-original.mjs"
+          sha256sum auth/adapter.mjs > "$RUNNER_TEMP/pw-auth-adapter-original.sha"
+          cp .github/tests/pw-required-login/synthetic-signed-in-adapter.mjs auth/adapter.mjs
       - name: Test actual app entry at phone and desktop widths
         run: |
           python3 -m http.server 8765 --bind 127.0.0.1 > /tmp/pw-server.log 2>&1 &
@@ -167,6 +172,16 @@ jobs:
                 await notices.getByRole('heading',{name:'Odd-semester end examinations (UG and PG)',exact:true}).waitFor();
                 await notices.getByText('This is the planned processing window, not an announcement that results have been declared.',{exact:false}).waitFor();
                 assert.ok(await notices.locator('a[href="https://gauhati.ac.in/results/"]').count());
+                await notices.locator('a[href="https://sites.google.com/a/gauhati.ac.in/notifications/college/examination"]').waitFor();
+                await notices.locator('#pwNoticeMoreCategory').selectOption('registration');
+                await notices.locator('a[href="https://westguwahaticommercecollege.ac.in/upload/notice/1798268227.pdf"]').waitFor();
+                assert.equal(await notices.locator('.pw-notice-card').count(),noticeCount('gu','registration'));
+                await notices.locator('#pwNoticeMoreCategory').selectOption('exam');
+                await notices.locator('a[href="https://westguwahaticommercecollege.ac.in/upload/notice/1798268245.pdf"]').waitFor();
+                assert.ok(await notices.getByText('Tentative schedule only',{exact:false}).isVisible());
+                const forbiddenNoticeLinks=['https://sites.google.com/a/gauhati.ac.in/notifications/other','https://westguwahaticommercecollege.ac.in/upload/notice/other.pdf','http://westguwahaticommercecollege.ac.in/upload/notice/1798268227.pdf','https://user@westguwahaticommercecollege.ac.in/upload/notice/1798268227.pdf','https://sites.google.com.evil.example/a/gauhati.ac.in/notifications/college/examination'];
+                assert.deepEqual(await page.evaluate(urls=>urls.map(pwNoticeUrl),forbiddenNoticeLinks),forbiddenNoticeLinks.map(()=>''),'No broad Google Sites or college mirror allowlist');
+                await notices.locator('#pwNoticeMoreCategory').selectOption('all');
                 // Keyboard users stay in the notice panel, including on a long source list.
                 const lastNoticePortal=notices.locator('.pw-notice-sources a').last();
                 const lastNoticeHref=await lastNoticePortal.getAttribute('href');
@@ -4748,6 +4763,13 @@ jobs:
           def sha(data): return hashlib.sha256(data).hexdigest()
           for f,proof in ledger['files'].items():
               raw=(root/f).read_bytes()
+              if f=='app-core-v65.js':
+                  # Undo only the exact approved v160 legal landmark to reconstruct
+                  # the immutable v159 normalization proof and earlier nav fixture.
+                  landmark=json.loads((root/'.github/tests/constitutional-107th/ledger.json').read_text())['notes']['coreReplacement']
+                  before,after=landmark['old'].encode(),landmark['new'].encode()
+                  assert raw.count(after)==1 and raw.count(before)==0
+                  raw=raw.replace(after,before)
               assert sha(raw)==proof['afterSHA'],f
               lines=raw.split(b'\n')
               for number,count in proof['removed']:
@@ -4784,20 +4806,35 @@ jobs:
                       p=root/f'after-390-{theme}-{direction}-{t}.png'; data=p.read_bytes(); coded=base64.b64encode(data).decode(); print(f'PW_ACTUAL_PREVIEW {p.name} {len(data)} {hashlib.sha256(data).hexdigest()}')
                       for i in range(0,len(coded),2400):print(f'PW_ACTUAL_PREVIEW_DATA {p.name} {i//2400:04d} {coded[i:i+2400]}')
           PREVIEWPY
-      - name: Verify full-app glass and optional account landing with actual screenshots
+      - name: Verify full-app glass with synthetic signed-in identity and actual screenshots
         run: |
           python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/pw-glass-server.log 2>&1 &
           pid=$!
           trap 'kill "$pid" 2>/dev/null || true' EXIT
           for attempt in $(seq 1 30); do curl -fsS http://localhost:8765/ >/dev/null && break; sleep 1; done
           node glass-browser-smoke.cjs http://localhost:8765 pw-draft/glass
-          node auth-browser-smoke.cjs http://localhost:8765 pw-draft/account
       - name: Verify added GU workshop resources and labels with print/offline regression
         run: |
           node .github/tests/vac52/vac-browser-smoke.cjs .
           node .github/tests/gu-labels/label-browser-smoke.cjs .
       - name: Verify new DU official elective native readers
         run: node .github/tests/du-dse/du-browser-smoke.cjs .
+      - name: Restore actual production auth adapter before authentication tests
+        if: always()
+        run: |
+          cp "$RUNNER_TEMP/pw-auth-adapter-original.mjs" auth/adapter.mjs
+          sha256sum -c "$RUNNER_TEMP/pw-auth-adapter-original.sha"
+      - name: Verify required actual entry and consent-only private sync
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/pw-auth-server.log 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true' EXIT
+          for attempt in $(seq 1 30); do curl -fsS http://localhost:8765/ >/dev/null && break; sleep 1; done
+          node auth-gate-browser-smoke.cjs http://localhost:8765 pw-draft/account
+          node sync-browser-smoke.cjs http://localhost:8765
+          node test-auth-session.mjs
+          node test-sync.mjs
+          node .github/tests/constitutional-107th/regression.mjs
       - name: Upload rendered draft screenshots
         if: always()
         uses: actions/upload-artifact@v4

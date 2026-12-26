@@ -1,8 +1,8 @@
 /* Versioned app shell, responsive repeat opens, and offline notes. */
-const SHELL = 'political-world-shell-v159';
+const SHELL = 'political-world-shell-v160';
 const DATA = 'political-world-readings-v1';
 const OLD = 'political-world-shell-v66';
-const SHELL_FILES = ['./', './app-shell-v65.css?v=97', './pw-dashboard-v81.css?v=159', './app-core-v65.js?v=159',
+const SHELL_FILES = ['./', './app-shell-v65.css?v=97', './pw-dashboard-v81.css?v=159', './app-core-v65.js?v=160',
   './study-desk-animation.js?v=159', './documentaries.js?v=159', './lucide-0.460.0.min.js?v=pw2', './manifest.json',
   './political-world-header-logo.webp', './pencil-figure-192.png', './pw-study-learning.js?v=159', './pw-study-learning.css?v=2', './pw-app-update.js?v=2', './pw-glass-v1.css?v=1', './auth/landing-check.js'];
 // Removed Home-banner preview posters stay available on demand; they are not part of initial shell.
@@ -155,8 +155,32 @@ self.addEventListener('activate', event => {
     if(blueprintSafe)await Promise.all(keys.filter(name=>name.startsWith('political-world-shell-')&&name!==SHELL&&name!==OLD).map(name=>caches.delete(name)));
   }).then(()=>self.clients.claim()));
 });
+// Cache ONLY the pinned public Google Firebase JS modules, never OAuth/token/API responses.
+const PW_AUTH_STATIC_CACHE='political-world-auth-sdk-13.5.1';
+const PW_AUTH_STATIC_BASE='https://www.gstatic.com/firebasejs/13.5.1/';
+function pwAuthSdkStatic(url){return url.origin==='https://www.gstatic.com'&&!url.search&&!url.hash&&/^\/firebasejs\/13\.5\.1\/[a-z0-9-]+\.js$/.test(url.pathname);}
+async function pwAuthStaticResponse(url){
+ const cache=await caches.open(PW_AUTH_STATIC_CACHE);const hit=await cache.match(url.href);
+ if(hit)return hit;
+ const response=await fetch(new Request(url.href,{mode:'cors',credentials:'omit',cache:'force-cache'}));
+ if(response.ok&&response.type==='cors')await cache.put(url.href,response.clone()).catch(()=>{});
+ return response;
+}
+self.addEventListener('message',event=>{
+ if(event.data?.type!=='PW_AUTH_WARM_STATIC'||!event.source?.url)return;
+ const from=new URL(event.source.url),scope=new URL(self.registration.scope);
+ if(from.origin!==scope.origin||!from.pathname.startsWith(scope.pathname))return;
+ const assets=['auth/account.mjs','auth/adapter.mjs','auth/config.mjs','auth/snapshot.mjs','auth/account.css','auth/catalogue-scope.mjs','auth/sync-model.mjs','auth/study-sync.mjs','auth/google-sign-in.png'];
+ event.waitUntil(Promise.allSettled([
+   ...['firebase-app.js','firebase-auth.js'].map(f=>pwAuthStaticResponse(new URL(f,PW_AUTH_STATIC_BASE))),
+   ...assets.map(async f=>{const url=new URL(f,self.registration.scope),response=await fetch(new Request(url.href,{cache:'no-cache'}));if(response.ok&&response.type==='basic')await(await caches.open(SHELL)).put(url.href,response);})
+ ]));
+});
 self.addEventListener('fetch', event => {
   const request=event.request, url=new URL(request.url);
+  if(request.method==='GET'&&request.destination==='script'&&request.mode==='cors'&&pwAuthSdkStatic(url)){
+   event.respondWith(pwAuthStaticResponse(url).catch(()=>offline()));return;
+  }
   if(request.method!=='GET'||url.origin!==self.location.origin)return;
   // Explicit version checks must never cache or return an old worker script.
   if(url.pathname===new URL('./sw.js',self.registration.scope).pathname&&url.searchParams.has('pw-version-check')){

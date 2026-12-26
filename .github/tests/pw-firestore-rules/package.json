@@ -1,0 +1,11 @@
+{
+  "name": "political-world-firestore-rules-emulator-only",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@firebase/rules-unit-testing": "4.0.1",
+    "firebase": "11.10.0",
+    "firebase-tools": "15.24.0"
+  }
+}

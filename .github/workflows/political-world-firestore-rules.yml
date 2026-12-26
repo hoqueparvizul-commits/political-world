@@ -1,0 +1,31 @@
+name: Political World Firestore rules emulator
+on:
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  firestore-rules:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: .github/tests/pw-firestore-rules
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Verify exact console-reviewed rule hash
+        run: echo '244e97187e0a31e6c910243cc8f2172ad411bfc587a72cd1187cb03b94fac7f3  firestore.rules' | sha256sum -c -
+      - name: Install pinned official test SDK and emulator CLI
+        run: npm install --no-audit --no-fund --no-package-lock
+      - name: Test synthetic identities against isolated Firestore emulator
+        env:
+          CI: 'true'
+          FIREBASE_CLI_DISABLE_UPDATE_CHECK: 'true'
+        run: ./node_modules/.bin/firebase emulators:exec --only firestore --project demo-political-world-rules --config firebase.json 'node rules.test.mjs'
