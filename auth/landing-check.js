@@ -24,8 +24,8 @@
   function mount(){
    const update=root.querySelector('#pwAppUpdateSettings');if(!update||root.querySelector('[data-pw-account-entry]'))return;
    const card=document.createElement('section');card.className='pw-panel pw-tools-card pw-account-entry';card.dataset.pwAccountEntry='';
-   card.innerHTML='<div><h2>Study account</h2><p>Google account</p></div><button type="button" class="pw-button">Account</button>';
-   card.querySelector('button').onclick=e=>open(e.currentTarget);update.insertAdjacentElement('afterend',card);
+   card.innerHTML='<div><h2>Study account</h2><p>Google account · Private study sync</p></div><button type="button" class="pw-button">Manage account</button>';
+   card.querySelector('button').onclick=e=>open(e.currentTarget);update.insertAdjacentElement('beforebegin',card);
   }
   new MutationObserver(mount).observe(root,{childList:true,subtree:true});mount();
   if(!loading)loading=import('./account.mjs').catch(e=>{loading=null;throw e;});
