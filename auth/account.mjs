@@ -11,13 +11,13 @@ export async function startRequiredAccount(explicit=false){await styleReady;retu
 export async function showAccount(trigger){await styleReady;openAccount?.(trigger);}
 if(root){
   const link=document.createElement('link');link.rel='stylesheet';link.href=new URL('./account.css',import.meta.url);styleReady=new Promise(resolve=>{link.addEventListener('load',resolve,{once:true});link.addEventListener('error',resolve,{once:true});});document.head.append(link);
-  const dialog=document.createElement('dialog');dialog.id='pwAccountDialog';dialog.setAttribute('aria-labelledby','pwAccountHeading');
+  const dialog=document.createElement('dialog');dialog.id='pwAccountDialog';dialog.setAttribute('aria-labelledby','pwAccountHeading');dialog.setAttribute('aria-describedby','pwAccountIntro');
   dialog.innerHTML=`<div class="pw-account-page"><aside class="pw-account-brand"><img src="./pencil-figure-192.png" width="154" height="154" alt=""><span>Political World</span><small>Ran by Parvizul</small><p>A focused place to learn, revise and grow.</p></aside><div class="pw-account-inner">
   <button class="pw-account-close" type="button" aria-label="Close account" hidden>×</button>
   <img class="pw-account-logo" src="./pencil-figure-192.png" width="74" height="74" alt="">
   <div class="pw-account-kicker">POLITICAL WORLD · RAN BY PARVIZUL</div>
   <h1 id="pwAccountHeading">Your study space</h1>
-  <p class="pw-account-intro">Sign in with Google to access your study space. All study materials remain free.</p>
+  <p class="pw-account-intro" id="pwAccountIntro">Sign in with Google to access your study space. All study materials remain free.</p>
   <div class="pw-account-profile" hidden><strong></strong><p></p></div>
   <button class="pw-account-google" type="button" aria-label="Sign in with Google" disabled><img src="${new URL('./google-sign-in.png',import.meta.url)}" alt="" height="44"></button>
   <button class="pw-account-signout" type="button" hidden>Sign out</button>
@@ -56,7 +56,7 @@ if(root){
     }catch(e){if(current(uid,g))cloudStatus.textContent=e?.message==='PW_SYNC_PREVIOUS_SCOPE'?'Previous session has unfinished changes. Select its original categories before resuming.':'Private sync unavailable. Your local data is unchanged.';}finally{if(current(uid,g)){cloudBusy=false;cloudReview.disabled=false;}}
   }
   cloudReview.onclick=()=>{const scope=selected();if(!scope.length){cloudStatus.textContent='Choose at least one study category.';return;}void setupCloud(scope,'review');};
-  cloud.querySelectorAll('[data-sync-kind]').forEach(box=>box.onchange=()=>{if(!engine){cloudGeneration++;cloudBusy=false;cloudReview.disabled=false;reviewed=null;cloudEnable.hidden=true;}});
+  cloud.querySelectorAll('[data-sync-kind]').forEach(box=>box.onchange=()=>{if(!engine){const invalidated=!!reviewed||cloudBusy;cloudGeneration++;cloudBusy=false;cloudReview.disabled=false;reviewed=null;cloudEnable.hidden=true;if(invalidated)cloudStatus.textContent='Selection changed. Review sync again.';}});
   cloudEnable.onclick=async()=>{const r=reviewed;if(!r||authLocked||cloudBusy||!current(r.uid,r.g))return;cloudBusy=true;cloudEnable.disabled=true;try{engine=r.candidate;syncUid=r.uid;await engine.enable();if(!current(r.uid,r.g))return;cloudEnable.hidden=true;cloudReview.hidden=true;cloudStop.hidden=false;cloud.querySelectorAll('[data-sync-kind]').forEach(e=>e.disabled=true);reviewed=null;}catch(e){if(current(r.uid,r.g)){cloudStatus.textContent='Could not start sync. Check your connection and review again.';engine=null;reviewed=null;}}finally{if(current(r.uid,r.g)){cloudBusy=false;cloudEnable.disabled=false;}}};
   cloudStop.onclick=()=>{void stopCloud(true).catch(()=>{cloudStatus.textContent='Could not restore the guest session. Please keep this account open and retry.';});};
   async function accountChanged(u){
@@ -74,7 +74,8 @@ if(root){
     initialAuth=false;
   }
   function paint(){
-    const profile=find('.pw-account-profile');profile.hidden=!identity;cloud.hidden=!identity||authLocked;profile.querySelector('strong').textContent=identity?.displayName||'Google account';profile.querySelector('p').textContent=identity?.email||'';
+    const signedIn=!!identity&&!authLocked;find('#pwAccountHeading').textContent=signedIn?'Study account':'Your study space';find('#pwAccountIntro').textContent=signedIn?'Manage your Google account and private study sync. All study materials remain free.':'Sign in with Google to access your study space. All study materials remain free.';
+     const profile=find('.pw-account-profile');profile.hidden=!identity;cloud.hidden=!identity||authLocked;profile.querySelector('strong').textContent=identity?.displayName||'Google account';profile.querySelector('p').textContent=identity?.email||'';
     google.hidden=!!identity;google.disabled=awaiting||!client||!ready;bye.hidden=!identity;bye.disabled=awaiting;guest.hidden=!identity||authLocked;guest.textContent='Back to studying';find('.pw-account-close').hidden=!identity||authLocked;
     const label=root.querySelector('[data-pw-account-entry] p');if(label)label.textContent=identity?'Google account linked':'Google sign-in required';
   }
