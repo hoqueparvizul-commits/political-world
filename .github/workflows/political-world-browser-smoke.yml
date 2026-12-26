@@ -4764,6 +4764,13 @@ jobs:
           for f,proof in ledger['files'].items():
               raw=(root/f).read_bytes()
               if f=='app-core-v65.js':
+                  reader=json.loads((root/'.github/tests/v162-reader-route/reversal.json').read_text())
+                  assert sha(raw)==reader['candidateSHA']
+                  for change in reversed(reader['replacements']):
+                      before,after=change['old'].encode(),change['new'].encode()
+                      assert raw.count(after)==1 and raw.count(before)==0
+                      raw=raw.replace(after,before)
+                  assert sha(raw)==reader['baseSHA']=='f4fe46cf7514ff74040e3b13ec02d22afa27614f318ca18bbf030305d1cb3eb0'
                   # Undo only the exact approved v160 legal landmark to reconstruct
                   # the immutable v159 normalization proof and earlier nav fixture.
                   landmark=json.loads((root/'.github/tests/constitutional-107th/ledger.json').read_text())['notes']['coreReplacement']
