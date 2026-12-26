@@ -4973,7 +4973,7 @@ async function mountGuUnitIndex(container, paper, unitIdx) {
       apply();
       input.addEventListener('input', apply);
     }
-    container.querySelectorAll('[data-open-topic]').forEach(button=>button.onclick=()=>showTopic(Number(button.dataset.openTopic)));
+    container.querySelectorAll('[data-open-topic]').forEach(button=>button.onclick=()=>{const resource=Number(button.dataset.pwRestoreResource||0);delete button.dataset.pwRestoreResource;showTopic(Number(button.dataset.openTopic),resource);});
     if(restore>=0) {
       if(restore>=entries.length+deep.length) { const d=container.querySelector('.pw-topic-extra'); if(d)d.open=true; }
       const target=container.querySelector('[data-open-topic="'+restore+'"]');
@@ -4986,13 +4986,14 @@ async function mountGuUnitIndex(container, paper, unitIdx) {
     const entry=collection[i];
     if(!entry)return;
     const resources=entry.resources || [entry];
+    resourceIndex=Number.isSafeInteger(resourceIndex)&&resourceIndex>=0&&resourceIndex<resources.length?resourceIndex:0;
     const n=resources[resourceIndex] || resources[0];
     const request=++loadNumber;
     active=i;
     host?.classList.add('pw-topic-open');
     document.getElementById('bottomPaperBackBtn').classList.add('pw-hidden-while-reading');
     const rendering = (contents, ready) => {
-      container.innerHTML='<div class="pw-topic-reader" data-topic-index="' + i + '">' +
+      container.innerHTML='<div class="pw-topic-reader" data-topic-index="' + i + '" data-resource-index="' + resourceIndex + '">' +
         '<div class="pw-topic-topbar no-print"><button type="button" class="pw-button" data-topic-back>← Topic index</button><span class="pw-reader-position">' + esc(paper.isPractical?'Practical guide':(i<entries.length?'Topic '+(i+1)+' of '+entries.length+' · '+pwUnitDisplay(paper,unitIdx):'Extra reading · Unit '+(unitIdx+1))) + '</span></div>' +
         '<article class="unit-note-item pw-topic-sheet" aria-labelledby="single-topic-title"><header class="pw-topic-heading"><p>' + esc(paper.title + (earlyGuPrimary ? ' · Topic ' + entry.code : '')) + '</p><h1 id="single-topic-title" tabindex="-1">' + esc(entry.title) + '</h1></header>' +
         (resources.length>1 ? '<div class="pw-topic-resources no-print" role="group" aria-label="Materials for this topic">' + resources.map((item,j)=>'<button type="button" class="pw-button" data-topic-resource="' + j + '" aria-pressed="' + String(j===resourceIndex) + '">' + esc(item.resourceLabel) + '</button>').join('') + '</div>' : '') +
@@ -7268,7 +7269,7 @@ if(state.activeNav==='study')return '#/home';
 if(state.activeNav==='syllabus'){
   if(state.openPaperCode){
     var t=topicIndexFromDom();
-    if(t!==null&&t!==undefined&&!isNaN(t))return '#/topic/'+encodeURIComponent(state.openPaperCode)+'/'+state.activeUnitIdx+'/'+t;
+    if(t!==null&&t!==undefined&&!isNaN(t)){var r=Number(document.querySelector('.pw-topic-reader')?.dataset.resourceIndex||0);return '#/topic/'+encodeURIComponent(state.openPaperCode)+'/'+state.activeUnitIdx+'/'+t+(Number.isSafeInteger(r)&&r>0?'/'+r:'');}
     return '#/paper/'+encodeURIComponent(state.openPaperCode)+'/unit/'+state.activeUnitIdx;
   }
   if(catalogOpen)return '#/catalog/'+encodeURIComponent(catalogUniversity)+'/'+catalogSemester;
@@ -7310,7 +7311,7 @@ var parts=route.replace(/^#\//,'').split('/').map(function(x){try{return decodeU
 var restoreToken=++restoreGeneration;
 applying=true;applyingUntil=Date.now()+1600;lastRoute=route;
 try{
-if(parts[0]==='topic'&&parts[1]){pendingTopic={code:parts[1],unit:Number(parts[2]||0),index:Number(parts[3]||0)};openPaper(parts[1],pendingTopic.unit);waitFor('[data-open-topic="'+pendingTopic.index+'"]',function(b){if(restoreToken===restoreGeneration)b.click();});}
+if(parts[0]==='topic'&&parts[1]){var target={code:parts[1],unit:Number(parts[2]||0),index:Number(parts[3]||0)},resource=/^[1-9]\d*$/.test(parts[4]||'')?Number(parts[4]):0;pendingTopic=target;openPaper(target.code,target.unit);waitFor('[data-open-topic="'+target.index+'"]',function(b){if(restoreToken!==restoreGeneration||state.activeNav!=='syllabus'||state.openPaperCode!==target.code||Number(state.activeUnitIdx)!==target.unit||!b.isConnected)return;b.dataset.pwRestoreResource=String(resource);b.click();var actual=currentRoute(),prefix='#/topic/'+encodeURIComponent(target.code)+'/'+target.unit+'/'+target.index;if(actual!==route&&(actual===prefix||actual.startsWith(prefix+'/'))){route=actual;lastRoute=actual;writeRoute(actual,true);}});}
 else if(parts[0]==='paper'&&parts[1]){pendingTopic=null;openPaper(parts[1],Number(parts[3]||0));}
 else if(parts[0]==='notes'){state.selectedSem=parts[1]==='sem'&&parts[2]?parts[2]:'all';navigateWorkspace('syllabus');}
 else if(parts[0]==='pyq'){
@@ -7364,13 +7365,14 @@ if(!e.target.closest)return;
 var thinkerHit=e.target.closest('.cmd-hit');
 var thinkerNavigation=e.target.closest('.open-th,#pwBackThinkers')||
 (thinkerHit&&window.__cmdHits?.[Number(thinkerHit.dataset.hi)]?.kind==='Thinker');
-if(e.isTrusted&&(thinkerNavigation||e.target.closest('#pwLibraryPane [data-library-go],#pwSettingsLearning')||(document.getElementById('pwLearningTitle')&&e.target.closest('[data-nav="study"],#pwLearningBack,#pwToolsShortcut,[data-lp-open],[data-lc-source]')))){
+var readerNavigation=e.target.closest('[data-open-topic],[data-topic-next],[data-topic-back],[data-topic-resource]');
+ if(e.isTrusted&&(thinkerNavigation||readerNavigation||e.target.closest('#pwLibraryPane [data-library-go],#pwSettingsLearning')||(document.getElementById('pwLearningTitle')&&e.target.closest('[data-nav="study"],#pwLearningBack,#pwToolsShortcut,[data-lp-open],[data-lc-source]')))){
 restoreGeneration++;applying=false;applyingUntil=0;
 }
 try{ensureNavHistory();}catch(_){}
 rememberPyqContext();
 // Commit the outgoing catalogue/dossier route before a fast next thinker click.
-if(e.isTrusted&&thinkerNavigation)syncRoute(false);
+if(e.isTrusted&&(thinkerNavigation||e.target.closest('[data-topic-resource]')))syncRoute(false);
 var open=e.target.closest('[data-open-topic]');
 if(open)pendingTopic={code:state.openPaperCode,unit:state.activeUnitIdx,index:Number(open.dataset.openTopic)};
 var next=e.target.closest('[data-topic-next]');

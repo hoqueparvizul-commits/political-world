@@ -1,0 +1,34 @@
+{
+  "baseSHA": "f4fe46cf7514ff74040e3b13ec02d22afa27614f318ca18bbf030305d1cb3eb0",
+  "candidateSHA": "11a9644cde770d8dbdf5ef1862b1190b0f3fd8bd0a866df28f85ed9db5df540b",
+  "replacements": [
+    {
+      "old": "container.querySelectorAll('[data-open-topic]').forEach(button=>button.onclick=()=>showTopic(Number(button.dataset.openTopic)));",
+      "new": "container.querySelectorAll('[data-open-topic]').forEach(button=>button.onclick=()=>{const resource=Number(button.dataset.pwRestoreResource||0);delete button.dataset.pwRestoreResource;showTopic(Number(button.dataset.openTopic),resource);});"
+    },
+    {
+      "old": "const resources=entry.resources || [entry];\n    const n=resources[resourceIndex] || resources[0];",
+      "new": "const resources=entry.resources || [entry];\n    resourceIndex=Number.isSafeInteger(resourceIndex)&&resourceIndex>=0&&resourceIndex<resources.length?resourceIndex:0;\n    const n=resources[resourceIndex] || resources[0];"
+    },
+    {
+      "old": "'<div class=\"pw-topic-reader\" data-topic-index=\"' + i + '\">'",
+      "new": "'<div class=\"pw-topic-reader\" data-topic-index=\"' + i + '\" data-resource-index=\"' + resourceIndex + '\">'"
+    },
+    {
+      "old": "if(t!==null&&t!==undefined&&!isNaN(t))return '#/topic/'+encodeURIComponent(state.openPaperCode)+'/'+state.activeUnitIdx+'/'+t;",
+      "new": "if(t!==null&&t!==undefined&&!isNaN(t)){var r=Number(document.querySelector('.pw-topic-reader')?.dataset.resourceIndex||0);return '#/topic/'+encodeURIComponent(state.openPaperCode)+'/'+state.activeUnitIdx+'/'+t+(Number.isSafeInteger(r)&&r>0?'/'+r:'');}"
+    },
+    {
+      "old": "if(parts[0]==='topic'&&parts[1]){pendingTopic={code:parts[1],unit:Number(parts[2]||0),index:Number(parts[3]||0)};openPaper(parts[1],pendingTopic.unit);waitFor('[data-open-topic=\"'+pendingTopic.index+'\"]',function(b){if(restoreToken===restoreGeneration)b.click();});}",
+      "new": "if(parts[0]==='topic'&&parts[1]){var target={code:parts[1],unit:Number(parts[2]||0),index:Number(parts[3]||0)},resource=/^[1-9]\\d*$/.test(parts[4]||'')?Number(parts[4]):0;pendingTopic=target;openPaper(target.code,target.unit);waitFor('[data-open-topic=\"'+target.index+'\"]',function(b){if(restoreToken!==restoreGeneration||state.activeNav!=='syllabus'||state.openPaperCode!==target.code||Number(state.activeUnitIdx)!==target.unit||!b.isConnected)return;b.dataset.pwRestoreResource=String(resource);b.click();var actual=currentRoute(),prefix='#/topic/'+encodeURIComponent(target.code)+'/'+target.unit+'/'+target.index;if(actual!==route&&(actual===prefix||actual.startsWith(prefix+'/'))){route=actual;lastRoute=actual;writeRoute(actual,true);}});}"
+    },
+    {
+      "old": "if(e.isTrusted&&(thinkerNavigation||e.target.closest('#pwLibraryPane [data-library-go],#pwSettingsLearning')",
+      "new": "var readerNavigation=e.target.closest('[data-open-topic],[data-topic-next],[data-topic-back],[data-topic-resource]');\n if(e.isTrusted&&(thinkerNavigation||readerNavigation||e.target.closest('#pwLibraryPane [data-library-go],#pwSettingsLearning')"
+    },
+    {
+      "old": "if(e.isTrusted&&thinkerNavigation)syncRoute(false);",
+      "new": "if(e.isTrusted&&(thinkerNavigation||e.target.closest('[data-topic-resource]')))syncRoute(false);"
+    }
+  ]
+}
