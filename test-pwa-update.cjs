@@ -8,7 +8,7 @@ const fs=require('node:fs'),path=require('node:path'),http=require('node:http'),
 const {createHash}=require('node:crypto');
 const root=process.cwd(),oldCommits={108:'3a3fe1d740e0aef248ee73723f8ee8cb145511cb',109:'219d664dde398357543fce6b431e3e8d3dd1154b',128:'de6849ce3df7aa3c252a7c8efd9b1e13ce30bc54'};
 const shellFiles=['index.html','sw.js','app-core-v65.js','pw-dashboard-v81.css','app-shell-v65.css','pw-study-learning.js','pw-study-learning.css'];
-const mime={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'application/javascript; charset=utf-8','.json':'application/json; charset=utf-8','.png':'image/png','.webp':'image/webp','.svg':'image/svg+xml','.ico':'image/x-icon'};
+const mime={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'application/javascript; charset=utf-8','.mjs':'application/javascript; charset=utf-8','.json':'application/json; charset=utf-8','.png':'image/png','.webp':'image/webp','.svg':'image/svg+xml','.ico':'image/x-icon'};
 const fixture={};
 for(const [release,commit] of Object.entries(oldCommits)){
   try{execFileSync('git',['cat-file','-e',commit+'^{commit}'],{stdio:'ignore'});}

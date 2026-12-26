@@ -11,7 +11,7 @@ const server=http.createServer((req,res)=>{
  if(n==='seed.html'){res.writeHead(200,{'Content-Type':'text/html'});res.end('<!doctype html><title>Synthetic cache seed</title>');return}
  requests.push(n);
  if(blocked&&n===rel){res.writeHead(503,{'Content-Type':'text/plain','Cache-Control':'no-store'});res.end('Synthetic unavailable');return}
- const p=path.resolve(root,n);try{assert.ok(p.startsWith(root+'/')); const mime={'.html':'text/html','.js':'text/javascript','.css':'text/css','.json':'application/json','.svg':'image/svg+xml','.png':'image/png','.jpg':'image/jpeg','.jpeg':'image/jpeg','.webp':'image/webp','.woff2':'font/woff2'}[path.extname(p)]||'application/octet-stream';res.writeHead(200,{'Content-Type':mime,'Cache-Control':'no-store'});res.end(fs.readFileSync(p))}catch{res.writeHead(404);res.end()}
+ const p=path.resolve(root,n);try{assert.ok(p.startsWith(root+'/')); const mime={'.html':'text/html','.js':'text/javascript','.mjs':'text/javascript','.css':'text/css','.json':'application/json','.svg':'image/svg+xml','.png':'image/png','.jpg':'image/jpeg','.jpeg':'image/jpeg','.webp':'image/webp','.woff2':'font/woff2'}[path.extname(p)]||'application/octet-stream';res.writeHead(200,{'Content-Type':mime,'Cache-Control':'no-store'});res.end(fs.readFileSync(p))}catch{res.writeHead(404);res.end()}
 });
 (async()=>{await new Promise(r=>server.listen(0,'127.0.0.1',r));const origin='http://localhost:'+server.address().port+'/',browser=await chromium.launch({headless:true});
 try{
