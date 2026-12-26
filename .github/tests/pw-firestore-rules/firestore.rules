@@ -1,0 +1,36 @@
+rules_version = '2';
+service cloud.firestore {
+ match /databases/{database}/documents {
+  function owner(uid) {
+   return request.auth != null && request.auth.uid == uid
+    && request.auth.token.email_verified == true
+    && request.auth.token.firebase.sign_in_provider == 'google.com';
+  }
+  function valid(itemId,d) {
+   return itemId.matches('^[a-f0-9]{64}$')
+    && d.keys().hasAll(['schema','kind','key','value','deleted','revision','updatedAt'])
+    && d.keys().hasOnly(['schema','kind','key','value','deleted','revision','updatedAt'])
+    && d.schema is int && d.schema == 1 && d.kind in ['progress','bookmark','savedTopic','psir','pref']
+    && d.key is string && d.key.size() > 0 && d.key.size() <= 512
+    && d.deleted is bool && d.revision is int && d.revision > 0
+    && d.updatedAt == request.time
+    && ((d.kind == 'pref' && ((d.key == 'darkMode' && d.value is bool)
+          || (d.key == 'fontSize' && d.value in ['sm','md','lg'])))
+        || (d.kind != 'pref' && d.value == true &&
+          ((d.kind in ['progress','bookmark'] && d.key.matches('^[A-Za-z0-9_.:()-]{1,240}-[0-9]{1,3}$'))
+          || (d.kind == 'psir' && d.key.matches('^[A-Za-z0-9_.:()-]{1,240}:[0-9]{1,4}$'))
+          || (d.kind == 'savedTopic' && d.key.matches('^\\["[A-Za-z0-9_.:()-]{1,250}","[A-Za-z0-9_.:()-]{1,250}",[0-9]{1,3},".{0,480}",[0-9]{1,4}\\]$')))));
+  }
+  match /politicalWorldUsers/{uid}/studyItems/{itemId} {
+   allow get, list: if owner(uid);
+   allow create: if owner(uid) && valid(itemId,request.resource.data) && request.resource.data.revision == 1;
+   allow update: if owner(uid) && valid(itemId,request.resource.data)
+    && request.resource.data.schema == resource.data.schema
+    && request.resource.data.kind == resource.data.kind
+    && request.resource.data.key == resource.data.key
+    && request.resource.data.revision == resource.data.revision + 1;
+   allow delete: if false;
+  }
+  match /{document=**} { allow read, write: if false; }
+ }
+}

@@ -26,9 +26,9 @@ const base=process.argv[2]||'http://localhost:8765',out=process.argv[3]||'pw-dra
    await shot('reader');
    await p.goto(base+'/#/gu-exam');await p.locator('.gu-exam .gx-card').first().waitFor();await shot('practice');
    await p.goto(base+'/#/home');await p.locator('#pwToolsShortcut').click();await p.locator('[data-pw-account-entry]').waitFor();await shot('settings');
-   assert.equal(lazy.length,0,'No account module/SDK requests during ordinary guest use');assert(!errors.length,errors.join('\n'));
+   assert(lazy.some(u=>u.includes('/auth/account.mjs')),'Required account module runs at startup');assert(!lazy.some(u=>u.includes('firebase-firestore.js')),'No Firestore without explicit sync consent');assert(!errors.length,errors.join('\n'));
    await c.close();
   }
-  console.log('PASS: 8 actual theme/width cases with same palette, material calendar, Home/notices/search/Learn/reader/GU practice/settings routes and screenshots; no eager auth');
+  console.log('PASS: 8 actual theme/width cases with same palette, material calendar, Home/notices/search/Learn/reader/GU practice/settings routes and screenshots; no eager Firestore');
  }finally{await browser.close();}
 })().catch(e=>{console.error(e);process.exitCode=1});
