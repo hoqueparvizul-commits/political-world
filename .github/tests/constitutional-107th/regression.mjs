@@ -46,7 +46,9 @@ const noteManifest=parse('data/notes/manifest.json');assert.equal(n.affectedMani
 for(const name of n.affectedManifest){const row=noteManifest.chunks[name],merged=await noteCtx.pwLoadChunk('data/notes/'+name),bytes=pack(merged);assert.equal(sha(bytes),row.sha256);assert.equal(bytes.length,row.bytes);assert.equal(Object.keys(merged).length,row.docs)}
 for(const f of p.files)assert.equal(sha(read(f.path)),f.sha256,f.path);
 assert.equal(sha(pack(parse(p.pyq.path).uploaded[p.pyq.row])),p.pyq.sha256);
-const manifest=parse('data/mcq/manifest.json');assert.equal(sha(read('data/mcq/manifest.json')),p.manifestAfter);
+// Verify the whole current additive GU5 release before restoring the old exact constitutional proof in memory.
+const {verifyGU5}=await import('../gu5-v163/native.mjs');
+const manifest=await verifyGU5(root);assert.equal(sha(pack(manifest)),p.manifestAfter);
 assert.equal(manifest.total,p.total);assert.equal(manifest.indexCount,p.total);
 const all=new Map();for(let ci=0;ci<manifest.chunks.length;ci++){const c=manifest.chunks[ci],rows=c.files.flatMap(f=>parse('data/mcq/'+f));assert.equal(sha(pack(rows)).slice(0,16),c.sha256);assert.equal(rows.length,c.count);for(let i=0;i<c.files.length;i++)assert.equal(read('data/mcq/'+c.files[i]).length,c.partBytes[i]);for(const row of rows){assert(!all.has(row.id));all.set(row.id,ci)}}
 const index=manifest.indexFiles.flatMap(f=>parse('data/mcq/'+f));assert.equal(index.length,p.total);assert.equal(all.size,p.total);assert.equal(new Set(index.map(r=>r.id)).size,p.total);assert(index.every(r=>all.get(r.id)===r.chunk));
@@ -54,7 +56,7 @@ const original=JSON.parse(JSON.stringify(manifest));for(const [i,r] of Object.en
 assert.deepEqual(parse('data/mcq/chunk-0001.json'),manifest.chunks[1].files.flatMap(f=>parse('data/mcq/'+f)));
 for(const row of p.physical)assert.deepEqual(parse(row.path)[row.row],p.questions[row.id]);assert.equal(p.physical.length,6);const ids=Object.keys(p.questions);assert.equal(ids.length,5);
 const ctx={manifest:null,chunkCache:{},loadError:null,ui:{scope:'all',difficulty:'mixed'},fetch:null};let rejected=true,requests=[];
-ctx.fetch=async f=>{requests.push(f);if(f==='data/mcq/chunk-0001.part2.json'&&rejected)return{ok:false,status:503};return{ok:true,json:async()=>parse(f)}};
+ctx.fetch=async f=>{requests.push(f);if(f==='data/mcq/chunk-0001.part2.json'&&rejected)return{ok:false,status:503};return{ok:true,json:async()=>f==='data/mcq/manifest.json'?JSON.parse(JSON.stringify(manifest)):parse(f)}};
 vm.createContext(ctx);vm.runInContext(slice('function hashStr(s)','function todayIST(')+slice('function nextSlice(','// Latest completed answer')+slice('function sessionSummary(','function objectRecord('),ctx);
 const m=await ctx.loadManifest();assert.equal(m.total,p.total);assert(!requests.some(f=>/chunk-/.test(f)));assert(ids.every(id=>Array.from(ctx.scopeIds()).includes(id)));
 await assert.rejects(ctx.loadQuestions(ids),/503/);rejected=false;const loaded=await ctx.loadQuestions(ids);assert.equal(loaded.length,ids.length);
