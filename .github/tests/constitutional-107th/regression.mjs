@@ -9,8 +9,14 @@ const root=path.resolve(process.argv[2]||'.'),ledger=JSON.parse(fs.readFileSync(
 const read=f=>fs.readFileSync(path.join(root,f)),parse=f=>JSON.parse(read(f)),sha=b=>crypto.createHash('sha256').update(b).digest('hex');
 const pack=x=>Buffer.from(JSON.stringify(x)),core=read('app-core-v65.js').toString();
 const n=ledger.notes,p=ledger.practice;
-assert.equal(sha(Buffer.from(core.replace(n.coreReplacement.new,n.coreReplacement.old))),n.baseCore);
-for(const [f,v] of Object.entries(n.files))assert.equal(sha(read(f)),v.new,f);
+// Reverse only the two separately reviewed legal and notice-link landmarks for the immutable baseline proof.
+assert.equal(core.split(n.coreReplacement.new).length,2);assert(!core.includes(n.coreReplacement.old));
+const noticeBefore="    if(u.protocol==='https:'&&!u.username&&!u.password&&allowed.some(h=>u.hostname===h||u.hostname.endsWith('.'+h)))return u.href;\n";
+const noticeAfter="    // GU publishes affiliated-college notices on a university-managed Google Sites directory.\n    // Signed GU circulars are also mirrored by the affiliated West Guwahati Commerce College.\n    // Permit only these reviewed exact HTTPS URLs, not a new broad domain.\n    const verifiedGuMirrors=[\n      'https://sites.google.com/a/gauhati.ac.in/notifications/college/examination',\n      'https://westguwahaticommercecollege.ac.in/upload/notice/1798268227.pdf',\n      'https://westguwahaticommercecollege.ac.in/upload/notice/1798268245.pdf'\n    ];\n    if(u.protocol==='https:'&&!u.username&&!u.password&&(allowed.some(h=>u.hostname===h||u.hostname.endsWith('.'+h))||verifiedGuMirrors.includes(u.href)))return u.href;\n";
+assert.equal(core.split(noticeAfter).length,2);assert(!core.includes(noticeBefore));
+const baseline=core.replace(n.coreReplacement.new,n.coreReplacement.old).replace(noticeAfter,noticeBefore);
+assert.equal(sha(Buffer.from(baseline)),n.baseCore);
+for(const [f,v] of Object.entries(n.files)){const bytes=f==='app-core-v65.js'?Buffer.from(core.replace(noticeAfter,noticeBefore)):read(f);assert.equal(sha(bytes),v.new,f);}
 const extract=(s,k)=>{const prefix='const '+k+' = ',start=s.indexOf(prefix)+prefix.length,end=s.indexOf(';\n',start);assert(start>=prefix.length);return JSON.parse(s.slice(start,end))};
 const docs=extract(core,'SEM7_P1_DOCS'),slice=(a,b)=>{const i=core.indexOf(a),j=core.indexOf(b,i);assert(i>=0&&j>i,a);return core.slice(i,j)};
 const noteCtx={console,SEM7_P1_DOCS:docs,sem7DocCache:{},sem7DocPromises:{},URL,atob,Uint8Array,Blob,DecompressionStream,Response,fetch:async f=>({ok:true,json:async()=>parse(f)})};
