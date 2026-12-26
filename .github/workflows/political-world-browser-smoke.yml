@@ -4741,19 +4741,27 @@ jobs:
           root=Path('.')
           baseline=Path(os.environ['BASELINE'])
           shutil.copytree(root,baseline,dirs_exist_ok=True,ignore=shutil.ignore_patterns('.git','node_modules','pw-draft'))
-          variants={'app-core-v65.js':('01a013a51c5215909712d0f309630e758f213a05ec698ebcc28959662c49c0c8','83524f5262b0bd9edfddb5596d90e3138a23f5be4cda1d71a584ff30c61c8ec9',3318),'pw-dashboard-v81.css':('6c82c4c418fc7d7c578a2c00d1d5b5027e37fbb2347ea086173456e112370baf','4634b17830fb141a7626475b73ec296e2c5cebd50d85bb9632c8e54841c99623',2380)}
-          for f,(candidate,base,delta) in variants.items():
-              p=baseline/f; data=p.read_bytes()
-              # The independent first-launch account guard is not part of v156 motion.
-              original=b'      if (!shouldOfferWelcome()) return;'
-              guarded=b'      if (window.PWAccountLandingPending || !shouldOfferWelcome()) return;'
+          # Reconstruct the exact integrated pre-normalization core, then remove
+          # only the byte-identical historical 3,318-byte v156 motion suffix.
+          import json
+          ledger=json.loads((root/'.github/scripts/v159-normalization-ledger.json').read_text())
+          def sha(data): return hashlib.sha256(data).hexdigest()
+          for f,proof in ledger['files'].items():
+              raw=(root/f).read_bytes()
+              assert sha(raw)==proof['afterSHA'],f
+              lines=raw.split(b'\n')
+              for number,count in proof['removed']:
+                  lines[number-1]=b' '*count+lines[number-1]
+              original=b'\n'.join(lines)
+              assert sha(original)==proof['beforeSHA'],f
               if f=='app-core-v65.js':
-                  assert data.count(guarded)==1 and data.count(original)==0
-                  data=data.replace(guarded,original,1)
-              assert hashlib.sha256(data).hexdigest()==candidate
-              old=data[:-delta]; assert hashlib.sha256(old).hexdigest()==base
-              if f=='app-core-v65.js': old=old.replace(original,guarded,1)
-              p.write_bytes(old)
+                  assert sha(original[-3318:])=='767ee47c5c02aa959acf3d7ffec4dbab21f3810a5f5391f807797928bbeaf6d7'
+                  (baseline/f).write_bytes(original[:-3318])
+          f='pw-dashboard-v81.css'; data=(root/f).read_bytes()
+          assert sha(data)=='6c82c4c418fc7d7c578a2c00d1d5b5027e37fbb2347ea086173456e112370baf'
+          original=data[:-2380]
+          assert sha(original)=='4634b17830fb141a7626475b73ec296e2c5cebd50d85bb9632c8e54841c99623'
+          (baseline/f).write_bytes(original)
           NAVPY
           PW_NAV_WIDTHS=360,390,430,767,820,1366 node nav-preview-smoke.cjs "$BASELINE" . pw-draft/fluid-nav
           rm -rf "$BASELINE"
@@ -4784,6 +4792,12 @@ jobs:
           for attempt in $(seq 1 30); do curl -fsS http://localhost:8765/ >/dev/null && break; sleep 1; done
           node glass-browser-smoke.cjs http://localhost:8765 pw-draft/glass
           node auth-browser-smoke.cjs http://localhost:8765 pw-draft/account
+      - name: Verify added GU workshop resources and labels with print/offline regression
+        run: |
+          node .github/tests/vac52/vac-browser-smoke.cjs .
+          node .github/tests/gu-labels/label-browser-smoke.cjs .
+      - name: Verify new DU official elective native readers
+        run: node .github/tests/du-dse/du-browser-smoke.cjs .
       - name: Upload rendered draft screenshots
         if: always()
         uses: actions/upload-artifact@v4
