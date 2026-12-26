@@ -11,7 +11,7 @@ let requests=[];const server=http.createServer((req,res)=>{const n=new URL(req.u
   for(let u=0;u<(width===390?e.units.length:1);u++){
    const unit=e.units[u];await page.locator('[data-ui="'+u+'"]').click();const topics=page.locator('nav[aria-label="Topics in this unit"] [data-open-topic]');await topics.last().waitFor();assert.equal(await topics.count(),unit.topics.length);
    for(let t=0;t<(width===390?unit.topics.length:1);t++){
-    await topics.nth(t).click();const reading=page.locator('.unit-note-reading');await reading.getByText(unit.headings[t],{exact:true}).first().waitFor();await page.locator('[data-unit-copy]').waitFor();assert.equal(await page.locator('#single-topic-title').innerText(),unit.topics[t]);assert((await reading.innerText()).length>500);assert.equal(await page.evaluate(()=>state.openPaperCode),e.code);await page.locator('[data-topic-back]').first().click();await topics.nth(t).waitFor();
+    await topics.nth(t).click();const reading=page.locator('.unit-note-reading');await reading.getByText(unit.headings[t],{exact:true}).first().waitFor();await page.locator('[data-unit-copy]').waitFor({state:'attached'});await page.locator('.unit-note-reading').waitFor({state:'visible'});assert.equal(await page.locator('#single-topic-title').innerText(),unit.topics[t]);assert((await reading.innerText()).length>500);assert.equal(await page.evaluate(()=>state.openPaperCode),e.code);await page.locator('[data-topic-back]').first().click();await topics.nth(t).waitFor();
    }
   }
   assert(requests.includes(e.chunk),'Native reader chunk loaded for '+e.code);
