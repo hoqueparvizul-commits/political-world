@@ -4770,6 +4770,21 @@ jobs:
                   before,after=landmark['old'].encode(),landmark['new'].encode()
                   assert raw.count(after)==1 and raw.count(before)==0
                   raw=raw.replace(after,before)
+                  # Reverse only the reviewed GU mirror allowlist in the historical fixture.
+                  before=b"    if(u.protocol==='https:'&&!u.username&&!u.password&&allowed.some(h=>u.hostname===h||u.hostname.endsWith('.'+h)))return u.href;\n"
+                  after=(
+                      b'    // GU publishes affiliated-college notices on a university-managed Google Sites directory.\n'
+                      b'    // Signed GU circulars are also mirrored by the affiliated West Guwahati Commerce College.\n'
+                      b'    // Permit only these reviewed exact HTTPS URLs, not a new broad domain.\n'
+                      b'    const verifiedGuMirrors=[\n'
+                      b"      'https://sites.google.com/a/gauhati.ac.in/notifications/college/examination',\n"
+                      b"      'https://westguwahaticommercecollege.ac.in/upload/notice/1798268227.pdf',\n"
+                      b"      'https://westguwahaticommercecollege.ac.in/upload/notice/1798268245.pdf'\n"
+                      b'    ];\n'
+                      b"    if(u.protocol==='https:'&&!u.username&&!u.password&&(allowed.some(h=>u.hostname===h||u.hostname.endsWith('.'+h))||verifiedGuMirrors.includes(u.href)))return u.href;\n"
+                  )
+                  assert raw.count(after)==1 and raw.count(before)==0
+                  raw=raw.replace(after,before)
               assert sha(raw)==proof['afterSHA'],f
               lines=raw.split(b'\n')
               for number,count in proof['removed']:
