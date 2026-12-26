@@ -1,0 +1,236 @@
+[
+  {
+    "code": "DU::DSE-6",
+    "title": "The Idea of the Political: Perspectives from the Indian Intellectual Tradition",
+    "sem": 7,
+    "credits": 4,
+    "source": "https://academicaffairs.du.ac.in/syllabus/ug/B.A.%20%28Hons.%29%20Political%20Science/DSE/DSE6.pdf",
+    "subtitle": "DU UGCF 2022 · Semester VII · DSE-6 (optional) · UPC 2323100016 · 4 credits (3L + 1T)",
+    "chunk": "data/notes/DU-DSE6-UGCF22.json",
+    "units": [
+      {
+        "topics": [
+          "Gyan",
+          "Chetna",
+          "Maitri"
+        ],
+        "headings": [
+          "A. Knowing as a political problem",
+          "A. From cognition to awareness",
+          "A. The meaning of maitri"
+        ]
+      },
+      {
+        "topics": [
+          "Shrenis",
+          "Samaj"
+        ],
+        "headings": [
+          "A. From an occupational association to a political institution",
+          "A. Society as a field of relationships"
+        ]
+      },
+      {
+        "topics": [
+          "Ganrajya",
+          "Swarajya"
+        ],
+        "headings": [
+          "A. A historical and conceptual approach",
+          "A. The conceptual range of self-rule"
+        ]
+      },
+      {
+        "topics": [
+          "Prakriti",
+          "Lok-kalyan"
+        ],
+        "headings": [
+          "A. A precise philosophical meaning",
+          "A. The idea of public welfare"
+        ]
+      }
+    ]
+  },
+  {
+    "code": "DU::DSE-7",
+    "title": "Public Policy",
+    "sem": 7,
+    "credits": 4,
+    "source": "https://academicaffairs.du.ac.in/syllabus/ug/B.A.%20%28Hons.%29%20Political%20Science/DSE/DSE7.pdf",
+    "subtitle": "DU UGCF 2022 · Semester VII · DSE-7 (optional) · UPC 2323100023 · 4 credits (3L + 1T)",
+    "chunk": "data/notes/DU-DSE7-UGCF22.json",
+    "units": [
+      {
+        "topics": [
+          "Typology – meaning, scope and institutional development",
+          "Actors – state, interest groups, civil society, political parties"
+        ],
+        "headings": [
+          "A. Public policy as patterned collective choice",
+          "A. Authority and influence"
+        ]
+      },
+      {
+        "topics": [
+          "Schattschneider",
+          "Cobb and Elder",
+          "Bachrach and Baratz",
+          "McCombs and Shaw"
+        ],
+        "headings": [
+          "A. The scope of conflict",
+          "A. Agenda building",
+          "A. Decisions and nondecisions",
+          "A. Media and issue salience"
+        ]
+      },
+      {
+        "topics": [
+          "Simon's rational approach",
+          "Institutionalism",
+          "Lindblom's analytical model",
+          "Etzioni's Mixed Scanning Approach",
+          "Rational approach"
+        ],
+        "headings": [
+          "A. Administrative decision-making",
+          "A. Institutions and policy",
+          "A. Successive limited comparisons",
+          "A. Two levels of decision",
+          "A. Comprehensive rational analysis as benchmark"
+        ]
+      },
+      {
+        "topics": [
+          "Cost-benefit analysis",
+          "Simulation and gaming technique",
+          "Knowledge management",
+          "Supply chain management"
+        ],
+        "headings": [
+          "A. Purpose and scope",
+          "A. Distinction and purpose",
+          "A. Organisational learning and policy continuity",
+          "A. Public service delivery as a flow"
+        ]
+      }
+    ]
+  },
+  {
+    "code": "DU::DSE-8",
+    "title": "Feminism: Theory and Practice",
+    "sem": 7,
+    "credits": 4,
+    "source": "https://academicaffairs.du.ac.in/syllabus/ug/B.A.%20%28Hons.%29%20Political%20Science/DSE/DSE8.pdf",
+    "subtitle": "DU UGCF 2022 · Semester VII · DSE-8 (optional) · UPC 2323100024 · 4 credits (3L + 1T)",
+    "chunk": "data/notes/DU-DSE8-UGCF22.json",
+    "units": [
+      {
+        "topics": [
+          "Feminist theorising of the sex/gender distinction. Biologism versus social constructivism",
+          "Patriarchy, Matriarchy, Masculinities, Sexualities"
+        ],
+        "headings": [
+          "Unit I Feminist Concepts (17h)",
+          "Topic 1 Patriarchy, Matriarchy, Masculinities, Sexualities"
+        ]
+      },
+      {
+        "topics": [
+          "Western perspectives – Liberal, Socialist, Radical, Postmodernist, Postcolonial Feminism",
+          "Indian perspective to feminism"
+        ],
+        "headings": [
+          "Unit II Perspectives on feminism (14h)",
+          "Topic 1 Indian perspective to feminism"
+        ]
+      },
+      {
+        "topics": [
+          "Social Reform Movements and history of Women's struggle in India",
+          "Women's Movement in Contemporary India (1970s to present) – Issues and Debates"
+        ],
+        "headings": [
+          "Unit III Women's Movement in India (5h)",
+          "Topic 1 Women's Movement in Contemporary India (1970s to present) – Issues and Debates"
+        ]
+      },
+      {
+        "topics": [
+          "Women and Society: Family, Property Rights, Personal Laws",
+          "Women and Labour: Feminisation of Labour, Gender and Development",
+          "Women and Politics: Women's Representation and Participation in Democratic Institutions"
+        ],
+        "headings": [
+          "Unit IV Women issues in India (10h)",
+          "Topic 1 Women and Labour: Feminisation of Labour, Gender and Development",
+          "Topic 2 Women and Politics: Women's Representation and Participation in Democratic Institutions"
+        ]
+      }
+    ]
+  },
+  {
+    "code": "DU::DSE-9",
+    "title": "Contemporary Political Economy",
+    "sem": 7,
+    "credits": 4,
+    "source": "https://academicaffairs.du.ac.in/syllabus/ug/B.A.%20%28Hons.%29%20Political%20Science/DSE/DSE9.pdf",
+    "subtitle": "DU UGCF 2022 · Semester VII · DSE-9 (optional) · UPC 2323100025 · 4 credits (3L + 1T)",
+    "chunk": "data/notes/DU-DSE9-UGCF22.json",
+    "units": [
+      {
+        "topics": [
+          "Classical Liberalism",
+          "Marxism",
+          "Welfarism",
+          "Neoliberalism",
+          "Gandhian approach"
+        ],
+        "headings": [
+          "Classical liberal political economy",
+          "Marxist approaches to political economy",
+          "Welfarism and social protection",
+          "Neoliberalism: institutional reorganisation of markets",
+          "Gandhian political economy"
+        ]
+      },
+      {
+        "topics": [
+          "European Feudalism and Transition to Capitalism",
+          "Capitalism in the Global South",
+          "Globalisation: transnational corporations, WTO and international NGOs"
+        ],
+        "headings": [
+          "European feudalism and the transition to capitalism",
+          "Capitalist development in the Global South",
+          "Globalisation, transnational firms, WTO and international NGOs"
+        ]
+      },
+      {
+        "topics": [
+          "Culture",
+          "Environment",
+          "Knowledge Economy"
+        ],
+        "headings": [
+          "Culture as an issue in development",
+          "Environment, growth and development",
+          "Knowledge economy and development"
+        ]
+      },
+      {
+        "topics": [
+          "Natural and human resources",
+          "Regional diversity",
+          "Connectivity routes: Belt and Road and ASEAN Highway"
+        ],
+        "headings": [
+          "Natural and human resources in development",
+          "Regional diversity and uneven development",
+          "Transregional connectivity: Belt and Road and ASEAN Highway network"
+        ]
+      }
+    ]
+  }
+]

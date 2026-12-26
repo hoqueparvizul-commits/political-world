@@ -84,7 +84,7 @@ const rect=e=>{const r=e.getBoundingClientRect();return {left:r.left,right:r.rig
      await finish();await p.waitForTimeout(25);
      const centered=await capsule.evaluate(e=>{const a=e.getBoundingClientRect(),b=e.parentElement.querySelector('[data-nav="syllabus"]').getBoundingClientRect();return Math.abs((a.left+a.right-b.left-b.right)/2);});assert(centered<2,'Rapid final tap settles at intended tab');
      // Popup priority remains temporary, and reduced-motion user changes cancel in flight.
-     await pauseMove('library');await at(140);await p.emulateMedia({reducedMotion:'reduce'});await p.waitForTimeout(30);assert.equal(await capsule.evaluate(e=>e.getAnimations().length),0);await pill(2);
+     await pauseMove('library');await at(140);await p.emulateMedia({reducedMotion:'reduce'});await p.waitForFunction(()=>matchMedia('(prefers-reduced-motion: reduce)').matches&&window.__pwPausedMotion?.playState==='idle'&&document.querySelector('.pw-fluid-capsule')?.getAnimations().length===0,null,{timeout:5000});assert.equal(await capsule.evaluate(e=>e.getAnimations().length),0);await pill(2);
      await p.keyboard.press('Escape');await pill(1);
     }
    }else{

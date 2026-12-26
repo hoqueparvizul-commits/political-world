@@ -1,0 +1,317 @@
+[
+  {
+    "code": "SEC0320203N",
+    "unitIdx": 1,
+    "topicIdx": 0,
+    "oldLabel": "Departmental Standing Committees and Select Committees",
+    "newLabel": "Departmental Standing Committees",
+    "groupIndex": 0,
+    "stableGroupTitle": "Departmental Standing Committees and Select Committees",
+    "reader": "gu3_primary_sec0320203n-u2",
+    "range": [
+      1,
+      22
+    ],
+    "sourcePage": 45
+  },
+  {
+    "code": "SEC0320203N",
+    "unitIdx": 1,
+    "topicIdx": 1,
+    "oldLabel": "Departmental Standing Committees and Select Committees",
+    "newLabel": "Select Committees",
+    "groupIndex": 0,
+    "stableGroupTitle": "Departmental Standing Committees and Select Committees",
+    "reader": "gu3_primary_sec0320203n-u2",
+    "range": [
+      1,
+      22
+    ],
+    "sourcePage": 45
+  },
+  {
+    "code": "SEC0320203N",
+    "unitIdx": 1,
+    "topicIdx": 2,
+    "oldLabel": "Joint Parliamentary Committees and Public Accounts Committee",
+    "newLabel": "Joint Parliamentary Committees",
+    "groupIndex": 1,
+    "stableGroupTitle": "Joint Parliamentary Committees and Public Accounts Committee",
+    "reader": "gu3_primary_sec0320203n-u2",
+    "range": [
+      23,
+      43
+    ],
+    "sourcePage": 45
+  },
+  {
+    "code": "SEC0320203N",
+    "unitIdx": 1,
+    "topicIdx": 3,
+    "oldLabel": "Joint Parliamentary Committees and Public Accounts Committee",
+    "newLabel": "Public Accounts Committee",
+    "groupIndex": 1,
+    "stableGroupTitle": "Joint Parliamentary Committees and Public Accounts Committee",
+    "reader": "gu3_primary_sec0320203n-u2",
+    "range": [
+      23,
+      43
+    ],
+    "sourcePage": 45
+  },
+  {
+    "code": "SEC0320203N",
+    "unitIdx": 1,
+    "topicIdx": 4,
+    "oldLabel": "Committee of Privileges, Business Advisory Committee and Committee of Privileges, Business Advisory Committee and Committee of Privileges, Business Advisory Committee and Ethics Committee",
+    "newLabel": "Committee on Privilege",
+    "groupIndex": 2,
+    "stableGroupTitle": "Committee of Privileges, Business Advisory Committee and Ethics Committee",
+    "reader": "gu3_primary_sec0320203n-u2",
+    "range": [
+      44,
+      64
+    ],
+    "sourcePage": 45
+  },
+  {
+    "code": "SEC0320203N",
+    "unitIdx": 1,
+    "topicIdx": 5,
+    "oldLabel": "Committee of Privileges, Business Advisory Committee and Committee of Privileges, Business Advisory Committee and Committee of Privileges, Business Advisory Committee and Ethics Committee",
+    "newLabel": "Business Advisory Committee",
+    "groupIndex": 2,
+    "stableGroupTitle": "Committee of Privileges, Business Advisory Committee and Ethics Committee",
+    "reader": "gu3_primary_sec0320203n-u2",
+    "range": [
+      44,
+      64
+    ],
+    "sourcePage": 45
+  },
+  {
+    "code": "SEC0320203N",
+    "unitIdx": 1,
+    "topicIdx": 6,
+    "oldLabel": "Committee of Privileges, Business Advisory Committee and Committee of Privileges, Business Advisory Committee and Ethics Committee",
+    "newLabel": "Ethics Committee",
+    "groupIndex": 2,
+    "stableGroupTitle": "Committee of Privileges, Business Advisory Committee and Ethics Committee",
+    "reader": "gu3_primary_sec0320203n-u2",
+    "range": [
+      44,
+      64
+    ],
+    "sourcePage": 45
+  },
+  {
+    "code": "SEC0320203N",
+    "unitIdx": 2,
+    "topicIdx": 0,
+    "oldLabel": "Question Hour and Zero Hour",
+    "newLabel": "Question Hour",
+    "groupIndex": 0,
+    "stableGroupTitle": "Question Hour and Zero Hour",
+    "reader": "gu3_primary_sec0320203n-u3",
+    "range": [
+      1,
+      22
+    ],
+    "sourcePage": 45
+  },
+  {
+    "code": "SEC0320203N",
+    "unitIdx": 2,
+    "topicIdx": 1,
+    "oldLabel": "Question Hour and Zero Hour",
+    "newLabel": "Zero Hour",
+    "groupIndex": 0,
+    "stableGroupTitle": "Question Hour and Zero Hour",
+    "reader": "gu3_primary_sec0320203n-u3",
+    "range": [
+      1,
+      22
+    ],
+    "sourcePage": 45
+  },
+  {
+    "code": "SEC0320203N",
+    "unitIdx": 2,
+    "topicIdx": 2,
+    "oldLabel": "Calling Attention, Adjournment and Privilege Motions",
+    "newLabel": "Calling Attention Motion",
+    "groupIndex": 1,
+    "stableGroupTitle": "Calling Attention, Adjournment and Privilege Motions",
+    "reader": "gu3_primary_sec0320203n-u3",
+    "range": [
+      23,
+      42
+    ],
+    "sourcePage": 45
+  },
+  {
+    "code": "SEC0320203N",
+    "unitIdx": 2,
+    "topicIdx": 3,
+    "oldLabel": "Calling Attention, Adjournment and Privilege Motions",
+    "newLabel": "Adjournment Motion",
+    "groupIndex": 1,
+    "stableGroupTitle": "Calling Attention, Adjournment and Privilege Motions",
+    "reader": "gu3_primary_sec0320203n-u3",
+    "range": [
+      23,
+      42
+    ],
+    "sourcePage": 45
+  },
+  {
+    "code": "SEC0320203N",
+    "unitIdx": 2,
+    "topicIdx": 4,
+    "oldLabel": "Calling Attention, Adjournment and Privilege Motions",
+    "newLabel": "Privilege Motion",
+    "groupIndex": 1,
+    "stableGroupTitle": "Calling Attention, Adjournment and Privilege Motions",
+    "reader": "gu3_primary_sec0320203n-u3",
+    "range": [
+      23,
+      42
+    ],
+    "sourcePage": 45
+  },
+  {
+    "code": "SEC0320203N",
+    "unitIdx": 2,
+    "topicIdx": 5,
+    "oldLabel": "Censure, No-Confidence and Cut Motions",
+    "newLabel": "Censure Motion",
+    "groupIndex": 2,
+    "stableGroupTitle": "Censure, No-Confidence and Cut Motions",
+    "reader": "gu3_primary_sec0320203n-u3",
+    "range": [
+      43,
+      60
+    ],
+    "sourcePage": 45
+  },
+  {
+    "code": "SEC0320203N",
+    "unitIdx": 2,
+    "topicIdx": 6,
+    "oldLabel": "Censure, No-Confidence and Cut Motions",
+    "newLabel": "No-Confidence Motion",
+    "groupIndex": 2,
+    "stableGroupTitle": "Censure, No-Confidence and Cut Motions",
+    "reader": "gu3_primary_sec0320203n-u3",
+    "range": [
+      43,
+      60
+    ],
+    "sourcePage": 45
+  },
+  {
+    "code": "SEC0320203N",
+    "unitIdx": 2,
+    "topicIdx": 7,
+    "oldLabel": "Censure, No-Confidence and Cut Motions",
+    "newLabel": "Cut Motion",
+    "groupIndex": 2,
+    "stableGroupTitle": "Censure, No-Confidence and Cut Motions",
+    "reader": "gu3_primary_sec0320203n-u3",
+    "range": [
+      43,
+      60
+    ],
+    "sourcePage": 45
+  },
+  {
+    "code": "POL040404",
+    "unitIdx": 3,
+    "topicIdx": 0,
+    "oldLabel": "Concept and Approaches of Social Welfare and Concept and Approaches of Social Welfare and Concept and Approaches of Social Welfare and Social Welfare Policies and Concept and Approaches of Social Welfare and Concept and Approaches of Social Welfare and Social Welfare Policies",
+    "newLabel": "Concept and Approaches of Social Welfare",
+    "groupIndex": 0,
+    "stableGroupTitle": "Concept and Approaches of Social Welfare and Social Welfare Policies",
+    "reader": "gu4_sem7style_pol040404_u4",
+    "range": [
+      1,
+      24
+    ],
+    "sourcePage": 58
+  },
+  {
+    "code": "POL040404",
+    "unitIdx": 3,
+    "topicIdx": 1,
+    "oldLabel": "Concept and Approaches of Social Welfare and Concept and Approaches of Social Welfare and Social Welfare Policies",
+    "newLabel": "Social Welfare Policies",
+    "groupIndex": 0,
+    "stableGroupTitle": "Concept and Approaches of Social Welfare and Social Welfare Policies",
+    "reader": "gu4_sem7style_pol040404_u4",
+    "range": [
+      1,
+      24
+    ],
+    "sourcePage": 58
+  },
+  {
+    "code": "POL040404",
+    "unitIdx": 3,
+    "topicIdx": 2,
+    "oldLabel": "Education: Right to Education",
+    "newLabel": "Education: Right to Education",
+    "groupIndex": 1,
+    "stableGroupTitle": "Education: Right to Education",
+    "reader": "gu4_sem7style_pol040404_u4",
+    "range": [
+      25,
+      48
+    ],
+    "sourcePage": 58
+  },
+  {
+    "code": "POL040404",
+    "unitIdx": 3,
+    "topicIdx": 3,
+    "oldLabel": "Health: National Health Mission",
+    "newLabel": "Health: National Health Mission",
+    "groupIndex": 2,
+    "stableGroupTitle": "Health: National Health Mission",
+    "reader": "gu4_sem7style_pol040404_u4",
+    "range": [
+      49,
+      68
+    ],
+    "sourcePage": 58
+  },
+  {
+    "code": "POL040404",
+    "unitIdx": 3,
+    "topicIdx": 4,
+    "oldLabel": "Food: Right to Food Security",
+    "newLabel": "Food: Right to Food Security",
+    "groupIndex": 3,
+    "stableGroupTitle": "Food: Right to Food Security",
+    "reader": "gu4_sem7style_pol040404_u4",
+    "range": [
+      69,
+      89
+    ],
+    "sourcePage": 58
+  },
+  {
+    "code": "POL040404",
+    "unitIdx": 3,
+    "topicIdx": 5,
+    "oldLabel": "Employment: MNREGA",
+    "newLabel": "Employment: MGNREGA",
+    "groupIndex": 4,
+    "stableGroupTitle": "Employment: MNREGA",
+    "reader": "gu4_sem7style_pol040404_u4",
+    "range": [
+      90,
+      112
+    ],
+    "sourcePage": 58
+  }
+]

@@ -1,0 +1,27 @@
+# Applied workshop: What would count as progress under Directive Principles?
+
+### A. Translate the constitutional objective into an evaluation question
+
+Directive Principles can guide policymakers without prescribing a single numerical target or one mandatory administrative technique for every service. Article 47 directs attention to nutrition, living standards and public health. Article 38 connects public welfare to social justice and reduction of inequalities, including distinctions among groups and regions. Article 37 clarifies the constitutional significance and non-directly-enforceable character of Part IV. When evaluating a hypothetical nutrition programme, the question is not merely whether government created it. Ask whether the design advances the relevant welfare objective, whether access is reasonably equitable and whether evidence supports claims of improvement.
+
+An evaluation ought to distinguish the population for whom support is intended, the people actually reached, and the eventual outcome. If a government budget allocates resources, that is evidence of an input. If facilities distribute meals, that is evidence of activity or output. If children's nutritional status improves, that is evidence about an outcome, though it does not by itself establish that the programme caused the change. These levels of evidence give a student a more accurate way to interpret reports claiming that a Directive Principle has been fulfilled.
+
+### B. Compare two proposals using the same budget
+
+Imagine two areas, East and West, each with 100 eligible households. Before a programme expansion, 80 households in East and 40 in West receive the intended service. Their respective coverage is therefore 80 percent and 40 percent; combined coverage is 120 out of 200, or 60 percent. The coverage gap between the areas is 40 percentage points. These data are entirely fictional and do not represent a real government scheme.
+
+Proposal A concentrates additional provision where delivery is already easiest, reaching 20 previously unserved East households and 10 previously unserved West households. New coverage is 100 and 50 respectively, or 150 households in total. Proposal B uses the same illustrative capacity to reach five additional East households and 25 additional West households. New coverage is 85 and 65 respectively, again 150 in total. Both expand overall coverage to 75 percent. Their distributional consequences differ sharply: Proposal A leaves a 50-point gap, while Proposal B narrows it to 20 points. An official reporting only the aggregate increase would conceal that difference.
+
+Why might Proposal B be attractive when applying the concerns of Article 38? It combines the same simplified aggregate output with reduced disparity. Nevertheless, the numbers alone do not prove that it is the better real-world policy. An analyst would need evidence about costs, delivery quality, specific need and any unintended disadvantages. For instance, the remaining unserved households in East may face serious barriers even if the area is better served overall. Statistical comparisons illuminate the distribution of outcomes but cannot replace reasoned judgment or applicable legal protections.
+
+### C. Design a credible monitoring framework
+
+First, define the population and eligibility criteria, then verify that the denominators refer to actual eligible households instead of only registered applicants. A programme may appear very successful if people unable to register are excluded from its dataset. Second, distinguish repeated services to the same household from reaching previously unserved households. Third, compare areas and groups using consistent time periods and definitions. Fourth, collect evidence about delivery quality, not simply receipt. Finally, ask if nutritional or health outcomes changed and whether alternative explanations, such as income shifts or another intervention, contributed.
+
+A useful policy note would present its uncertainty openly: 'The programme reached 150 of 200 eligible households under the stated assumptions, and the coverage gap narrowed. We still need independent evidence on service quality and health outcomes.' This is considerably stronger than claiming that a directive has been legally or practically fulfilled simply because an implementation target was met.
+
+### D. What conclusion is appropriate in a political science answer?
+
+Article 37 means evaluation of progress under Part IV is important to governance even though unmet aggregate targets are not automatically individually enforceable constitutional claims solely under a directive. Actual legal rights and remedies, where applicable, must be identified separately through the relevant constitutional or statutory framework. A well-designed exam answer should combine policy purpose, distributional evidence and institutional accountability without confusing those with judicial enforceability.
+
+**Model conclusion:** Both illustrative alternatives increase overall coverage equally, but their different effects on geographical disparity make aggregate reporting insufficient. A welfare-oriented evaluation informed by Articles 38 and 47 should examine total access and the distribution of access, while testing the quality and effects of the service. This connects constitutional objectives to verifiable public action, rather than equating promises, budgets or outputs with achieved social justice. Sources: official Constitution Articles 37, 38 and 47, links above.
