@@ -1,6 +1,8 @@
-import copy, datetime as dt, json, unittest
+import copy, datetime as dt, json, unittest, io
+from contextlib import redirect_stdout
+from http.client import IncompleteRead, HTTPException
 from pathlib import Path
-from refresh_notices import HOSTS, GU_COLLEGE, GU_RESULT_NOTICES, extract, fetch, merge, validate, record_check, allowed, canonical, body_limit
+from refresh_notices import HOSTS, GU_COLLEGE, GU_RESULT_NOTICES, extract, fetch, merge, validate, record_check, allowed, canonical, body_limit, main, SOURCES
 from urllib.error import HTTPError, URLError
 from unittest.mock import patch
 
@@ -60,6 +62,26 @@ class Test(unittest.TestCase):
   with patch('refresh_notices.fetch_once',side_effect=TimeoutError('timed out')) as f, patch('refresh_notices.time.sleep') as sleep, patch('refresh_notices.time.monotonic',side_effect=[0,14]):
    with self.assertRaises(TimeoutError):fetch('rtu',RTU_RESULTS)
    f.assert_called_once_with('rtu',RTU_RESULTS);sleep.assert_not_called()
+ def test_incomplete_body_is_retried_but_partial_bytes_never_parsed(self):
+  partial=IncompleteRead(b'<a href="private">partial</a>',10)
+  with patch('refresh_notices.fetch_once',side_effect=[partial,RTU_PUBLIC_ROW]) as f, patch('refresh_notices.time.sleep') as sleep:
+   self.assertEqual(fetch('rtu',RTU_RESULTS),RTU_PUBLIC_ROW)
+   self.assertEqual(f.call_count,2);sleep.assert_called_once_with(1)
+  with patch('refresh_notices.fetch_once',side_effect=partial) as f, patch('refresh_notices.time.sleep'):
+   with self.assertRaises(IncompleteRead):fetch('rtu',RTU_RESULTS)
+   self.assertEqual(f.call_count,2)
+ def test_failed_http_source_does_not_abort_whole_collector(self):
+  # An actual truncated HTTP body previously killed ThreadPoolExecutor.map.
+  def fake(k,u):
+   if u==GU_COLLEGE:raise IncompleteRead(b'partial',12)
+   if u==GU_RESULT_NOTICES:raise HTTPException('malformed response')
+   return b'<html><body></body></html>'
+  out=io.StringIO()
+  with patch('refresh_notices.fetch',side_effect=fake),patch('sys.argv',['refresh_notices.py','--as-of','2026-12-27']),redirect_stdout(out):main()
+  text=out.getvalue();self.assertIn('gu / gu-affiliated-exams: IncompleteRead; 0 eligible',text)
+  self.assertIn('gu / gu-result-announcements: HTTPException; 0 eligible',text)
+  self.assertEqual(sum('eligible' in line for line in text.splitlines()),len(SOURCES))
+  self.assertIn('0 novel records; existing verified records retained',text)
  def test_each_layout(self):
   for e in EXAMPLES:
    with self.subTest(e[0]):self.assertEqual(len(out(e)),1)
