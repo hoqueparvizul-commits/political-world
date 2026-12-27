@@ -1,6 +1,6 @@
 {
   "globalBefore": "30f58e8ea45ae1e6dc5c0a8fb569c57e5469429e85b133734b3f14698fe55045",
-  "globalAfter": "ed8c51714bd2f4b385a7bdaaa87d4be23af4e7c744d1a4f8b571ffd4d745cffa",
+  "globalAfter": "0c4826e9b452e215d5d12890257b6842d192871b9cf14060b92945caea05da11",
   "oldChunks": 217,
   "oldIndexFiles": 208,
   "priorTotal": 9735,
@@ -12,7 +12,7 @@
   ],
   "rows": {
     "DU::DSE-12": {
-      "sha": "1f4d0696f557a67ce05c633632f0fb63127f825e91ab02f167218ed215be40f5",
+      "sha": "604ec7e7fcbfb4563769d3abacce65766383b4bedb805608d8c1aeafc498600b",
       "cat": "Comparative Constitutionalism",
       "topics": 5,
       "upc": "2323100026"
@@ -28,7 +28,7 @@
     "data/mcq/chunk-0217.json": "89e470f732eefa09a7255a7652b4479b1cd1ec0313815fc686d289894e91a003",
     "data/mcq/chunk-0218.json": "c6d3d89f2a7a24a2393809086ef6be577c95eb7c67c7d56957bc38c9dbd89443",
     "data/mcq/chunk-0219.json": "e9fdc31538a837370f86f28ada02c129de4020be87b6ac53540fe46015547744",
-    "data/mcq/chunk-0220.json": "206172f7f488e8b59582141fb030f8a8235c08997b509ae0a70c675f94b665af",
+    "data/mcq/chunk-0220.json": "f941b0be493b44c9401bd295ee8624de247588f8112aa77eee25024d794b7d17",
     "data/mcq/chunk-0221.json": "bd60bbb7d6b9e3e9a573ab0fca23b7ac3f28f6e888daa74fb118ba9ea31a250c",
     "data/mcq/chunk-0222.json": "5f312b995415dca1e329500b5255a35e0c31cd5496ccd3923f9e32ce8b7266af",
     "data/mcq/chunk-0223.json": "b21a69fa3c2c3f09a50bd2db3ad8b8a5d7b71699681057c81ef6035ec4534e74",
@@ -41,7 +41,7 @@
     "data/mcq/index.part213.json": "7e56718f363d31b28b002a12aec00febe0b857095e5f63b032048e4c33df2f20",
     "data/mcq/index.part214.json": "96baf9ff8504a5c5b9addb667bec39f63884a88f28e3e7c9eb5faaf2106f16ea",
     "data/mcq/index.part215.json": "256d7183d4fb8dabeb588ebec5d45043fb14eab8b4c0dad11c94785890f3dadc",
-    "data/mcq/SOURCES-DU-DSE12.md": "38c388a567c8fbe4d1d6a00ef803bbaaa8a484e40a9fea9282448830dcb1eee5",
+    "data/mcq/SOURCES-DU-DSE12.md": "a2a2519a330a41df9ded41ea66a033490e8fe46b2f9be4b12fac8e174f5b3539",
     "data/mcq/SOURCES-DU-DSE17.md": "1eba8206bd27db4713516d87c1a1746b81cbff38a951120b7b374ec46c6f104e"
   },
   "versions": {

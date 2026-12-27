@@ -13,3 +13,7 @@
 - [UN General Assembly A/RES/76/300, 28 July 2022](https://digitallibrary.un.org/record/3983329): normative recognition, not a newly ratified treaty.
  
 The remaining conceptual and historical rows draw from original DSE12 notes and assigned works of Casper, Grimm, Holmes, Scheppele, McIlwain, Elster & Slagstad, Dworkin, Bellamy & Castiglione, Langa, Irving, MacKinnon, Baines, Barak-Erez & Kahana and environmental comparative scholarship. Every sourceRef gives exact note/topic and relevant reference; arguments and options are original educational syntheses, not quotations. No case-specific legal advice, advocacy or procedural direction for exercising emergency powers.
+
+
+### December 2026 constitutional accuracy update
+For question mcq-du-dse12-04-008, the original 2023 Article 334A census-and-delimitation mechanism is historical. The [107th Amendment Gazette, 12 December 2026](https://egazette.gov.in/WriteReadData/2026/278682.pdf#page=3), section 9, replaced Article 334A; [commencement notification](https://egazette.gov.in/WriteReadData/2026/278700.pdf#page=2), S.O. 6787(E). The revised provision conditions operation on the first delimitation after commencement, including the specified increase; the earlier new-census prerequisite does not remain. This dated educational correction does not assert that any particular election has already implemented reserved seats.
