@@ -1,4 +1,4 @@
-import fs from 'node:fs';import path from 'node:path';import vm from 'node:vm';import crypto from 'node:crypto';import assert from 'node:assert/strict';import {pathToFileURL} from 'node:url';
+import {execFileSync} from 'node:child_process';import fs from 'node:fs';import path from 'node:path';import vm from 'node:vm';import crypto from 'node:crypto';import assert from 'node:assert/strict';import {pathToFileURL} from 'node:url';
 const sha=x=>crypto.createHash('sha256').update(x).digest('hex'),pack=x=>Buffer.from(JSON.stringify(x));
 export async function verifyGU5(root){
  const read=f=>fs.readFileSync(path.join(root,f)),parse=f=>JSON.parse(read(f)),ledger=parse('.github/tests/gu5-v163/ledger.json'),dir='data/mcq/',gdir=dir+'gu-practice/';
@@ -6,7 +6,7 @@ export async function verifyGU5(root){
  assert.equal(sha(read(dir+'manifest.json')),ledger.globalAfter);assert.equal(sha(read(gdir+'manifest.json')),ledger.guAfter);
  assert.equal(m.total,9735);assert.equal(m.indexCount,9735);assert.equal(m[ledger.phaseKey],500);assert.equal(g.mcq.length,4001);assert.equal(g.writtenIndex.length,400);
  for(const [f,sha256] of Object.entries(ledger.addedFiles))assert.equal(sha(read(f)),sha256,f);
- for(const [f,l] of Object.entries(ledger.versionFiles))assert.equal(sha(read(f)),l.after);
+ for(const [f,l] of Object.entries(ledger.versionFiles)){const previous=execFileSync('python3',[path.join(root,'.github/tests/campus-content/restore-v163.py'),root,'--output',f==='index.html'?'index':'sw'],{maxBuffer:16*1024*1024});assert.equal(sha(previous),l.after);}
  let all=[],byId=new Map(),idChunk=new Map();for(let i=0;i<m.chunks.length;i++){const c=m.chunks[i],batch=c.files.flatMap(f=>parse(dir+f));assert.equal(batch.length,c.count);assert.equal(sha(pack(batch)).slice(0,16),c.sha256);c.files.forEach((f,j)=>assert.equal(read(dir+f).length,c.partBytes[j]));for(const q of batch){assert(!byId.has(q.id));byId.set(q.id,q);idChunk.set(q.id,i)}all.push(...batch)}
  const index=m.indexFiles.flatMap(f=>parse(dir+f));assert.equal(index.length,9735);assert.equal(all.length,9735);assert.equal(new Set(index.map(x=>x.id)).size,9735);assert(index.every(x=>idChunk.get(x.id)===x.chunk));
  const old=all.slice(0,9235),added=all.slice(9235);assert.equal(sha(pack(old)),ledger.priorRowsSHA);assert.equal(sha(pack(added)),ledger.rowsSHA);assert.equal(added.length,500);assert(added.every(q=>q.sem===5&&q.university==='gu'&&q.verified==='source-referenced'));

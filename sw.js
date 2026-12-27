@@ -1,8 +1,8 @@
 /* Versioned app shell, responsive repeat opens, and offline notes. */
-const SHELL = 'political-world-shell-v163';
+const SHELL = 'political-world-shell-v164';
 const DATA = 'political-world-readings-v1';
 const OLD = 'political-world-shell-v66';
-const SHELL_FILES = ['./', './app-shell-v65.css?v=97', './pw-dashboard-v81.css?v=159', './app-core-v65.js?v=163',
+const SHELL_FILES = ['./', './app-shell-v65.css?v=97', './pw-dashboard-v81.css?v=159', './app-core-v65.js?v=164',
   './study-desk-animation.js?v=159', './documentaries.js?v=159', './lucide-0.460.0.min.js?v=pw2', './manifest.json',
   './political-world-header-logo.webp', './pencil-figure-192.png', './pw-study-learning.js?v=159', './pw-study-learning.css?v=2', './pw-app-update.js?v=2', './pw-glass-v1.css?v=1', './auth/landing-check.js'];
 // Removed Home-banner preview posters stay available on demand; they are not part of initial shell.
@@ -147,12 +147,19 @@ async function migrateEmbeddedBlueprints(keys){
   }catch(_){return false;}
 }
 
+async function migrateEmbeddedCampusContent(keys){
+ const read=(text,name)=>{const m='const '+name+' = ',i=text.indexOf(m);if(i<0)return null;const j=text.indexOf(';\n',i+m.length);if(j<0||j-i>2000000)return null;return JSON.parse(text.slice(i+m.length,j));};
+ const old=keys.filter(n=>n.startsWith('political-world-shell-')&&n!==SHELL&&n!==OLD);if(!old.length)return true;
+ try{const next=await caches.open(SHELL),data=await caches.open(DATA),current=await next.match(new URL(SHELL_FILES.find(p=>p.startsWith('./app-core-v65.js?')),self.registration.scope).href),idx=read(await current.text(),'PW_CAMPUS_CONTENT_INDEX');if(!idx)return false;let safe=true;
+ for(const name of old){const cache=await caches.open(name),release=name.match(/v(\d+)$/)?.[1];const requests=(await cache.keys()).filter(r=>new URL(r.url).pathname.endsWith('/app-core-v65.js')).sort((a,b)=>Number(new URL(b.url).searchParams.get('v')===release)-Number(new URL(a.url).searchParams.get('v')===release));if(!requests.length)continue;let recovered=false;
+ for(const req of requests){try{const text=await(await cache.match(req)).text();if(read(text,'PW_CAMPUS_CONTENT_INDEX')){if(new URL(req.url).searchParams.get('v')===release){recovered=true;break;}continue;}const embedded=read(text,'OTHER_UNIV_PAPERS');if(!embedded)continue;let all=true;for(const e of Object.values(idx).filter(e=>e.legacy)){const rows=e.codes.map(code=>(embedded[e.campus]||[]).find(p=>p.code===code));if(rows.some(r=>!r)){all=false;continue;}const raw=JSON.stringify({schema:1,campus:e.campus,papers:rows.map(p=>[p.code,p.units])}),digest=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(raw))),b=>b.toString(16).padStart(2,'0')).join('');if(digest!==e.sha){all=false;continue;}const target=new URL('data/notes/campus/'+e.sha+'.json',self.registration.scope).href,hit=await data.match(target);if(!hit?.ok||await hit.text()!==raw)await data.put(target,new Response(raw,{headers:{'Content-Type':'application/json; charset=utf-8'}}));}if(all){recovered=true;break;}}catch(_){}}if(!recovered)safe=false;}return safe;}catch(_){return false;}
+}
 self.addEventListener('activate', event => {
   event.waitUntil(caches.keys().then(async keys=>{
     await migrateEmbeddedThinkers(keys);
     await migrateEmbeddedStudyPayloads(keys);
-    const blueprintSafe=await migrateEmbeddedBlueprints(keys);
-    if(blueprintSafe)await Promise.all(keys.filter(name=>name.startsWith('political-world-shell-')&&name!==SHELL&&name!==OLD).map(name=>caches.delete(name)));
+    const blueprintSafe=await migrateEmbeddedBlueprints(keys);const campusSafe=await migrateEmbeddedCampusContent(keys);
+    if(blueprintSafe&&campusSafe)await Promise.all(keys.filter(name=>name.startsWith('political-world-shell-')&&name!==SHELL&&name!==OLD).map(name=>caches.delete(name)));
   }).then(()=>self.clients.claim()));
 });
 // Cache ONLY the pinned public Google Firebase JS modules, never OAuth/token/API responses.

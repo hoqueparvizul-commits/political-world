@@ -4764,6 +4764,8 @@ jobs:
           for f,proof in ledger['files'].items():
               raw=(root/f).read_bytes()
               if f=='app-core-v65.js':
+                  import subprocess
+                  raw=subprocess.check_output(['python3',str(root/'.github/tests/campus-content/restore-v163.py'),str(root),'--output','core'])
                   reader=json.loads((root/'.github/tests/v162-reader-route/reversal.json').read_text())
                   assert sha(raw)==reader['candidateSHA']
                   for change in reversed(reader['replacements']):
@@ -4841,6 +4843,12 @@ jobs:
           node .github/tests/gu-labels/label-browser-smoke.cjs .
       - name: Verify new DU official elective native readers
         run: node .github/tests/du-dse/du-browser-smoke.cjs .
+      - name: Verify all newly added DU papers and shared semester routes
+        run: node .github/tests/du-v162/browser-smoke.cjs .
+      - name: Verify exact on-demand campus content and offline migration
+        run: |
+          node .github/tests/campus-content/native.cjs .
+          node .github/tests/campus-content/browser.cjs .
       - name: Restore actual production auth adapter before authentication tests
         if: always()
         run: |

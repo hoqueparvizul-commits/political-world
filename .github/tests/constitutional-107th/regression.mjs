@@ -5,14 +5,16 @@ import path from 'node:path';
 import vm from 'node:vm';
 import crypto from 'node:crypto';
 import assert from 'node:assert/strict';
+import {execFileSync} from 'node:child_process';
 const root=path.resolve(process.argv[2]||'.'),ledger=JSON.parse(fs.readFileSync(new URL('./ledger.json',import.meta.url)));
 const read=f=>fs.readFileSync(path.join(root,f)),parse=f=>JSON.parse(read(f)),sha=b=>crypto.createHash('sha256').update(b).digest('hex');
 const pack=x=>Buffer.from(JSON.stringify(x)),core=read('app-core-v65.js').toString();
 const n=ledger.notes,p=ledger.practice;
 // Reverse the exact reviewed reader route patch before the two existing legal and notice-link proofs.
 const reader=parse('.github/tests/v162-reader-route/reversal.json');
-assert.equal(sha(Buffer.from(core)),reader.candidateSHA);
-let proofCore=core;
+const restore=output=>execFileSync('python3',[path.join(root,'.github/tests/campus-content/restore-v163.py'),root,'--output',output],{maxBuffer:16*1024*1024});
+const restored=restore('core');assert.equal(sha(restored),reader.candidateSHA);
+let proofCore=restored.toString();
 for(const change of [...reader.replacements].reverse()){
  assert.equal(proofCore.split(change.new).length,2);assert(!proofCore.includes(change.old));
  proofCore=proofCore.replace(change.new,change.old);
@@ -25,7 +27,7 @@ const noticeAfter="    // GU publishes affiliated-college notices on a universit
 assert.equal(proofCore.split(noticeAfter).length,2);assert(!proofCore.includes(noticeBefore));
 const baseline=proofCore.replace(n.coreReplacement.new,n.coreReplacement.old).replace(noticeAfter,noticeBefore);
 assert.equal(sha(Buffer.from(baseline)),n.baseCore);
-for(const [f,v] of Object.entries(n.files)){const bytes=f==='app-core-v65.js'?Buffer.from(proofCore.replace(noticeAfter,noticeBefore)):read(f);assert.equal(sha(bytes),v.new,f);}
+for(const [f,v] of Object.entries(n.files)){const bytes=f==='app-core-v65.js'?Buffer.from(proofCore.replace(noticeAfter,noticeBefore)):f==='data/notes/manifest.json'?restore('manifest'):read(f);assert.equal(sha(bytes),v.new,f);}
 const extract=(s,k)=>{const prefix='const '+k+' = ',start=s.indexOf(prefix)+prefix.length,end=s.indexOf(';\n',start);assert(start>=prefix.length);return JSON.parse(s.slice(start,end))};
 const docs=extract(core,'SEM7_P1_DOCS'),slice=(a,b)=>{const i=core.indexOf(a),j=core.indexOf(b,i);assert(i>=0&&j>i,a);return core.slice(i,j)};
 const noteCtx={console,SEM7_P1_DOCS:docs,sem7DocCache:{},sem7DocPromises:{},URL,atob,Uint8Array,Blob,DecompressionStream,Response,fetch:async f=>({ok:true,json:async()=>parse(f)})};

@@ -1,0 +1,381 @@
+[
+  {
+    "code": "DU::DSE-17",
+    "title": "Ethics, Politics and Governance",
+    "upc": "2323100031",
+    "sem": 8,
+    "availableSemesters": [
+      8
+    ],
+    "source": "https://academicaffairs.du.ac.in/syllabus/ug/B.A.%20%28Hons.%29%20Political%20Science/DSE/DSE17.pdf",
+    "chunk": "data/notes/DU-DSE17-UGCF22.json",
+    "doc": "du_dse17_ugcf22_u1",
+    "firstTopic": "Meaning and scope of ethics"
+  },
+  {
+    "code": "DU::GE-2",
+    "title": "Introduction to the Indian Constitution",
+    "upc": "2324000002",
+    "sem": 2,
+    "availableSemesters": [
+      2,
+      8
+    ],
+    "source": "https://academicaffairs.du.ac.in/syllabus/ug/B.A.%20%28Hons.%29%20Political%20Science/GE/GE2.pdf",
+    "chunk": "data/notes/DU-GE2-UGCF22.json",
+    "doc": "du_ge2_ugcf22_u1",
+    "firstTopic": "Constitutional origins and the making of India's Constitution"
+  },
+  {
+    "code": "DU::GE-5",
+    "title": "Governance: Issues and Challenges",
+    "upc": "2324002005",
+    "sem": 2,
+    "availableSemesters": [
+      2,
+      8
+    ],
+    "source": "https://academicaffairs.du.ac.in/syllabus/ug/B.A.%20%28Hons.%29%20Political%20Science/GE/GE5.pdf",
+    "chunk": "data/notes/DU-GE5-UGCF22.json",
+    "doc": "du_ge5_ugcf22_u1",
+    "firstTopic": "Government, governance and the changing state in globalisation"
+  },
+  {
+    "code": "DU::GE-6",
+    "title": "Western Political Philosophy",
+    "upc": "2324002006",
+    "sem": 2,
+    "availableSemesters": [
+      2,
+      8
+    ],
+    "source": "https://www.polscience.du.ac.in/userfiles/PDFs/2025/31072025-ugcf-Final_notification-polsc.pdf#page=88",
+    "chunk": "data/notes/DU-GE6-UGCF22.json",
+    "doc": "du_ge6_ugcf22_u1",
+    "firstTopic": "Plato"
+  },
+  {
+    "code": "DU::DSE-12",
+    "title": "Comparative Constitutionalism",
+    "upc": "2323100026",
+    "sem": 8,
+    "availableSemesters": [
+      8
+    ],
+    "source": "https://academicaffairs.du.ac.in/syllabus/ug/B.A.%20%28Hons.%29%20Political%20Science/DSE/DSE12.pdf",
+    "chunk": "data/notes/DU-DSE12-UGCF22.json",
+    "doc": "du_dse12_ugcf22_u1",
+    "firstTopic": "Constitution and constitutionalism: the distinction"
+  },
+  {
+    "code": "DU::GE-7",
+    "title": "Politics of Globalisation",
+    "upc": "2324002007",
+    "sem": 2,
+    "availableSemesters": [
+      2,
+      8
+    ],
+    "source": "https://academicaffairs.du.ac.in/syllabus/ug/B.A.%20%28Hons.%29%20Political%20Science/GE/GE7.pdf",
+    "chunk": "data/notes/DU-GE7-UGCF22.json",
+    "doc": "du_ge7_ugcf22_u1",
+    "firstTopic": "Historical perspectives on the novelty of globalisation"
+  },
+  {
+    "code": "DU::GE-8",
+    "title": "Introduction to Public Policy",
+    "upc": "2324002008",
+    "sem": 2,
+    "availableSemesters": [
+      2,
+      8
+    ],
+    "source": "https://academicaffairs.du.ac.in/syllabus/ug/B.A.%20%28Hons.%29%20Political%20Science/GE/GE8.pdf",
+    "chunk": "data/notes/DU-GE8-UGCF22.json",
+    "doc": "du_ge8_ugcf22_u1",
+    "firstTopic": "Public policy: meaning, features and public significance"
+  },
+  {
+    "code": "DU::GE-9",
+    "title": "Women and Politics in India: Concepts and Debates",
+    "upc": "2324002009",
+    "sem": 2,
+    "availableSemesters": [
+      2,
+      8
+    ],
+    "source": "https://academicaffairs.du.ac.in/syllabus/ug/B.A.%20%28Hons.%29%20Political%20Science/GE/GE9.pdf",
+    "chunk": "data/notes/DU-GE9-UGCF22.json",
+    "doc": "du_ge9_ugcf22_u1",
+    "firstTopic": "Patriarchy, feminism and the debates around sex and gender"
+  },
+  {
+    "code": "DU::GE-10",
+    "title": "Digital Social Sciences",
+    "upc": "2324002010",
+    "sem": 2,
+    "availableSemesters": [
+      2,
+      8
+    ],
+    "source": "https://academicaffairs.du.ac.in/syllabus/ug/B.A.%20%28Hons.%29%20Political%20Science/GE/GE10.pdf",
+    "chunk": "data/notes/DU-GE10-UGCF22.json",
+    "doc": "du_ge10_ugcf22_u1",
+    "firstTopic": "Digital literacy, knowledge and social-science learning"
+  },
+  {
+    "code": "DU::GE-11",
+    "title": "Election commission and Process in India",
+    "upc": "2324000011",
+    "sem": 7,
+    "availableSemesters": [
+      7,
+      8
+    ],
+    "source": "https://academicaffairs.du.ac.in/syllabus/ug/B.A.%20%28Hons.%29%20Political%20Science/GE/GE11.pdf",
+    "chunk": "data/notes/DU-GE11-UGCF22.json",
+    "doc": "du_ge11_ugcf22_u1",
+    "firstTopic": "Elections, democracy and the meaning of public accountability"
+  },
+  {
+    "code": "DU::GE-12",
+    "title": "Parliamentary Procedures and Practices in India",
+    "upc": "2324000012",
+    "sem": 7,
+    "availableSemesters": [
+      7,
+      8
+    ],
+    "source": "https://academicaffairs.du.ac.in/syllabus/ug/B.A.%20%28Hons.%29%20Political%20Science/GE/GE12.pdf",
+    "chunk": "data/notes/DU-GE12-UGCF22.json",
+    "doc": "du_ge12_ugcf22_u1",
+    "firstTopic": "Composition and functions of Lok Sabha and Rajya Sabha"
+  },
+  {
+    "code": "DU::GE-13",
+    "title": "Introduction to Human Rights",
+    "upc": "2324000013",
+    "sem": 7,
+    "availableSemesters": [
+      7,
+      8
+    ],
+    "source": "https://academicaffairs.du.ac.in/syllabus/ug/B.A.%20%28Hons.%29%20Political%20Science/GE/GE13.pdf",
+    "chunk": "data/notes/DU-GE13-UGCF22.json",
+    "doc": "du_ge13_ugcf22_u1",
+    "firstTopic": "Definition and Nature of Human Rights"
+  },
+  {
+    "code": "DU::GE-14",
+    "title": "Fundamental rights, duties and directive principle of state policy",
+    "upc": "2324000014",
+    "sem": 7,
+    "availableSemesters": [
+      7,
+      8
+    ],
+    "source": "https://academicaffairs.du.ac.in/syllabus/ug/B.A.%20%28Hons.%29%20Political%20Science/GE/GE14.pdf",
+    "chunk": "data/notes/DU-GE14-UGCF22.json",
+    "doc": "du_ge14_ugcf22_u1",
+    "firstTopic": "Preamble and its significance"
+  },
+  {
+    "code": "DU::GE-1",
+    "title": "Ideas in Indian Political Thought",
+    "upc": "2324000001",
+    "sem": 1,
+    "availableSemesters": [
+      1,
+      8
+    ],
+    "source": "https://academicaffairs.du.ac.in/syllabus/ug/B.A.%20%28Hons.%29%20Political%20Science/GE/GE1.pdf",
+    "chunk": "data/notes/DU-GE1-UGCF22.json",
+    "doc": "du_ge1_ugcf22_u1",
+    "firstTopic": "Dharma and Danda: Kautilya"
+  },
+  {
+    "code": "DU::GE-3",
+    "title": "Nationalism in India",
+    "upc": "2324002003",
+    "sem": 1,
+    "availableSemesters": [
+      1,
+      8
+    ],
+    "source": "https://academicaffairs.du.ac.in/syllabus/ug/B.A.%20%28Hons.%29%20Political%20Science/GE/GE3.pdf",
+    "chunk": "data/notes/DU-GE3-UGCF22.json",
+    "doc": "du_ge3_ugcf22_u1",
+    "firstTopic": "Approaches to the Study of Nationalism in India: Nationalist, Imperialist, Marxist, and Subaltern"
+  },
+  {
+    "code": "DU::GE-4",
+    "title": "Understanding International Relations",
+    "upc": "2324002004",
+    "sem": 2,
+    "availableSemesters": [
+      2,
+      8
+    ],
+    "source": "https://academicaffairs.du.ac.in/syllabus/ug/B.A.%20%28Hons.%29%20Political%20Science/GE/GE4.pdf",
+    "chunk": "data/notes/DU-GE4-UGCF22.json",
+    "doc": "du_ge4_ugcf22_u1",
+    "firstTopic": "What is International Relations?"
+  },
+  {
+    "code": "DU::DSE-1a",
+    "title": "State Politics in India",
+    "upc": "2323102001",
+    "sem": 3,
+    "availableSemesters": [
+      3
+    ],
+    "source": "https://academicaffairs.du.ac.in/syllabus/ug/B.A.%20%28Hons.%29%20Political%20Science/DSE/DSE1a.pdf#page=1",
+    "chunk": "data/notes/DU-DSE1a-study.json",
+    "doc": "du_dse1a_u1",
+    "firstTopic": "Why study state politics?"
+  },
+  {
+    "code": "DU::DSE-1b",
+    "title": "Indian Constitution: Key Debates",
+    "upc": "2323102002",
+    "sem": 3,
+    "availableSemesters": [
+      3
+    ],
+    "source": "https://academicaffairs.du.ac.in/syllabus/ug/B.A.%20%28Hons.%29%20Political%20Science/DSE/DSE1b.pdf#page=1",
+    "chunk": "data/notes/DU-DSE1b-study.json",
+    "doc": "du_dse1b_u1",
+    "firstTopic": "Citizenship and the founding Constitution"
+  },
+  {
+    "code": "DU::DSE-2a",
+    "title": "Gandhi and the Contemporary World",
+    "upc": "2323102004",
+    "sem": 4,
+    "availableSemesters": [
+      4
+    ],
+    "source": "https://academicaffairs.du.ac.in/syllabus/ug/B.A.%20%28Hons.%29%20Political%20Science/DSE/DSE2a.pdf#page=1",
+    "chunk": "data/notes/DU-DSE2a-study.json",
+    "doc": "du_dse2a_u1",
+    "firstTopic": "Truth as an ethical and political principle"
+  },
+  {
+    "code": "DU::DSE-2b",
+    "title": "India's National Security: Major Challenges and Strategic Thinking",
+    "upc": "2323102005",
+    "sem": 4,
+    "availableSemesters": [
+      4
+    ],
+    "source": "https://academicaffairs.du.ac.in/syllabus/ug/B.A.%20%28Hons.%29%20Political%20Science/DSE/DSE2b.pdf#page=1",
+    "chunk": "data/notes/DU-DSE2b-study.json",
+    "doc": "du_dse2b_u1",
+    "firstTopic": "Historical perspectives on India's security policy"
+  },
+  {
+    "code": "DU::DSE-3a",
+    "title": "International Political Economy",
+    "upc": "2323100006",
+    "sem": 5,
+    "availableSemesters": [
+      5
+    ],
+    "source": "https://academicaffairs.du.ac.in/syllabus/ug/B.A.%20%28Hons.%29%20Political%20Science/DSE/DSE3a.pdf#page=1",
+    "chunk": "data/notes/DU-DSE3a-study.json",
+    "doc": "du_dse3a_u1",
+    "firstTopic": "Politics and economy: conceptual foundations of IPE"
+  },
+  {
+    "code": "DU::DSE-3b",
+    "title": "Understanding Ambedkar",
+    "upc": "2323100007",
+    "sem": 5,
+    "availableSemesters": [
+      5
+    ],
+    "source": "https://academicaffairs.du.ac.in/syllabus/ug/B.A.%20%28Hons.%29%20Political%20Science/DSE/DSE3b.pdf#page=1",
+    "chunk": "data/notes/DU-DSE3b-study.json",
+    "doc": "du_dse3b_u1",
+    "firstTopic": "Ambedkar's approach to polity, history, economy, religion and society"
+  },
+  {
+    "code": "DU::DSE-4a",
+    "title": "Understanding Security",
+    "upc": "2323100008",
+    "sem": 6,
+    "availableSemesters": [
+      6
+    ],
+    "source": "https://academicaffairs.du.ac.in/syllabus/ug/B.A.%20%28Hons.%29%20Political%20Science/DSE/DSE4a.pdf#page=1",
+    "chunk": "data/notes/DU-DSE4a-study.json",
+    "doc": "du_dse4a_u1",
+    "firstTopic": "Security, power, peace and identity"
+  },
+  {
+    "code": "DU::DSE-4b",
+    "title": "Understanding Savarkar",
+    "upc": "2323100009",
+    "sem": 6,
+    "availableSemesters": [
+      6
+    ],
+    "source": "https://academicaffairs.du.ac.in/syllabus/ug/B.A.%20%28Hons.%29%20Political%20Science/DSE/DSE4b.pdf#page=1",
+    "chunk": "data/notes/DU-DSE4b-study.json",
+    "doc": "du_dse4b_u1",
+    "firstTopic": "Savarkar and the historiography of 1857"
+  },
+  {
+    "code": "DU::DSE-5",
+    "title": "Contemporary Debates in Indian Politics",
+    "upc": "2323100015",
+    "sem": 7,
+    "availableSemesters": [
+      7
+    ],
+    "source": "https://academicaffairs.du.ac.in/syllabus/ug/B.A.%20%28Hons.%29%20Political%20Science/DSE/DSE5.pdf#page=1",
+    "chunk": "data/notes/DU-DSE5-study.json",
+    "doc": "du_dse5_u1",
+    "firstTopic": "Citizenship as legal status and democratic membership"
+  },
+  {
+    "code": "DU::DSE-10",
+    "title": "Understanding Human Rights",
+    "upc": "2323100020",
+    "sem": 7,
+    "availableSemesters": [
+      7
+    ],
+    "source": "https://academicaffairs.du.ac.in/syllabus/ug/B.A.%20%28Hons.%29%20Political%20Science/DSE/DSE10.pdf",
+    "chunk": "data/notes/DU-DSE10-UGCF22.json",
+    "doc": "du_dse10_ugcf22_u1",
+    "firstTopic": "Human rights: meaning and historical development"
+  },
+  {
+    "code": "DU::DSE-11",
+    "title": "Research Methods in Politics",
+    "upc": "2323100010",
+    "sem": 6,
+    "availableSemesters": [
+      6,
+      7
+    ],
+    "source": "https://academicaffairs.du.ac.in/syllabus/ug/B.A.%20%28Hons.%29%20Political%20Science/DSE/DSE11.pdf",
+    "chunk": "data/notes/DU-DSE11-UGCF22.json",
+    "doc": "du_dse11_ugcf22_u1",
+    "firstTopic": "Human enquiry and social science research"
+  },
+  {
+    "code": "DU::DSE-14",
+    "title": "Democracy and Governance",
+    "upc": "2323100028",
+    "sem": 8,
+    "availableSemesters": [
+      8
+    ],
+    "source": "https://academicaffairs.du.ac.in/syllabus/ug/B.A.%20%28Hons.%29%20Political%20Science/DSE/DSE14.pdf",
+    "chunk": "data/notes/DU-DSE14-UGCF22.json",
+    "doc": "du_dse14_ugcf22_u1",
+    "firstTopic": "Participative democracy"
+  }
+]
