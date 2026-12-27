@@ -1,6 +1,7 @@
 """Bounded, official notice headline extraction. No linked PDFs are downloaded."""
 import argparse, concurrent.futures, datetime as dt, hashlib, json, re, os, time
 from urllib.error import HTTPError, URLError
+from http.client import HTTPException, IncompleteRead
 from pathlib import Path
 from urllib.parse import parse_qs, urlencode, urljoin, urlsplit, urlunsplit
 from urllib.request import build_opener, Request, HTTPRedirectHandler
@@ -117,15 +118,15 @@ def fetch_once(k,u):
   return b
 
 def fetch(k,u):
- # Once only for a transient connection/read timeout. Do not retry denials,
+ # Once only for a transient connection/read timeout or incomplete response. Do not retry denials,
  # rate limits, other errors, changed layouts, or invalid content.
  # Preserve the 12s request timeout and 8min workflow execution cap; if the
  # first operation spent over 13s, do not extend it with another attempt.
  started=time.monotonic()
  try:
   return fetch_once(k,u)
- except (TimeoutError,URLError) as e:
-  if isinstance(e,HTTPError) or not (isinstance(e,TimeoutError) or isinstance(getattr(e,'reason',None),TimeoutError)) or time.monotonic()-started>13:
+ except (TimeoutError,URLError,IncompleteRead) as e:
+  if isinstance(e,HTTPError) or not (isinstance(e,(TimeoutError,IncompleteRead)) or isinstance(getattr(e,'reason',None),(TimeoutError,IncompleteRead))) or time.monotonic()-started>13:
    raise
   time.sleep(1)
   return fetch_once(k,u)
@@ -320,7 +321,7 @@ def main():
    if len(raw)>body_limit(url):raise ValueError('fixture body limit')
    out,state=extract(k,url,mode,raw,today)
    return k,label,out,state
-  except (OSError,ValueError,etree.LxmlError) as e:return k,label,[],type(e).__name__
+  except (OSError,HTTPException,ValueError,etree.LxmlError) as e:return k,label,[],type(e).__name__
  with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool: found=list(pool.map(one,SOURCES))
  for k,label,out,state in found:print(f'{k} / {label}: {state}; {len(out)} eligible')
  n=merge(feed,[(k,out) for k,_,out,_ in found],today);status_changed=record_check(feed,found,dt.datetime.now(dt.timezone.utc),0 if n else 60);validate(feed);print(f'{n} novel records; existing verified records retained; status changed: {status_changed}')
