@@ -1726,7 +1726,14 @@ jobs:
                   await page.locator('#mqScope').selectOption('cat:'+category);
                   await page.locator('#mqStart').click();await page.locator('.mq-q').waitFor();
                   const rows=await page.evaluate(()=>JSON.parse(localStorage.getItem('pwMcqSessionV1')).items);
-                  assert(rows.length>0&&rows.every(q=>q.paperCode===code&&q.sem===8&&q.sourceRef===practiceExpectedById.get(q.id)?.sourceRef));
+                  // The stored session intentionally omits syllabus metadata; authenticate each saved ID against the exact bank.
+                  assert(rows.length>0&&rows.every(q=>{
+                    const expected=practiceExpectedById.get(q.id);
+                    return expected?.paperCode===code&&expected.sem===8&&expected.cat===category&&q.cat===category&&
+                      q.topic===expected.topic&&q.q===expected.q&&q.exp===expected.exp&&q.sourceRef===expected.sourceRef&&
+                      q.type===expected.type&&q.difficulty===expected.difficulty&&q.opts.length===4&&new Set(q.opts).size===4&&
+                      q.opts.every(opt=>expected.opts.includes(opt))&&q.opts[q.ans]===expected.opts[expected.ans];
+                  }),'Stored session matches exact Semester VIII elective identity, source, question, explanation, and shuffled answer');
                   assert.equal(new Set(rows.map(q=>q.id)).size,rows.length);
                   await page.locator('.mq-opt').first().click();assert.equal(await page.locator('.mq-opt.correct').count(),1);
                   await page.locator('#mqQuit').click();await page.locator('#mqResume').waitFor();
