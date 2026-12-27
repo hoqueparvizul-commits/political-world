@@ -1,6 +1,6 @@
 import copy, datetime as dt, json, unittest
 from pathlib import Path
-from refresh_notices import HOSTS, extract, fetch, merge, validate
+from refresh_notices import HOSTS, GU_COLLEGE, GU_RESULT_NOTICES, extract, fetch, merge, validate, record_check, allowed, canonical, body_limit
 from urllib.error import HTTPError, URLError
 from unittest.mock import patch
 
@@ -105,4 +105,36 @@ class Test(unittest.TestCase):
  def test_validate_current_seed(self):
   p=Path('data/university-notices.json')
   if p.exists():validate(json.loads(p.read_text()))
+class GuSourceRegression(unittest.TestCase):
+ def test_exact_official_college_row_shape(self):
+  doc=b'<section id="h.test"><h3><span>24</span><span>-12-2026</span></h3><p class="zfr3Q CDt4Ke">Tentative Programme of FYUGP 7th Semester B.A./B.Sc/B.Com (Regular) Examination, 2026 (For Batch - 2023)</p><a href="https://drive.google.com/file/d/1s5bN9CGAfgy0RFllzJCXA7cnt13KlJnl/view?usp=drive_link"><img></a></section>'
+  rows,state=extract('gu',GU_COLLEGE,'gu-college',doc,TODAY)
+  self.assertEqual(len(rows),1);self.assertEqual(state,'recognised')
+  self.assertEqual(rows[0]['published'],'2026-12-24');self.assertEqual(rows[0]['sourceUrl'],GU_COLLEGE)
+  self.assertEqual(rows[0]['url'],'https://drive.google.com/file/d/1s5bN9CGAfgy0RFllzJCXA7cnt13KlJnl/view')
+  self.assertEqual(rows[0]['category'],'exam')
+  feed=validate(json.loads(Path('data/university-notices.json').read_text()));before=copy.deepcopy(feed)
+  self.assertEqual(merge(feed,[('gu',rows)],TODAY),0);self.assertEqual(feed,before)
+  for bad in [doc.replace(b'drive.google.com',b'example.invalid'),doc.replace(b'24</span>',b'99</span>'),doc.replace(b'24</span>',b'30</span>'),doc.replace(b'Tentative Programme',b'List of students')]:
+   self.assertEqual(extract('gu',GU_COLLEGE,'gu-college',bad,TODAY)[0],[])
+  self.assertFalse(allowed('gu','https://sites.google.com/a/other.example/notifications/college/examination'))
+  self.assertFalse(allowed('jnu',rows[0]['url']))
+  self.assertGreater(body_limit(GU_COLLEGE),body_limit(GU_RESULT_NOTICES))
+ def test_exact_result_headline_no_assumed_issue_date(self):
+  doc=b'<p class="zfr3Q CDt4Ke"><a href="https://drive.google.com/file/d/1TBLvbrEwIHQHmoLwO6g7octqtyugm3-_/view?usp=drive_link">Revised Result : Examination 2026 Regular (Semester-IV M.Sc Geography [Examination Held in May-Jun 2026]</a></p>'
+  rows,status=extract('gu',GU_RESULT_NOTICES,'gu-result-list',doc,TODAY)
+  self.assertEqual(len(rows),1);self.assertEqual(rows[0]['category'],'result');self.assertIsNone(rows[0]['published']);self.assertEqual(rows[0]['observedOn'],TODAY.isoformat())
+  self.assertEqual(rows[0]['sourceUrl'],GU_RESULT_NOTICES)
+  self.assertEqual(extract('gu',GU_RESULT_NOTICES,'gu-result-list',doc.replace(b'Revised Result',b'Individual result'),TODAY)[0],[])
+  with self.assertRaises(ValueError):extract('gu','https://example.invalid','gu-result-list',doc,TODAY)
+ def test_health_check_no_false_freshness(self):
+  feed=validate(json.loads(Path('data/university-notices.json').read_text()));feed.pop('sourceCheck',None);original=copy.deepcopy(feed['universities'])
+  now=dt.datetime(2026,12,27,8,0,tzinfo=dt.timezone.utc)
+  found=[('gu','gu-affiliated-exams',[],'recognised'),('gu','gu-results',[],'probe-only'),('bhu','bhu-notices',[],'HTTPError')]
+  self.assertTrue(record_check(feed,found,now))
+  self.assertEqual(feed['universities'],original)
+  self.assertEqual(feed['sourceCheck']['campuses']['gu'][1]['status'],'probe-only')
+  self.assertFalse(record_check(feed,found,now+dt.timedelta(minutes=59)))
+  self.assertTrue(record_check(feed,found,now+dt.timedelta(hours=1)))
+  self.assertEqual(feed['sourceCheck']['checkedAt'],'2026-12-27T09:00:00+00:00')
 if __name__=='__main__':unittest.main()

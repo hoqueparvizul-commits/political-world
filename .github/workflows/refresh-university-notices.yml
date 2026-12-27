@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
     inputs:
       publish:
-        description: Commit validated new headlines (otherwise dry-run)
+        description: Commit validated headlines and genuine check health (otherwise dry-run)
         type: boolean
         default: false
   schedule:
@@ -55,11 +55,11 @@ jobs:
           else
             python .github/scripts/refresh_notices.py
           fi
-      - name: Commit only a changed validated notice feed
+      - name: Commit only changed verified headlines or bounded check health
         if: github.event_name == 'schedule' || inputs.publish
         run: |
           if git diff --quiet -- data/university-notices.json; then
-            echo 'No verified additions'
+            echo 'No verified additions or due check-status update'
             exit 0
           fi
           git config user.name 'github-actions[bot]'
