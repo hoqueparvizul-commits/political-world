@@ -1204,7 +1204,7 @@ const pwNoticeValidator=r=>r.headers.get('etag')||r.headers.get('last-modified')
 const PW_NOTICES_SEEN='political_world_notice_seen_v1',PW_NOTICES_SAVED='political_world_notice_saved_v1';
 const PW_NOTICE_CATS={exam:'Examinations',result:'Results',academic:'Academic',admission:'Admissions',registration:'Registration',scholarship:'Scholarships',holiday:'Holidays',event:'Events',administrative:'Circulars & administration',recruitment:'Recruitment & careers',procurement:'Tenders & procurement',other:'General notices'};
 const pwNoticeCampus=()=>state.selectedUnivId==='dibrugarh_archive'?'dibrugarh':(state.selectedUnivId||'gu');
-function pwNoticeUrl(value){
+function pwNoticeUrl(value,sourceUrl='',campusId=''){
   try{
     const u=new URL(value);
     const allowed=['gauhati.ac.in','rtuassam.ac.in','dibru.ac.in','du.ac.in','jnu.ac.in','bhu.ac.in','uohyd.ac.in','jmi.ac.in','amucontrollerexams.com','amu.ac.in'];
@@ -1216,7 +1216,9 @@ function pwNoticeUrl(value){
       'https://westguwahaticommercecollege.ac.in/upload/notice/1798268227.pdf',
       'https://westguwahaticommercecollege.ac.in/upload/notice/1798268245.pdf'
     ];
-    if(u.protocol==='https:'&&!u.username&&!u.password&&(allowed.some(h=>u.hostname===h||u.hostname.endsWith('.'+h))||verifiedGuMirrors.includes(u.href)))return u.href;
+    const guOfficialSource=sourceUrl==='https://sites.google.com/a/gauhati.ac.in/notifications/college/examination'||sourceUrl==='https://web.gauhati.ac.in/result-notifications';
+    const guDrive=campusId==='gu'&&guOfficialSource&&u.origin==='https://drive.google.com'&&/^\/file\/d\/[A-Za-z0-9_-]{20,100}\/view$/.test(u.pathname)&&!u.search&&!u.hash;
+    if(u.protocol==='https:'&&!u.username&&!u.password&&(allowed.some(h=>u.hostname===h||u.hostname.endsWith('.'+h))||verifiedGuMirrors.includes(u.href)||guDrive))return u.href;
   }catch(_){}
   return '';
 }
@@ -1224,6 +1226,15 @@ function pwNoticeDate(value){
   if(typeof value!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(value))return '';
   const d=new Date(value+'T12:00:00');
   return Number.isNaN(d.getTime())?'':d.toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});
+}
+function pwNoticeCheckLabel(data,id,now=Date.now()){
+  const check=data?.sourceCheck,rows=check?.campuses?.[id],stamp=check?.checkedAt;
+  if(typeof stamp!=='string'||!Array.isArray(rows)||!rows.length||rows.length>20)return '';
+  const t=Date.parse(stamp);
+  if(!Number.isFinite(t)||t>now+300000)return '';
+  const checked=new Date(t).toLocaleString('en-IN',{timeZone:'Asia/Kolkata',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+  const parsed=rows.filter(r=>r?.status==='recognised').length;
+  return ' · Checked '+checked+' IST · '+parsed+'/'+rows.length+' sources parsed'+(parsed<rows.length?' (partial coverage)':'')+(now-t>2*3600000?' · Check overdue':'');
 }
 function readNoticeFlags(key){
   try{const flags=JSON.parse(localStorage.getItem(key)||'{}');return flags&&typeof flags==='object'&&!Array.isArray(flags)?flags:{};}catch(_){return {};}
@@ -1241,7 +1252,7 @@ function isUnreadNotice(n,seen){
 }
 function pwCampusNoticeData(id=pwNoticeCampus()){
   const c=pwNoticeFeed?.universities?.[id];
-  return {sources:Array.isArray(c?.sources)?c.sources.filter(x=>pwNoticeUrl(x.url)&&PW_NOTICE_CATS[x.category]):[],notices:Array.isArray(c?.notices)?c.notices.filter(x=>pwNoticeUrl(x.url)&&PW_NOTICE_CATS[x.category]&&typeof x.id==='string'):[]};
+  return {sources:Array.isArray(c?.sources)?c.sources.filter(x=>pwNoticeUrl(x.url)&&PW_NOTICE_CATS[x.category]):[],notices:Array.isArray(c?.notices)?c.notices.filter(x=>pwNoticeUrl(x.url,x.sourceUrl,id)&&PW_NOTICE_CATS[x.category]&&typeof x.id==='string'):[]};
 }
 function updateNoticeBadge(){
   const button=document.getElementById('pwNoticeToggle'),badge=document.getElementById('pwNoticeBadge');
@@ -1294,7 +1305,7 @@ function setupUniversityNotices(){
   }
   function selectNoticeCampus(id){
     if(!noticeUniversities.some(u=>u.id===id))return;
-    noticeCampusId=id;category='all';view='all';closeCampusList(true);render();
+    noticeCampusId=id;category='all';view='all';closeCampusList(true);render();if(pwNoticeFeed)status.textContent=noticeSourceStatus(pwNoticeFeed);
     dialog.scrollTop=0;
   }
   campusToggle.addEventListener('click',()=>{
@@ -1344,7 +1355,7 @@ function setupUniversityNotices(){
     const noResults=view==='saved'?'No saved notices yet':view==='unread'?'You’re all caught up':'No individual '+(category==='all'?'notice':PW_NOTICE_CATS[category].toLowerCase()+' notice')+' verified in this feed';
     const noDetail=view==='saved'?'Bookmark any notice to find it here later.':view==='unread'?'New verified notices will appear here.':'Use the official university portal below for the latest updates.';
     body.innerHTML='<div class="pw-notice-cards"><p class="pw-notice-count" aria-live="polite">'+filtered.length+' '+(filtered.length===1?'notice':'notices')+(view==='saved'?' saved':view==='unread'?' unread':'')+'</p>'+(filtered.length?filtered.map(n=>{
-      const date=pwNoticeDate(n.published),observed=pwNoticeDate(n.observedOn),start=pwNoticeDate(n.starts),end=pwNoticeDate(n.ends),url=pwNoticeUrl(n.url),isSchedule=n.kind==='schedule',isNew=isUnreadNotice(n,seen),isSaved=saved.includes(n.id),key=esc(n.id),relevance=noticeRelevance(n);
+      const date=pwNoticeDate(n.published),observed=pwNoticeDate(n.observedOn),start=pwNoticeDate(n.starts),end=pwNoticeDate(n.ends),url=pwNoticeUrl(n.url,n.sourceUrl,id),isSchedule=n.kind==='schedule',isNew=isUnreadNotice(n,seen),isSaved=saved.includes(n.id),key=esc(n.id),relevance=noticeRelevance(n);
       return '<article class="pw-notice-card'+(isNew?' pw-notice-unread':'')+'"><div class="pw-notice-meta"><span class="pw-notice-category">'+esc(isSchedule?'Calendar schedule':PW_NOTICE_CATS[n.category])+'</span>'+(isNew?'<span class="pw-notice-new">New</span>':'')+'<span class="pw-notice-date">'+esc(date?'Issued '+date:observed?'Found '+observed+' · issue date unlisted':'Publication date unverified')+'</span></div><h3>'+esc(n.title)+'</h3>'+(start||end?'<p class="pw-notice-window">'+esc(start?start+(end&&end!==start?' – '+end:''):'Deadline: '+end)+'</p>':'')+'<p class="pw-notice-audience">'+esc(n.audience||'University notice')+'</p><p>'+esc(n.description||'')+'</p><div class="pw-notice-relevance"><span class="pw-notice-relevance-level">'+esc(relevance.level)+'</span><span><strong>BA Political Science:</strong> '+esc(relevance.why)+'</span></div><div class="pw-notice-card-actions"><a data-notice-open="'+key+'" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">Open official source <span aria-hidden="true">↗</span></a>'+(isNew?'<button type="button" data-notice-read="'+key+'" aria-label="Mark notice as read" title="Mark as read"><span aria-hidden="true">✓</span></button>':'')+'<button type="button" data-notice-save="'+key+'" aria-label="'+(isSaved?'Remove saved notice':'Save notice')+'" aria-pressed="'+isSaved+'" title="'+(isSaved?'Remove saved notice':'Save notice')+'"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="'+(isSaved?'currentColor':'none')+'" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M6 4h12v16l-6-4-6 4z"/></svg></button></div></article>';
     }).join(''):'<div class="pw-notice-empty"><span aria-hidden="true">◇</span><h3>'+esc(noResults)+'</h3><p>'+esc(noDetail)+'</p></div>')+'</div><section class="pw-notice-sources"><h3>Official university portals</h3>'+(sourceList.length?sourceList.map(s=>'<a href="'+esc(pwNoticeUrl(s.url))+'" target="_blank" rel="noopener noreferrer"><span>'+esc(s.label)+'</span><span aria-hidden="true">↗</span></a>').join(''):'<p class="pw-muted">No separate portal verified for this category. View All for the university’s official links.</p>')+'</section>';
     categorySelect.value=category;categorySelect.title='Notice type: '+(PW_NOTICE_CATS[category]||'All');
@@ -1365,7 +1376,7 @@ function setupUniversityNotices(){
   // check; the nine university sites are queried only by the scheduled job.
   // No rerender when the feed is unchanged, no polling while hidden/offline.
   let noticePollTimer=null,noticeProbe=null,noticeRetryAt=0,noticeFullAt=0;
-  const noticeSourceStatus=data=>{const date=pwNoticeDate(data.checkedOn)||'date unavailable';return pwNoticeUseRaw()?(pwNoticeSource==='automatic'?'Automatic official feed · Last feed change '+date+'.': 'Showing saved official notices · Last feed change '+date+'.'):'Live feed: 1s checks while open · Sources verified '+date+'.';};
+  const noticeSourceStatus=data=>{const date=pwNoticeDate(data.checkedOn)||'date unavailable',health=pwNoticeCheckLabel(data,panelCampus());return (pwNoticeUseRaw()?(pwNoticeSource==='automatic'?'Automatic official feed · Last feed change '+date:'Showing saved official notices · Last feed change '+date):'Live feed: 1s checks while open · Last feed change '+date)+health+'.';};
   function stopNoticePolling(){
     clearInterval(noticePollTimer);noticePollTimer=null;
     noticeProbe?.abort();noticeProbe=null;

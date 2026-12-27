@@ -7,9 +7,14 @@ from urllib.request import build_opener, Request, HTTPRedirectHandler
 from lxml import etree, html
 
 # Each URL/host is independent, fixed, and domain-restricted. Probe-only sources do not publish.
+GU_COLLEGE='https://sites.google.com/a/gauhati.ac.in/notifications/college/examination'
+GU_RESULT_NOTICES='https://web.gauhati.ac.in/result-notifications'
+GU_SOURCES={GU_COLLEGE,GU_RESULT_NOTICES}
 SOURCES = [
  ('gu','gu-exams','https://gauhati.ac.in/examinations/notifications/', 'probe'),
+ ('gu','gu-affiliated-exams',GU_COLLEGE,'gu-college'),
  ('gu','gu-results','https://gauhati.ac.in/results/', 'probe'),
+ ('gu','gu-result-announcements',GU_RESULT_NOTICES,'gu-result-list'),
  ('gu','gu-academic','https://gauhati.ac.in/notices/academic/', 'gu-record'),
  ('gu','gu-admissions','https://admissions.gauhati.ac.in/notices/', 'gu-admissions'),
  ('rtu','rtu-notices','https://www.rtuassam.ac.in/notice.php','rtu'),
@@ -37,6 +42,8 @@ HOSTS = {
  'amu': {'amucontrollerexams.com','www.amucontrollerexams.com'},
 }
 MAX_BODY=1_500_000
+GU_COLLEGE_MAX=4_000_000
+def body_limit(u):return GU_COLLEGE_MAX if u==GU_COLLEGE else MAX_BODY
 DIB_API=next(url for _,_,url,mode in SOURCES if mode=='dib-api')
 SKIP=re.compile(r'(?i)\b(?:short[ -]?listed|selected candidates|selection list|merit list|admission list|hostel.{0,20}list|list of students|list of candidates|individual result|roll\s*(?:no|numbers?)|registration\s*(?:ids?|numbers?)|marksheet of|obituary|class [ivx]{1,4}\b)\b')
 CATEGORIES={
@@ -65,12 +72,20 @@ def date(s):
   try: return dt.datetime.strptime(s,form).date()
   except ValueError: pass
  return None
+def gu_drive_link(u):
+ try:
+  p=urlsplit(u); q=parse_qs(p.query,keep_blank_values=True)
+  return p.scheme=='https' and p.netloc=='drive.google.com' and not p.fragment and bool(re.fullmatch(r'/file/d/[A-Za-z0-9_-]{20,100}/view',p.path)) and (not q or (set(q)=={'usp'} and q['usp'] in [['drive_link'],['sharing']]))
+ except ValueError:return False
+
 def allowed(k,u):
+ if k=='gu' and (u in GU_SOURCES or gu_drive_link(u)):return True
  try:
   p=urlsplit(u)
   return p.scheme=='https' and p.hostname in HOSTS[k] and p.port in (None,443) and not p.username and not p.password and not re.search(r'[\s\\\x00-\x1f]',u)
  except ValueError: return False
 def canonical(u):
+ if gu_drive_link(u):return 'https://drive.google.com'+urlsplit(u).path
  p=urlsplit(u); h=p.hostname.removeprefix('www.')
  q=parse_qs(p.query)
  if h=='du.ac.in' and q.get('cntnt01articleid'): return 'https://du.ac.in/article/'+q['cntnt01articleid'][0]
@@ -79,7 +94,7 @@ class Redirect(HTTPRedirectHandler):
  max_redirections=3
  def __init__(self,k): self.k=k
  def redirect_request(self,req,fp,code,msg,headers,newurl):
-  if not allowed(self.k,newurl): raise ValueError('off-domain redirect rejected')
+  if not allowed(self.k,newurl) or (self.k=='gu' and gu_drive_link(newurl)): raise ValueError('off-domain or non-index redirect rejected')
   return super().redirect_request(req,fp,code,msg,headers,newurl)
 class NoRedirect(HTTPRedirectHandler):
  def redirect_request(self,*args,**kwargs): raise ValueError('API redirect rejected')
@@ -91,14 +106,14 @@ def fetch_once(k,u):
    b=r.read(MAX_BODY+1)
    if len(b)>MAX_BODY:raise ValueError('body limit exceeded')
    return b
- if not allowed(k,u): raise ValueError('nonallowlisted source')
+ if not allowed(k,u) or (k=='gu' and gu_drive_link(u)): raise ValueError('nonallowlisted source')
  o=build_opener(Redirect(k))
  req=Request(u,headers={'User-Agent':'PoliticalWorldNotices/1.0 (+https://hoqueparvizul-commits.github.io/political-world/)','Accept':'text/html'})
  with o.open(req,timeout=12) as r:
   if not allowed(k,r.url) or r.headers.get_content_type() not in ('text/html','application/xhtml+xml'):
    raise ValueError('unexpected endpoint or content')
-  b=r.read(MAX_BODY+1)
-  if len(b)>MAX_BODY: raise ValueError('body limit exceeded')
+  b=r.read(body_limit(u)+1)
+  if len(b)>body_limit(u): raise ValueError('body limit exceeded')
   return b
 
 def fetch(k,u):
@@ -116,7 +131,20 @@ def fetch(k,u):
   return fetch_once(k,u)
 
 def candidate_rows(mode,doc):
- if mode=='gu-record':
+ if mode=='gu-college':
+  # Official linked Google Sites page: separate date, heading and single notice document in each section.
+  for row in doc.xpath('//section[starts-with(@id,"h.")][.//h3]'):
+   dates=row.xpath('.//h3'); texts=row.xpath('.//p[contains(concat(" ",normalize-space(@class)," ")," zfr3Q ")]'); links=[a.get('href') for a in row.xpath('.//a[@href]') if gu_drive_link(a.get('href'))]
+   if len(dates)==len(texts)==len(links)==1:
+    stamp=re.sub(r'\s+','',value(dates[0]))
+    if re.fullmatch(r'\d{2}-\d{2}-\d{4}',stamp):yield value(texts[0]),links[0],stamp,False
+ elif mode=='gu-result-list':
+  # Only public examination-level result headlines. Do not download result PDFs or individual records.
+  for a in doc.xpath('//p[contains(concat(" ",normalize-space(@class)," ")," zfr3Q ")]/a[@href]'):
+   title=value(a)
+   if gu_drive_link(a.get('href')) and re.match(r'(?i)^(?:Revised |Re-evaluation )?Result\s*:\s*Examination\s+',title):
+    yield title,a.get('href'),'',True
+ elif mode=='gu-record':
   for item in doc.xpath('//main//div[@class="gu-record-item"][p[@class="gu-record-item__title"]/a[@href]][div[@class="gu-record-item__meta"]/span]'):
    a=item.xpath('./p[@class="gu-record-item__title"]/a')[0]
    yield value(a).removesuffix('↗').strip(),a.get('href'),value(item.xpath('./div[@class="gu-record-item__meta"]/span')[0]),False
@@ -157,6 +185,7 @@ def candidate_rows(mode,doc):
 
 def link_ok(mode,u):
  p=urlsplit(u); q=parse_qs(p.query)
+ if mode in ('gu-college','gu-result-list'):return gu_drive_link(u)
  if mode=='gu-record': return p.hostname in {'gauhati.ac.in','www.gauhati.ac.in'} and bool(re.fullmatch(r'/wp-content/uploads/20\d{2}/\d{2}/[^/]+\.pdf',p.path,re.I)) and not q
  if mode=='gu-admissions': return p.hostname=='admissions.gauhati.ac.in' and bool(re.fullmatch(r'/media/notices/20\d{2}/\d{2}/[^/]+\.pdf',p.path,re.I)) and not q
  if mode=='bhu-adm': return p.hostname=='admission.bhu.ac.in' and bool(re.fullmatch(r'/en/notice/[a-z0-9-]+/[a-z0-9]{15,50}',p.path)) and not q
@@ -171,6 +200,8 @@ def link_ok(mode,u):
 
 def extract(k,base,mode,body,today):
  if mode=='probe': return [],'probe-only'
+ if mode=='gu-college' and (k!='gu' or base!=GU_COLLEGE):raise ValueError('unexpected GU college source')
+ if mode=='gu-result-list' and (k!='gu' or base!=GU_RESULT_NOTICES):raise ValueError('unexpected GU result source')
  if mode=='dib-api':
   payload=json.loads(body)
   if not isinstance(payload,dict) or payload.get('current_page')!=1 or not isinstance(payload.get('data'),list):raise ValueError('unexpected public post schema')
@@ -197,6 +228,8 @@ def extract(k,base,mode,body,today):
   u=urlunsplit((p.scheme,p.netloc,p.path,p.query,''))
   if not (16<=len(title)<=240) or '\ufffd' in title or SKIP.search(title) or re.search(r'(?i)\S+@\S+|\b\d{10,}\b|<[^>]+>',title):continue
   if not allowed(k,u) or not link_ok(mode,u):continue
+  if mode in ('gu-college','gu-result-list'):
+   u=canonical(u)
   if mode=='jmi':
    raw=parse_qs(urlsplit(u).query)['Notices'][0]
    u=urlunsplit(('https',urlsplit(u).netloc,urlsplit(u).path,urlencode({'Notices':raw}),''))
@@ -216,9 +249,9 @@ def extract(k,base,mode,body,today):
     'kind':'notice','category':category,'title':title,'published':published,'observedOn':today.isoformat(),
     'audience':{'recruitment':'Eligible job applicants; see the official notice.', 'procurement':'Eligible vendors or bidders; see the official notice.', 'administrative':'Affected staff or campus members; check the official notice.', 'event':'People eligible to attend; check the official notice.'}.get(category,'Check the programme and cohort specified in the official notice.'),
     'description':'Title listed by the university. Open the original for dates, eligibility and any later changes.' + ('' if d else ' Publication date was not listed.'),
-    'url':u,'baRelevance':{'level':'Check applicability','why':{'recruitment':'Not a BA course notice; check the role and eligibility.', 'procurement':'Not a BA course notice; check the tender scope and eligibility.', 'administrative':'Campus administration; confirm whether the notice affects you.', 'event':'Check whether the event is open to you.'}.get(category,'Confirm whether the official notice applies to your course, campus and cohort.')},
+    'url':u,**({'sourceUrl':base} if mode in ('gu-college','gu-result-list') else {}),'baRelevance':{'level':'Check applicability','why':{'recruitment':'Not a BA course notice; check the role and eligibility.', 'procurement':'Not a BA course notice; check the tender scope and eligibility.', 'administrative':'Campus administration; confirm whether the notice affects you.', 'event':'Check whether the event is open to you.'}.get(category,'Confirm whether the official notice applies to your course, campus and cohort.')},
   })
- return accepted[:12],'recognised'
+ return accepted[:30 if mode=='gu-college' else 12],'recognised'
 
 def validate(feed):
  if not isinstance(feed,dict) or feed.get('schema')!=1 or set(feed.get('universities',{}))!=set(HOSTS):raise ValueError('unexpected feed structure')
@@ -231,7 +264,7 @@ def validate(feed):
    if n['id'] in ids:raise ValueError('duplicate notice ID')
    ids.add(n['id'])
    if n['id'].startswith(k+'-auto-'):
-    if not allowed(k,n['url']) or n['kind']!='notice' or n['category'] not in CATEGORIES or n.get('baRelevance',{}).get('level')!='Check applicability':raise ValueError('invalid generated notice')
+    if not allowed(k,n['url']) or (gu_drive_link(n['url']) and (k!='gu' or n.get('sourceUrl') not in GU_SOURCES)) or n['kind']!='notice' or n['category'] not in CATEGORIES or n.get('baRelevance',{}).get('level')!='Check applicability':raise ValueError('invalid generated notice')
     if n.get('published') is not None and not date(n['published']):raise ValueError('invalid publication date')
     seen=n.get('observedOn')
     if not isinstance(seen,str) or dt.date.fromisoformat(seen).isoformat()!=seen:raise ValueError('invalid observation date')
@@ -248,6 +281,7 @@ def merge(feed,batches,today):
   for x in new:
    ident=(key(x['title']),x.get('published'))
    if canonical(x['url']) in urls or x['id'] in identities or ident in titles:continue
+   if k=='gu' and x.get('sourceUrl')==GU_COLLEGE and x.get('published')=='2026-12-24' and key(x['title'])==key('Tentative Programme of FYUGP 7th Semester B.A./B.Sc/B.Com (Regular) Examination, 2026 (For Batch - 2023)') and (key('Tentative Programme of FYUGP 7th Semester B.A./B.Sc (Regular) Examination, 2026 (For Batch - 2023)'),x['published']) in titles:continue
    # Keep all hand-verified rows. Rotate only older machine-generated records.
    if autos>=250:
     old=next((i for i in range(len(items)-1,-1,-1) if items[i]['id'].startswith(k+'-auto-')),None)
@@ -257,6 +291,17 @@ def merge(feed,batches,today):
    urls.add(canonical(x['url']));identities.add(x['id']);titles.add(ident)
  if n:feed['checkedOn']=today.isoformat()
  return n
+
+def record_check(feed,found,now,min_minutes=60):
+ # Store explicitly partial coverage and last checked UTC time. Never imply a failed/probe-only source was read.
+ previous=feed.get('sourceCheck')
+ if previous:
+  try:
+   if now-dt.datetime.fromisoformat(previous['checkedAt'])<dt.timedelta(minutes=min_minutes):return False
+  except (ValueError,TypeError,KeyError):pass
+ feed['sourceCheck']={'checkedAt':now.isoformat(timespec='seconds'),'campuses':{
+  campus:[{'source':label,'status':state,'eligible':len(out)} for k,label,out,state in found if k==campus] for campus in HOSTS}}
+ return True
 
 def main():
  ap=argparse.ArgumentParser()
@@ -272,13 +317,13 @@ def main():
   k,label,url,mode=entry
   try:
    raw=(args.fixtures/(label+('.json' if mode=='dib-api' else '.html'))).read_bytes() if args.fixtures else fetch(k,url)
-   if len(raw)>MAX_BODY:raise ValueError('fixture body limit')
+   if len(raw)>body_limit(url):raise ValueError('fixture body limit')
    out,state=extract(k,url,mode,raw,today)
    return k,label,out,state
   except (OSError,ValueError,etree.LxmlError) as e:return k,label,[],type(e).__name__
  with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool: found=list(pool.map(one,SOURCES))
  for k,label,out,state in found:print(f'{k} / {label}: {state}; {len(out)} eligible')
- n=merge(feed,[(k,out) for k,_,out,_ in found],today);validate(feed);print(f'{n} novel records; existing verified records retained')
+ n=merge(feed,[(k,out) for k,_,out,_ in found],today);status_changed=record_check(feed,found,dt.datetime.now(dt.timezone.utc),0 if n else 60);validate(feed);print(f'{n} novel records; existing verified records retained; status changed: {status_changed}')
  summary=os.environ.get('GITHUB_STEP_SUMMARY')
  if summary:
   with open(summary,'a',encoding='utf-8') as f:
@@ -286,7 +331,7 @@ def main():
    f.write('| Campus | Source | Extraction | Eligible |\n|---|---|---|---:|\n')
    for k,label,out,state in found:f.write(f'| {k} | {label} | {state} | {len(out)} |\n')
    f.write(f'\nNovel records: {n}. A successful fetch does not imply complete source coverage.\n')
- if n and args.write:
+ if (n or status_changed) and args.write:
   tmp=p.with_suffix('.tmp')
   tmp.write_text(json.dumps(feed,ensure_ascii=False,separators=(',',':'))+'\n',encoding='utf-8')
   os.replace(tmp,p)

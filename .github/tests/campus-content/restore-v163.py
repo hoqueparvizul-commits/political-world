@@ -11,16 +11,24 @@ def get(s,k):
  marker='const '+k+' = ';i=s.index(marker)+len(marker);v,n=json.JSONDecoder().raw_decode(s[i:]);assert s[i:i+n].encode()==pack(v);return v,i,i+n
 def one(s,a,b):
  assert s.count(a)==1;return s.replace(a,b,1)
+# Reverse the exact v165 notice-only runtime patch before historical v164 proof.
+notice_meta=json.loads((here/'../notice-v165/reversal.json').read_text())
+def historical(f):
+ raw=(root/f).read_bytes(); e=notice_meta[f]
+ assert sha(raw)==e['after']
+ old=reverse(raw.decode(),e['replacements'])
+ assert sha(old.encode())==e['before']
+ return old
 # Reverse only approved version tokens and exact migration function, preserving old version assertion.
-index=(root/'index.html').read_text();assert sha(index.encode())=='c58a48bb0ce33bcb4adb9109d5793896d7a8c0a1698d21eceb5cc8a2320ec9f6'
+index=historical('index.html');assert sha(index.encode())=='c58a48bb0ce33bcb4adb9109d5793896d7a8c0a1698d21eceb5cc8a2320ec9f6'
 index=one(one(index,'name="pw-release" content="164"','name="pw-release" content="163"'),'./app-core-v65.js?v=164','./app-core-v65.js?v=163');assert sha(index.encode())==gu['versionFiles']['index.html']['after']
-sw=(root/'sw.js').read_text();assert sha(sw.encode())=='9fb18cce69f1e67a4bfa6f60dacd31da61077c8c10bdd4bee2f1f1218b0faf12'
+sw=historical('sw.js');assert sha(sw.encode())=='9fb18cce69f1e67a4bfa6f60dacd31da61077c8c10bdd4bee2f1f1218b0faf12'
 sw=one(one(sw,'political-world-shell-v164','political-world-shell-v163'),'./app-core-v65.js?v=164','./app-core-v65.js?v=163')
 sw=one(sw,(here/'migrate-campus.js').read_text()+"self.addEventListener('activate', event => {","self.addEventListener('activate', event => {")
 sw=one(sw,'const blueprintSafe=await migrateEmbeddedBlueprints(keys);const campusSafe=await migrateEmbeddedCampusContent(keys);\n    if(blueprintSafe&&campusSafe)','const blueprintSafe=await migrateEmbeddedBlueprints(keys);\n    if(blueprintSafe)');assert sha(sw.encode())==gu['versionFiles']['sw.js']['after']
 if a.output=='index':sys.stdout.buffer.write(index.encode());exit()
 if a.output=='sw':sys.stdout.buffer.write(sw.encode());exit()
-s=(root/'app-core-v65.js').read_text();assert sha(s.encode())==meta['guardSHA']
+s=historical('app-core-v65.js');assert sha(s.encode())==meta['guardSHA']
 s=reverse(s,meta['guardLog']);assert sha(s.encode())==meta['intermediateSHA']
 idx,_,_=get(s,'PW_CAMPUS_CONTENT_INDEX');assert idx==meta['index']
 s=reverse(s,meta['loaderLog']);assert sha(s.encode())==meta['skeletonSHA']
@@ -39,7 +47,8 @@ m['chunks']=m['chunks'][:gu['oldChunks']];m['indexFiles']=m['indexFiles'][:gu['o
 prior=pack(m);assert sha(prior)==gu['globalBefore']==du['practiceSHA']
 with tempfile.TemporaryDirectory() as td:
  t=pathlib.Path(td);(t/'data/notes').mkdir(parents=True);(t/'data/mcq').mkdir();(t/'app-core-v65.js').write_text(s);(t/'data/mcq/manifest.json').write_bytes(prior)
- for f in ['data/notes/manifest.json','data/university-notices.json']+['data/notes/'+x for x in du['manifestEntries']]:shutil.copy2(root/f,t/f)
+ for f in ['data/notes/manifest.json']+['data/notes/'+x for x in du['manifestEntries']]:shutil.copy2(root/f,t/f)
+ frozen=here/'../notice-v165/base-notices.json';assert sha(frozen.read_bytes())==du['noticeSHA'];shutil.copy2(frozen,t/'data/university-notices.json')
  script=here/'../du-v162/restore-prior.py'
  c=subprocess.check_output(['python3',str(script),str(t),'--output','core']);n=subprocess.check_output(['python3',str(script),str(t),'--output','manifest'])
 priorCore=c.decode();reader=json.loads((here/'../v162-reader-route/reversal.json').read_text());assert sha(c)==reader['baseSHA']

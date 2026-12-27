@@ -1,0 +1,86 @@
+{
+  "app-core-v65.js": {
+    "before": "90bd1aa6e02b31eec593c28dfc4a43740bb5d6e7eb67af1b31abc8b176734d15",
+    "after": "6ed4b9ae585e5be4df76df856d6671b5449adc1e81f128d1177608f4e1a03587",
+    "replacements": [
+      {
+        "old": "function pwNoticeUrl(value){",
+        "new": "function pwNoticeUrl(value,sourceUrl='',campusId=''){",
+        "beforeSHA": "90bd1aa6e02b31eec593c28dfc4a43740bb5d6e7eb67af1b31abc8b176734d15",
+        "afterSHA": "4b9892642823a5a787370cccd3d3158eb5e10e47e959cdd9b78eb677260a93cd"
+      },
+      {
+        "old": "    if(u.protocol==='https:'&&!u.username&&!u.password&&(allowed.some(h=>u.hostname===h||u.hostname.endsWith('.'+h))||verifiedGuMirrors.includes(u.href)))return u.href;",
+        "new": "    const guOfficialSource=sourceUrl==='https://sites.google.com/a/gauhati.ac.in/notifications/college/examination'||sourceUrl==='https://web.gauhati.ac.in/result-notifications';\n    const guDrive=campusId==='gu'&&guOfficialSource&&u.origin==='https://drive.google.com'&&/^\\/file\\/d\\/[A-Za-z0-9_-]{20,100}\\/view$/.test(u.pathname)&&!u.search&&!u.hash;\n    if(u.protocol==='https:'&&!u.username&&!u.password&&(allowed.some(h=>u.hostname===h||u.hostname.endsWith('.'+h))||verifiedGuMirrors.includes(u.href)||guDrive))return u.href;",
+        "beforeSHA": "4b9892642823a5a787370cccd3d3158eb5e10e47e959cdd9b78eb677260a93cd",
+        "afterSHA": "3a96f07fa106dafc2984d6a64bc18a82968268f61a859d3e5a7c810c4d437f3a"
+      },
+      {
+        "old": "function readNoticeFlags(key){",
+        "new": "function pwNoticeCheckLabel(data,id,now=Date.now()){\n  const check=data?.sourceCheck,rows=check?.campuses?.[id],stamp=check?.checkedAt;\n  if(typeof stamp!=='string'||!Array.isArray(rows)||!rows.length||rows.length>20)return '';\n  const t=Date.parse(stamp);\n  if(!Number.isFinite(t)||t>now+300000)return '';\n  const checked=new Date(t).toLocaleString('en-IN',{timeZone:'Asia/Kolkata',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});\n  const parsed=rows.filter(r=>r?.status==='recognised').length;\n  return ' · Checked '+checked+' IST · '+parsed+'/'+rows.length+' sources parsed'+(parsed<rows.length?' (partial coverage)':'')+(now-t>2*3600000?' · Check overdue':'');\n}\nfunction readNoticeFlags(key){",
+        "beforeSHA": "3a96f07fa106dafc2984d6a64bc18a82968268f61a859d3e5a7c810c4d437f3a",
+        "afterSHA": "7fd4e533ccd4bf0e079e049bbd4cf3a3ce4d7c254a42b96c96070fee7a68b770"
+      },
+      {
+        "old": "notices:Array.isArray(c?.notices)?c.notices.filter(x=>pwNoticeUrl(x.url)&&PW_NOTICE_CATS[x.category]&&typeof x.id==='string'):[]",
+        "new": "notices:Array.isArray(c?.notices)?c.notices.filter(x=>pwNoticeUrl(x.url,x.sourceUrl,id)&&PW_NOTICE_CATS[x.category]&&typeof x.id==='string'):[]",
+        "beforeSHA": "7fd4e533ccd4bf0e079e049bbd4cf3a3ce4d7c254a42b96c96070fee7a68b770",
+        "afterSHA": "709cca148e8a733a3c1910b9c9c48b3a8d5cef1795fc8bb1f6734c31ba76e271"
+      },
+      {
+        "old": "url=pwNoticeUrl(n.url),isSchedule",
+        "new": "url=pwNoticeUrl(n.url,n.sourceUrl,id),isSchedule",
+        "beforeSHA": "709cca148e8a733a3c1910b9c9c48b3a8d5cef1795fc8bb1f6734c31ba76e271",
+        "afterSHA": "d534aefd1901ba56150a60869c8f452c3ffe5dbed05a69b0767f541f6012dc50"
+      },
+      {
+        "old": "noticeCampusId=id;category='all';view='all';closeCampusList(true);render();",
+        "new": "noticeCampusId=id;category='all';view='all';closeCampusList(true);render();if(pwNoticeFeed)status.textContent=noticeSourceStatus(pwNoticeFeed);",
+        "beforeSHA": "d534aefd1901ba56150a60869c8f452c3ffe5dbed05a69b0767f541f6012dc50",
+        "afterSHA": "069facd9706dac6fdb17172f78988024c7dd8338d49ae70a39f53fe7efdf7bc8"
+      },
+      {
+        "old": "const noticeSourceStatus=data=>{const date=pwNoticeDate(data.checkedOn)||'date unavailable';return pwNoticeUseRaw()?(pwNoticeSource==='automatic'?'Automatic official feed · Last feed change '+date+'.': 'Showing saved official notices · Last feed change '+date+'.'):'Live feed: 1s checks while open · Sources verified '+date+'.';};",
+        "new": "const noticeSourceStatus=data=>{const date=pwNoticeDate(data.checkedOn)||'date unavailable',health=pwNoticeCheckLabel(data,panelCampus());return (pwNoticeUseRaw()?(pwNoticeSource==='automatic'?'Automatic official feed · Last feed change '+date:'Showing saved official notices · Last feed change '+date):'Live feed: 1s checks while open · Last feed change '+date)+health+'.';};",
+        "beforeSHA": "069facd9706dac6fdb17172f78988024c7dd8338d49ae70a39f53fe7efdf7bc8",
+        "afterSHA": "6ed4b9ae585e5be4df76df856d6671b5449adc1e81f128d1177608f4e1a03587"
+      }
+    ]
+  },
+  "index.html": {
+    "before": "c58a48bb0ce33bcb4adb9109d5793896d7a8c0a1698d21eceb5cc8a2320ec9f6",
+    "after": "f01d7b662d6514616cb540e9e0210422c080b489e2740ee0bbea223731903718",
+    "replacements": [
+      {
+        "old": "name=\"pw-release\" content=\"164\"",
+        "new": "name=\"pw-release\" content=\"165\"",
+        "beforeSHA": "c58a48bb0ce33bcb4adb9109d5793896d7a8c0a1698d21eceb5cc8a2320ec9f6",
+        "afterSHA": "ae48fbf128faa2bd029a4690adef41e440f2c69f94eaefb5cfb725da1bddb13b"
+      },
+      {
+        "old": "./app-core-v65.js?v=164",
+        "new": "./app-core-v65.js?v=165",
+        "beforeSHA": "ae48fbf128faa2bd029a4690adef41e440f2c69f94eaefb5cfb725da1bddb13b",
+        "afterSHA": "f01d7b662d6514616cb540e9e0210422c080b489e2740ee0bbea223731903718"
+      }
+    ]
+  },
+  "sw.js": {
+    "before": "9fb18cce69f1e67a4bfa6f60dacd31da61077c8c10bdd4bee2f1f1218b0faf12",
+    "after": "5f03f6b7da9a689fbe92d56505e08ecf494f4f6383d2129377cdf321eebf10f1",
+    "replacements": [
+      {
+        "old": "political-world-shell-v164",
+        "new": "political-world-shell-v165",
+        "beforeSHA": "9fb18cce69f1e67a4bfa6f60dacd31da61077c8c10bdd4bee2f1f1218b0faf12",
+        "afterSHA": "f4dace201ec68192acafcaedcbd2107f2eba38b77417975b3a6f8cb59f12f8bb"
+      },
+      {
+        "old": "./app-core-v65.js?v=164",
+        "new": "./app-core-v65.js?v=165",
+        "beforeSHA": "f4dace201ec68192acafcaedcbd2107f2eba38b77417975b3a6f8cb59f12f8bb",
+        "afterSHA": "5f03f6b7da9a689fbe92d56505e08ecf494f4f6383d2129377cdf321eebf10f1"
+      }
+    ]
+  }
+}

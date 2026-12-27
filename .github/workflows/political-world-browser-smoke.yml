@@ -173,6 +173,15 @@ jobs:
                 await notices.getByText('This is the planned processing window, not an announcement that results have been declared.',{exact:false}).waitFor();
                 assert.ok(await notices.locator('a[href="https://gauhati.ac.in/results/"]').count());
                 await notices.locator('a[href="https://sites.google.com/a/gauhati.ac.in/notifications/college/examination"]').waitFor();
+                await notices.locator('#pwNoticeStatus').filter({hasText:'sources parsed'}).waitFor();
+                const parsedGuSource=noticeFixture.universities.gu.notices.find(n=>n.sourceUrl==='https://sites.google.com/a/gauhati.ac.in/notifications/college/examination');
+                const parsedGuResults=noticeFixture.universities.gu.notices.find(n=>n.sourceUrl==='https://web.gauhati.ac.in/result-notifications');
+                assert.ok(parsedGuSource&&parsedGuResults,'Actual source rows indexed');
+                await notices.locator('a[href="'+parsedGuSource.url+'"]').waitFor();
+                await notices.locator('a[href="'+parsedGuResults.url+'"]').waitFor();
+                assert.ok(await notices.locator('.pw-notice-card').filter({hasText:parsedGuResults.title}).getByText('issue date unlisted',{exact:false}).isVisible(),'Undated result must show observed date, not fabricated issue date');
+                assert.equal(await notices.locator('.pw-notice-card').count(),noticeFixture.universities.gu.notices.length);
+
                 await notices.locator('#pwNoticeMoreCategory').selectOption('registration');
                 await notices.locator('a[href="https://westguwahaticommercecollege.ac.in/upload/notice/1798268227.pdf"]').waitFor();
                 assert.equal(await notices.locator('.pw-notice-card').count(),noticeCount('gu','registration'));
@@ -4849,6 +4858,8 @@ jobs:
         run: |
           node .github/tests/campus-content/native.cjs .
           node .github/tests/campus-content/browser.cjs .
+      - name: Verify official notice source provenance and freshness
+        run: node .github/tests/notice-v165/native.cjs .
       - name: Restore actual production auth adapter before authentication tests
         if: always()
         run: |
