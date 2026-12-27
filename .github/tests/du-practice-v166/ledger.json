@@ -1,0 +1,57 @@
+{
+  "globalBefore": "30f58e8ea45ae1e6dc5c0a8fb569c57e5469429e85b133734b3f14698fe55045",
+  "globalAfter": "ed8c51714bd2f4b385a7bdaaa87d4be23af4e7c744d1a4f8b571ffd4d745cffa",
+  "oldChunks": 217,
+  "oldIndexFiles": 208,
+  "priorTotal": 9735,
+  "addedCount": 200,
+  "priorRowsSHA": "6a3ded846968d7f960ad58c62dd4dfbcf0c4490c6132c9380ae7de939ac364ff",
+  "phaseKeys": [
+    "phaseDUDSE12ComparativeConstitutionalismQuestions",
+    "phaseDUDSE17EthicsQuestions"
+  ],
+  "rows": {
+    "DU::DSE-12": {
+      "sha": "1f4d0696f557a67ce05c633632f0fb63127f825e91ab02f167218ed215be40f5",
+      "cat": "Comparative Constitutionalism",
+      "topics": 5,
+      "upc": "2323100026"
+    },
+    "DU::DSE-17": {
+      "sha": "8f795b8dc0bbbf0d0ebb7226e0f50a7048736b2cc4b35c8a74af950dbf7337d0",
+      "cat": "Ethics, Politics and Governance",
+      "topics": 14,
+      "upc": "2323100031"
+    }
+  },
+  "addedFiles": {
+    "data/mcq/chunk-0217.json": "89e470f732eefa09a7255a7652b4479b1cd1ec0313815fc686d289894e91a003",
+    "data/mcq/chunk-0218.json": "c6d3d89f2a7a24a2393809086ef6be577c95eb7c67c7d56957bc38c9dbd89443",
+    "data/mcq/chunk-0219.json": "e9fdc31538a837370f86f28ada02c129de4020be87b6ac53540fe46015547744",
+    "data/mcq/chunk-0220.json": "206172f7f488e8b59582141fb030f8a8235c08997b509ae0a70c675f94b665af",
+    "data/mcq/chunk-0221.json": "bd60bbb7d6b9e3e9a573ab0fca23b7ac3f28f6e888daa74fb118ba9ea31a250c",
+    "data/mcq/chunk-0222.json": "5f312b995415dca1e329500b5255a35e0c31cd5496ccd3923f9e32ce8b7266af",
+    "data/mcq/chunk-0223.json": "b21a69fa3c2c3f09a50bd2db3ad8b8a5d7b71699681057c81ef6035ec4534e74",
+    "data/mcq/chunk-0224.json": "82dec3c6eb635235af56f8062a79914b5034a0487bd683b39f2dde1a86a83658",
+    "data/mcq/index.part208.json": "0d1ca68d0b50b4b29b0153b7f7cae0bfc4b0571233e7cf7e9f4c1e6de7da94be",
+    "data/mcq/index.part209.json": "08a66ab65f4487cd0fa19faedd1f486128389d09a243c1c6826c7b145b6c9a24",
+    "data/mcq/index.part210.json": "f2a6908f9670628c2a8ee2a03ff577dddad31368ac4e5dfa3f169bfc7d9196fc",
+    "data/mcq/index.part211.json": "43a6c9925b1021b27de111faac6203e576693998ca9e7b9ea4c1b4f56d237279",
+    "data/mcq/index.part212.json": "00da5ba2aba5ef4044c86ac4aba856983a24062cb08664f47d9194da787be1d0",
+    "data/mcq/index.part213.json": "7e56718f363d31b28b002a12aec00febe0b857095e5f63b032048e4c33df2f20",
+    "data/mcq/index.part214.json": "96baf9ff8504a5c5b9addb667bec39f63884a88f28e3e7c9eb5faaf2106f16ea",
+    "data/mcq/index.part215.json": "256d7183d4fb8dabeb588ebec5d45043fb14eab8b4c0dad11c94785890f3dadc",
+    "data/mcq/SOURCES-DU-DSE12.md": "38c388a567c8fbe4d1d6a00ef803bbaaa8a484e40a9fea9282448830dcb1eee5",
+    "data/mcq/SOURCES-DU-DSE17.md": "1eba8206bd27db4713516d87c1a1746b81cbff38a951120b7b374ec46c6f104e"
+  },
+  "versions": {
+    "index.html": {
+      "before": "f01d7b662d6514616cb540e9e0210422c080b489e2740ee0bbea223731903718",
+      "after": "6e2cdd0d39fea05dae8598479a05a8d06fd77c228ef51db29db16446b8c0bc61"
+    },
+    "sw.js": {
+      "before": "5f03f6b7da9a689fbe92d56505e08ecf494f4f6383d2129377cdf321eebf10f1",
+      "after": "ec2916f6b91eec7927695851ae7d26908b6525e5ace78591603f87112b57a6e4"
+    }
+  }
+}

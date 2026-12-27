@@ -1719,6 +1719,20 @@ jobs:
                 page.once('dialog',dialog=>dialog.accept());
                 await page.locator('#mqDiscard').click();
                 await page.locator('#mqResume').waitFor({state:'hidden'});
+                // Each newly published DU elective exposes its exact original 100-question pool.
+                for(const [category,code] of [['Comparative Constitutionalism','DU::DSE-12'],['Ethics, Politics and Governance','DU::DSE-17']]){
+                  assert.equal(expectedCategoryCount(category),100);
+                  assert.equal(await page.locator('#mqScope option[value="cat:'+category+'"]').textContent(),category+' (100)');
+                  await page.locator('#mqScope').selectOption('cat:'+category);
+                  await page.locator('#mqStart').click();await page.locator('.mq-q').waitFor();
+                  const rows=await page.evaluate(()=>JSON.parse(localStorage.getItem('pwMcqSessionV1')).items);
+                  assert(rows.length>0&&rows.every(q=>q.paperCode===code&&q.sem===8&&q.sourceRef===practiceExpectedById.get(q.id)?.sourceRef));
+                  assert.equal(new Set(rows.map(q=>q.id)).size,rows.length);
+                  await page.locator('.mq-opt').first().click();assert.equal(await page.locator('.mq-opt.correct').count(),1);
+                  await page.locator('#mqQuit').click();await page.locator('#mqResume').waitFor();
+                  await page.context().setOffline(true);await page.locator('#mqResume').click();await page.locator('.mq-opt.correct').waitFor();assert.equal(await page.evaluate(()=>PWMCQ.summary().answered),1);await page.context().setOffline(false);
+                  await page.locator('#mqQuit').click();page.once('dialog',dialog=>dialog.accept());await page.locator('#mqDiscard').click();await page.locator('#mqResume').waitFor({state:'hidden'});
+                }
                 assert.equal(await page.locator('#mqScope option[value="cat:Digital Social Sciences"]').textContent(),'Digital Social Sciences ('+expectedCategoryCount('Digital Social Sciences')+')','RTU practice category exposed');
                 await page.locator('#mqScope').selectOption('cat:Digital Social Sciences');
                 await page.locator('#mqStart').click();
@@ -4858,6 +4872,8 @@ jobs:
         run: |
           node .github/tests/campus-content/native.cjs .
           node .github/tests/campus-content/browser.cjs .
+      - name: Verify DU DSE-12 and DSE-17 practice native integrity
+        run: node .github/tests/du-practice-v166/native.mjs .
       - name: Verify official notice source provenance and freshness
         run: node .github/tests/notice-v165/native.cjs .
       - name: Restore actual production auth adapter before authentication tests
