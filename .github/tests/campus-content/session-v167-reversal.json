@@ -1,0 +1,56 @@
+{
+  "index.html": {
+    "before": "f01d7b662d6514616cb540e9e0210422c080b489e2740ee0bbea223731903718",
+    "after": "1dd9e2e95f096f587af2f5f977f995283163c9f54b16110254463e65ff04dece",
+    "replacements": [
+      {
+        "old": "  <meta name=\"pw-release\" content=\"165\">\n",
+        "new": "  <meta name=\"pw-release\" content=\"167\">\n",
+        "beforeSHA": "f01d7b662d6514616cb540e9e0210422c080b489e2740ee0bbea223731903718",
+        "afterSHA": "ad8ccefade8591d72bbb7403f67495134e541dfe8a971a3299f147d99cb2c924"
+      },
+      {
+        "old": "  <script defer src=\"./auth/landing-check.js\"></script>\n  <script defer src=\"./app-core-v65.js?v=165\"></script>\n",
+        "new": "  <script defer src=\"./auth/landing-check.js?v=167\"></script>\n  <script defer src=\"./app-core-v65.js?v=167\"></script>\n",
+        "beforeSHA": "ad8ccefade8591d72bbb7403f67495134e541dfe8a971a3299f147d99cb2c924",
+        "afterSHA": "1dd9e2e95f096f587af2f5f977f995283163c9f54b16110254463e65ff04dece"
+      }
+    ]
+  },
+  "sw.js": {
+    "before": "5f03f6b7da9a689fbe92d56505e08ecf494f4f6383d2129377cdf321eebf10f1",
+    "after": "37eabbcb7818bdff2731709a4e22822d5674a1c953548a47a4f31539928d89d4",
+    "replacements": [
+      {
+        "old": "const SHELL = 'political-world-shell-v165';\n",
+        "new": "const SHELL = 'political-world-shell-v167';\n",
+        "beforeSHA": "5f03f6b7da9a689fbe92d56505e08ecf494f4f6383d2129377cdf321eebf10f1",
+        "afterSHA": "361a34e82ae1df2e958e068a235bba1c7adac20a41cd8651e097b59deb47a16f"
+      },
+      {
+        "old": "const SHELL_FILES = ['./', './app-shell-v65.css?v=97', './pw-dashboard-v81.css?v=159', './app-core-v65.js?v=165',\n",
+        "new": "const SHELL_FILES = ['./', './app-shell-v65.css?v=97', './pw-dashboard-v81.css?v=159', './app-core-v65.js?v=167',\n",
+        "beforeSHA": "361a34e82ae1df2e958e068a235bba1c7adac20a41cd8651e097b59deb47a16f",
+        "afterSHA": "0f13fe1ca50a7dcc17a4627717e02657a8fe38acabc9cbc92f5e50e885084d46"
+      },
+      {
+        "old": "  './political-world-header-logo.webp', './pencil-figure-192.png', './pw-study-learning.js?v=159', './pw-study-learning.css?v=2', './pw-app-update.js?v=2', './pw-glass-v1.css?v=1', './auth/landing-check.js'];\n",
+        "new": "  './political-world-header-logo.webp', './pencil-figure-192.png', './pw-study-learning.js?v=159', './pw-study-learning.css?v=2', './pw-app-update.js?v=2', './pw-glass-v1.css?v=1', './auth/landing-check.js?v=167', './auth/account.mjs?v=167', './auth/adapter.mjs?v=167', './auth/account.css', './auth/config.mjs', './auth/snapshot.mjs', './auth/catalogue-scope.mjs', './auth/sync-model.mjs', './auth/study-sync.mjs', './auth/google-sign-in.png'];\n",
+        "beforeSHA": "0f13fe1ca50a7dcc17a4627717e02657a8fe38acabc9cbc92f5e50e885084d46",
+        "afterSHA": "6109ffbf3878f2c9355dc2bd2b19620b0e59b5b50ed058f4d82196217494a082"
+      },
+      {
+        "old": " const assets=['auth/account.mjs','auth/adapter.mjs','auth/config.mjs','auth/snapshot.mjs','auth/account.css','auth/catalogue-scope.mjs','auth/sync-model.mjs','auth/study-sync.mjs','auth/google-sign-in.png'];\n",
+        "new": " const assets=['auth/account.mjs?v=167','auth/adapter.mjs?v=167','auth/config.mjs','auth/snapshot.mjs','auth/account.css','auth/catalogue-scope.mjs','auth/sync-model.mjs','auth/study-sync.mjs','auth/google-sign-in.png'];\n",
+        "beforeSHA": "6109ffbf3878f2c9355dc2bd2b19620b0e59b5b50ed058f4d82196217494a082",
+        "afterSHA": "09ecd99e2673f06d454cd168889768fb35de323a7ff67ee40a8478bb31065328"
+      },
+      {
+        "old": "  const isVersioned=(versioned.test(url.pathname)||/\\/(study-desk-animation\\.js|documentaries\\.js|pw-dashboard-v81\\.css|pw-study-learning\\.(?:js|css)|pw-app-update\\.js)$/.test(url.pathname))&&url.searchParams.has('v');\n",
+        "new": "  const isVersioned=((/\\/auth\\/(landing-check\\.js|account\\.mjs|adapter\\.mjs)$/.test(url.pathname))||versioned.test(url.pathname)||/\\/(study-desk-animation\\.js|documentaries\\.js|pw-dashboard-v81\\.css|pw-study-learning\\.(?:js|css)|pw-app-update\\.js)$/.test(url.pathname))&&url.searchParams.has('v');\n",
+        "beforeSHA": "09ecd99e2673f06d454cd168889768fb35de323a7ff67ee40a8478bb31065328",
+        "afterSHA": "37eabbcb7818bdff2731709a4e22822d5674a1c953548a47a4f31539928d89d4"
+      }
+    ]
+  }
+}

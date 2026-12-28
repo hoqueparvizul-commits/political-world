@@ -1,10 +1,10 @@
 /* Versioned app shell, responsive repeat opens, and offline notes. */
-const SHELL = 'political-world-shell-v165';
+const SHELL = 'political-world-shell-v167';
 const DATA = 'political-world-readings-v1';
 const OLD = 'political-world-shell-v66';
-const SHELL_FILES = ['./', './app-shell-v65.css?v=97', './pw-dashboard-v81.css?v=159', './app-core-v65.js?v=165',
+const SHELL_FILES = ['./', './app-shell-v65.css?v=97', './pw-dashboard-v81.css?v=159', './app-core-v65.js?v=167',
   './study-desk-animation.js?v=159', './documentaries.js?v=159', './lucide-0.460.0.min.js?v=pw2', './manifest.json',
-  './political-world-header-logo.webp', './pencil-figure-192.png', './pw-study-learning.js?v=159', './pw-study-learning.css?v=2', './pw-app-update.js?v=2', './pw-glass-v1.css?v=1', './auth/landing-check.js'];
+  './political-world-header-logo.webp', './pencil-figure-192.png', './pw-study-learning.js?v=159', './pw-study-learning.css?v=2', './pw-app-update.js?v=2', './pw-glass-v1.css?v=1', './auth/landing-check.js?v=167', './auth/account.mjs?v=167', './auth/adapter.mjs?v=167', './auth/account.css', './auth/config.mjs', './auth/snapshot.mjs', './auth/catalogue-scope.mjs', './auth/sync-model.mjs', './auth/study-sync.mjs', './auth/google-sign-in.png'];
 // Removed Home-banner preview posters stay available on demand; they are not part of initial shell.
 const versioned = /\/(app-shell-v65\.css|app-core-v65\.js|lucide-0\.460\.0\.min\.js)$/;
 const reading = /\/data\/(notes|psir|mcq)\/|\/fallback-psir-|\/data\/(documentaries|university-notices|dictionary-index|dictionary-batch-\d+|thinker-profiles|pyq-details)\.json$/;
@@ -177,7 +177,7 @@ self.addEventListener('message',event=>{
  if(event.data?.type!=='PW_AUTH_WARM_STATIC'||!event.source?.url)return;
  const from=new URL(event.source.url),scope=new URL(self.registration.scope);
  if(from.origin!==scope.origin||!from.pathname.startsWith(scope.pathname))return;
- const assets=['auth/account.mjs','auth/adapter.mjs','auth/config.mjs','auth/snapshot.mjs','auth/account.css','auth/catalogue-scope.mjs','auth/sync-model.mjs','auth/study-sync.mjs','auth/google-sign-in.png'];
+ const assets=['auth/account.mjs?v=167','auth/adapter.mjs?v=167','auth/config.mjs','auth/snapshot.mjs','auth/account.css','auth/catalogue-scope.mjs','auth/sync-model.mjs','auth/study-sync.mjs','auth/google-sign-in.png'];
  event.waitUntil(Promise.allSettled([
    ...['firebase-app.js','firebase-auth.js'].map(f=>pwAuthStaticResponse(new URL(f,PW_AUTH_STATIC_BASE))),
    ...assets.map(async f=>{const url=new URL(f,self.registration.scope),response=await fetch(new Request(url.href,{cache:'no-cache'}));if(response.ok&&response.type==='basic')await(await caches.open(SHELL)).put(url.href,response);})
@@ -218,7 +218,7 @@ self.addEventListener('fetch', event => {
     return;
   }
   const isReading=reading.test(url.pathname);
-  const isVersioned=(versioned.test(url.pathname)||/\/(study-desk-animation\.js|documentaries\.js|pw-dashboard-v81\.css|pw-study-learning\.(?:js|css)|pw-app-update\.js)$/.test(url.pathname))&&url.searchParams.has('v');
+  const isVersioned=((/\/auth\/(landing-check\.js|account\.mjs|adapter\.mjs)$/.test(url.pathname))||versioned.test(url.pathname)||/\/(study-desk-animation\.js|documentaries\.js|pw-dashboard-v81\.css|pw-study-learning\.(?:js|css)|pw-app-update\.js)$/.test(url.pathname))&&url.searchParams.has('v');
   if(isReading){
     // The previous cache-first strategy could serve old notes forever after updates.
     // Revalidate online, with bounded waiting when a previously read copy exists.
