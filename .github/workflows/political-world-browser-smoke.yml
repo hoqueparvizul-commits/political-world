@@ -83,6 +83,10 @@ jobs:
           # v160 integrated actual base shell: 4,093,250 raw / 872,134 gzip-estimate; retain both existing ceilings.
           assert raw<=4_100_000, 'Startup cache budget exceeded; reduce or defer assets'
           assert compressed<=950_000, 'Compressed shell budget exceeded; reduce or defer assets'
+          # Muse v170 defers the notes registry to one bounded idle metadata request.
+          metadata=(root/'data/notes/docs-index.json').read_bytes()
+          assert raw+len(metadata)<=4_100_000, 'Shell plus idle metadata budget exceeded'
+          assert compressed+len(gzip.compress(metadata,compresslevel=9,mtime=0))<=950_000, 'Compressed shell plus idle metadata budget exceeded'
           SIZEPY
           npm install --no-save --no-package-lock playwright@1.51.1
           npx playwright install --with-deps chromium
@@ -155,7 +159,9 @@ jobs:
                 });
                 await page.goto('http://127.0.0.1:8765/');
                 await page.locator('#pwHomeCalendar').waitFor();
-                assert.deepEqual(heavyStartup,[],'Fresh homepage must not fetch notes, MCQ bank, dictionary or videos');
+                const metadataStartup=heavyStartup.filter(p=>p.endsWith('/data/notes/docs-index.json'));
+                assert.ok(metadataStartup.length<=1,'Idle notes index must be fetched at most once on Home');
+                assert.deepEqual(heavyStartup.filter(p=>!p.endsWith('/data/notes/docs-index.json')),[],'Fresh homepage must not fetch notes bodies, MCQ bank, dictionary or videos');
                 assert.equal(await page.locator('.pw-home .pw-study-banner-block').count(),0);
                 const toggle=page.locator('#sidebarDisplayBtn'),rail=page.locator('#leftRail');
                 const bell=page.locator('#pwNoticeToggle');
