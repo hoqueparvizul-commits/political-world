@@ -6695,7 +6695,7 @@ function init() {
   });
 
   document.getElementById('exportJsonBtn').addEventListener('click', () => {
-    const blob = new Blob([JSON.stringify({ formatVersion:4, learningWorkspace:window.PWStudyLearning.load(), practiceState:window.PWMCQ?.exportState?.(), progress:state.progress, customNotes:state.customNotes, customPyqs:state.customPyqs, bookmarks:state.bookmarks, readPsirChapters:state.upscReadChaps, savedTopics:pwReadSavedTopics(), readerHighlights:loadEdStore(ED_HL_STORE_KEY,{}), readerBookmarks:loadEdStore(ED_BM_STORE_KEY,{}), readerPreferences:loadEdStore(ED_PREF_STORE_KEY,{}), calendarPins:loadEdStore('pw_study_calendar_pins_v1',{}), lastReadByCampus:state.lastReadByCampus,lastReadByPaper:state.lastReadByPaper, studyPreferences:{darkMode:state.darkMode,fontSize:state.fontSize,readerAutoHide:readerAutoHideEnabled(),videoPreview:(()=>{try{return (homeMotionChoice??localStorage.getItem('pw_home_motion'))!=='off';}catch(_){return homeMotionChoice!=='off';}})()} }, null, 2)], { type: 'application/json' });
+    const blob = new Blob([JSON.stringify({ formatVersion:4, learningWorkspace:window.PWStudyLearning.load(), engagementState:window.PWEngagement?.exportState?.(), practiceState:window.PWMCQ?.exportState?.(), progress:state.progress, customNotes:state.customNotes, customPyqs:state.customPyqs, bookmarks:state.bookmarks, readPsirChapters:state.upscReadChaps, savedTopics:pwReadSavedTopics(), readerHighlights:loadEdStore(ED_HL_STORE_KEY,{}), readerBookmarks:loadEdStore(ED_BM_STORE_KEY,{}), readerPreferences:loadEdStore(ED_PREF_STORE_KEY,{}), calendarPins:loadEdStore('pw_study_calendar_pins_v1',{}), lastReadByCampus:state.lastReadByCampus,lastReadByPaper:state.lastReadByPaper, studyPreferences:{darkMode:state.darkMode,fontSize:state.fontSize,readerAutoHide:readerAutoHideEnabled(),videoPreview:(()=>{try{return (homeMotionChoice??localStorage.getItem('pw_home_motion'))!=='off';}catch(_){return homeMotionChoice!=='off';}})()} }, null, 2)], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a'); a.href = url; a.download = 'political_world_backup.json'; a.click();
     setTimeout(()=>URL.revokeObjectURL(url),1500);
@@ -7623,7 +7623,7 @@ if(window.lucide)lucide.createIcons();
 }
 function validateBackup(data){
 if(!data||typeof data!=='object'||Array.isArray(data))throw new Error('This is not a Political World backup file.');
-var fields=['progress','customNotes','customPyqs','bookmarks','readPsirChapters','savedTopics','readerHighlights','readerBookmarks','readerPreferences','calendarPins','lastReadByCampus','lastReadByPaper','studyPreferences','practiceState','learningWorkspace'];
+var fields=['progress','customNotes','customPyqs','bookmarks','readPsirChapters','savedTopics','readerHighlights','readerBookmarks','readerPreferences','calendarPins','lastReadByCampus','lastReadByPaper','studyPreferences','practiceState','learningWorkspace','engagementState'];
 if(!fields.some(function(f){return f in data;}))throw new Error('No Political World data was found in this file.');
 ['progress','customNotes','bookmarks','readPsirChapters','savedTopics','readerHighlights','readerBookmarks','readerPreferences','calendarPins','lastReadByCampus','lastReadByPaper','studyPreferences'].forEach(function(f){if(f in data&&(typeof data[f]!=='object'||data[f]===null||Array.isArray(data[f])))throw new Error('Backup field "'+f+'" is damaged.');});
 if('savedTopics' in data&&Object.values(data.savedTopics).some(x=>!x||typeof x.code!=='string'||typeof x.campus!=='string'||typeof x.title!=='string'||!Number.isInteger(x.unitIdx)||x.unitIdx<0))throw new Error('Saved topics are damaged.');
@@ -7635,11 +7635,13 @@ if('studyPreferences' in data){const p=data.studyPreferences;if(('darkMode'in p&
 
 if('practiceState' in data)window.PWMCQ.validateState(data.practiceState);
 if('learningWorkspace' in data)window.PWStudyLearning.validate(data.learningWorkspace);
+if('engagementState' in data&&data.engagementState!=null)window.PWEngagement.validateState(data.engagementState);
 return data;
 }
 function restoreBackup(data){
 validateBackup(data);
 if('learningWorkspace' in data&&!window.PWStudyLearning.save(data.learningWorkspace))throw new Error('Could not restore your learning workspace to this device.');
+if('engagementState' in data&&data.engagementState!=null)window.PWEngagement.restoreState(data.engagementState);
 if('practiceState' in data)window.PWMCQ.restoreState(data.practiceState);
 if('progress' in data)state.progress=data.progress;
 if('customNotes' in data)state.customNotes=data.customNotes;
