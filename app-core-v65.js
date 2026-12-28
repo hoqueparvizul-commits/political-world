@@ -1636,7 +1636,7 @@ function renderStudyHub(el) {
         <div class="pw-workspace pw-home">
           <div class="pw-desk-layout">
             <div class="pw-desk-primary pw-dashboard-primary">
-            <div class="pw-dashboard-heading"><h1>My Targets</h1></div>
+            
             <section class="pw-panel pw-desk-semester" aria-labelledby="pw-sem-title">
               <div class="pw-desk-section"><div><h2 id="pw-sem-title">${esc(u.name)}</h2></div><button type="button" id="openDashboardCatalog" class="pw-button">All syllabi</button></div>
               <div class="pw-sem-picker" role="group" aria-label="Select a semester">
@@ -6055,7 +6055,7 @@ const PW_INSTALL_GUIDES = {
   }
 };
 const PW_TOUR = [
-  {section:'Home',tag:'Set up',title:'Pick your university and semester',lead:'Open the sidebar and choose your university. On Home, select a semester in My Targets; its papers appear directly below.',tip:'Start with the syllabus so you can match your paper and unit before opening the notes.', route:'study', map:['Sidebar → university','My Targets','Semester papers']},
+  {section:'Home',tag:'Set up',title:'Pick your university and semester',lead:'Open the sidebar and choose your university. On Home, select a semester on Home; its papers appear directly below.',tip:'Start with the syllabus so you can match your paper and unit before opening the notes.', route:'study', map:['Sidebar → university','Home','Semester papers']},
   {section:'Notes',tag:'Study',title:'Read one topic at a time',lead:'Open a paper, choose a unit, then pick a topic from the index. Only that note opens. Use Topic index to go back, or open Reading tools to highlight, search or change text size.',tip:'Bookmark units you want to revisit. Use the + in the header to save a recap or a doubt under the current unit.',route:'syllabus',map:['Paper','Unit','Topic notes']},
   {section:'PYQs',tag:'Practise',title:'Try past questions before reading answers',lead:'Filter the PYQ bank by semester or paper. Write your own answer first, then compare with the model answer when one is available.',tip:'Note one argument or example you missed. Add it to your unit recap before the next revision.',route:'tests',map:['Filter past papers','Write an answer','Check the model']},
   {section:'PSIR',tag:'Connect',title:'Use your degree notes for UPSC PSIR',lead:'Open the PSIR tab to browse the four optional-paper sections. If you covered a thinker for your BA, look for the same topic here.',tip:'Keep one set of core concepts. Add an extra example or criticism for the UPSC answer rather than rewriting the same notes.',route:'upsc',map:['Paper I','Paper II','Optional notes']},

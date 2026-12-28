@@ -27,3 +27,13 @@
 .pw-eng-progress::-webkit-progress-value{background:#5543c1}
 .pw-eng-progress::-moz-progress-bar{background:#5543c1}
 .dark .pw-eng-progress,.dark .pw-eng-progress::-webkit-progress-bar{background:#2b2b2b}
+
+/* v171: clean Home - My Targets/Today panel removed at owner's request */
+.pw-home .pw-dashboard-heading,#pwTodayCard{display:none!important}
+
+.pw-eng-toast{position:fixed;right:1rem;bottom:1rem;z-index:1200;display:flex;align-items:center;gap:.7rem;max-width:min(24rem,calc(100vw - 2rem));padding:.8rem .9rem;border:1px solid #ddd3f5;border-radius:1rem;background:var(--pw-panel,#fff);color:var(--pw-ink,#191b20);box-shadow:0 14px 40px rgba(30,20,80,.22)}
+.dark .pw-eng-toast{border-color:var(--pw-stroke)}
+.pw-eng-toast-text{display:grid;gap:.15rem;flex:1;min-width:0}
+.pw-eng-toast-text span{color:var(--pw-muted,#5b5f6a);font-size:.9rem}
+.pw-eng-toast-close{flex:none;width:2rem;height:2rem;border:0;border-radius:999px;background:transparent;color:inherit;font-size:1.25rem;line-height:1;cursor:pointer}
+@media (max-width:560px){.pw-eng-toast{left:1rem;right:1rem;bottom:5.5rem}}

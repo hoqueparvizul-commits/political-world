@@ -382,22 +382,39 @@
     anchor.after(section);
   }
 
+
+  /* Floating What's New notification: dismissible, remembers version, never a permanent panel */
+  function mountWhatsNewToast() {
+    if (!document.querySelector('.pw-home')) { var old=document.querySelector('#pwWhatsNewToast'); if(old) old.remove(); return; }
+    if (!release() || lsGet(SEEN_KEY, null) === release()) return;
+    if (document.querySelector('#pwWhatsNewToast') || document.querySelector('dialog[open]')) return;
+    fetch('./data/whats-new.json', { cache: 'no-cache' })
+      .then(function (r) { return r.ok ? r.json() : Promise.reject(new Error(String(r.status))); })
+      .then(function (entries) {
+        if (!document.querySelector('.pw-home') || document.querySelector('#pwWhatsNewToast')) return;
+        var e = (Array.isArray(entries) && entries[0]) || FALLBACK_NEWS[0];
+        var toast = document.createElement('div');
+        toast.id = 'pwWhatsNewToast'; toast.className = 'pw-eng-toast'; toast.setAttribute('role', 'status');
+        toast.innerHTML = '<div class="pw-eng-toast-text"><strong>What\u2019s new \u00b7 v' + esc(e.version || release()) + '</strong>' +
+          '<span>' + esc(e.title || (e.items && e.items[0]) || 'Political World updated') + '</span></div>' +
+          '<button type="button" class="pw-button pw-button-primary" data-eng-toast-view>View</button>' +
+          '<button type="button" class="pw-eng-toast-close" data-eng-toast-close aria-label="Dismiss what\u2019s new notification">\u00d7</button>';
+        toast.querySelector('[data-eng-toast-close]').onclick = function () { lsSet(SEEN_KEY, release()); toast.remove(); };
+        toast.querySelector('[data-eng-toast-view]').onclick = function () { toast.remove(); showWhatsNew(true); };
+        document.body.append(toast);
+      }).catch(function () {});
+  }
+
   /* ---------- scan / boot ---------- */
   var scanTimer = null, autoNewsTried = false;
   function scan() {
-    try { mountToday(); } catch (_) {}
+    try { var tc=document.querySelector('#pwTodayCard'); if(tc) tc.remove(); } catch (_) {}
     try { mountReader(); } catch (_) {}
     try { mountMcqResults(); } catch (_) {}
     try { mountInsights(); } catch (_) {}
     try { mountSettings(); } catch (_) {}
-    if (!autoNewsTried && release() && lsGet(SEEN_KEY, null) !== release() &&
-        document.querySelector('.pw-home') && !document.querySelector('dialog[open]')) {
-      autoNewsTried = true;
-      setTimeout(function () {
-        if (document.querySelector('.pw-home') && !document.querySelector('dialog[open]')) showWhatsNew(true);
-        else autoNewsTried = false;
-      }, 900);
-    }
+    try { mountWhatsNewToast(); } catch (_) {}
+
   }
   function scheduleScan() { clearTimeout(scanTimer); scanTimer = setTimeout(scan, 160); }
   root.PWEngagement = {
