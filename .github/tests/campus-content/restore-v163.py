@@ -13,8 +13,15 @@ def one(s,a,b):
  assert s.count(a)==1;return s.replace(a,b,1)
 # Reverse the exact v165 notice-only runtime patch before historical v164 proof.
 notice_meta=json.loads((here/'../notice-v165/reversal.json').read_text())
+# The persistent-session release changes only the two shell files. Before historical
+# checks, reverse its exact approved bytes; original v165 sources remain supported.
+session_meta=json.loads((here/'session-v167-reversal.json').read_text())
 def historical(f):
  raw=(root/f).read_bytes(); e=notice_meta[f]
+ if f in session_meta and sha(raw)!=e['after']:
+  session=session_meta[f];assert sha(raw)==session['after']
+  raw=reverse(raw.decode(),session['replacements']).encode()
+  assert sha(raw)==session['before']==e['after']
  assert sha(raw)==e['after']
  old=reverse(raw.decode(),e['replacements'])
  assert sha(old.encode())==e['before']
