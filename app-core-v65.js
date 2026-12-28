@@ -3234,6 +3234,31 @@ function stitchPagesToContinuousText(pagesArr) {
   return out;
 }
 
+
+// Deepened notes can gain pages after docs-index ranges were recorded. When
+// the document's own numbered topic headings match its section list, trust
+// those headings over stale start/end metadata so no subheading is hidden.
+function pwTopicHeadingMatches(text) {
+  return [...String(text || '').matchAll(/^##\s+(?:SECTION\s+)?\d+\.\d+(?!\.\d)\s*(?:[:\-—]\s*|\s+)\S.*$/gim)];
+}
+function pwActualSections(pages, sections) {
+  if (!Array.isArray(pages) || !pages.length || !Array.isArray(sections) || !sections.length) return sections;
+  const starts = [];
+  pages.forEach((page, i) => { if (pwTopicHeadingMatches(page).length) starts.push(i + 1); });
+  if (starts.length !== sections.length) return sections;
+  return sections.map((sec, i) => ({...sec, start: i === 0 ? 1 : starts[i], end: starts[i + 1] ? starts[i + 1] - 1 : pages.length}));
+}
+function pwActualSectionText(pages, sections, i) {
+  const sec = sections?.[i];
+  if (!sec) return '';
+  const full = stitchPagesToContinuousText(pages);
+  const matches = pwTopicHeadingMatches(full);
+  if (matches.length === sections.length && matches[i]) {
+    return full.slice(i === 0 ? 0 : matches[i].index, matches[i + 1] ? matches[i + 1].index : full.length).trim();
+  }
+  return stitchPagesToContinuousText(pages.slice(sec.start - 1, sec.end));
+}
+
 // Parse PDF-faithful Markdown blocks into clean semantic HTML (h2, h3, h4, p, ul, ol, blockquote)
 
 // A single formatter for inline notes, full-screen notes and the UPSC library.
@@ -3981,7 +4006,7 @@ function openEditorialReader(opts) {
     const th = getTheme();
     const hls = getDocHighlights(opts.docKey);
     const secs = (opts.sections && opts.sections.length)
-      ? opts.sections
+      ? pwActualSections(loadedPages, opts.sections)
       : [{ title: opts.title, start: 1, end: loadedPages.length }];
 
     renderedSections = [];
@@ -4870,7 +4895,7 @@ function plannedGuTopics(paper, unitIdx, docs) {
   function readSection(pages, doc, i) { return unitNoteBlocks(sectionText(pages,doc,i)); }
   function sectionText(pages, doc, i) {
     const sec=doc.sections[i];
-    let content=stitchPagesToContinuousText(pages.slice(sec.start-1,sec.end));
+    let content=pwActualSectionText(pages,doc.sections,i);
     // Keep the spillover at the start of a PDF page with the preceding topic.
     if (doc.id==='s7_p3_u4_notes') {
       const boundary=(text,n)=>text.search(new RegExp('^#+\\s+Section 4\\.'+n+'\\.','im'));
