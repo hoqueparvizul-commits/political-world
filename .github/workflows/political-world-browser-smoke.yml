@@ -680,7 +680,8 @@ jobs:
                 assert.ok(bareHistory.width>=30&&bareHistory.height>=22&&bareHistory.height<=28&&bareHistory.space<=5,'Compact floating arrow: '+JSON.stringify(bareHistory));
 
                 await page.locator('#pwScreenBack').click();
-                await page.getByRole('heading',{name:'My Targets'}).waitFor();
+                await page.locator('#pwHomeCalendar').waitFor();
+                assert.equal(await page.getByRole('heading',{name:'My Targets'}).count(),0,'Clean Home intentionally has no My Targets panel');
                 await page.locator('#pwScreenForward').waitFor();
                 await page.locator('#pwScreenForward').click();
                 await page.getByRole('heading',{name:'Settings',exact:true}).waitFor();
@@ -928,7 +929,8 @@ jobs:
                 }
                 await page.locator('[data-open-topic]').first().waitFor();
                 await nav('study').click();
-                await page.getByRole('heading',{name:'My Targets'}).waitFor();
+                await page.locator('#pwHomeCalendar').waitFor();
+                assert.equal(await page.getByRole('heading',{name:'My Targets'}).count(),0,'Clean Home intentionally has no My Targets panel');
                 await page.locator('[data-select-sem="2"]').click();
                 assert.equal(pyqPayloadRequests.length,0,'Full PYQ bodies are not required before opening the bank');
                 await page.locator('#pwDashboardPyqs').click();
