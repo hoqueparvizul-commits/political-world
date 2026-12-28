@@ -2,8 +2,14 @@ import {execFileSync} from 'node:child_process';import fs from 'node:fs';import 
 const sha=x=>crypto.createHash('sha256').update(x).digest('hex'),pack=x=>Buffer.from(JSON.stringify(x));
 export async function verifyGU5(root){
  const read=f=>fs.readFileSync(path.join(root,f)),parse=f=>JSON.parse(read(f)),ledger=parse('.github/tests/gu5-v163/ledger.json'),dir='data/mcq/',gdir=dir+'gu-practice/';
- const m=parse(dir+'manifest.json'),g=parse(gdir+'manifest.json');
- assert.equal(sha(read(dir+'manifest.json')),ledger.globalAfter);assert.equal(sha(read(gdir+'manifest.json')),ledger.guAfter);
+ const current=parse(dir+'manifest.json'),duq=parse('.github/tests/du-practice-v166/ledger.json'),g=parse(gdir+'manifest.json');
+ assert.equal(sha(read(dir+'manifest.json')),duq.globalAfter);
+ for(const [f,d] of Object.entries(duq.addedFiles))assert.equal(sha(read(f)),d,f);
+ assert.equal(current.chunks.length,duq.oldChunks+8);assert.equal(current.indexFiles.length,duq.oldIndexFiles+8);
+ const m=JSON.parse(JSON.stringify(current));m.chunks=m.chunks.slice(0,duq.oldChunks);m.indexFiles=m.indexFiles.slice(0,duq.oldIndexFiles);
+ for(const k of ['total','indexCount','newQuestions'])m[k]-=duq.addedCount;m.version-=2;
+ for(const k of duq.phaseKeys){assert.equal(m[k],100);delete m[k]}
+ assert.equal(sha(pack(m)),duq.globalBefore);assert.equal(sha(pack(m)),ledger.globalAfter);assert.equal(sha(read(gdir+'manifest.json')),ledger.guAfter);
  assert.equal(m.total,9735);assert.equal(m.indexCount,9735);assert.equal(m[ledger.phaseKey],500);assert.equal(g.mcq.length,4001);assert.equal(g.writtenIndex.length,400);
  for(const [f,sha256] of Object.entries(ledger.addedFiles))assert.equal(sha(read(f)),sha256,f);
  for(const [f,l] of Object.entries(ledger.versionFiles)){const previous=execFileSync('python3',[path.join(root,'.github/tests/campus-content/restore-v163.py'),root,'--output',f==='index.html'?'index':'sw'],{maxBuffer:16*1024*1024});assert.equal(sha(previous),l.after);}
@@ -33,7 +39,7 @@ export async function verifyGU5(root){
  assert.equal(mod.summarize({...session,answers:Object.fromEntries(items.map(q=>[q.id,(q.ans+1)%4]))}).correct,0);
  assert.throws(()=>mod.printHtml(session,true),/Submit/);const paper=mod.printHtml(session,false),key=mod.printHtml({...session,done:true},true);assert(!paper.includes('Correct option:'));assert(!paper.includes('Explanation / marking guidance:'));assert.equal((key.match(/Correct option:/g)||[]).length,500);assert.equal((key.match(/Explanation \/ marking guidance:/g)||[]).length,500);
  const slice=(a,b)=>{const i=core.indexOf(a),j=core.indexOf(b,i);assert(i>=0&&j>i,a);return core.slice(i,j)},ctx={manifest:null,chunkCache:{},loadError:null,ui:{scope:'sem:5',difficulty:'mixed'},fetch:null};
- let globalRequests=[],error=true;ctx.fetch=async f=>{globalRequests.push(f);return f===firstChunk&&error?{ok:false,status:503}:{ok:true,json:async()=>parse(f)}};
+ let globalRequests=[],error=true;ctx.fetch=async f=>{globalRequests.push(f);return f===firstChunk&&error?{ok:false,status:503}:{ok:true,json:async()=>f===dir+'manifest.json'?JSON.parse(JSON.stringify(m)):parse(f)}};
  vm.createContext(ctx);vm.runInContext(slice('function hashStr(s)','function todayIST(')+slice('function nextSlice(','// Latest completed answer')+slice('function sessionSummary(','function objectRecord('),ctx);
  const cm=await ctx.loadManifest();assert.equal(cm.total,9735);assert(!globalRequests.some(f=>/chunk-/.test(f)));const scope=Array.from(ctx.scopeIds());assert([...ids].every(id=>scope.includes(id)));
  await assert.rejects(ctx.loadQuestions([...ids]),/503/);error=false;const got=await ctx.loadQuestions([...ids]);assert.equal(sha(pack(got)),ledger.rowsSHA);assert.equal((await ctx.loadQuestions(cm.index.map(x=>x.id))).length,9735);

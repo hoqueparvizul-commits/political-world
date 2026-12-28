@@ -15,6 +15,12 @@ def one(s,a,b):
 notice_meta=json.loads((here/'../notice-v165/reversal.json').read_text())
 def historical(f):
  raw=(root/f).read_bytes(); e=notice_meta[f]
+ if f in ('index.html','sw.js'):
+  v166=json.loads((here/'../du-practice-v166/ledger.json').read_text())['versions'][f]
+  assert sha(raw)==v166['after']
+  text=raw.decode();text=one(text,'./app-core-v65.js?v=166','./app-core-v65.js?v=165')
+  text=one(text,'name="pw-release" content="166"','name="pw-release" content="165"') if f=='index.html' else one(text,'political-world-shell-v166','political-world-shell-v165')
+  raw=text.encode();assert sha(raw)==v166['before']
  assert sha(raw)==e['after']
  old=reverse(raw.decode(),e['replacements'])
  assert sha(old.encode())==e['before']
@@ -40,7 +46,15 @@ for group,e in idx.items():
 assert found=={p['code'] for papers in v.values() for p in papers};assert sha(pack(v))==meta['fullCampusSHA'];s=s[:i]+pack(v).decode()+s[j:];assert sha(s.encode())==meta['combinedSHA']
 s=reverse(s,meta['readerLog']);assert sha(s.encode())==du['candidateCoreSHA']
 # Reconstruct only the original v162 practice manifest for old DU proof; actual native v163 loader independently checks full bank.
-mraw=(root/'data/mcq/manifest.json').read_bytes();assert sha(mraw)==gu['globalAfter'];m=json.loads(mraw)
+mraw=(root/'data/mcq/manifest.json').read_bytes()
+duq=json.loads((here/'../du-practice-v166/ledger.json').read_text());assert sha(mraw)==duq['globalAfter'];q=json.loads(mraw)
+assert len(q['chunks'])==duq['oldChunks']+8 and len(q['indexFiles'])==duq['oldIndexFiles']+8
+for f,digest in duq['addedFiles'].items():assert sha((root/f).read_bytes())==digest
+q['chunks']=q['chunks'][:duq['oldChunks']];q['indexFiles']=q['indexFiles'][:duq['oldIndexFiles']]
+for k in ('total','indexCount','newQuestions'):q[k]-=duq['addedCount']
+q['version']-=2
+for k in duq['phaseKeys']:assert q.pop(k)==100
+mraw=pack(q);assert sha(mraw)==duq['globalBefore']==gu['globalAfter'];m=json.loads(mraw)
 assert len(m['chunks'])==gu['oldChunks']+20 and len(m['indexFiles'])==gu['oldIndexFiles']+20
 for f,digest in gu['addedFiles'].items():assert sha((root/f).read_bytes())==digest
 m['chunks']=m['chunks'][:gu['oldChunks']];m['indexFiles']=m['indexFiles'][:gu['oldIndexFiles']];m['total']-=500;m['indexCount']-=500;m['newQuestions']-=500;m['version']-=1;del m[gu['phaseKey']]
