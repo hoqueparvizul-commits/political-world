@@ -163,6 +163,14 @@ jobs:
                 assert.ok(metadataStartup.length<=1,'Idle notes index must be fetched at most once on Home');
                 assert.deepEqual(heavyStartup.filter(p=>!p.endsWith('/data/notes/docs-index.json')),[],'Fresh homepage must not fetch notes bodies, MCQ bank, dictionary or videos');
                 assert.equal(await page.locator('.pw-home .pw-study-banner-block').count(),0);
+                // Muse's dismissible What's New overlay is intentional. Exercise the real
+                // dismiss action rather than forcing clicks through its visible controls.
+                const news=page.locator('#pwWhatsNewToast');
+                await news.waitFor({state:'visible',timeout:10000});
+                assert.ok(await news.getByRole('button',{name:'View',exact:true}).isVisible());
+                await news.locator('[data-eng-toast-close]').click();
+                await news.waitFor({state:'detached'});
+                assert.equal(await page.evaluate(()=>String(window.PWEngagement.exportState().whatsNewSeen)),await page.locator('meta[name="pw-release"]').getAttribute('content'),'Dismissal persists exact release');
                 const toggle=page.locator('#sidebarDisplayBtn'),rail=page.locator('#leftRail');
                 const bell=page.locator('#pwNoticeToggle');
                 assert.ok(await bell.isVisible(),'Official notice bell visible');
