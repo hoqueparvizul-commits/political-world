@@ -1,0 +1,29 @@
+/* Political World engagement layer: white/lavender, theme-variable driven. */
+.pw-eng-today{border:1px solid #ddd3f5;background:linear-gradient(180deg,#f4f0ff,var(--pw-panel,#fff));margin:0 0 1rem}
+.dark .pw-eng-today{border-color:var(--pw-stroke);background:var(--pw-panel)}
+.pw-eng-head{display:flex;justify-content:space-between;align-items:start;gap:1rem}
+.pw-eng-eyebrow{margin:0;color:#5543c1;font-weight:720;font-size:.84rem;letter-spacing:.02em;text-transform:uppercase}
+.dark .pw-eng-eyebrow{color:#b8a9ff}
+.pw-eng-today h2{margin:.1rem 0 .35rem}
+.pw-eng-streak{flex:none;padding:.35rem .7rem;border-radius:999px;background:#5543c1;color:#fff;font-weight:720;font-size:.85rem}
+.dark .pw-eng-streak{background:#b8a9ff;color:#19123c}
+.pw-eng-trust{margin:.2rem 0 .7rem;color:#5543c1;font-weight:700;font-size:.92rem}
+.dark .pw-eng-trust{color:#b8a9ff}
+.pw-eng-lines{margin:0;padding-left:1.15rem;display:grid;gap:.35rem;color:var(--pw-ink)}
+.pw-eng-progress{width:100%;height:.65rem;margin-top:.7rem;accent-color:#5543c1}
+.pw-eng-actions{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:.85rem}
+.pw-eng-mcq-actions{margin:.8rem 0}
+.pw-eng-weak-actions{margin-top:.55rem}
+.pw-eng-dialog{border:1px solid var(--pw-stroke,#ddd);border-radius:1rem;background:var(--pw-panel,#fff);color:var(--pw-ink,#191b20);max-width:min(34rem,calc(100vw - 2rem));width:100%;padding:1.1rem;box-shadow:0 18px 50px rgba(30,20,80,.22)}
+.pw-eng-dialog::backdrop{background:rgba(25,18,60,.42)}
+.pw-eng-dialog h2{margin:.1rem 0 .5rem}
+.pw-eng-news ul{margin:.4rem 0 .8rem;padding-left:1.2rem;display:grid;gap:.3rem}
+.pw-eng-label{display:grid;gap:.4rem;font-weight:680;margin-top:.7rem}
+.pw-eng-label textarea{width:100%;box-sizing:border-box;border:1px solid var(--pw-stroke,#ccc);border-radius:.7rem;padding:.65rem;background:var(--pw-panel,#fff);color:var(--pw-ink,#191b20);font:inherit}
+.pw-topic-topbar{flex-wrap:wrap;gap:.5rem}
+@media (max-width:560px){.pw-eng-actions .pw-button{flex:1 1 auto}.pw-eng-streak{font-size:.8rem}}
+.pw-eng-progress{appearance:none;-webkit-appearance:none;border:0;border-radius:999px;background:#e6defc;overflow:hidden}
+.pw-eng-progress::-webkit-progress-bar{background:#e6defc}
+.pw-eng-progress::-webkit-progress-value{background:#5543c1}
+.pw-eng-progress::-moz-progress-bar{background:#5543c1}
+.dark .pw-eng-progress,.dark .pw-eng-progress::-webkit-progress-bar{background:#2b2b2b}
