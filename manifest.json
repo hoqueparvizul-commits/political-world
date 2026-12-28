@@ -9,7 +9,7 @@
   "display": "standalone",
   "orientation": "any",
   "background_color": "#F6F7FB",
-  "theme_color": "#0f172a",
+  "theme_color": "#F6F7FB",
   "categories": [
     "education"
   ],
@@ -31,6 +31,47 @@
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "MCQ Practice",
+      "short_name": "MCQ",
+      "description": "Daily MCQ practice with explanations",
+      "url": "./index.html#/mcq",
+      "icons": [
+        {
+          "src": "pencil-figure-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Notes",
+      "short_name": "Notes",
+      "description": "Semester-wise Political Science notes",
+      "url": "./index.html#/notes",
+      "icons": [
+        {
+          "src": "pencil-figure-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Videos & Documentaries",
+      "short_name": "Videos",
+      "description": "Documentary and video library",
+      "url": "./index.html#/library/videos",
+      "icons": [
+        {
+          "src": "pencil-figure-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
     }
   ]
 }

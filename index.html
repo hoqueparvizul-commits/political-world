@@ -3,25 +3,23 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="pw-release" content="167">
+  <meta name="pw-release" content="168">
   <title>Political World — Smart Political Science Learning App</title>
   <link rel="stylesheet" href="./app-shell-v65.css?v=97">
   <script defer src="./study-desk-animation.js?v=159"></script>
   <script defer src="./documentaries.js?v=159"></script>
   <script defer src="./pw-study-learning.js?v=159"></script>
   <script defer src="./pw-app-update.js?v=2"></script>
-  <script>document.documentElement.classList.add("pw-auth-locked");</script>
-  <style>.pw-auth-locked #appRoot{visibility:hidden;pointer-events:none}.pw-auth-locked #pwAccountLoading{position:fixed;inset:0;display:grid;place-content:center;text-align:center;padding:24px;background:var(--pw-panel,#f7f7f7);color:var(--pw-ink,#171717);z-index:9999}.pw-auth-locked #pwAccountLoading button{padding:12px;min-height:44px}</style>
-  <script defer src="./auth/landing-check.js?v=167"></script>
-  <script defer src="./app-core-v65.js?v=167"></script>
+  <script defer src="./auth/landing-check.js?v=168"></script>
+  <script defer src="./app-core-v65.js?v=168"></script>
   <script async src="./lucide-0.460.0.min.js?v=pw2" onload="window.lucide&&lucide.createIcons()"></script>
   <script>
-    try { const saved=JSON.parse(localStorage.getItem('political_world_pw_v6') || '{}'); if (saved.darkMode !== false) document.documentElement.classList.add('dark'); } catch (_) {}
+    try { const saved=JSON.parse(localStorage.getItem('political_world_pw_v6') || '{}'); if (saved.darkMode === true) document.documentElement.classList.add('dark'); } catch (_) {}
   </script>
   <style>
 
     /* Study workspace system: shared spacing, type, colour and motion. */
-    :root { --pw-canvas:#f6f7f9;--pw-panel:#fff;--pw-stroke:#e4e7eb;--pw-ink:#191b20;--pw-secondary:#64707d;--pw-accent:#1768ce;--pw-accent-soft:#e6f0ff;--pw-paper:#edf1f6;--pw-radius:1.15rem;--brand-action:#1768ce;--pw-primary-deep:#1153a7; }
+    :root { --pw-canvas:#F6F7FB;--pw-panel:#fff;--pw-stroke:#e4e7eb;--pw-ink:#191b20;--pw-secondary:#64707d;--pw-accent:#1768ce;--pw-accent-soft:#e6f0ff;--pw-paper:#edf1f6;--pw-radius:1.15rem;--brand-action:#1768ce;--pw-primary-deep:#1153a7; }
     .dark { --pw-canvas:#171717;--pw-panel:#191919;--pw-stroke:#2b2b2b;--pw-ink:#f4f4f5;--pw-secondary:#a5a7ad;--pw-accent:#63a2ff;--pw-accent-soft:#102c53;--pw-paper:#262628; }
     #mainScroll { background:var(--pw-canvas); }
     .pw-workspace { color:var(--pw-ink); max-width:81rem; margin-inline:auto; padding-bottom:1.25rem; }
@@ -844,7 +842,7 @@
     .ed-theme-night .ed-quote { border-left-color: #63a2ff; background: rgba(99,162,255,.1); }
 
 </style>
-  <meta name="theme-color" content="#0f172a" />
+  <meta name="theme-color" content="#F6F7FB" />
   <meta name="description" content="Political World — free Political Science notes, previous-year questions and MCQ practice for Gauhati University and UPSC PSIR students." />
   <link rel="canonical" href="https://hoqueparvizul-commits.github.io/political-world/" />
   <meta property="og:type" content="website" /><meta property="og:site_name" content="Political World" />
@@ -852,8 +850,11 @@
   <meta property="og:description" content="Free chapter-style Political Science notes, original previous-year papers and daily MCQ practice." />
   <meta property="og:url" content="https://hoqueparvizul-commits.github.io/political-world/" />
   <meta property="og:image" content="https://hoqueparvizul-commits.github.io/political-world/pencil-figure-512.png" />
+  <meta property="og:image:alt" content="Political World logo" />
+  <meta name="robots" content="index,follow" />
   <meta name="twitter:card" content="summary" /><meta name="twitter:title" content="Political World" />
   <meta name="twitter:description" content="Free Political Science notes, PYQs and MCQ practice for university and UPSC PSIR students." />
+  <meta name="twitter:image" content="https://hoqueparvizul-commits.github.io/political-world/pencil-figure-512.png" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -1158,7 +1159,6 @@ img{max-width:100%}img.pw-img-broken{visibility:hidden}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 </style><style>.pw-opening{min-height:7rem;border:1px solid var(--pw-stroke);border-radius:1rem;padding:1.2rem;background:var(--pw-panel);color:var(--pw-ink)}.pw-opening>span{font-size:.8rem;color:var(--pw-accent);font-weight:700}.pw-opening h1{font-size:1.35rem;margin-top:.25rem;font-weight:730}</style>
   <link rel="stylesheet" href="./pw-dashboard-v81.css?v=159">
-  <link rel="stylesheet" href="./pw-glass-v1.css?v=1">
   <link rel="stylesheet" href="./pw-study-learning.css?v=2">
   <style id="pw-home-no-banner">
     .pw-home .pw-study-banner-block,.pw-home .pw-desk-mast{display:none!important}
@@ -1286,7 +1286,7 @@ img{max-width:100%}img.pw-img-broken{visibility:hidden}
       <!-- SCROLLABLE WORKSPACE -->
       <main id="mainScroll" class="flex-1 overflow-y-auto pb-20 lg:pb-8">
 
-<div id="pageContainer" class="max-w-5xl mx-auto px-4 sm:px-7 py-6 anim-in"><div class="pw-opening" role="status"><span>Political World</span><h1>Opening your study desk</h1></div><noscript>Turn on JavaScript to load your notes and study tools.</noscript></div>
+<div id="pageContainer" class="max-w-5xl mx-auto px-4 sm:px-7 py-6 anim-in"><div class="pw-opening" role="status"><span>Political World</span><h1>Opening your study desk</h1></div><noscript><h2>Political World</h2><p>Free Political Science notes, original previous-year questions and MCQ practice for Gauhati University, other universities and UPSC PSIR students.</p><p>Political World needs JavaScript to load your notes and study tools. Please turn JavaScript on and reload this page.</p></noscript></div>
       </main>
       <button type="button" id="bottomPaperBackBtn" class="no-print hidden fixed left-4 bottom-[calc(4.5rem+env(safe-area-inset-bottom))] lg:left-auto lg:right-6 lg:bottom-6 z-20 min-h-[44px] px-4 rounded-full bg-brand-600 hover:bg-brand-700 text-white text-sm font-bold shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500" aria-label="Back to all papers">← Back to papers</button>
 

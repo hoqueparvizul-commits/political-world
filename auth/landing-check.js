@@ -1,35 +1,25 @@
-// Required Google auth gate for application UI. Static public assets remain public.
-// Never treat a local marker as an authenticated session.
+// Optional Google account for private sync. Reading is free without signing in.
 (function(){
- // Older releases wrote account=1 into the launch URL. That is not a request to re-open sign-in.
- window.PWAccountLandingPending=true;window.PWAccountFreshLanding=false;
- let loading=null,verified=false;
- function setLock(locked){
-  verified=!locked;document.documentElement.classList.toggle('pw-auth-locked',locked);
-  const app=document.getElementById('appRoot');if(app){app.inert=locked;if(locked)app.setAttribute('aria-hidden','true');else app.removeAttribute('aria-hidden');}
-  if(!locked)document.getElementById('pwAccountLoading')?.remove();
- }
- window.PWSetAuthGate=setLock;
- function fallback(){
-  const old=document.getElementById('pwAccountLoading');if(old)old.remove();
-  const box=document.createElement('div');box.id='pwAccountLoading';box.setAttribute('role','status');box.innerHTML='<h1>Political World</h1><p>Secure sign-in is temporarily unavailable. Connect to the internet and try again.</p><button type="button">Try again</button>';box.querySelector('button').onclick=()=>open(null);document.body.append(box);
- }
+ window.PWAccountLandingPending=false;window.PWAccountFreshLanding=false;
+ window.PWSetAuthGate=function(){document.documentElement.classList.remove('pw-auth-locked');const app=document.getElementById('appRoot');if(app){app.inert=false;app.removeAttribute('aria-hidden');}document.getElementById('pwAccountLoading')?.remove();};
+ let loading=null;
  function open(trigger){
-  if(!loading)loading=import('./account.mjs?v=167').catch(e=>{loading=null;throw e;});
+  if(!loading)loading=import('./account.mjs?v=168').catch(e=>{loading=null;throw e;});
   if(trigger)trigger.disabled=true;
-  loading.then(m=>m.showAccount(trigger),()=>{if(!verified)fallback();}).finally(()=>{if(trigger)trigger.disabled=false;});
+  loading.then(m=>m.showAccount(trigger),()=>{if(trigger)trigger.textContent='Try again';}).finally(()=>{if(trigger)trigger.disabled=false;});
  }
  document.addEventListener('DOMContentLoaded',()=>{
-  setLock(true);const root=document.getElementById('pageContainer');if(!root)return;
-  const box=document.createElement('div');box.id='pwAccountLoading';box.setAttribute('role','status');box.innerHTML='<h1>Political World</h1><p>Opening your study space…</p>';document.body.append(box);
+  window.PWSetAuthGate();
+  const root=document.getElementById('pageContainer');if(!root)return;
   function mount(){
    const update=root.querySelector('#pwAppUpdateSettings');if(!update||root.querySelector('[data-pw-account-entry]'))return;
    const card=document.createElement('section');card.className='pw-panel pw-tools-card pw-account-entry';card.dataset.pwAccountEntry='';
-   card.innerHTML='<div><h2>Study account</h2><p>Google account · Private study sync</p></div><button type="button" class="pw-button">Manage account</button>';
+   card.innerHTML='<div><h2>Study account</h2><p>Optional Google sync · Free to read without signing in</p></div><button type="button" class="pw-button">Manage account</button>';
    card.querySelector('button').onclick=e=>open(e.currentTarget);update.insertAdjacentElement('beforebegin',card);
   }
   new MutationObserver(mount).observe(root,{childList:true,subtree:true});mount();
-  if(!loading)loading=import('./account.mjs?v=167').catch(e=>{loading=null;throw e;});
-  loading.then(m=>m.startRequiredAccount(),fallback);
+  // Resume an existing signed-in session in background; never block guest reading.
+  let enrolled=false;try{enrolled=!!localStorage.getItem('pw_study_sync_enrollment_v1')||localStorage.getItem('political_world_welcome_seen_v1')==='yes';}catch(_){}
+  if(enrolled){if(!loading)loading=import('./account.mjs?v=168').catch(()=>null);loading?.then(m=>m?.startRequiredAccount()).catch(()=>{});}
  },{once:true});
 })();

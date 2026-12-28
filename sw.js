@@ -1,10 +1,10 @@
 /* Versioned app shell, responsive repeat opens, and offline notes. */
-const SHELL = 'political-world-shell-v167';
+const SHELL = 'political-world-shell-v168';
 const DATA = 'political-world-readings-v1';
 const OLD = 'political-world-shell-v66';
-const SHELL_FILES = ['./', './app-shell-v65.css?v=97', './pw-dashboard-v81.css?v=159', './app-core-v65.js?v=167',
+const SHELL_FILES = ['./', './app-shell-v65.css?v=97', './pw-dashboard-v81.css?v=159', './app-core-v65.js?v=168',
   './study-desk-animation.js?v=159', './documentaries.js?v=159', './lucide-0.460.0.min.js?v=pw2', './manifest.json',
-  './political-world-header-logo.webp', './pencil-figure-192.png', './pw-study-learning.js?v=159', './pw-study-learning.css?v=2', './pw-app-update.js?v=2', './pw-glass-v1.css?v=1', './auth/landing-check.js?v=167', './auth/account.mjs?v=167', './auth/adapter.mjs?v=167', './auth/account.css', './auth/config.mjs', './auth/snapshot.mjs', './auth/catalogue-scope.mjs', './auth/sync-model.mjs', './auth/study-sync.mjs', './auth/google-sign-in.png'];
+  './political-world-header-logo.webp', './pencil-figure-192.png', './pw-study-learning.js?v=159', './pw-study-learning.css?v=2', './pw-app-update.js?v=2', './auth/landing-check.js?v=168', './auth/account.mjs?v=168', './auth/adapter.mjs?v=168', './auth/account.css', './auth/config.mjs', './auth/snapshot.mjs', './auth/catalogue-scope.mjs', './auth/sync-model.mjs', './auth/study-sync.mjs', './auth/sync-provider.mjs', './auth/google-sign-in.png'];
 // Removed Home-banner preview posters stay available on demand; they are not part of initial shell.
 const versioned = /\/(app-shell-v65\.css|app-core-v65\.js|lucide-0\.460\.0\.min\.js)$/;
 const reading = /\/data\/(notes|psir|mcq)\/|\/fallback-psir-|\/data\/(documentaries|university-notices|dictionary-index|dictionary-batch-\d+|thinker-profiles|pyq-details)\.json$/;
@@ -177,12 +177,31 @@ self.addEventListener('message',event=>{
  if(event.data?.type!=='PW_AUTH_WARM_STATIC'||!event.source?.url)return;
  const from=new URL(event.source.url),scope=new URL(self.registration.scope);
  if(from.origin!==scope.origin||!from.pathname.startsWith(scope.pathname))return;
- const assets=['auth/account.mjs?v=167','auth/adapter.mjs?v=167','auth/config.mjs','auth/snapshot.mjs','auth/account.css','auth/catalogue-scope.mjs','auth/sync-model.mjs','auth/study-sync.mjs','auth/google-sign-in.png'];
+ const assets=['auth/account.mjs?v=168','auth/adapter.mjs?v=168','auth/config.mjs','auth/snapshot.mjs','auth/account.css','auth/catalogue-scope.mjs','auth/sync-model.mjs','auth/study-sync.mjs','auth/sync-provider.mjs','auth/google-sign-in.png'];
  event.waitUntil(Promise.allSettled([
    ...['firebase-app.js','firebase-auth.js'].map(f=>pwAuthStaticResponse(new URL(f,PW_AUTH_STATIC_BASE))),
    ...assets.map(async f=>{const url=new URL(f,self.registration.scope),response=await fetch(new Request(url.href,{cache:'no-cache'}));if(response.ok&&response.type==='basic')await(await caches.open(SHELL)).put(url.href,response);})
  ]));
 });
+
+// Bound the readings cache so long-term use cannot grow it without limit.
+// Oldest entries go first; the notes index and manifests are never evicted
+// because offline reading depends on them. Cap is entry-count based (600),
+// generous enough to retain several offline-saved papers.
+const PW_READINGS_MAX_ENTRIES=600;
+async function pwTrimReadingsCache(cache){
+  try{
+    const keys=await cache.keys();
+    if(keys.length<=PW_READINGS_MAX_ENTRIES)return;
+    const keep=/\/(docs-index|manifest)\.json$/;
+    let excess=keys.length-PW_READINGS_MAX_ENTRIES;
+    for(const request of keys){
+      if(excess<=0)break;
+      if(keep.test(new URL(request.url).pathname))continue;
+      if(await cache.delete(request))excess--;
+    }
+  }catch(_){}
+}
 self.addEventListener('fetch', event => {
   const request=event.request, url=new URL(request.url);
   if(request.method==='GET'&&request.destination==='script'&&request.mode==='cors'&&pwAuthSdkStatic(url)){
@@ -225,7 +244,7 @@ self.addEventListener('fetch', event => {
     const cachePromise=caches.open(DATA).catch(()=>null);
     const network=fetch(new Request(request,{cache:'no-cache'})).then(async result=>{
       const cache=await cachePromise;
-      if(cache&&result.ok&&result.type==='basic')await cache.put(request,result.clone()).catch(()=>{});
+      if(cache&&result.ok&&result.type==='basic'){await cache.put(request,result.clone()).catch(()=>{});await pwTrimReadingsCache(cache);}
       return result;
     }).catch(()=>null);
     event.waitUntil(network.then(()=>{}));
