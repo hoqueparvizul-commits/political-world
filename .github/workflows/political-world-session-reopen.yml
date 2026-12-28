@@ -1,0 +1,31 @@
+name: Political World persistent session
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  reopen:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Verify durable SDK persistence and prior security checks
+        run: |
+          node test-auth-reopen.mjs
+          node test-auth-session.mjs
+          node test-sync.mjs
+      - run: npm install --no-save --no-package-lock playwright@1.51.1
+      - run: npx playwright install --with-deps chromium
+      - name: Verify first sign-in, repeated reopening and logout at four viewports
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/pw-reopen-server.log 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true' EXIT
+          for attempt in $(seq 1 30); do curl -fsS http://localhost:8765/ >/dev/null && break; sleep 1; done
+          node auth-reopen-browser-smoke.cjs http://localhost:8765

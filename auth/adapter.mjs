@@ -71,8 +71,17 @@ export async function prepareAccount(config, load=()=>Promise.all([import(SDK+'f
   const [appApi,authApi]=await load();
   const app=appApi.getApps().find(a=>a.name===APP_NAME)||appApi.initializeApp(config,APP_NAME);
   if(app.options.projectId!==config.projectId||app.options.appId!==config.appId||app.options.apiKey!==config.apiKey)throw new Error('PW_PROJECT_MISMATCH');
-  const auth=authApi.getAuth(app);
-  await authApi.setPersistence(auth,authApi.browserLocalPersistence);
+  // Let the SDK restore and migrate its own durable session on startup.
+  // Prefer IndexedDB, fall back to localStorage; never replace it with a
+  // temporary application marker or rewrite persistence on every relaunch.
+  let auth;
+  try{
+    auth=authApi.initializeAuth(app,{persistence:[authApi.indexedDBLocalPersistence,authApi.browserLocalPersistence],popupRedirectResolver:authApi.browserPopupRedirectResolver});
+  }catch(error){
+    if(error?.code!=='auth/already-initialized')throw error;
+    auth=authApi.getAuth(app);
+  }
+  await auth.authStateReady();
   const google=new authApi.GoogleAuthProvider();
   google.setCustomParameters({prompt:'select_account'});
   return {
