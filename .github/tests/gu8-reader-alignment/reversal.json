@@ -1,0 +1,50 @@
+{
+  "index.html": {
+    "before": "1dd9e2e95f096f587af2f5f977f995283163c9f54b16110254463e65ff04dece",
+    "after": "42fbc4c24a42beafb7c4062b8a6782f882c4374bd5a173b0967e6b1c37db8ce9",
+    "replacements": [
+      {
+        "old": "  <meta name=\"pw-release\" content=\"167\">\n",
+        "new": "  <meta name=\"pw-release\" content=\"168\">\n",
+        "beforeSHA": "1dd9e2e95f096f587af2f5f977f995283163c9f54b16110254463e65ff04dece",
+        "afterSHA": "018e9f3fbffd59af891dca9bcab8426d637c864c16d0e35f36f3555aa5bc1c59"
+      },
+      {
+        "old": "  <script defer src=\"./app-core-v65.js?v=167\"></script>\n",
+        "new": "  <script defer src=\"./app-core-v65.js?v=168\"></script>\n",
+        "beforeSHA": "018e9f3fbffd59af891dca9bcab8426d637c864c16d0e35f36f3555aa5bc1c59",
+        "afterSHA": "42fbc4c24a42beafb7c4062b8a6782f882c4374bd5a173b0967e6b1c37db8ce9"
+      }
+    ]
+  },
+  "sw.js": {
+    "before": "37eabbcb7818bdff2731709a4e22822d5674a1c953548a47a4f31539928d89d4",
+    "after": "e92573a3cc2f1a8151fb0d157ecb2bf65bc0fee91320f15a910bb78abb4279ac",
+    "replacements": [
+      {
+        "old": "const SHELL = 'political-world-shell-v167';\n",
+        "new": "const SHELL = 'political-world-shell-v168';\n",
+        "beforeSHA": "37eabbcb7818bdff2731709a4e22822d5674a1c953548a47a4f31539928d89d4",
+        "afterSHA": "f1f3c1f1ebf7d6aa4f20edb3d1762a1a8a14007c329c0c70bff7592b080f30cb"
+      },
+      {
+        "old": "const SHELL_FILES = ['./', './app-shell-v65.css?v=97', './pw-dashboard-v81.css?v=159', './app-core-v65.js?v=167',\n",
+        "new": "const SHELL_FILES = ['./', './app-shell-v65.css?v=97', './pw-dashboard-v81.css?v=159', './app-core-v65.js?v=168',\n",
+        "beforeSHA": "f1f3c1f1ebf7d6aa4f20edb3d1762a1a8a14007c329c0c70bff7592b080f30cb",
+        "afterSHA": "e92573a3cc2f1a8151fb0d157ecb2bf65bc0fee91320f15a910bb78abb4279ac"
+      }
+    ]
+  },
+  "data/notes/manifest.json": {
+    "before": "3276519be3e753eaccd03e4eaad46c5838eaa35bd428edca522fc419db5f588d",
+    "after": "0c4e981b7a9f0b2b8ccc650d01f90363a0501c38b42d8f034cdc177f79d45ecb",
+    "replacements": [
+      {
+        "old": "{\"bytes\":137433,\"docs\":4,\"sha256\":\"8c7500e186deba35edb9d7e7f96abff0cedd31a01ad5beed320824093587623f\",\"files\":[\"POL080104.part0.json\",\"POL080104.part1.json\"],\"parts\":2,\"partBytes\":[65397,72037]}",
+        "new": "{\"bytes\":144445,\"docs\":4,\"sha256\":\"4bf34a0dc07575c4b3e42bf3d604114ac6dd1e1f8fcf8bec056a4bc8ecf7acd9\",\"files\":[\"POL080104.part0.json\",\"POL080104.part1.json\"],\"parts\":2,\"partBytes\":[72409,72037]}",
+        "beforeSHA": "3276519be3e753eaccd03e4eaad46c5838eaa35bd428edca522fc419db5f588d",
+        "afterSHA": "0c4e981b7a9f0b2b8ccc650d01f90363a0501c38b42d8f034cdc177f79d45ecb"
+      }
+    ]
+  }
+}
