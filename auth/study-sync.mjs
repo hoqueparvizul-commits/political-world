@@ -84,5 +84,9 @@ export function createStudySync({storage,provider,uid,scope,bridge,notify=()=>{}
 export function restoreEnrollment(storage,bridge,isAllowed=()=>true){
  const a=activeEnrollment(storage);if(!a)return;
  const previous=getScope(storage,a.uid);if(!previous||!Array.isArray(previous.guest))throw new Error('PW_SYNC_RESTORE_UNAVAILABLE');
- const now=readLocal(storage,a.scope,isAllowed),guest=map(previous.guest);bridge(arr(changes(now,guest)));storage.removeItem(ACTIVE);
+ // A former synced item may have disappeared from a new syllabus/catalogue. The
+ // enrollment's own validated history still identifies that item as account-scoped;
+ // unrelated unknown guest items remain untouched.
+ const tracked=new Set([...(Array.isArray(previous.last)?previous.last:[]),...previous.guest,...(Array.isArray(previous.remote)?previous.remote:[])].filter(validItem).map(identity));
+ const now=readLocal(storage,a.scope,i=>isAllowed(i)||tracked.has(identity(i))),guest=map(previous.guest);bridge(arr(changes(now,guest)));storage.removeItem(ACTIVE);
 }

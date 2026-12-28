@@ -61,13 +61,28 @@ if(root){
   cloudStop.onclick=()=>{void stopCloud(true).catch(()=>{cloudStatus.textContent='Could not restore the guest session. Please keep this account open and retry.';});};
   async function accountChanged(u){
     const sequence=++authSequence;
-    gate(false);
-    try{if((identity&&identity.uid!==u?.uid)||(syncUid&&syncUid!==u?.uid))await stopCloud(true);}catch{identity=null;ready=false;openAccount(null);status.textContent='Could not safely close the previous study session. Please retry.';paint();return;}if(sequence!==authSequence)return;
+    gate(window.PWRequiresPrivateCheck?.()===true);
+    function failPrivate(message){
+      identity=null;ready=false;status.textContent=message;retry.hidden=false;paint();
+      if(window.PWRequiresPrivateCheck?.()||authLocked)window.PWPrivateCheckFailed?.();
+      else if(requestedAccount)openAccount(null,false);
+    }
+    try{if((identity&&identity.uid!==u?.uid)||(syncUid&&syncUid!==u?.uid))await stopCloud(true);}catch{failPrivate('Could not safely close the previous study session. Please retry.');return;}if(sequence!==authSequence)return;
+    let enrollment;
+    try{
+      syncModule=await import('./study-sync.mjs');enrollment=syncModule.activeEnrollment(localStorage);
+      if(window.PWRequiresPrivateCheck?.()&&!enrollment)throw Error('PW_SYNC_ENROLLMENT_INVALID');
+      if(enrollment&&enrollment.uid!==u?.uid){
+        if(enrollment.scope.includes('savedTopic'))await window.pwLoadDocs?.();
+        if(sequence!==authSequence)return;
+        syncModule.restoreEnrollment(localStorage,bridge,catalogueAllows);
+        if(window.PWRequiresPrivateCheck?.())throw Error('PW_SYNC_RESTORE_INCOMPLETE');
+      }
+    }catch{failPrivate('Existing private study session needs verification before continuing.');return;}
+    if(sequence!==authSequence)return;
     identity=u;cloud.hidden=!u;ready=true;status.textContent='';paint();
-    let enrollment;try{syncModule=await import('./study-sync.mjs');enrollment=syncModule.activeEnrollment(localStorage);}catch{openAccount(null,false);status.textContent='Could not verify study account isolation. Please retry.';retry.hidden=false;return;}if(sequence!==authSequence)return;
-    if(enrollment&&enrollment.uid!==u?.uid){try{syncModule.restoreEnrollment(localStorage,bridge,catalogueAllows);}catch{openAccount(null,false);status.textContent='Existing study session needs review before switching accounts.';cloudReview.disabled=true;gate(false);paint();return;}}
     const resumeScope=enrollment&&u&&enrollment.uid===u.uid&&!engine?enrollment.scope:null;
-    if(u){try{localStorage.setItem('political_world_welcome_seen_v1','yes');}catch(_){}}gate(false);paint();window.PWAccountLandingPending=!u;
+    if(u){try{localStorage.setItem('political_world_welcome_seen_v1','yes');}catch(_){}}gate(false);paint();
     if(resumeScope){for(const box of cloud.querySelectorAll('[data-sync-kind]'))box.checked=resumeScope.includes(box.dataset.syncKind);void setupCloud(resumeScope,'resume');}
     if(u&&navigator.onLine&&navigator.serviceWorker?.ready)navigator.serviceWorker.ready.then(reg=>reg.active?.postMessage({type:'PW_AUTH_WARM_STATIC'})).catch(()=>{});
     if(u&&!requestedAccount&&dialog.open){close();}
@@ -81,13 +96,13 @@ if(root){
   }
   function prepare(){
     if(client||preparing)return;
-    if(!validConfig(config)){openAccount(null,false);status.textContent='Google sign-in has not been configured yet. Please try again later.';return;}
+    if(!validConfig(config)){if(requestedAccount)openAccount(null,false);window.PWPrivateCheckFailed?.();status.textContent='Google sign-in has not been configured yet. Please try again later.';return;}
     retry.hidden=true;status.textContent='Preparing secure Google sign-in…';preparing=prepareAccount(config).then(c=>{
-      client=c;unsubscribe=c.watch(u=>accountChanged(u),()=>{ready=false;identity=null;gate(false);if(requestedAccount)openAccount(null);paint();status.textContent='Could not verify account status. Connect and try again.';retry.hidden=false;});paint();
-    }).catch(e=>{openAccount(null,false);status.textContent=friendlyError(e);retry.hidden=false;}).finally(()=>{preparing=null;});
+      client=c;unsubscribe=c.watch(u=>accountChanged(u),()=>{ready=false;identity=null;if(window.PWRequiresPrivateCheck?.()||authLocked)window.PWPrivateCheckFailed?.();else if(requestedAccount)openAccount(null);paint();status.textContent='Could not verify account status. Connect and try again.';retry.hidden=false;});paint();
+    }).catch(e=>{if(requestedAccount)openAccount(null,false);window.PWPrivateCheckFailed?.();status.textContent=friendlyError(e);retry.hidden=false;}).finally(()=>{preparing=null;});
   }
   resumeAccount=()=>{prepare();};
-  startRequired=()=>{requestedAccount=false;const u=new URL(location.href);if(u.searchParams.has('account')){u.searchParams.delete('account');history.replaceState(history.state,'',u);}prepare();};
+  startRequired=(retryRequested=false)=>{requestedAccount=false;if(retryRequested&&!preparing){unsubscribe?.();unsubscribe=null;client=null;ready=false;}const u=new URL(location.href);if(u.searchParams.has('account')){u.searchParams.delete('account');history.replaceState(history.state,'',u);}prepare();};
   let closeHandled=true;
   openAccount=function(trigger,autoPrepare=true){if(trigger)requestedAccount=true;opener=trigger;document.getElementById('pwAccountLoading')?.remove();if(!dialog.open){closeHandled=false;if(trigger?.isConnected){trigger.disabled=false;trigger.focus({preventScroll:true});}dialog.showModal();}let s;if(!authLocked&&identity)try{s=snapshot(localStorage);}catch{}find('.pw-account-preview').textContent=s?`On this device: ${s.progress.length} completed units, ${s.bookmarks.length} bookmarked units and ${s.savedTopics.length} saved topics. Sync is optional.`:'Sync is optional and requires explicit review after sign-in.';paint();if(autoPrepare)prepare();};
   function finishClose(){
@@ -105,5 +120,5 @@ if(root){
   dialog.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.stopPropagation();e.preventDefault();}});
   find('.pw-account-close').onclick=close;guest.onclick=close;retry.onclick=()=>{if(preparing||awaiting)return;unsubscribe?.();unsubscribe=null;client=null;ready=false;paint();prepare();};
   function action(work){if(awaiting||!client)return;awaiting=true;status.textContent='Working…';paint();let pending;try{pending=work();}catch(e){pending=Promise.reject(e);}Promise.resolve(pending).then(()=>{status.textContent='';},e=>{status.textContent=friendlyError(e);}).finally(()=>{awaiting=false;paint();});}
-  google.onclick=()=>action(()=>client.signIn());bye.onclick=()=>action(async()=>{gate(false);paint();await stopCloud(true);requestedAccount=false;return client.signOut();});
+  google.onclick=()=>action(()=>client.signIn());bye.onclick=()=>action(async()=>{gate(window.PWRequiresPrivateCheck?.()===true);paint();try{await stopCloud(true);requestedAccount=false;return await client.signOut();}catch(error){const held=window.PWRequiresPrivateCheck?.()===true;gate(held);if(held)window.PWPrivateCheckFailed?.();throw error;}});
 }

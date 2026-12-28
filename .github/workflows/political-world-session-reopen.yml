@@ -12,6 +12,8 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -20,9 +22,12 @@ jobs:
           node test-auth-reopen.mjs
           node test-auth-session.mjs
           node test-sync.mjs
+          prior=$(mktemp)
+          git show 773cf57a0e5cc61412e71396e5b5062b0001b786:auth/landing-check.js > "$prior"
+          node private-cache-native.cjs "$prior"
       - run: npm install --no-save --no-package-lock playwright@1.51.1
       - run: npx playwright install --with-deps chromium
-      - name: Verify first sign-in, repeated reopening and logout at four viewports
+      - name: Verify optional guest access, durable reopening and private-cache isolation at four viewports
         run: |
           python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/pw-reopen-server.log 2>&1 &
           pid=$!

@@ -38,7 +38,7 @@ jobs:
           import base64,gzip,hashlib,json
           from pathlib import Path
           shell=Path('app-core-v65.js').read_text()
-          docs=json.JSONDecoder().raw_decode(shell.split('const SEM7_P1_DOCS = ',1)[1])[0]
+          docs=json.loads(Path('data/notes/docs-index.json').read_text()); assert isinstance(docs,list) and len({d['id'] for d in docs})==len(docs), 'Invalid lazy notes index'
           data=Path('data/notes'); manifest=json.loads((data/'manifest.json').read_text())['chunks']
           j=lambda obj:json.dumps(obj,ensure_ascii=False,separators=(',',':')).encode()
           papers=['POL070104','POL070204','POL070304','POL070504','POL4700504MN','POL4700604MN']
@@ -83,6 +83,10 @@ jobs:
           # v160 integrated actual base shell: 4,093,250 raw / 872,134 gzip-estimate; retain both existing ceilings.
           assert raw<=4_100_000, 'Startup cache budget exceeded; reduce or defer assets'
           assert compressed<=950_000, 'Compressed shell budget exceeded; reduce or defer assets'
+          # Muse v170 defers the notes registry to one bounded idle metadata request.
+          metadata=(root/'data/notes/docs-index.json').read_bytes()
+          assert raw+len(metadata)<=4_100_000, 'Shell plus idle metadata budget exceeded'
+          assert compressed+len(gzip.compress(metadata,compresslevel=9,mtime=0))<=950_000, 'Compressed shell plus idle metadata budget exceeded'
           SIZEPY
           npm install --no-save --no-package-lock playwright@1.51.1
           npx playwright install --with-deps chromium
@@ -155,8 +159,18 @@ jobs:
                 });
                 await page.goto('http://127.0.0.1:8765/');
                 await page.locator('#pwHomeCalendar').waitFor();
-                assert.deepEqual(heavyStartup,[],'Fresh homepage must not fetch notes, MCQ bank, dictionary or videos');
+                const metadataStartup=heavyStartup.filter(p=>p.endsWith('/data/notes/docs-index.json'));
+                assert.ok(metadataStartup.length<=1,'Idle notes index must be fetched at most once on Home');
+                assert.deepEqual(heavyStartup.filter(p=>!p.endsWith('/data/notes/docs-index.json')),[],'Fresh homepage must not fetch notes bodies, MCQ bank, dictionary or videos');
                 assert.equal(await page.locator('.pw-home .pw-study-banner-block').count(),0);
+                // Muse's dismissible What's New overlay is intentional. Exercise the real
+                // dismiss action rather than forcing clicks through its visible controls.
+                const news=page.locator('#pwWhatsNewToast');
+                await news.waitFor({state:'visible',timeout:10000});
+                assert.ok(await news.getByRole('button',{name:'View',exact:true}).isVisible());
+                await news.locator('[data-eng-toast-close]').click();
+                await news.waitFor({state:'detached'});
+                assert.equal(await page.evaluate(()=>String(window.PWEngagement.exportState().whatsNewSeen)),await page.locator('meta[name="pw-release"]').getAttribute('content'),'Dismissal persists exact release');
                 const toggle=page.locator('#sidebarDisplayBtn'),rail=page.locator('#leftRail');
                 const bell=page.locator('#pwNoticeToggle');
                 assert.ok(await bell.isVisible(),'Official notice bell visible');
@@ -680,7 +694,8 @@ jobs:
                 assert.ok(bareHistory.width>=30&&bareHistory.height>=22&&bareHistory.height<=28&&bareHistory.space<=5,'Compact floating arrow: '+JSON.stringify(bareHistory));
 
                 await page.locator('#pwScreenBack').click();
-                await page.getByRole('heading',{name:'My Targets'}).waitFor();
+                await page.locator('#pwHomeCalendar').waitFor();
+                assert.equal(await page.getByRole('heading',{name:'My Targets'}).count(),0,'Clean Home intentionally has no My Targets panel');
                 await page.locator('#pwScreenForward').waitFor();
                 await page.locator('#pwScreenForward').click();
                 await page.getByRole('heading',{name:'Settings',exact:true}).waitFor();
@@ -928,7 +943,8 @@ jobs:
                 }
                 await page.locator('[data-open-topic]').first().waitFor();
                 await nav('study').click();
-                await page.getByRole('heading',{name:'My Targets'}).waitFor();
+                await page.locator('#pwHomeCalendar').waitFor();
+                assert.equal(await page.getByRole('heading',{name:'My Targets'}).count(),0,'Clean Home intentionally has no My Targets panel');
                 await page.locator('[data-select-sem="2"]').click();
                 assert.equal(pyqPayloadRequests.length,0,'Full PYQ bodies are not required before opening the bank');
                 await page.locator('#pwDashboardPyqs').click();
@@ -4863,9 +4879,11 @@ jobs:
       - name: Restore actual production auth adapter before authentication tests
         if: always()
         run: |
-          cp "$RUNNER_TEMP/pw-auth-adapter-original.mjs" auth/adapter.mjs
-          sha256sum -c "$RUNNER_TEMP/pw-auth-adapter-original.sha"
-      - name: Verify required actual entry and consent-only private sync
+          if [ -f "$RUNNER_TEMP/pw-auth-adapter-original.mjs" ]; then
+            cp "$RUNNER_TEMP/pw-auth-adapter-original.mjs" auth/adapter.mjs
+            sha256sum -c "$RUNNER_TEMP/pw-auth-adapter-original.sha"
+          fi
+      - name: Verify optional entry and consent-only private sync
         run: |
           python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/pw-auth-server.log 2>&1 &
           pid=$!

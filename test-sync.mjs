@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {itemsFromSnapshot,firstMerge,changes,identity,decidePending,topicKey,itemId} from './auth/sync-model.mjs';
-import {applyStudyItems,createStudySync,activeEnrollment} from './auth/study-sync.mjs';
+import {applyStudyItems,createStudySync,activeEnrollment,restoreEnrollment} from './auth/study-sync.mjs';
 const local={progress:['p-0'],bookmarks:['p-0'],savedTopics:[JSON.stringify(['gu','p',0,'Title',0])],preferences:{darkMode:false,fontSize:'md'},psir:[]};
 const a=itemsFromSnapshot(local);const completed=a.get(JSON.stringify(['progress','p-0']));
 const remote=new Map([[identity(completed),{...completed,deleted:true,revision:2}]]);
@@ -68,3 +68,14 @@ for(const result of ['late-conflict','late-success']){
  eng.stop();assert.equal(activeEnrollment(d.mem),null);assert.equal(d.st.progress['race-0'],'read','guest restored after stop');
  console.log('PASS '+result+' preserves p2 conflict, remote rev3, explicit resolve and guest restore');
 }
+// A previously synced course can disappear from the new syllabus catalogue;
+// stale account value must remain isolated without deleting unrelated guest records.
+const retired=mk('retired-catalogue');
+retired.st.progress={'old-course-0':'read','unrelated-guest-0':'read'};retired.save();
+const retiredItem={kind:'progress',key:'old-course-0',value:true,deleted:false};
+retired.mem.setItem('pw_study_sync_active_v1',JSON.stringify({uid:retired.uid,scope:['progress']}));
+retired.mem.setItem('pw_study_sync_account_v1:'+retired.uid,JSON.stringify({scope:['progress'],guest:[],last:[retiredItem],remote:[retiredItem],pending:[],conflicts:[]}));
+restoreEnrollment(retired.mem,retired.apply,()=>false);
+assert.equal(retired.st.progress['old-course-0'],'unread');assert.equal(retired.st.progress['unrelated-guest-0'],'read');
+assert.equal(activeEnrollment(retired.mem),null);assert(retired.mem.getItem('pw_study_sync_account_v1:'+retired.uid));
+console.log('PASS retired synced catalogue key restored to guest without touching unrelated guest records or account journal');
