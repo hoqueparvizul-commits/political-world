@@ -16,8 +16,19 @@ notice_meta=json.loads((here/'../notice-v165/reversal.json').read_text())
 # The persistent-session release changes only the two shell files. Before historical
 # checks, reverse its exact approved bytes; original v165 sources remain supported.
 session_meta=json.loads((here/'session-v167-reversal.json').read_text())
+# Reverse only the exact v168 reader repair shell and manifest changes. This is
+# a temporary historical proof, not an edit to current Gu notes or app state.
+reader_meta=json.loads((here/'../gu8-reader-alignment/reversal.json').read_text())
+def before_reader(f):
+ raw=(root/f).read_bytes()
+ if f in reader_meta:
+  item=reader_meta[f]
+  if sha(raw)==item['after']:
+   raw=reverse(raw.decode(),item['replacements']).encode()
+   assert sha(raw)==item['before']
+ return raw
 def historical(f):
- raw=(root/f).read_bytes(); e=notice_meta[f]
+ raw=before_reader(f); e=notice_meta[f]
  if f in session_meta and sha(raw)!=e['after']:
   session=session_meta[f];assert sha(raw)==session['after']
   raw=reverse(raw.decode(),session['replacements']).encode()
@@ -54,7 +65,8 @@ m['chunks']=m['chunks'][:gu['oldChunks']];m['indexFiles']=m['indexFiles'][:gu['o
 prior=pack(m);assert sha(prior)==gu['globalBefore']==du['practiceSHA']
 with tempfile.TemporaryDirectory() as td:
  t=pathlib.Path(td);(t/'data/notes').mkdir(parents=True);(t/'data/mcq').mkdir();(t/'app-core-v65.js').write_text(s);(t/'data/mcq/manifest.json').write_bytes(prior)
- for f in ['data/notes/manifest.json']+['data/notes/'+x for x in du['manifestEntries']]:shutil.copy2(root/f,t/f)
+ (t/'data/notes/manifest.json').write_bytes(before_reader('data/notes/manifest.json'))
+ for f in ['data/notes/'+x for x in du['manifestEntries']]:shutil.copy2(root/f,t/f)
  frozen=here/'../notice-v165/base-notices.json';assert sha(frozen.read_bytes())==du['noticeSHA'];shutil.copy2(frozen,t/'data/university-notices.json')
  script=here/'../du-v162/restore-prior.py'
  c=subprocess.check_output(['python3',str(script),str(t),'--output','core']);n=subprocess.check_output(['python3',str(script),str(t),'--output','manifest'])

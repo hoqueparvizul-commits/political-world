@@ -17,6 +17,7 @@ jobs:
           node-version: 22
       - name: Verify durable SDK persistence and prior security checks
         run: |
+          node .github/tests/gu8-reader-alignment/native.cjs .
           node test-auth-reopen.mjs
           node test-auth-session.mjs
           node test-sync.mjs
