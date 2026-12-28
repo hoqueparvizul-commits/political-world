@@ -1,10 +1,10 @@
 /* Versioned app shell, responsive repeat opens, and offline notes. */
-const SHELL = 'political-world-shell-v172';
+const SHELL = 'political-world-shell-v173';
 const DATA = 'political-world-readings-v1';
 const OLD = 'political-world-shell-v66';
 const SHELL_FILES = ['./', './app-shell-v65.css?v=97', './pw-dashboard-v81.css?v=159', './app-core-v65.js?v=172', './pw-engagement.js?v=172', './pw-engagement.css?v=172',
   './study-desk-animation.js?v=159', './documentaries.js?v=159', './lucide-0.460.0.min.js?v=pw2', './manifest.json',
-  './political-world-header-logo.webp', './pencil-figure-192.png', './pw-study-learning.js?v=159', './pw-study-learning.css?v=2', './pw-app-update.js?v=2', './auth/landing-check.js?v=168', './auth/account.mjs?v=168', './auth/adapter.mjs?v=168', './auth/account.css', './auth/config.mjs', './auth/snapshot.mjs', './auth/catalogue-scope.mjs', './auth/sync-model.mjs', './auth/study-sync.mjs', './auth/sync-provider.mjs', './auth/google-sign-in.png'];
+  './political-world-header-logo.webp', './pencil-figure-192.png', './pw-study-learning.js?v=159', './pw-study-learning.css?v=2', './pw-app-update.js?v=2', './auth/landing-check.js?v=173', './auth/account.mjs?v=173', './auth/adapter.mjs?v=168', './auth/account.css', './auth/config.mjs', './auth/snapshot.mjs', './auth/catalogue-scope.mjs', './auth/sync-model.mjs', './auth/study-sync.mjs', './auth/sync-provider.mjs', './auth/google-sign-in.png'];
 // Removed Home-banner preview posters stay available on demand; they are not part of initial shell.
 const versioned = /\/(app-shell-v65\.css|app-core-v65\.js|lucide-0\.460\.0\.min\.js)$/;
 const reading = /\/data\/(notes|psir|mcq)\/|\/fallback-psir-|\/data\/(documentaries|university-notices|dictionary-index|dictionary-batch-\d+|thinker-profiles|pyq-details)\.json$/;
@@ -177,7 +177,7 @@ self.addEventListener('message',event=>{
  if(event.data?.type!=='PW_AUTH_WARM_STATIC'||!event.source?.url)return;
  const from=new URL(event.source.url),scope=new URL(self.registration.scope);
  if(from.origin!==scope.origin||!from.pathname.startsWith(scope.pathname))return;
- const assets=['auth/account.mjs?v=168','auth/adapter.mjs?v=168','auth/config.mjs','auth/snapshot.mjs','auth/account.css','auth/catalogue-scope.mjs','auth/sync-model.mjs','auth/study-sync.mjs','auth/sync-provider.mjs','auth/google-sign-in.png'];
+ const assets=['auth/account.mjs?v=173','auth/adapter.mjs?v=168','auth/config.mjs','auth/snapshot.mjs','auth/account.css','auth/catalogue-scope.mjs','auth/sync-model.mjs','auth/study-sync.mjs','auth/sync-provider.mjs','auth/google-sign-in.png'];
  event.waitUntil(Promise.allSettled([
    ...['firebase-app.js','firebase-auth.js'].map(f=>pwAuthStaticResponse(new URL(f,PW_AUTH_STATIC_BASE))),
    ...assets.map(async f=>{const url=new URL(f,self.registration.scope),response=await fetch(new Request(url.href,{cache:'no-cache'}));if(response.ok&&response.type==='basic')await(await caches.open(SHELL)).put(url.href,response);})
