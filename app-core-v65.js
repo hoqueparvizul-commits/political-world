@@ -6604,7 +6604,10 @@ function init() {
         if(searchTitle)topicNames.forEach((title,ti)=>{
           const alias=plan?(u.topics||[])[ti]||'':'';
           const normTitle=normalizeTopicTitle(title+' '+alias);
-          if(normTitle.includes(searchTitle)||normTitle.replace(/ /g,'').includes(searchCompact)){
+          const aliasText=({'bodofa upendranath brahma':'bodofa upen brahma','upendranath brahma':'upen brahma'})[searchTitle]||'';
+          const qTokens=searchTitle.split(' ').filter(Boolean), titleTokens=normTitle.split(' ').filter(Boolean);
+          const tokenMatch=qTokens.length>1&&qTokens.every(qt=>titleTokens.some(tt=>tt===qt||(qt.length>=3&&tt.startsWith(qt))||(tt.length>=3&&qt.startsWith(tt))));
+          if(normTitle.includes(searchTitle)||normTitle.replace(/ /g,'').includes(searchCompact)||tokenMatch||(aliasText&&normTitle.includes(aliasText))){
             hits.push({kind:'Topic',rank:normalizeTopicTitle(title)===searchTitle?0:1,badge:`Topic · ${pwPaperSemesterLabel(p,true)}`,title,sub:p.title+' · '+(p.displayCode||p.code),action:()=>openNamedTopic(p.code,ui,title)});
           }
         });
